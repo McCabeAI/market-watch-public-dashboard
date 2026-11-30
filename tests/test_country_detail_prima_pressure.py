@@ -96,16 +96,37 @@ def _file_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _copy_launch_dirs_for_runs(root: Path, run_ids: set[str]) -> None:
+    launches = ROOT / "data/market_watch_launches"
+    if not launches.is_dir() or not run_ids:
+        return
+    dest_root = root / "data/market_watch_launches"
+    for launch_dir in launches.iterdir():
+        if not launch_dir.is_dir():
+            continue
+        binding_path = launch_dir / "freeze_binding.json"
+        if not binding_path.is_file():
+            continue
+        try:
+            binding = json.loads(binding_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        if binding.get("overnight_run_id") in run_ids:
+            shutil.copytree(launch_dir, dest_root / launch_dir.name, dirs_exist_ok=True)
+
+
 def _presentation_root_through_run(max_run_id: str) -> Path:
     """Copy accepted overnight evidence through ``max_run_id`` into a temp data root."""
     root = Path(tempfile.mkdtemp())
     runs = ROOT / "data/overnight/runs"
+    copied_run_ids: set[str] = set()
     for run_dir in sorted(runs.iterdir()):
         if not run_dir.is_dir() or run_dir.name > max_run_id:
             continue
         index_path = run_dir / "reviews/index.json"
         if not index_path.is_file():
             continue
+        copied_run_ids.add(run_dir.name)
         dest = root / "data/overnight/runs" / run_dir.name / "reviews"
         dest.mkdir(parents=True, exist_ok=True)
         shutil.copy2(index_path, dest / "index.json")
@@ -118,6 +139,7 @@ def _presentation_root_through_run(max_run_id: str) -> Path:
                 src = review_dir / name
                 if src.is_file():
                     shutil.copy2(src, out / name)
+    _copy_launch_dirs_for_runs(root, copied_run_ids)
     return root
 
 
@@ -777,10 +799,13 @@ class CountryDetailPrimaPressureTest(unittest.TestCase):
             self.attention,
             self.scores,
         )
+        self.assertIn("Inflation input-cost transmission", html)
         self.assertIn("Inflation pressure proxy", html)
         self.assertIn('data-prima-pressure="ca"', html)
+        self.assertIn('data-prima-tx="v2"', html)
         self.assertIn(CONTEXT_PHRASE, html)
         self.assertIn('data-prima-glance', html)
+        self.assertIn("Legacy comparison", html)
         current = self.projection["countries"]["CA"]["prima_pressure"]["current"]
         self.assertIn(f'data-prima-direction="{current["direction"]}"', html)
         self.assertEqual(html.count('details class="prima-ch"'), 5)
@@ -788,13 +813,15 @@ class CountryDetailPrimaPressureTest(unittest.TestCase):
             self.assertIn(f'data-prima-channel="{ch}"', html)
             self.assertIn("prima-ch-summary", html)
         prima = _prima_excerpt(html)
-        layer1 = prima.split('class="prima-why"', 1)[0]
+        layer1 = prima.split('data-prima-legacy="v1"', 1)[-1]
+        layer1 = layer1.split('class="prima-why"', 1)[0]
         for banned in ("stored observation", "not recomputed", "Quoted as stored"):
             self.assertNotIn(banned, layer1)
         self.assertNotIn("<canvas", layer1)
         self.assertNotIn("<svg", layer1.split('data-prima-history', 1)[0])
         self.assertIn("data-prima-history", layer1)
         self.assertIn("prima-history-svg", layer1)
+        self.assertIn("prima-tx-spark", prima.split('data-prima-legacy="v1"', 1)[0])
         self.assertNotIn("/100", prima)
         self.assertNotIn("strength", _prima_before_shadow(html).lower())
         self.assertIn('data-prima-gauge', layer1)
@@ -1116,7 +1143,11 @@ class CountryDetailPrimaPressureTest(unittest.TestCase):
         self.assertIn("26 Oct Rising", demand)
 
     def test_repo_imported_falling_shows_stored_mom(self) -> None:
-        presentation = build_presentation(ROOT)
+        tmp_root = _presentation_root_through_run("overnight-20261120")
+        try:
+            presentation = build_presentation(tmp_root)
+        finally:
+            shutil.rmtree(tmp_root)
         self.assertEqual(presentation["current_read_model"], "accepted_overnight_review")
         self.assertEqual(presentation["current"]["acceptance_state"], "accepted")
         self.assertNotEqual(presentation["current"].get("preview"), True)
@@ -1411,7 +1442,13 @@ class CountryDetailPrimaPressureTest(unittest.TestCase):
             self.attention,
             self.scores,
         )
-        self.assertIn("Pressure balance −1 · oil ↓", html)
+        self.assertIn("Fuel CPI 1–3m", html)
+        self.assertIn("−0.18 pp", html)
+        self.assertIn("(partial)", html)
+        self.assertIn("Legacy comparison", html)
+        legacy = _prima_excerpt(html).split("Legacy comparison", 1)[1]
+        self.assertIn("prima-gauge-net", legacy)
+        self.assertIn("−1", legacy)
 
     def test_channel_drilldowns_preserve_raw_blocks(self) -> None:
         tmp_root = _presentation_root_through_run("overnight-20261110")
