@@ -4599,11 +4599,34 @@
     },
     "08_pages": {
       "artifact": null,
-      "details": {},
+      "details": {
+        "dispatch_confirmed": true,
+        "dispatch_receipt": {
+          "event": "workflow_dispatch",
+          "head_sha": "7adf6f5937c69c5aca79669a2e77d9bb913954f1",
+          "launch_id": "mwl-20261130T101317Z-21ef7793",
+          "ref": "main",
+          "run_id": "46413217450",
+          "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/46413217450",
+          "workflow": "deploy-pages.yml"
+        },
+        "dispatched": true,
+        "dry_run": false,
+        "executed": false,
+        "plan": {
+          "event": "workflow_dispatch",
+          "launch_id": "mwl-20261130T101317Z-21ef7793",
+          "ref": "main",
+          "review_id": "review-001",
+          "workflow": "deploy-pages.yml"
+        },
+        "production_published": false,
+        "publication_state": "dispatch_confirmed"
+      },
       "finished_at": null,
-      "input_sha256": null,
+      "input_sha256": "4a8f52df19626e984a6315977a53844627aa7161d09bd896cc51b6b1667493b3",
       "output_sha256": null,
-      "reason": null,
+      "reason": "pages_dispatch_requested",
       "source_run_url": null,
       "stage": "08_pages",
       "started_at": null,
