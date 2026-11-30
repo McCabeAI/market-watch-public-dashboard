@@ -2472,6 +2472,60 @@
       "run_id": "overnight-20261127",
       "schema_version": 1,
       "thesis": "Stay flat with no structure. The freeze has no listed currency-option premium, strike, or implied vol, so the asymmetry into US employment, ISM, the 9 December Canada decision, the RBNZ, and euro-area inflation stays untradeable. Euro at 1.0975 has bounced, the ten-year has already moved 22bp in five days, and December Fed pricing has firmed, so a linear spot or rates proxy would chase premium the market has already spent."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Hold, with no new structure. No listed currency or rates option, strike, or premium is in the freeze, so convexity into the December 9 FOMC and December 10 CPI cannot be bought. Equity volatility at 26.8 as of November 26 is already elevated and is not a currency-option premium, which leaves dollar-yen at 159.54 the spot risk not to chase, alongside euro at 1.0957 and gold at 3639.60.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-30T05:13:17.926341-05:00",
+      "conviction": 50,
+      "decision_fingerprint": "f236958a7efb7704585464f54fd9dc1142132325af6b6ec504bc21acc39e6be6",
+      "event_id": "jde-0741b6a7b2984668",
+      "funding_view": null,
+      "invalidation": "A later option is worth using only if a freeze quotes a listed currency or rates contract with premium, strike, and tenor covering the December 9 FOMC and December 10 CPI. Equity volatility at 26.8 is not that quote.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "db1c748067282ca879a37f59a2a28453389b33d439eed4406c97d341236d6560",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "71cc896eb2a18099e3737f40d594950e43e4583c02f7cc65e773a762e3d3d93d"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-30T05:13:17.926341-05:00",
+        "evidence_hash": "8c35f7f23ae9ce7e52d4437f85aba467d103366f111707ed1d07e4917e5a3fae",
+        "overnight_run_id": "overnight-20261130",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold, with no new structure. No listed currency or rates option, strike, or premium is in the freeze, so convexity into the December 9 FOMC and December 10 CPI cannot be bought. Equity volatility at 26.8 as of November 26 is already elevated and is not a currency-option premium, which leaves dollar-yen at 159.54 the spot risk not to chase, alongside euro at 1.0957 and gold at 3639.60.",
+      "run_id": "overnight-20261130",
+      "schema_version": 1,
+      "thesis": "Hold, with no new structure. No listed currency or rates option, strike, or premium is in the freeze, so convexity into the December 9 FOMC and December 10 CPI cannot be bought. Equity volatility at 26.8 as of November 26 is already elevated and is not a currency-option premium, which leaves dollar-yen at 159.54 the spot risk not to chase, alongside euro at 1.0957 and gold at 3639.60."
     }
   ],
   "schema_version": 1,

@@ -2590,6 +2590,60 @@
       "run_id": "overnight-20261127",
       "schema_version": 1,
       "thesis": "Cover the full March 2027 SOFR receive. Cash SOFR is 3.94 and the March implied is still 4.525, so the position fades a hike path rather than expressing a slowdown, and the December meeting price firmed 6.6bp overnight and 11.7bp on the week to about 44bp of tightening and a 4.31 post rate. Brent at 94.61 and an ECB that says it cannot fall behind the curve push that path against the receive. Euro, the Australian dollar and the New Zealand dollar are already extended, and cash yields have already rallied, so nothing else is a cleaner defensive replacement."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "The book stays flat, with no defensive expression cleaner than doing nothing. Cash SOFR at 3.95 still sits below the US two-year at 4.69, so a front-end receive would fade hikes that strip still prices, while Brent at 95.44 and inflation pressure on the Fed leave a receive of the US ten-year at 4.94 leaning against the inflation impulse into the December 9 FOMC and December 10 CPI. AUDUSD at 0.6668 is already down 5.08 percent over one month, and long yen at USDJPY 159.54 leans against carry versus the Japan two-year at 1.761, with VIX already at 26.8.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-30T05:13:17.926341-05:00",
+      "conviction": 42,
+      "decision_fingerprint": "16f3efd6f86468f21bf820b1ed72cee3b597f50aebaba220763973fbfbae31ae",
+      "event_id": "jde-af33b4faddcb4e22",
+      "funding_view": null,
+      "invalidation": "The flat stance gives way if cash SOFR rises to the US two-year at 4.69, leaving a later receive as a slowdown hedge, or if Brent falls away from 95.44 and the inflation pressure on the Fed eases before the December 9 FOMC, so the US ten-year at 4.94 becomes defensive duration.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "d92538af7f8d0c92b88710712ef275e1f59c2c6033866787fbb90acaf6a8011f",
+      "outcome_links": [],
+      "owner_id": "perma-bear",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "b129b3b2e0c5c564a39dccc5e1f1e7d2aea7c07c745873eebf944c6fa4c51bc7"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-30T05:13:17.926341-05:00",
+        "evidence_hash": "8c35f7f23ae9ce7e52d4437f85aba467d103366f111707ed1d07e4917e5a3fae",
+        "overnight_run_id": "overnight-20261130",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat, with no defensive expression cleaner than doing nothing. Cash SOFR at 3.95 still sits below the US two-year at 4.69, so a front-end receive would fade hikes that strip still prices, while Brent at 95.44 and inflation pressure on the Fed leave a receive of the US ten-year at 4.94 leaning against the inflation impulse into the December 9 FOMC and December 10 CPI. AUDUSD at 0.6668 is already down 5.08 percent over one month, and long yen at USDJPY 159.54 leans against carry versus the Japan two-year at 1.761, with VIX already at 26.8.",
+      "run_id": "overnight-20261130",
+      "schema_version": 1,
+      "thesis": "The book stays flat, with no defensive expression cleaner than doing nothing. Cash SOFR at 3.95 still sits below the US two-year at 4.69, so a front-end receive would fade hikes that strip still prices, while Brent at 95.44 and inflation pressure on the Fed leave a receive of the US ten-year at 4.94 leaning against the inflation impulse into the December 9 FOMC and December 10 CPI. AUDUSD at 0.6668 is already down 5.08 percent over one month, and long yen at USDJPY 159.54 leans against carry versus the Japan two-year at 1.761, with VIX already at 26.8."
     }
   ],
   "schema_version": 1,

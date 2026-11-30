@@ -2701,6 +2701,62 @@
       "run_id": "overnight-20261127",
       "schema_version": 1,
       "thesis": "Buy 5 million euro. This fades the crowded long-dollar-versus-euro at 1.0975, a one-year z-score of -2.56, after December hike pricing of about 44bp rose another 6.6bp overnight. There is no fresh positioning print, so the ownership read is the price location and the already-priced path, not a net-spec figure. Paying or receiving March SOFR would join a strip the price already owns."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pos-0f631a7750c2",
+          "rationale": "Hold the EURUSD long, notional 5 million, through the December 9 FOMC and December 10 CPI. Dollar strength is the crowded consensus, marked by a euro one-year z-score of -2.60 and USDJPY at 159.54, so this long is the side with the better ownership asymmetry. The story is extended and still paid: the one-month return is -1.55, the US two-year at 4.69 versus the euro-area two-year at 3.07 is a wide gap, VIX is 26.8, and Brent is 95.44. That extension is a reason to keep the washed-out euro.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-30T05:13:17.926341-05:00",
+      "conviction": 61,
+      "decision_fingerprint": "3b3d3e48826f053861fc1f8a544d4893167acb489a1f5129e8d4cdee3f02d936",
+      "event_id": "jde-155a6d1ee4ed4025",
+      "funding_view": null,
+      "invalidation": "The long dies if the December 9 FOMC and December 10 CPI widen the US-euro area two-year spread while EURUSD extends past 1.0957 and the one-year z-score moves beyond -2.60, with USDJPY holding above 159.54.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-0f631a7750c2"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "947d628066a07cfc289c8cc08631c57b699deb9251dae0abe98f776724a67f06",
+      "outcome_links": [],
+      "owner_id": "positioning-cynic",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "0a48fd7258ae67fa7a1d6424e22ee820e2f6c442be3d5b755eb69749c9393dc5"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-30T05:13:17.926341-05:00",
+        "evidence_hash": "8c35f7f23ae9ce7e52d4437f85aba467d103366f111707ed1d07e4917e5a3fae",
+        "overnight_run_id": "overnight-20261130",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the EURUSD long, notional 5 million, through the December 9 FOMC and December 10 CPI. Dollar strength is the crowded consensus, marked by a euro one-year z-score of -2.60 and USDJPY at 159.54, so this long is the side with the better ownership asymmetry. The story is extended and still paid: the one-month return is -1.55, the US two-year at 4.69 versus the euro-area two-year at 3.07 is a wide gap, VIX is 26.8, and Brent is 95.44. That extension is a reason to keep the washed-out euro.",
+      "run_id": "overnight-20261130",
+      "schema_version": 1,
+      "thesis": "Hold the EURUSD long, notional 5 million, through the December 9 FOMC and December 10 CPI. Dollar strength is the crowded consensus, marked by a euro one-year z-score of -2.60 and USDJPY at 159.54, so this long is the side with the better ownership asymmetry. The story is extended and still paid: the one-month return is -1.55, the US two-year at 4.69 versus the euro-area two-year at 3.07 is a wide gap, VIX is 26.8, and Brent is 95.44. That extension is a reason to keep the washed-out euro."
     }
   ],
   "schema_version": 1,

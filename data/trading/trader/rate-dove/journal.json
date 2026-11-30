@@ -2586,6 +2586,60 @@
       "run_id": "overnight-20261127",
       "schema_version": 1,
       "thesis": "Stay flat. March 2027 SOFR still implies 4.525, above the 4.42 path stop that closed the receive, and December prices about 44bp of hikes to 4.31, firmer by 6.6bp overnight. Cash SOFR is 3.94 and the US two-year and ten-year have already rallied. A new receive needs March implied back through 4.42 with December hike pricing fading."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Hold the flat book with no new size. Cash SOFR at 3.95 against the US two-year at 4.69 and the ten-year at 4.94, already down about 10 basis points over five sessions, is not underpriced easing to receive before Canada GDP today and US jobs on December 4. The US two-year receive is refused, and New Zealand sovereign yields stay off the book.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-30T05:13:17.926341-05:00",
+      "conviction": 54,
+      "decision_fingerprint": "6095c0a26037cac6d08340ea775223f85abbc301e52f42359a5dedf122b14755",
+      "event_id": "jde-52b65edc6f114541",
+      "funding_view": null,
+      "invalidation": "The flat hold is the wrong book if December 4 jobs leave the US two-year near 4.69 against cash SOFR at 3.95 and the labor print is soft enough that cuts are clearly underpriced. A hot payrolls print, or a full retracement of the ten-year's five-session decline, kills the easing case.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "94ac204f115f8514db11cf3b6177252bf1928a510037e1858d6fce5e96e411d2",
+      "outcome_links": [],
+      "owner_id": "rate-dove",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "5587e446827ef06f2b767f7813e6ea34b748e2d1d6225c12b3fdb89061de2d32"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-30T05:13:17.926341-05:00",
+        "evidence_hash": "8c35f7f23ae9ce7e52d4437f85aba467d103366f111707ed1d07e4917e5a3fae",
+        "overnight_run_id": "overnight-20261130",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the flat book with no new size. Cash SOFR at 3.95 against the US two-year at 4.69 and the ten-year at 4.94, already down about 10 basis points over five sessions, is not underpriced easing to receive before Canada GDP today and US jobs on December 4. The US two-year receive is refused, and New Zealand sovereign yields stay off the book.",
+      "run_id": "overnight-20261130",
+      "schema_version": 1,
+      "thesis": "Hold the flat book with no new size. Cash SOFR at 3.95 against the US two-year at 4.69 and the ten-year at 4.94, already down about 10 basis points over five sessions, is not underpriced easing to receive before Canada GDP today and US jobs on December 4. The US two-year receive is refused, and New Zealand sovereign yields stay off the book."
     }
   ],
   "schema_version": 1,
