@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-11-27",
+  "as_of": "2026-11-30",
   "banks": {
     "AU": {
       "anchor": 4.85,
       "basis_bp": 0.0,
       "calendar_retrieved_at": null,
       "fixing": 4.85,
-      "futures_as_of": "2026-11-26",
+      "futures_as_of": "2026-11-27",
       "meetings": [],
       "reason": null,
       "status": "ok"
@@ -14,19 +14,19 @@
     "CA": {
       "anchor": 2.5,
       "basis_bp": 4.0,
-      "calendar_retrieved_at": "2026-11-27T16:22:31Z",
+      "calendar_retrieved_at": "2026-11-30T10:28:59Z",
       "fixing": 2.54,
       "futures_as_of": null,
       "meetings": [
         {
-          "chg_1d_bp": 0.34,
-          "chg_1w_bp": 3.73,
+          "chg_1d_bp": -0.68,
+          "chg_1w_bp": 2.71,
           "contracts": [
             {
               "code": "COAZ26",
               "expiry": "2026-12",
-              "implied_rate": 2.685,
-              "price": 97.315,
+              "implied_rate": 2.68,
+              "price": 97.32,
               "product": "COA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
@@ -43,22 +43,22 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 19.96,
+          "cumulative_bp": 19.28,
           "decision_date": "2026-12-09",
           "effective_date": "2026-12-10",
           "estimate_note": "Realized daily CORRA fixings were not stripped; this is not a fixing-adjusted step.",
-          "incremental_bp": 19.96,
+          "incremental_bp": 19.28,
           "instrument_id": "PM:CA:2026-12-09",
           "method": "estimated",
-          "overnight_post": 2.7347,
+          "overnight_post": 2.728,
           "overnight_pre": 2.5351,
-          "post_rate": 2.6996,
+          "post_rate": 2.6928,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": -0.29,
-          "chg_1w_bp": 0.32,
+          "chg_1d_bp": 4.07,
+          "chg_1w_bp": 22.14,
           "contracts": [
             {
               "code": "COAF27",
@@ -73,30 +73,30 @@
             {
               "code": "COAZ26",
               "expiry": "2026-12",
-              "implied_rate": 2.685,
-              "price": 97.315,
+              "implied_rate": 2.68,
+              "price": 97.32,
               "product": "COA",
               "role": "forward_baseline",
               "source": "MX_CORRA_FUTURES",
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 32.25,
+          "cumulative_bp": 36.32,
           "decision_date": "2027-01-27",
           "effective_date": "2027-01-28",
           "estimate_note": "Realized daily CORRA fixings were not stripped; this is not a fixing-adjusted step.",
-          "incremental_bp": 12.29,
+          "incremental_bp": 17.03,
           "instrument_id": "PM:CA:2027-01-27",
           "method": "estimated",
-          "overnight_post": 2.8576,
-          "overnight_pre": 2.7347,
-          "post_rate": 2.8225,
+          "overnight_post": 2.8983,
+          "overnight_pre": 2.728,
+          "post_rate": 2.8632,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 1.39,
-          "chg_1w_bp": 23.28,
+          "chg_1d_bp": -8.72,
+          "chg_1w_bp": -40.79,
           "contracts": [
             {
               "code": "CRAZ26",
@@ -109,177 +109,177 @@
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 43.22,
+          "cumulative_bp": 34.5,
           "decision_date": "2027-03-03",
           "effective_date": "2027-03-04",
-          "incremental_bp": 10.97,
+          "incremental_bp": -1.82,
           "instrument_id": "PM:CA:2027-03-03",
           "method": "identified",
-          "overnight_post": 2.9673,
-          "overnight_pre": 2.8576,
-          "post_rate": 2.9322,
+          "overnight_post": 2.8801,
+          "overnight_pre": 2.8983,
+          "post_rate": 2.845,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 3.39,
-          "chg_1w_bp": -2.94,
+          "chg_1d_bp": 3.55,
+          "chg_1w_bp": 25.24,
           "contracts": [
             {
               "code": "CRAH27",
               "expiry": "2027-03",
-              "implied_rate": 3.005,
-              "price": 96.995,
+              "implied_rate": 3.0,
+              "price": 97.0,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 47.19,
+          "cumulative_bp": 50.74,
           "decision_date": "2027-04-28",
           "effective_date": "2027-04-29",
-          "incremental_bp": 3.98,
+          "incremental_bp": 16.24,
           "instrument_id": "PM:CA:2027-04-28",
           "method": "equal_step",
-          "overnight_post": 3.007,
-          "overnight_pre": 2.9673,
-          "post_rate": 2.9719,
+          "overnight_post": 3.0425,
+          "overnight_pre": 2.8801,
+          "post_rate": 3.0074,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 5.4,
-          "chg_1w_bp": -29.14,
+          "chg_1d_bp": 15.81,
+          "chg_1w_bp": 91.27,
           "contracts": [
             {
               "code": "CRAH27",
               "expiry": "2027-03",
-              "implied_rate": 3.005,
-              "price": 96.995,
+              "implied_rate": 3.0,
+              "price": 97.0,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 51.17,
+          "cumulative_bp": 66.98,
           "decision_date": "2027-06-02",
           "effective_date": "2027-06-03",
-          "incremental_bp": 3.98,
+          "incremental_bp": 16.24,
           "instrument_id": "PM:CA:2027-06-02",
           "method": "equal_step",
-          "overnight_post": 3.0468,
-          "overnight_pre": 3.007,
-          "post_rate": 3.0117,
+          "overnight_post": 3.2049,
+          "overnight_pre": 3.0425,
+          "post_rate": 3.1698,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 5.12,
-          "chg_1w_bp": 22.84,
+          "chg_1d_bp": -10.0,
+          "chg_1w_bp": -39.71,
           "contracts": [
             {
               "code": "CRAM27",
               "expiry": "2027-06",
-              "implied_rate": 3.14,
-              "price": 96.86,
+              "implied_rate": 3.125,
+              "price": 96.875,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 63.27,
+          "cumulative_bp": 53.27,
           "decision_date": "2027-07-21",
           "effective_date": "2027-07-22",
-          "incremental_bp": 12.1,
+          "incremental_bp": -13.7,
           "instrument_id": "PM:CA:2027-07-21",
           "method": "equal_step",
-          "overnight_post": 3.1678,
-          "overnight_pre": 3.0468,
-          "post_rate": 3.1327,
+          "overnight_post": 3.0679,
+          "overnight_pre": 3.2049,
+          "post_rate": 3.0327,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 4.83,
-          "chg_1w_bp": 74.83,
+          "chg_1d_bp": -35.8,
+          "chg_1w_bp": -170.68,
           "contracts": [
             {
               "code": "CRAM27",
               "expiry": "2027-06",
-              "implied_rate": 3.14,
-              "price": 96.86,
+              "implied_rate": 3.125,
+              "price": 96.875,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 75.37,
+          "cumulative_bp": 39.57,
           "decision_date": "2027-09-08",
           "effective_date": "2027-09-09",
-          "incremental_bp": 12.1,
+          "incremental_bp": -13.7,
           "instrument_id": "PM:CA:2027-09-08",
           "method": "equal_step",
-          "overnight_post": 3.2888,
-          "overnight_pre": 3.1678,
-          "post_rate": 3.2537,
+          "overnight_post": 2.9308,
+          "overnight_pre": 3.0679,
+          "post_rate": 2.8957,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 8.81,
-          "chg_1w_bp": -44.17,
+          "chg_1d_bp": 22.02,
+          "chg_1w_bp": 120.28,
           "contracts": [
             {
               "code": "CRAU27",
               "expiry": "2027-09",
-              "implied_rate": 3.22,
-              "price": 96.78,
+              "implied_rate": 3.205,
+              "price": 96.795,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 61.63,
+          "cumulative_bp": 83.65,
           "decision_date": "2027-10-27",
           "effective_date": "2027-10-28",
-          "incremental_bp": -13.74,
+          "incremental_bp": 44.08,
           "instrument_id": "PM:CA:2027-10-27",
           "method": "equal_step",
-          "overnight_post": 3.1514,
-          "overnight_pre": 3.2888,
-          "post_rate": 3.1163,
+          "overnight_post": 3.3716,
+          "overnight_pre": 2.9308,
+          "post_rate": 3.3365,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 12.78,
-          "chg_1w_bp": -163.17,
+          "chg_1d_bp": 79.84,
+          "chg_1w_bp": 411.25,
           "contracts": [
             {
               "code": "CRAU27",
               "expiry": "2027-09",
-              "implied_rate": 3.22,
-              "price": 96.78,
+              "implied_rate": 3.205,
+              "price": 96.795,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 47.89,
+          "cumulative_bp": 127.73,
           "decision_date": "2027-12-08",
           "effective_date": "2027-12-09",
-          "incremental_bp": -13.74,
+          "incremental_bp": 44.08,
           "instrument_id": "PM:CA:2027-12-08",
           "method": "equal_step",
-          "overnight_post": 3.014,
-          "overnight_pre": 3.1514,
-          "post_rate": 2.9789,
+          "overnight_post": 3.8124,
+          "overnight_pre": 3.3716,
+          "post_rate": 3.7773,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         }
@@ -290,9 +290,9 @@
     },
     "EA": {
       "anchor": 2.5,
-      "basis_bp": -5.5,
-      "calendar_retrieved_at": "2026-11-27T16:22:31Z",
-      "fixing": 2.445,
+      "basis_bp": -5.7,
+      "calendar_retrieved_at": "2026-11-30T10:28:59Z",
+      "fixing": 2.443,
       "futures_as_of": "2026-11-27",
       "meetings": [
         {
@@ -306,7 +306,7 @@
           "instrument_id": "PM:EA:2026-12-17",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -319,7 +319,7 @@
           "instrument_id": "PM:EA:2027-02-04",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -332,7 +332,7 @@
           "instrument_id": "PM:EA:2027-03-18",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -345,7 +345,7 @@
           "instrument_id": "PM:EA:2027-04-29",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -358,7 +358,7 @@
           "instrument_id": "PM:EA:2027-06-10",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -371,7 +371,7 @@
           "instrument_id": "PM:EA:2027-07-22",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -384,7 +384,7 @@
           "instrument_id": "PM:EA:2027-09-09",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -397,7 +397,7 @@
           "instrument_id": "PM:EA:2027-10-28",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -410,7 +410,7 @@
           "instrument_id": "PM:EA:2027-12-16",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -423,7 +423,7 @@
           "instrument_id": "PM:EA:2028-02-03",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -436,7 +436,7 @@
           "instrument_id": "PM:EA:2028-03-23",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -449,7 +449,7 @@
           "instrument_id": "PM:EA:2028-05-04",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -462,7 +462,7 @@
           "instrument_id": "PM:EA:2028-06-08",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -475,7 +475,7 @@
           "instrument_id": "PM:EA:2028-07-20",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -488,7 +488,7 @@
           "instrument_id": "PM:EA:2028-09-07",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -501,7 +501,7 @@
           "instrument_id": "PM:EA:2028-10-12",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         },
         {
           "chg_1d_bp": null,
@@ -514,17 +514,17 @@
           "instrument_id": "PM:EA:2028-12-07",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR strip uses delayed quotes; not official settlement"
+          "reason": "ESR contract window does not uniquely identify meeting"
         }
       ],
-      "reason": "ESR strip uses delayed quotes; not official settlement",
+      "reason": "ESR quarterly windows do not identify ECB meetings",
       "status": "unavailable",
       "step_meaning": "CME ESR compound accrual (ACT/360, weekday business days; Friday's rate covers Saturday/Sunday via di); no TARGET holiday calendar on the accrual path"
     },
     "JP": {
       "anchor": null,
       "basis_bp": null,
-      "calendar_retrieved_at": "2026-11-27T16:22:31Z",
+      "calendar_retrieved_at": "2026-11-30T10:28:59Z",
       "fixing": 1.227,
       "futures_as_of": null,
       "meetings": [
@@ -653,31 +653,31 @@
     "US": {
       "anchor": 3.875,
       "basis_bp": 7.5,
-      "calendar_retrieved_at": "2026-11-27T16:22:31Z",
+      "calendar_retrieved_at": "2026-11-30T10:28:59Z",
       "fixing": 3.95,
-      "futures_as_of": "2026-11-27",
+      "futures_as_of": "2026-11-30",
       "meetings": [
         {
           "baseline": {
-            "fixed_days": 26,
-            "forward_days": 4,
+            "fixed_days": 29,
+            "forward_days": 1,
             "kind": "sr1_forward",
-            "meeting_month_average": 4.0875,
+            "meeting_month_average": 4.0925,
             "monthly_average": 3.8975,
-            "rate": 3.7712,
+            "rate": 3.235,
             "source_expiry": "2026-11",
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": 7.34,
-          "chg_1w_bp": 12.38,
+          "chg_1d_bp": 76.27,
+          "chg_1w_bp": 89.57,
           "contracts": [
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1Z26",
               "expiry": "2026-12",
-              "implied_rate": 4.0875,
-              "observation_date": "2026-11-27",
-              "price": 95.9125,
+              "implied_rate": 4.0925,
+              "observation_date": "2026-11-30",
+              "price": 95.9075,
               "product": "SR1",
               "role": "meeting_month",
               "source": "ESIGNAL_ICE_1M_SOFR_DELAYED",
@@ -685,11 +685,11 @@
               "weight": 1.0
             },
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1X26",
               "expiry": "2026-11",
               "implied_rate": 3.8975,
-              "observation_date": "2026-11-27",
+              "observation_date": "2026-11-30",
               "price": 96.1025,
               "product": "SR1",
               "role": "forward_baseline",
@@ -698,14 +698,14 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 44.56,
+          "cumulative_bp": 120.83,
           "decision_date": "2026-12-09",
           "effective_date": "2026-12-10",
-          "incremental_bp": 44.56,
+          "incremental_bp": 120.83,
           "instrument_id": "PM:US:2026-12-09",
           "method": "identified",
-          "post_rate": 4.3206,
-          "sofr_post_rate": 4.2169,
+          "post_rate": 5.0833,
+          "sofr_post_rate": 4.4433,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
           "target_lower": 3.75,
           "target_upper": 4.0,
@@ -717,20 +717,20 @@
             "forward_days": null,
             "kind": "sr1_cross_month",
             "meeting_month_average": 4.1875,
-            "monthly_average": 4.3125,
-            "rate": 4.3125,
+            "monthly_average": 4.3175,
+            "rate": 4.3175,
             "source_expiry": "2027-02",
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": 4.21,
-          "chg_1w_bp": 7.04,
+          "chg_1d_bp": 54.12,
+          "chg_1w_bp": 66.06,
           "contracts": [
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1F27",
               "expiry": "2027-01",
               "implied_rate": 4.1875,
-              "observation_date": "2026-11-27",
+              "observation_date": "2026-11-30",
               "price": 95.8125,
               "product": "SR1",
               "role": "meeting_month",
@@ -739,12 +739,12 @@
               "weight": 1.0
             },
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1G27",
               "expiry": "2027-02",
-              "implied_rate": 4.3125,
-              "observation_date": "2026-11-27",
-              "price": 95.6875,
+              "implied_rate": 4.3175,
+              "observation_date": "2026-11-30",
+              "price": 95.6825,
               "product": "SR1",
               "role": "cross_month_anchor",
               "source": "ESIGNAL_ICE_1M_SOFR_DELAYED",
@@ -752,19 +752,19 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 54.13,
+          "cumulative_bp": 108.25,
           "decision_date": "2027-01-27",
           "effective_date": "2027-01-28",
           "estimate_note": "Post-meeting SOFR is anchored from the meeting-free following month SR1 average under a flat inter-meeting SOFR assumption; the meeting month has fewer than seven post-meeting accrual days.",
-          "incremental_bp": 9.56,
+          "incremental_bp": -12.58,
           "instrument_id": "PM:US:2027-01-27",
           "method": "estimated",
           "n_post": 4,
           "n_pre": 27,
-          "post_rate": 4.4163,
-          "sofr_post_rate": 4.3125,
+          "post_rate": 4.9575,
+          "sofr_post_rate": 4.3175,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
-          "strip_identity_residual_bp": 4.17,
+          "strip_identity_residual_bp": 23.96,
           "target_lower": 3.75,
           "target_upper": 4.0,
           "zq_cross_check": null
@@ -774,22 +774,22 @@
             "fixed_days": 0,
             "forward_days": 28,
             "kind": "sr1_forward",
-            "meeting_month_average": 4.3825,
-            "monthly_average": 4.3125,
-            "rate": 4.3125,
+            "meeting_month_average": 4.3975,
+            "monthly_average": 4.3175,
+            "rate": 4.3175,
             "source_expiry": "2027-02",
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": 3.11,
-          "chg_1w_bp": 5.38,
+          "chg_1d_bp": 56.33,
+          "chg_1w_bp": 72.15,
           "contracts": [
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1H27",
               "expiry": "2027-03",
-              "implied_rate": 4.3825,
-              "observation_date": "2026-11-27",
-              "price": 95.6175,
+              "implied_rate": 4.3975,
+              "observation_date": "2026-11-30",
+              "price": 95.6025,
               "product": "SR1",
               "role": "meeting_month",
               "source": "ESIGNAL_ICE_1M_SOFR_DELAYED",
@@ -797,12 +797,12 @@
               "weight": 1.0
             },
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1G27",
               "expiry": "2027-02",
-              "implied_rate": 4.3125,
-              "observation_date": "2026-11-27",
-              "price": 95.6875,
+              "implied_rate": 4.3175,
+              "observation_date": "2026-11-30",
+              "price": 95.6825,
               "product": "SR1",
               "role": "forward_baseline",
               "source": "ESIGNAL_ICE_1M_SOFR_DELAYED",
@@ -810,14 +810,14 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 69.63,
+          "cumulative_bp": 125.96,
           "decision_date": "2027-03-17",
           "effective_date": "2027-03-18",
-          "incremental_bp": 15.5,
+          "incremental_bp": 17.71,
           "instrument_id": "PM:US:2027-03-17",
           "method": "identified",
-          "post_rate": 4.5713,
-          "sofr_post_rate": 4.4675,
+          "post_rate": 5.1346,
+          "sofr_post_rate": 4.4946,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
           "target_lower": 3.75,
           "target_upper": 4.0,
@@ -828,22 +828,22 @@
             "fixed_days": 0,
             "forward_days": null,
             "kind": "sr1_cross_month",
-            "meeting_month_average": 4.455,
-            "monthly_average": 4.495,
-            "rate": 4.495,
+            "meeting_month_average": 4.4775,
+            "monthly_average": 4.53,
+            "rate": 4.53,
             "source_expiry": "2027-05",
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": 2.71,
-          "chg_1w_bp": 3.54,
+          "chg_1d_bp": 57.12,
+          "chg_1w_bp": 73.56,
           "contracts": [
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1J27",
               "expiry": "2027-04",
-              "implied_rate": 4.455,
-              "observation_date": "2026-11-27",
-              "price": 95.545,
+              "implied_rate": 4.4775,
+              "observation_date": "2026-11-30",
+              "price": 95.5225,
               "product": "SR1",
               "role": "meeting_month",
               "source": "ESIGNAL_ICE_1M_SOFR_DELAYED",
@@ -851,12 +851,12 @@
               "weight": 1.0
             },
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1K27",
               "expiry": "2027-05",
-              "implied_rate": 4.495,
-              "observation_date": "2026-11-27",
-              "price": 95.505,
+              "implied_rate": 4.53,
+              "observation_date": "2026-11-30",
+              "price": 95.47,
               "product": "SR1",
               "role": "cross_month_anchor",
               "source": "ESIGNAL_ICE_1M_SOFR_DELAYED",
@@ -864,19 +864,19 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 72.38,
+          "cumulative_bp": 129.5,
           "decision_date": "2027-04-28",
           "effective_date": "2027-04-29",
           "estimate_note": "Post-meeting SOFR is anchored from the meeting-free following month SR1 average under a flat inter-meeting SOFR assumption; the meeting month has fewer than seven post-meeting accrual days.",
-          "incremental_bp": 2.75,
+          "incremental_bp": 3.54,
           "instrument_id": "PM:US:2027-04-28",
           "method": "estimated",
           "n_post": 2,
           "n_pre": 28,
-          "post_rate": 4.5988,
-          "sofr_post_rate": 4.495,
+          "post_rate": 5.17,
+          "sofr_post_rate": 4.53,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
-          "strip_identity_residual_bp": 1.43,
+          "strip_identity_residual_bp": 1.95,
           "target_lower": 3.75,
           "target_upper": 4.0,
           "zq_cross_check": null
@@ -886,22 +886,22 @@
             "fixed_days": 0,
             "forward_days": 31,
             "kind": "sr1_forward",
-            "meeting_month_average": 4.545,
-            "monthly_average": 4.495,
-            "rate": 4.495,
+            "meeting_month_average": 4.5875,
+            "monthly_average": 4.53,
+            "rate": 4.53,
             "source_expiry": "2027-05",
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": 3.07,
-          "chg_1w_bp": 2.46,
+          "chg_1d_bp": 58.19,
+          "chg_1w_bp": 76.06,
           "contracts": [
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1M27",
               "expiry": "2027-06",
-              "implied_rate": 4.545,
-              "observation_date": "2026-11-27",
-              "price": 95.455,
+              "implied_rate": 4.5875,
+              "observation_date": "2026-11-30",
+              "price": 95.4125,
               "product": "SR1",
               "role": "meeting_month",
               "source": "ESIGNAL_ICE_1M_SOFR_DELAYED",
@@ -909,12 +909,12 @@
               "weight": 1.0
             },
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1K27",
               "expiry": "2027-05",
-              "implied_rate": 4.495,
-              "observation_date": "2026-11-27",
-              "price": 95.505,
+              "implied_rate": 4.53,
+              "observation_date": "2026-11-30",
+              "price": 95.47,
               "product": "SR1",
               "role": "forward_baseline",
               "source": "ESIGNAL_ICE_1M_SOFR_DELAYED",
@@ -922,14 +922,14 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 79.52,
+          "cumulative_bp": 137.71,
           "decision_date": "2027-06-09",
           "effective_date": "2027-06-10",
-          "incremental_bp": 7.14,
+          "incremental_bp": 8.21,
           "instrument_id": "PM:US:2027-06-09",
           "method": "identified",
-          "post_rate": 4.6702,
-          "sofr_post_rate": 4.5664,
+          "post_rate": 5.2521,
+          "sofr_post_rate": 4.6121,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
           "target_lower": 3.75,
           "target_upper": 4.0,
@@ -940,22 +940,22 @@
             "fixed_days": 0,
             "forward_days": null,
             "kind": "sr1_cross_month",
-            "meeting_month_average": 4.57,
-            "monthly_average": 4.565,
-            "rate": 4.565,
+            "meeting_month_average": 4.6175,
+            "monthly_average": 4.6275,
+            "rate": 4.6275,
             "source_expiry": "2027-08",
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": 1.96,
-          "chg_1w_bp": -0.21,
+          "chg_1d_bp": 59.87,
+          "chg_1w_bp": 76.31,
           "contracts": [
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1N27",
               "expiry": "2027-07",
-              "implied_rate": 4.57,
-              "observation_date": "2026-11-27",
-              "price": 95.43,
+              "implied_rate": 4.6175,
+              "observation_date": "2026-11-30",
+              "price": 95.3825,
               "product": "SR1",
               "role": "meeting_month",
               "source": "ESIGNAL_ICE_1M_SOFR_DELAYED",
@@ -963,12 +963,12 @@
               "weight": 1.0
             },
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1Q27",
               "expiry": "2027-08",
-              "implied_rate": 4.565,
-              "observation_date": "2026-11-27",
-              "price": 95.435,
+              "implied_rate": 4.6275,
+              "observation_date": "2026-11-30",
+              "price": 95.3725,
               "product": "SR1",
               "role": "cross_month_anchor",
               "source": "ESIGNAL_ICE_1M_SOFR_DELAYED",
@@ -976,19 +976,19 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 79.38,
+          "cumulative_bp": 139.25,
           "decision_date": "2027-07-28",
           "effective_date": "2027-07-29",
           "estimate_note": "Post-meeting SOFR is anchored from the meeting-free following month SR1 average under a flat inter-meeting SOFR assumption; the meeting month has fewer than seven post-meeting accrual days.",
-          "incremental_bp": -0.14,
+          "incremental_bp": 1.54,
           "instrument_id": "PM:US:2027-07-28",
           "method": "estimated",
           "n_post": 3,
           "n_pre": 28,
-          "post_rate": 4.6688,
-          "sofr_post_rate": 4.565,
+          "post_rate": 5.2675,
+          "sofr_post_rate": 4.6275,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
-          "strip_identity_residual_bp": -0.37,
+          "strip_identity_residual_bp": -0.39,
           "target_lower": 3.75,
           "target_upper": 4.0,
           "zq_cross_check": null
@@ -998,22 +998,22 @@
             "fixed_days": 0,
             "forward_days": 31,
             "kind": "sr1_forward",
-            "meeting_month_average": 4.565,
-            "monthly_average": 4.565,
-            "rate": 4.565,
+            "meeting_month_average": 4.63,
+            "monthly_average": 4.6275,
+            "rate": 4.6275,
             "source_expiry": "2027-08",
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": 2.46,
-          "chg_1w_bp": -3.21,
+          "chg_1d_bp": 60.37,
+          "chg_1w_bp": 74.81,
           "contracts": [
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1U27",
               "expiry": "2027-09",
-              "implied_rate": 4.565,
-              "observation_date": "2026-11-27",
-              "price": 95.435,
+              "implied_rate": 4.63,
+              "observation_date": "2026-11-30",
+              "price": 95.37,
               "product": "SR1",
               "role": "meeting_month",
               "source": "ESIGNAL_ICE_1M_SOFR_DELAYED",
@@ -1021,12 +1021,12 @@
               "weight": 1.0
             },
             {
-              "as_of": "2026-11-27",
+              "as_of": "2026-11-30",
               "code": "SR1Q27",
               "expiry": "2027-08",
-              "implied_rate": 4.565,
-              "observation_date": "2026-11-27",
-              "price": 95.435,
+              "implied_rate": 4.6275,
+              "observation_date": "2026-11-30",
+              "price": 95.3725,
               "product": "SR1",
               "role": "forward_baseline",
               "source": "ESIGNAL_ICE_1M_SOFR_DELAYED",
@@ -1034,14 +1034,14 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 79.38,
+          "cumulative_bp": 139.75,
           "decision_date": "2027-09-15",
           "effective_date": "2027-09-16",
-          "incremental_bp": 0.0,
+          "incremental_bp": 0.5,
           "instrument_id": "PM:US:2027-09-15",
           "method": "identified",
-          "post_rate": 4.6688,
-          "sofr_post_rate": 4.565,
+          "post_rate": 5.2725,
+          "sofr_post_rate": 4.6325,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
           "target_lower": 3.75,
           "target_upper": 4.0,

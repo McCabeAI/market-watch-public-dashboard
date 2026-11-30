@@ -131,7 +131,7 @@
       ]
     }
   ],
-  "as_of": "2026-11-27T07:04:39.364763-05:00",
+  "as_of": "2026-11-30T05:13:17.926341-05:00",
   "calibration": {
     "average_holding_seconds": 681615,
     "average_realized_pnl_usd": 71836.24,
@@ -183,8 +183,8 @@
     "raw_pnl_rank": 2,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
-    "risk_capital_usd": 0.0,
-    "risk_capital_utilization": 0.0,
+    "risk_capital_usd": 60000.0,
+    "risk_capital_utilization": 0.006,
     "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
@@ -196,7 +196,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "8c53ab2bb02f248456fcf64597c1aa5f83044266a13709f8481381c66e071333",
+  "memory_context_sha256": "a9b5955381d72e2392d4f1a16bce3ce1335b3842fe7b012af0f9fa2c5f707ca1",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -214,8 +214,8 @@
         "framing": "swing",
         "full_size_hold_requires_reunderwrite": false,
         "giveback_usd": null,
-        "holding_seconds": 0,
-        "horizon_elapsed_fraction": 0.0,
+        "holding_seconds": 252518,
+        "horizon_elapsed_fraction": 0.1461,
         "horizon_status": "within",
         "instrument": "EURJPY",
         "intended_horizon_days": 20,

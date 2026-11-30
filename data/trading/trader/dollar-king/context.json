@@ -157,7 +157,7 @@
       ]
     }
   ],
-  "as_of": "2026-11-27T07:04:39.364763-05:00",
+  "as_of": "2026-11-30T05:13:17.926341-05:00",
   "calibration": {
     "average_holding_seconds": 1671178,
     "average_realized_pnl_usd": 111607.76,
@@ -197,21 +197,21 @@
     "competition_eligible": true,
     "competition_rank": 1,
     "competitive_rank": 1,
-    "drawdown_usd": 505914.71,
-    "giveback_usd": 505914.71,
+    "drawdown_usd": 508627.52,
+    "giveback_usd": 508627.52,
     "high_water_nav_usd": 100952555.22,
     "material_threshold_usd": 2000000.0,
-    "nav_usd": 100446640.51,
-    "net_pnl_usd": 446640.51,
+    "nav_usd": 100443927.7,
+    "net_pnl_usd": 443927.7,
     "pressure_flags": [],
     "prior_competition_rank": 1,
     "rank_change": 0,
     "raw_pnl_rank": 1,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
-    "risk_capital_usd": 25000.0,
-    "risk_capital_utilization": 0.0025,
-    "session_pnl_change_usd": 2712.81,
+    "risk_capital_usd": 0.0,
+    "risk_capital_utilization": 0.0,
+    "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
   "learning": {
@@ -221,12 +221,45 @@
     "learning_status": "compliant",
     "repeated_error_escalations": []
   },
-  "learning_obligations": [],
-  "memory_context_sha256": "9a0e5e6a7a23d85c95454d162c4cf879ff438954bd0408250352701cb8937f18",
+  "learning_obligations": [
+    {
+      "kind": "postmortem",
+      "obligation_id": "pmd-bf31caabe3ea",
+      "owner_id": "dollar-king",
+      "owner_type": "trader",
+      "reference": "trd-trader-dollar-king-pos-d419ff966f72",
+      "source_run_id": "overnight-20261127"
+    }
+  ],
+  "memory_context_sha256": "0676d126c97853c386edf4c0ea83793446e112e4574b8f28f334f3ce74fdf7ca",
   "open_positions": [],
   "owner_id": "dollar-king",
   "owner_type": "trader",
-  "postmortems_due": [],
+  "postmortems_due": [
+    {
+      "created_at": "2026-11-27T07:04:39.364763-05:00",
+      "created_run_id": "overnight-20261127",
+      "facts": {
+        "asset_class": "spot_fx",
+        "closed_at": "2026-11-27T07:04:39.364763-05:00",
+        "conviction": null,
+        "entry_mark": 1.11,
+        "exit_mark": 1.1,
+        "exit_reason_category": null,
+        "expression": null,
+        "holding_duration_seconds": 1212143,
+        "instrument": "EURUSD",
+        "invalidation": "The long-dollar book fails if producer prices disappoint and the ten-year gives back the 12 basis point rise, or if euro, sterling, Australia and New Zealand stabilize together. The existing dollar-yen long is invalidated by a move back through 158.06.",
+        "opened_at": "2026-11-13T06:22:15.706647-05:00",
+        "rationale_status": "present",
+        "realized_pnl_usd": 91598.24,
+        "side": "short",
+        "thesis": null
+      },
+      "postmortem_id": "pmd-bf31caabe3ea",
+      "trade_id": "trd-trader-dollar-king-pos-d419ff966f72"
+    }
+  ],
   "profit_harvest": {
     "mechanical_orders": false,
     "note": "Thresholds trigger a harvest review. They are not take-profit or stop orders. An intact thesis does not by itself justify holding full size.",

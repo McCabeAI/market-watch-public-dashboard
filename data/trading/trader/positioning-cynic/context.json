@@ -135,7 +135,7 @@
       ]
     }
   ],
-  "as_of": "2026-11-27T07:04:39.364763-05:00",
+  "as_of": "2026-11-30T05:13:17.926341-05:00",
   "calibration": {
     "average_holding_seconds": 773741,
     "average_realized_pnl_usd": 55981.83,
@@ -191,8 +191,8 @@
     "raw_pnl_rank": 3,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
-    "risk_capital_usd": 0.0,
-    "risk_capital_utilization": 0.0,
+    "risk_capital_usd": 50000.0,
+    "risk_capital_utilization": 0.005,
     "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
@@ -204,7 +204,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "bc7db8424272c3c41e2794492faf532645900a29666d62adc70328f13db4f48b",
+  "memory_context_sha256": "947d628066a07cfc289c8cc08631c57b699deb9251dae0abe98f776724a67f06",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -217,13 +217,13 @@
         "catalyst_logic": "A stall in December hike pricing after the overnight 6.6bp rise, or a bounce in euro off 1.0975 that shows the extreme is being sold rather than extended.",
         "current_mark": 1.0975,
         "current_notional_usd": 5000000.0,
-        "entry_mark": 1.1,
+        "entry_mark": 1.0975,
         "expected_mark_direction": null,
         "framing": "swing",
         "full_size_hold_requires_reunderwrite": false,
         "giveback_usd": null,
-        "holding_seconds": 0,
-        "horizon_elapsed_fraction": 0.0,
+        "holding_seconds": 252518,
+        "horizon_elapsed_fraction": 0.1461,
         "horizon_status": "within",
         "instrument": "EURUSD",
         "intended_horizon_days": 20,
