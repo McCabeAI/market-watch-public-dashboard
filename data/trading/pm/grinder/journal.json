@@ -2058,6 +2058,566 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "The 10 million Australian dollar-kiwi short is closed. It is a material winner from 1.2456 to 1.2266, and a full-size short would not be initiated again from here. The handoff to pay September Australia at 4.705 versus 4.85 cash is a priced easing path, not excess edge over funding. The two-year at 4.73 already contains the inflation jump. The book goes flat."
+    },
+    {
+      "actions": [
+        {
+          "action": "NO_TRADE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "None of the markable expressions clears official SOFR charged on shocked-risk capital.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-12T06:25:17.857174-05:00",
+      "conviction": null,
+      "decision_fingerprint": "05a4532e84609c4994a8a61c870f03e7fcd26162ddadfe4acc11e971390c85ab",
+      "event_id": "jde-d9bf422cde264089",
+      "funding_view": null,
+      "invalidation": "The flat stance changes if December 2026 SOFR trades and holds above 4.40 while the ten-year holds above 5.05, or if dollar-yen clears 160 and stays there as euro extends below 1.10.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "ed054bf5192806d29e6453995ddf24b52c359951c936db9cd79f8ce8ff0fe59b",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "8b4d7a709146a7462e60b408dfd113f5ecb30274435392b84c9eea254fec5094"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "93c607e70ecb1da1e339931bb09912ba0b4f2386d428dc39afa2d1e0751d0b19",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261112-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "December 2026 SOFR at 4.295 already sits well above the 3.88 official fix, with March 2027 at 4.53 and September 2027 at 4.655, so the hike path from a public CPI print is in the strip. Euro at 1.1127 and dollar-yen at 159.23 are that same dollar bid after the breaks. AUDNZD at 1.2285 is a failed floor after the short from 1.25 was already closed at 1.23, so the cross is no longer an extreme. None of the new expressions clears the funding hurdle.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "December 2026 SOFR at 4.295 already sits well above the 3.88 official fix, with March 2027 at 4.53 and September 2027 at 4.655, so the hike path from a public CPI print is in the strip. Euro at 1.1127 and dollar-yen at 159.23 are that same dollar bid after the breaks. AUDNZD at 1.2285 is a failed floor after the short from 1.25 was already closed at 1.23, so the cross is no longer an extreme. None of the new expressions clears the funding hurdle."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "No candidate clears the official SOFR hurdle on shocked risk capital into today's producer prices.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-13T07:15:27.992503-05:00",
+      "conviction": null,
+      "decision_fingerprint": "2569c8b63aa6f0f00376c2c9ad3f56614bd1ceb767b691839b1a363acf75a571",
+      "event_id": "jde-211b2e3c58bc45d3",
+      "funding_view": null,
+      "invalidation": "The flat stance changes after producer prices only if a markable rate or spot then offers expected adverse-path edge above official SOFR on shocked risk capital.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "3d95d28f36903db7a4548f5cff29310c259578cfb966b1c284accf5c1fb07315",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "6f8d8b8f47e94fae582538b6a222b42df0354a5891abf3465152bc1aa60acf39"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "dcfa454a688e3747cc59836bf2eff65c311e298cbea7d88424164bf44de7da61",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261113-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat versus official SOFR at 3.89. March SOFR at 4.615, with December at 4.315 and September at 4.815, already prices the hike, and the two-year at 4.86 sits in the 98th percentile after a 13 basis point selloff. Euro-dollar at 1.1081 is already down 1.27 percent over five days. Producer prices are today, so a new pay or a new dollar short is print risk rather than an edge over SOFR charged on shocked risk capital.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "Stay flat versus official SOFR at 3.89. March SOFR at 4.615, with December at 4.315 and September at 4.815, already prices the hike, and the two-year at 4.86 sits in the 98th percentile after a 13 basis point selloff. Euro-dollar at 1.1081 is already down 1.27 percent over five days. Producer prices are today, so a new pay or a new dollar short is print risk rather than an edge over SOFR charged on shocked risk capital."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "FLAT",
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "No candidate clears official SOFR on shocked-risk capital at a high hurdle.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T09:04:34.188676-05:00",
+      "conviction": null,
+      "decision_fingerprint": "cef34e439dc209eb86a9b24dfd9ea23ec4b24a3b94b6a1b673adb6845cf88c0c",
+      "event_id": "jde-5df11aaa12064943",
+      "funding_view": null,
+      "invalidation": "Deploy only when a frozen mark shows expected edge above 3.90 percent SOFR on shocked-risk capital that is not already the futures price, or when Canada inflation is inside the packet and the Canada receive still clears that hurdle.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "9c24907c4637d2f08b945c553dbdcf8d7c353113c793fb849157a38f6ca4f1e9",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "41384316d8762c011bf11ab3bfb35d5f271141765c441b2b74227bd7934d6026"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "8eba84c087e7e7209a069e7575822a6fa6563e695533babd5351dea4d2b46dfa",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261116-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Official SOFR at 3.90 percent is the zero-alpha place for an empty book. March 2027 SOFR already prices about 4.60 and December about 4.31, so paying a hike the futures already contain does not clear a high hurdle. Euro-dollar at 1.1052 is an extended trend, not a fresh edge over funding. The Canada bill premium is real, and Canada inflation is after this cutoff, so it is not a reason to deploy today.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "Stay flat. Official SOFR at 3.90 percent is the zero-alpha place for an empty book. March 2027 SOFR already prices about 4.60 and December about 4.31, so paying a hike the futures already contain does not clear a high hurdle. Euro-dollar at 1.1052 is an extended trend, not a fresh edge over funding. The Canada bill premium is real, and Canada inflation is after this cutoff, so it is not a reason to deploy today."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-17T11:34:02.280127-05:00",
+      "conviction": 64,
+      "decision_fingerprint": "dab3a0e2443fbfac237437cc812ca9353e4886a7aa55f3b87be61e38efeec1f4",
+      "event_id": "jde-963c70ba9f4d4c50",
+      "funding_view": null,
+      "invalidation": "Reopen only a small ticket if AUDUSD reclaims the broken 20-day range and holds, if USDJPY rejects 160 on a shock large enough to outweigh negative carry, or if SOFR March 2027 moves far enough from 4.58 that expected mark P&L exceeds SOFR on the shocked path.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "0586cdda6c6d93e1600bd70979d2971653b7c8400114e5cb63b77c091fa8e4ac",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "76bbd730ed4d6e4f2b80f386e9aa1b4fd0b90cb5dbb031f0e9f2a0ae696e67b0"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "743a553c1480fc8eccce726e2273f48542c087e62ec0675c18093fe46a51f248",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261117-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Idle cash earns official SOFR at 3.90 percent, and any new position has to beat that charge on its shocked-loss path. AUDUSD at 0.676 has just broken its 20-day range to the downside, so a long sits in the path of continuation. USDJPY at 159.60 is a failed-break short that still pays the dollar-over-yen funding gap if price squeezes. SOFR March 2027 at 4.58 already marks a higher path than 3.90 spot, so both a receive and a pay have about zero expected mark change.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "Idle cash earns official SOFR at 3.90 percent, and any new position has to beat that charge on its shocked-loss path. AUDUSD at 0.676 has just broken its 20-day range to the downside, so a long sits in the path of continuation. USDJPY at 159.60 is a failed-break short that still pays the dollar-over-yen funding gap if price squeezes. SOFR March 2027 at 4.58 already marks a higher path than 3.90 spot, so both a receive and a pay have about zero expected mark change."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-18T06:45:35.486085-05:00",
+      "conviction": 68,
+      "decision_fingerprint": "b57be641079f4c4e340b7c4565991d3204d28c68fc142c6c1190199ff050af4d",
+      "event_id": "jde-aec53e29973b40d5",
+      "funding_view": null,
+      "invalidation": "A later mark that shows a still-open gap versus a plausible funding path, wide enough to cover the cash fixing on the capital at risk with room, would end this flat stance.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "c7403a0972ebfd89e9054e7291ee48c1280f56b02e78be485e3312d2e75b01bb",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "5e40a88b33827910abbdb5dfbf1b56b7d6edc94c53a555d99bcd0d583d2187c3"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "dbeded641e709923a65782b3389324077fc2b4e5abfa59cf019ec957ece6492e",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261118-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. March funding futures at 4.545 have already repriced 61 basis points above the 3.93 cash fixing, September at 4.710 is only a little beyond that front contract, and euro-sterling at 0.8331 has no catalyst that would out-earn cash charged on risk capital. Preservation means declining new risk whose expected mark change does not clear that funding cost with room.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "The book stays flat. March funding futures at 4.545 have already repriced 61 basis points above the 3.93 cash fixing, September at 4.710 is only a little beyond that front contract, and euro-sterling at 0.8331 has no catalyst that would out-earn cash charged on risk capital. Preservation means declining new risk whose expected mark change does not clear that funding cost with room."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-19T06:43:46.817969-05:00",
+      "conviction": 36,
+      "decision_fingerprint": "c98a421ec20e053c1402321f7d2c658b51502d3312b62cd2e0aefe443f5c9a8b",
+      "event_id": "jde-4856dc215b60489b",
+      "funding_view": null,
+      "invalidation": "A markable dislocation whose expected edge on shocked risk exceeds the 3.92 fixing, that does not reopen a cross already through its extreme, and that does not depend on the hike path failing to arrive.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "182487b7b3b9870adfe20bbda4dbc66cf222170b2ac252ba8d1fdb7aa97ed951",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "5cfec1966cdb9528a2a034aca7c5ef4f46c6d6cf368bd4f55dfed0e65eb788d8"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "edd32125ff2722b696d0c1bf40bc8e6135f47217dffb8636a5850f525dd21188",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261119-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Euro at 1.0968 and the Australian dollar at 0.6731 have already broken, so those expressions are complete. The secured-funding strip from 4.30 to 4.735 already is the hike path, so March neither pays an unpriced edge above the 3.92 fixing nor deserves new risk.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "Stay flat. Euro at 1.0968 and the Australian dollar at 0.6731 have already broken, so those expressions are complete. The secured-funding strip from 4.30 to 4.735 already is the hike path, so March neither pays an unpriced edge above the 3.92 fixing nor deserves new risk."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-20T07:05:55.127090-05:00",
+      "conviction": 18,
+      "decision_fingerprint": "84aa3d3cba155dd1b45ab58801a11abb22df931f0b530a605b4deb25506afc8f",
+      "event_id": "jde-6b9e9a3d8210401b",
+      "funding_view": null,
+      "invalidation": "The flat hold ends if one markable spot shows expected excess return over SOFR on its own shock, rather than a story that is already in the price.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "845d68dab65ae4e75cc90751f1901cb4b7262a0021394c83fa8067ff7c671519",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "3b1e8e541d597a1ee5daf2d34bcdbc8b9da214837d8efee0c9ebabe46933693f"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "388657ff290f4b9fd2fa1818ce05fe6097241625a97ab151ed2e5827134a1112",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261120-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book is flat and stays flat. Official SOFR at 3.90 percent is the charge on shocked risk capital, and the December contract at 4.29 already implies richer forward funding. None of the handoff spots shows expected excess return over that charge.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "The book is flat and stays flat. Official SOFR at 3.90 percent is the charge on shocked risk capital, and the December contract at 4.29 already implies richer forward funding. None of the handoff spots shows expected excess return over that charge."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-23T09:25:36.711186-05:00",
+      "conviction": 32,
+      "decision_fingerprint": "3ca0aa04b436a6fb8b9c58d982e3091bd3cbdb9771d80e5dea253e2b2f44af0b",
+      "event_id": "jde-cd7e4f93cb374d08",
+      "funding_view": null,
+      "invalidation": "Deployment reopens if one markable expression shows an expected gain above the 3.91 percent SOFR charge on its own shocked risk before Nov 25, or if a named catalyst reprices March 2027 SOFR materially below 4.42.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "6adcdde5be5e96f0ac0f6ad07dd96d40af227937973905475beec047b8a74b5a",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "a75eb90bfd5db25e274d5f9ebf2ee29a135e416bf188cc9903c9481b0a0d7d72"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "c4c1063ae8f3dc7fb43f6a6f64debc5f9fcf43136cd06a5169d898eabb996fbf",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261123-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat through Nov 25. Short AUDCAD, paying the US two-year at 4.63, receiving the US ten-year at 4.92, receiving March 2027 SOFR at 4.42, and buying USDNOK do not show an expected edge above official SOFR at 3.91 percent on shocked risk capital. December 2026 SOFR at 4.235 and March 2027 at 4.42 already set the funding path a new line has to beat. With the VIX at 28.44, the plausible adverse move dominates two-day carry.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "The book stays flat through Nov 25. Short AUDCAD, paying the US two-year at 4.63, receiving the US ten-year at 4.92, receiving March 2027 SOFR at 4.42, and buying USDNOK do not show an expected edge above official SOFR at 3.91 percent on shocked risk capital. December 2026 SOFR at 4.235 and March 2027 at 4.42 already set the funding path a new line has to beat. With the VIX at 28.44, the plausible adverse move dominates two-day carry."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-25T09:10:20.784995-05:00",
+      "conviction": 38,
+      "decision_fingerprint": "ede33c3e727d20073a1307b491f36821855b9901074151effa30d6e2cf91cba9",
+      "event_id": "jde-83e6a7fefa3e4ceb",
+      "funding_view": null,
+      "invalidation": "The stand-aside is reconsidered only if, after the growth mark, one of those expressions offers expected edge that still exceeds 3.92 percent SOFR on the shocked risk capital it would consume.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "3e071a44353304fb8fc46e7e9ec33ad6e412939538a803ed6ebfbd53fce1d854",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "addc051a55bf9b2c611079c7bd5a41ecb853cd505cab3ed9f83c9405bcc32500"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "142e40dec120e5d3a349493763e37f6051a39e1e9b01c4b01c011d290d9b8162",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261125-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat ahead of the unknown 08:30 growth print. Official SOFR at 3.92 percent is the funding hurdle on shocked risk capital, and VIX at 26.62 raises the cost of being wrong. The Australian dollar long and the US two-year pay are bets into that print, and receiving March 2027 SOFR at 4.525, already far above cash, does not clear funding on a hope for easier policy.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "The book stays flat ahead of the unknown 08:30 growth print. Official SOFR at 3.92 percent is the funding hurdle on shocked risk capital, and VIX at 26.62 raises the cost of being wrong. The Australian dollar long and the US two-year pay are bets into that print, and receiving March 2027 SOFR at 4.525, already far above cash, does not clear funding on a hope for easier policy."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "The book stays flat. Euro at 1.0975 is a one-year extreme that already bounced, and the US ten-year at 4.85 has already rallied 22bp in five days while December pricing embeds about 44bp of hikes. Long euro-yen, a ten-year receive, and long euro do not show expected edge above 3.94 percent SOFR when March 2027 implied funding is already 4.525.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-27T11:21:51.442819-05:00",
+      "conviction": 40,
+      "decision_fingerprint": "7d9503122fc19ced0761a8c44b01ed51f55551a8b7bbd22d960aa68db4d8e375",
+      "event_id": "jde-7676f5b48afa4765",
+      "funding_view": null,
+      "invalidation": "A markable expression would have to clear 3.94 percent SOFR after the 4.525 March funding path, and it would have to be entered away from the completed one-year euro extreme and the completed 22bp five-day yield rally.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "fa5baf9a56e5c771ad6329c9fb71bba59ab76a1492dcfd6a787d645126544f15",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "966ce1b93a8b475e0cba8d0908c85916dcf2fbd3f8f1bbb46c68bebcc88f901a"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "f884d4aeb29dfa4ff6a1ed8e436d8143c2e09990ff108167cc7e2a5cf32b5b14",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261127-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. Euro at 1.0975 is a one-year extreme that already bounced, and the US ten-year at 4.85 has already rallied 22bp in five days while December pricing embeds about 44bp of hikes. Long euro-yen, a ten-year receive, and long euro do not show expected edge above 3.94 percent SOFR when March 2027 implied funding is already 4.525.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "The book stays flat. Euro at 1.0975 is a one-year extreme that already bounced, and the US ten-year at 4.85 has already rallied 22bp in five days while December pricing embeds about 44bp of hikes. Long euro-yen, a ten-year receive, and long euro do not show expected edge above 3.94 percent SOFR when March 2027 implied funding is already 4.525."
     }
   ],
   "schema_version": 1,

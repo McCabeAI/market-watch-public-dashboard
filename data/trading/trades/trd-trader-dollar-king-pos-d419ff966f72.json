@@ -1,0 +1,202 @@
+{
+  "asset_class": "spot_fx",
+  "catalysts": [],
+  "closed_at": "2026-11-27T07:04:39.364763-05:00",
+  "closed_run_id": "overnight-20261127",
+  "conviction": null,
+  "current_notional_usd": 0.0,
+  "entry_lifecycle": {
+    "anchored_at": "2026-11-13T06:22:15.706647-05:00",
+    "catalyst_by": null,
+    "catalyst_logic": "Today's producer prices are the test of whether the 0.4 percent CPI impulse and the ten-year at 5.1 keep the dollar bid.",
+    "framing": "tactical",
+    "horizon_days": 5,
+    "realization_logic": "Euro-dollar at 1.1081 is already in a five-day decline, and the short pays if that dollar bid extends through the producer-price reaction.",
+    "source": "entry"
+  },
+  "entry_mark": 1.11,
+  "entry_mark_as_of": "2026-11-12",
+  "entry_mark_source": "market_state.fx.EURUSD.spot",
+  "entry_rationale": "Sell 10 million euro-dollar. The euro is the cleaner incremental dollar than adding yen or chasing dollar-Canada.",
+  "entry_thesis": "The dollar is the clean expression of the rates bid. The book is already long dollar-yen from 158.06 to 159.70. Euro, sterling, the Australian dollar and the kiwi have all fallen, while dollar-Canada and dollar-Swiss are already near one-year highs. Hold the yen long and sell 10 million euro-dollar as the incremental dollar, rather than adding more yen or chasing the extremes.",
+  "events": [
+    {
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "event_id": "tle-175a52dd745f",
+      "exit_reason_category": null,
+      "kind": "OPEN",
+      "mark": 1.11,
+      "mark_as_of": "2026-11-12",
+      "mark_source": "market_state.fx.EURUSD.spot",
+      "notional_change_usd": 10000000.0,
+      "rationale": "Sell 10 million euro-dollar. The euro is the cleaner incremental dollar than adding yen or chasing dollar-Canada.",
+      "rationale_status": "present",
+      "realized_pnl_increment_usd": 0.0,
+      "run_id": "overnight-20261113",
+      "source_journal_event_id": "jde-dab0b92def6c4cf2"
+    },
+    {
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "event_id": "tle-e79f6e370e69",
+      "exit_reason_category": null,
+      "kind": "REDUCE",
+      "mark": 1.1,
+      "mark_as_of": "2026-11-20",
+      "mark_source": "market_state.fx.EURUSD.spot",
+      "notional_change_usd": 5000000.0,
+      "rationale": "Keep a half-size euro short and the full franc long. A fresh 10 million euro short at 1.099 would not be initiated with a one-year z-score of -2.70.",
+      "rationale_status": "present",
+      "realized_pnl_increment_usd": 41061.28,
+      "run_id": "overnight-20261123",
+      "source_journal_event_id": "jde-ff0286ee938742e2"
+    },
+    {
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "event_id": "tle-5dfb54df4549",
+      "exit_reason_category": null,
+      "kind": "REDUCE",
+      "mark": 1.1,
+      "mark_as_of": "2026-11-24",
+      "mark_source": "market_state.fx.EURUSD.spot",
+      "notional_change_usd": 2500000.0,
+      "rationale": "The euro short is cut in half because 1.0963 is a one-year extreme, and the franc long is closed because dollar-franc reversed back inside its 20-day range.",
+      "rationale_status": "present",
+      "realized_pnl_increment_usd": 26622.15,
+      "run_id": "overnight-20261125",
+      "source_journal_event_id": "jde-7faec663454d4625"
+    },
+    {
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "event_id": "tle-b6a08ed30fcf",
+      "exit_reason_category": null,
+      "kind": "CLOSE",
+      "mark": 1.1,
+      "mark_as_of": "2026-11-26",
+      "mark_source": "market_state.fx.EURUSD.spot",
+      "notional_change_usd": 2500000.0,
+      "rationale": "Close the entire short euro, residual size zero. The seat would not sell euro fresh at 1.0975 after a one-year z-score of -2.56 and yesterday's joint bounce in euro, sterling, Australia and New Zealand. The US rate bid at a 4.85 ten-year and about 44bp of December hikes remains the dollar case, and it is not a reason to leave a euro stub waiting on a recapture of the low. No replacement pair is opened.",
+      "rationale_status": "present",
+      "realized_pnl_increment_usd": 23914.81,
+      "run_id": "overnight-20261127",
+      "source_journal_event_id": "jde-86154f47d3ac4f43"
+    }
+  ],
+  "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+  "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+  "evidence_packet_id": null,
+  "exit_mark": 1.1,
+  "exit_mark_as_of": "2026-11-26",
+  "exit_mark_source": "market_state.fx.EURUSD.spot",
+  "exit_rationale": "Close the entire short euro, residual size zero. The seat would not sell euro fresh at 1.0975 after a one-year z-score of -2.56 and yesterday's joint bounce in euro, sterling, Australia and New Zealand. The US rate bid at a 4.85 ten-year and about 44bp of December hikes remains the dollar case, and it is not a reason to leave a euro stub waiting on a recapture of the low. No replacement pair is opened.",
+  "exit_reason_category": null,
+  "harvest_obligation": {
+    "mechanical_order": false,
+    "order_policy": "review_only",
+    "position_id": "pos-d419ff966f72",
+    "question": "If flat today, would you initiate this exact trade at this exact size and level?",
+    "residual_notional_usd": 0.0,
+    "run_id": "overnight-20261127",
+    "status": "retired",
+    "trade_id": "trd-trader-dollar-king-pos-d419ff966f72",
+    "triggers": [
+      "material_winner"
+    ],
+    "updated_at": "2026-11-27T07:04:39.364763-05:00"
+  },
+  "harvest_reviews": [
+    {
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "mechanical_order": false,
+      "order_policy": "review_only",
+      "position_id": "pos-d419ff966f72",
+      "remaining_edge": true,
+      "remaining_edge_reason": "Euro at 1.0968 is still the live 20-day downside break, and a fresh short at this level would still be the clean dollar expression of the hawkish minutes. The hot RSI bars an add, not the existing 10 million.",
+      "reunderwrite": {
+        "anchored_at": "2026-11-19T05:32:19.294844-05:00",
+        "catalyst_by": "2026-12-04",
+        "catalyst_logic": "The hawkish minutes are the catalyst. A reclaim of the broken range would exhaust it.",
+        "framing": "swing",
+        "horizon_days": 10,
+        "realization_logic": "The short pays if the 20-day downside break extends while the two-year stays near 4.80.",
+        "source": "reunderwrite"
+      },
+      "run_id": "overnight-20261119",
+      "thesis_still_valid": true,
+      "trade_id": "trd-trader-dollar-king-pos-d419ff966f72",
+      "triggers": [
+        "horizon_expired"
+      ],
+      "would_initiate_flat": "yes"
+    },
+    {
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "mechanical_order": false,
+      "order_policy": "review_only",
+      "position_id": "pos-d419ff966f72",
+      "remaining_edge": true,
+      "remaining_edge_reason": "From 1.0968 a fresh 10 million EURUSD short still earns the US two-year premium over Europe at 3.14, with Fed minutes that still discuss hikes and a broad complex bid that includes sterling's breakdown.",
+      "run_id": "overnight-20261120",
+      "thesis_still_valid": true,
+      "trade_id": "trd-trader-dollar-king-pos-d419ff966f72",
+      "triggers": [
+        "material_winner"
+      ],
+      "would_initiate_flat": "yes"
+    }
+  ],
+  "hedge_of_position_id": null,
+  "hedge_trade_id": null,
+  "holding_duration_seconds": 1212143,
+  "initial_notional_usd": 10000000.0,
+  "instrument": "EURUSD",
+  "invalidation": "The long-dollar book fails if producer prices disappoint and the ten-year gives back the 12 basis point rise, or if euro, sterling, Australia and New Zealand stabilize together. The existing dollar-yen long is invalidated by a move back through 158.06.",
+  "last_mark": 1.0963,
+  "last_mark_as_of": "2026-11-12",
+  "last_unrealized_pnl_usd": 26622.15,
+  "lifecycle": {
+    "anchored_at": "2026-11-19T05:32:19.294844-05:00",
+    "catalyst_by": "2026-12-04",
+    "catalyst_logic": "The hawkish minutes are the catalyst. A reclaim of the broken range would exhaust it.",
+    "framing": "swing",
+    "horizon_days": 10,
+    "realization_logic": "The short pays if the 20-day downside break extends while the two-year stays near 4.80.",
+    "source": "reunderwrite"
+  },
+  "lifecycle_reunderwrites": [
+    {
+      "anchored_at": "2026-11-19T05:32:19.294844-05:00",
+      "catalyst_by": "2026-12-04",
+      "catalyst_logic": "The hawkish minutes are the catalyst. A reclaim of the broken range would exhaust it.",
+      "framing": "swing",
+      "horizon_days": 10,
+      "realization_logic": "The short pays if the 20-day downside break extends while the two-year stays near 4.80.",
+      "source": "reunderwrite"
+    }
+  ],
+  "locked_expression_family": null,
+  "mae_usd": -0.0,
+  "mfe_usd": 101976.36,
+  "opened_at": "2026-11-13T06:22:15.706647-05:00",
+  "opened_run_id": "overnight-20261113",
+  "owner_id": "dollar-king",
+  "owner_type": "trader",
+  "paper_expression": null,
+  "peak_notional_usd": 10000000.0,
+  "position_id": "pos-d419ff966f72",
+  "priced_or_disagreed": null,
+  "provenance": {
+    "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+    "overnight_run_id": "overnight-20261127",
+    "review_id": "review-001",
+    "review_packet_id": null,
+    "review_packet_sha256": null,
+    "trader_room_run_id": null
+  },
+  "realized_pnl_usd": 91598.24,
+  "schema_version": 1,
+  "side": "short",
+  "source_decision_id": null,
+  "source_journal_event_id": "jde-dab0b92def6c4cf2",
+  "status": "closed",
+  "trade_id": "trd-trader-dollar-king-pos-d419ff966f72"
+}

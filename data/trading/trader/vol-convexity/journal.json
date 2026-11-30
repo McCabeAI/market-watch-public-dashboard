@@ -1932,6 +1932,546 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "The book stays flat. Producer prices on 13 November are a two-sided gap, and the expression that would own that gap is long gamma. This freeze has no option premium, strike, or implied volatility to buy. A directional rates or spot stand-in would be a sign bet on a print that can go either way, and equity volatility near 20 does not mark that event."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "No listed option surface is in the freeze, so no premium is invented and no spot substitute is opened.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-12T04:50:23.662182-05:00",
+      "conviction": null,
+      "decision_fingerprint": "4cc3b3cbfd01c79d1f4f402ef8b5ea372c842895f4dd7146615fb262ed48bbc1",
+      "event_id": "jde-acd7981415ca466f",
+      "funding_view": null,
+      "invalidation": "The flat stance changes if a quoted FX option premium and implied vol appear on EURUSD, USDJPY, or AUDUSD that can be marked against this realized tape.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "5cbd44a8456840f802f513fa1676bf56ac77723dbce1cd9cabba743659777d65",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "38802a6e1f28b94ecd5b56a58ebf192b988a0ab7397d58dd3f17b1d877aa0046"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "40a775c6d29a3c2b4f5df0e2ec7b9b682856033c62352d9755b12193910c6f7a",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "EURUSD realized volatility near 5.7 sits at the bottom of its 20-day range after spot broke down through 1.1127, so the break and the vol compression disagree. USDJPY's upside break at 159.23 leaves a linear long wearing gap risk, and AUDUSD is in the same kind of breakdown at 0.6859. Equity VIX at 19.46 does not price any of those FX paths. The expression that fits is owned convexity, and the freeze has no listed FX option premium or implied vol to mark, so the book stays flat.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "EURUSD realized volatility near 5.7 sits at the bottom of its 20-day range after spot broke down through 1.1127, so the break and the vol compression disagree. USDJPY's upside break at 159.23 leaves a linear long wearing gap risk, and AUDUSD is in the same kind of breakdown at 0.6859. Equity VIX at 19.46 does not price any of those FX paths. The expression that fits is owned convexity, and the freeze has no listed FX option premium or implied vol to mark, so the book stays flat."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "No listed option premium is in the freeze, so no option is opened.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": null,
+      "decision_fingerprint": "1905e07582d785340c250ec295eef03cf0b56d3cb3696f0135f6c7f8505d075e",
+      "event_id": "jde-8f562dbaba02422b",
+      "funding_view": null,
+      "invalidation": "This hold ceases if a listed premium, strike and implied vol appear on equity downside, euro-dollar or dollar-yen. It also ceases if the ten-year gives back the rise and the euro lifts off 1.1081 before any option mark appears.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "80d34af4a88e0db8db8574bc445af7967f66b2c5a9f41abd2cf7166dd2c38dcf",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "c13cbb1bf9e3390801813a46294a91fb6d66c3828e51870df96f4cc3c841305b"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "29db21f59908331ee8cd6c13304c83ec04658ceae75cbb9dac2d3904cf556ea0",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. The VIX is 17.49, equities are still high, and the freeze has no listed option premium, strike or implied vol. The rates jump and the euro at a one-year extreme would favor bounded options over spot once a premium can be marked. Until then there is nothing to book. Options become the expression only after a listed mark exists and either the ten-year extends through 5.1 while equities slip, the euro breaks or squeezes off 1.1081, or dollar-yen extends through 159.70.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "Stay flat. The VIX is 17.49, equities are still high, and the freeze has no listed option premium, strike or implied vol. The rates jump and the euro at a one-year extreme would favor bounded options over spot once a premium can be marked. Until then there is nothing to book. Options become the expression only after a listed mark exists and either the ten-year extends through 5.1 while equities slip, the euro breaks or squeezes off 1.1081, or dollar-yen extends through 159.70."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "FLAT",
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "No listed option can be marked. The book stays flat rather than selling the snapback in spot.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T05:49:50.389382-05:00",
+      "conviction": null,
+      "decision_fingerprint": "de67a3c5b86b4f0b87c6088868efdd9b04f02228934519c874577fbc25a88f24",
+      "event_id": "jde-1f5ffa44902e4009",
+      "funding_view": null,
+      "invalidation": "The flat book changes when a listed option is quoted with a premium, a strike, and an implied volatility, or when euro-dollar, the kiwi, and dollar-yen leave these extremes so spot dollar is no longer short that snapback.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "e3046af68dae1a5010f121ac5532988f6c1f864cc776aab520e972a0228b0776",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "43c25dd251b01b80bde280adf2b8ae641af35bd01331f0ceea4011ff7ec738c3"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "8af124b0f184bc29055a333b026df9e3b8ac44576c29e3397b4387fcc06fcc34",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Spot dollar risk here is short a snapback: euro-dollar at 1.1052 and the kiwi at 0.5532 are multi-year lows still breaking down, and dollar-yen at 160 is a five-year extreme still breaking up, next to a two-year at 4.88 and a ten-year at 5.15. That linear long is the wrong shape. No option premium, strike, or implied volatility is quoted, so the book will not pay for convexity it cannot mark and will not open spot just to have a position.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "Stay flat. Spot dollar risk here is short a snapback: euro-dollar at 1.1052 and the kiwi at 0.5532 are multi-year lows still breaking down, and dollar-yen at 160 is a five-year extreme still breaking up, next to a two-year at 4.88 and a ten-year at 5.15. That linear long is the wrong shape. No option premium, strike, or implied volatility is quoted, so the book will not pay for convexity it cannot mark and will not open spot just to have a position."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-17T05:39:57.066300-05:00",
+      "conviction": null,
+      "decision_fingerprint": "3ceaf0dcea41ed50541109fa38e09392e061b18a94a86d63f18d1f64108b8752",
+      "event_id": "jde-74aaf1df4fec4cd7",
+      "funding_view": null,
+      "invalidation": "The flat stance ends if a listed premium and strike are quoted and that premium is cheap relative to the two-way Hormuz headlines and the backup already in the 10-year at 5.12.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "81bcf0332d23418213e0d3d7384959646d7693371d9617c20c929be46c3d7a6f",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "2d5fabcf64888e0bdd40c1a0fa2f36ad84a74b1ec9a98e8afda7562b3ff6b9ad"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "567dc2df23e5d1778c06812198141701026cb6740cd176737d6a84db45e20c2b",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold flat, with no option structure and no size. Euro at 1.1014 has broken the 20-day low, dollar-yen at 159.60 has failed a 20-day upside break, the US 10-year is 5.12 after a 26 basis point backup, and Brent at 92.44 sits between Hormuz headlines and a same-day export-recovery note. That mix is two-way event risk, so the right instrument is a bounded option, and no listed premium, strike, or implied volatility is quoted to price one.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "Hold flat, with no option structure and no size. Euro at 1.1014 has broken the 20-day low, dollar-yen at 159.60 has failed a 20-day upside break, the US 10-year is 5.12 after a 26 basis point backup, and Brent at 92.44 sits between Hormuz headlines and a same-day export-recovery note. That mix is two-way event risk, so the right instrument is a bounded option, and no listed premium, strike, or implied volatility is quoted to price one."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": 64,
+      "decision_fingerprint": "97f53a1e7a23cb290d6ceea2e3898b8c29a8eaa1e31604ef199b93122cf66a85",
+      "event_id": "jde-5184fb07b2ac44ab",
+      "funding_view": null,
+      "invalidation": "This flat hold ends when a later set of marks quotes an option premium, implied volatility, and a strike that can be marked. A further spot print does not by itself supply that premium.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "114d91fec570afe1b80086de436ca166f620b47750ce43f4813306ae84e9b25a",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "8e164d698fb0e3052322e10bd126f0da19e398165ba5c895a62cf5cc65eb780e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "f299af9f7cb7498970877e223bf7733f43e2bd2e4e0a48634f7ca5d96c50a086",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold flat. Euro at 1.0989 is breaking down, kiwi at 0.5499 is on a five-year floor, and March SOFR is 4.545 after a 61bp up day, so the shape that fits is bounded optionality. The freeze has no option price, no implied volatility, and no strike. Convexity cannot be bought today, and selling the dollar extreme in spot would be a linear risk that is not being put on without a price.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Hold flat. Euro at 1.0989 is breaking down, kiwi at 0.5499 is on a five-year floor, and March SOFR is 4.545 after a 61bp up day, so the shape that fits is bounded optionality. The freeze has no option price, no implied volatility, and no strike. Convexity cannot be bought today, and selling the dollar extreme in spot would be a linear risk that is not being put on without a price."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": 74,
+      "decision_fingerprint": "9f11a68609edb67a5b4b7ea84d5f887b051a153ea08eae13c7429adedad66472",
+      "event_id": "jde-7617fe8a5fd34294",
+      "funding_view": null,
+      "invalidation": "This flat stance ends only when a later set of marks quotes an actual premium, strike, and tenor. A further extension of the same spot breaks does not create the option.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "6122be72397a87cf19b5759741b079dddc51deb4b2611ad6e82ff9c80479c06d",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "aef3e4f6f49e220fea826640242925d38a52370fe362fff4ae3e31cf3942f89f"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "a9ac1463ef524d996cd2a30a7fc95872c351962e68ca73b2bb583962e161215e",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. Equity vol is 25.46 and several dollar pairs are through their 20-day ranges, but the marks contain no option premium, no strike, and no tenor. Those spot breaks are linear risk with an uncapped gap. They are not a substitute for an option that cannot be priced.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "The book stays flat. Equity vol is 25.46 and several dollar pairs are through their 20-day ranges, but the marks contain no option premium, no strike, and no tenor. Those spot breaks are linear risk with an uncapped gap. They are not a substitute for an option that cannot be priced."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "conviction": 55,
+      "decision_fingerprint": "82ff156e9ea8ea2f54302a85adaa3d63e854c983d09b53bfc9dbb3476fa53aa4",
+      "event_id": "jde-e8b9965887f74fd4",
+      "funding_view": null,
+      "invalidation": "The flat hold ends if a later packet names an option, with a strike and a premium, on EURUSD, USDCHF, USDCAD, gold, or Brent. It also ends if those spot percentiles retrace and the gap between hike talk and the yield decline closes.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "651d66f08f350e837a9dec655879e0e04c6204081ce251414596f70597df5863",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "3879c678cf438e78ded59e703ae93b10c41948dedb23de4822bc91a9216cf89e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "edbc89d1af8c73d7fc1ac7403b5959f7db4c615cc560d8aa0d2c7e586530cb6f",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. The freeze lists no FX option, strike, or premium, so there is no contract to book, and the only volatility print is the equity VIX near 24.6. Euro at the first percentile of the year, dollar-franc and dollar-Canada near the 99th, gold near 3,686 and Brent near 92 are exactly where spot is a poor substitute for convexity, which is an argument for an option the packet does not contain.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "Stay flat. The freeze lists no FX option, strike, or premium, so there is no contract to book, and the only volatility print is the equity VIX near 24.6. Euro at the first percentile of the year, dollar-franc and dollar-Canada near the 99th, gold near 3,686 and Brent near 92 are exactly where spot is a poor substitute for convexity, which is an argument for an option the packet does not contain."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "a3b0acb2aac456a061bc45bf14db51f99bbd607f00848596dddb85c420da082d",
+      "event_id": "jde-6c32df09153b4383",
+      "funding_view": null,
+      "invalidation": "The stand-aside ends when a later packet quotes premium, implied vol, and strikes on one defined option, or shows that convexity is too expensive versus staying flat. A later move in spot does not replace those missing marks.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "684d8d73dc82c6b423756a3843699fcaf0cded0fe594fadc57e9925df574cd8f",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "717efb508cff24df9d0c2d9dca4ceed73b77b27858071e6d5dcb5cb545c4fc05"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "d4306e8f99e5ef96482bc66cb8f90baa502d805ad3ebfc624e55d9968c14de95",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. Hormuz headlines, a 23 to 27bp move in US yields, and EURUSD at a one-year z-score of -2.70 are gap risks, so a spot line would be the wrong shape. The VIX is 28.44 and EURUSD realized vol is about 5.7 over 20 days, but the packet has no option premium, implied vol, or strike. Nothing is opened.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "The book stays flat. Hormuz headlines, a 23 to 27bp move in US yields, and EURUSD at a one-year z-score of -2.70 are gap risks, so a spot line would be the wrong shape. The VIX is 28.44 and EURUSD realized vol is about 5.7 over 20 days, but the packet has no option premium, implied vol, or strike. Nothing is opened."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "conviction": 66,
+      "decision_fingerprint": "f7d28faacba40cfb0cf1d5b740360b0e69e6b0fc4cc101a35357ed678959bfab",
+      "event_id": "jde-2248d129ba104b86",
+      "funding_view": null,
+      "invalidation": "The flat hold ends if a later freeze quotes a listed currency or rates option with a premium, strike, and tenor that can be marked, or if the growth release passes and the unpriced event gap is gone.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "709ed128e1f33409b112e6a421f3395382bb2483f42292a651b487f55f6284c3",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "5d07bf2f4c88bd2babac52669688144515a48d31b920712855fc3ce780b7ed3e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "d6f63272f96a30bcc394ecbf3f0dae743cf7a00c4105c69872f5a7558c47f693",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold a flat book. Euro-dollar at 1.0963, the Australian dollar with RSI 22, Brent at 91.40, and a 17 to 19bp five-session drop in US yields are real, and the morning growth print is still unknown, so spot is the wrong default into an open event. The freeze contains no listed currency or rates option premium, and the equity volatility index at 26.62 is not a currency option price.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "Hold a flat book. Euro-dollar at 1.0963, the Australian dollar with RSI 22, Brent at 91.40, and a 17 to 19bp five-session drop in US yields are real, and the morning growth print is still unknown, so spot is the wrong default into an open event. The freeze contains no listed currency or rates option premium, and the equity volatility index at 26.62 is not a currency option price."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Stay flat with no structure. The freeze has no listed currency-option premium, strike, or implied vol, so the asymmetry into US employment, ISM, the 9 December Canada decision, the RBNZ, and euro-area inflation stays untradeable. Euro at 1.0975 has bounced, the ten-year has already moved 22bp in five days, and December Fed pricing has firmed, so a linear spot or rates proxy would chase premium the market has already spent.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "conviction": 50,
+      "decision_fingerprint": "1b9901db5433958e8dd60ba03f4d1a3949201f8d3a6db751c45bb58fd957c75a",
+      "event_id": "jde-61c94f5e1e6b46be",
+      "funding_view": null,
+      "invalidation": "Standing aside ends if a listed currency or rates option is quoted with premium, strike, and tenor before that data and policy cluster, or once the cluster has passed and the unpriced gap is gone.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "271a71aeefb24a48bbe78859c4995759f016bd408600756ae0ab414aa197a91c",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "87ec6b56c3035b9df6c3d2ae9986ea56af3a642971a2ea4acb5e8243a5674107"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat with no structure. The freeze has no listed currency-option premium, strike, or implied vol, so the asymmetry into US employment, ISM, the 9 December Canada decision, the RBNZ, and euro-area inflation stays untradeable. Euro at 1.0975 has bounced, the ten-year has already moved 22bp in five days, and December Fed pricing has firmed, so a linear spot or rates proxy would chase premium the market has already spent.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "Stay flat with no structure. The freeze has no listed currency-option premium, strike, or implied vol, so the asymmetry into US employment, ISM, the 9 December Canada decision, the RBNZ, and euro-area inflation stays untradeable. Euro at 1.0975 has bounced, the ten-year has already moved 22bp in five days, and December Fed pricing has firmed, so a linear spot or rates proxy would chase premium the market has already spent."
     }
   ],
   "schema_version": 1,

@@ -2014,6 +2014,599 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "The Australian dollar-kiwi short stays. Spot is 1.2266, still a 96th-percentile cross after a five-day decline, so the convergence from 1.2453 is underway and unfinished. Euro-sterling stays long as well: 0.8355 versus the 0.8343 entry is still a cheap tail. Sterling-kiwi and Canada-Norway are more extreme on the page, but they do not have a cleaner anchor than the two crosses already held."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDNZD",
+          "notional_usd": null,
+          "position_id": "pos-65b06053d4c6",
+          "rationale": "Close the AUDNZD short. The one-year z-score is only +0.94 and the cross is on a failed breakdown at range position 0.07.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURGBP",
+          "notional_usd": null,
+          "position_id": "pos-5760dbd4ac3e",
+          "rationale": "Hold the five million EURGBP long. Spot is 0.8362 versus a 0.8343 entry, and the one-year z-score is still -2.43.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-12T04:50:23.662182-05:00",
+      "conviction": null,
+      "decision_fingerprint": "01bbe4c579048cdd26bc3b87792aa4ac9609f26f3bf4f2140e9f8d72afc82192",
+      "event_id": "jde-7240f8d905ab4e75",
+      "funding_view": null,
+      "invalidation": "The euro-sterling long changes if spot trades back through the 0.8343 entry and the one-year cheapness widens from -2.43, or if a UK inflation or policy shock makes sterling the undervalued currency.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-5760dbd4ac3e",
+        "pos-65b06053d4c6"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-value-guy-pos-65b06053d4c6"
+      ],
+      "memory_context_sha256": "b462395d8fe16629983891305075e251140bfaec4cc8bfd162993621797ffa8f",
+      "outcome_links": [],
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "32936c4defb0ddb4edb99b7439c9bc80ade8902fdf6e83d62f2ed2377088ccc2"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "40a775c6d29a3c2b4f5df0e2ec7b9b682856033c62352d9755b12193910c6f7a",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "EURGBP at 0.8362 still sits at a one-year z-score of -2.43, with only a 0.19% five-day bounce and a 0.91% twenty-day decline. That cross is the valuation dislocation. AUDNZD at 1.2285 has a one-year z-score of only +0.94, a range position of 0.07, and a failed breakdown after a 1.61% twenty-day decline from the 1.2453 entry. The richness that sponsored the short has converged, so that position comes off while the euro-sterling long stays at five million.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "EURGBP at 0.8362 still sits at a one-year z-score of -2.43, with only a 0.19% five-day bounce and a 0.91% twenty-day decline. That cross is the valuation dislocation. AUDNZD at 1.2285 has a one-year z-score of only +0.94, a range position of 0.07, and a failed breakdown after a 1.61% twenty-day decline from the 1.2453 entry. The richness that sponsored the short has converged, so that position comes off while the euro-sterling long stays at five million."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURGBP",
+          "notional_usd": null,
+          "position_id": "pos-5760dbd4ac3e",
+          "rationale": "Hold the 5 million euro-sterling long. It is still in the cheap tail and is not being added.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": null,
+      "decision_fingerprint": "15f643af601988d6d31b1d1a7604c2d10aa0c0671abeb9902126fa009f5e8c88",
+      "event_id": "jde-0d769436141b45fd",
+      "funding_view": null,
+      "invalidation": "Exit the euro-sterling long if its past-year rank leaves the cheap tail that is the only anchor available now, or if a later fundamental anchor reclassifies 0.8360 as equilibrium.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-5760dbd4ac3e"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "b81b6a29e5103370a9cc61f041af7b401a29e9b4fde44a3a50c4770ab42907fc",
+      "outcome_links": [],
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "9fa32b11a5cb9cb7e5809bad236ffcc580736628c5305e833ab9a6967d2e58ab"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "29db21f59908331ee8cd6c13304c83ec04658ceae75cbb9dac2d3904cf556ea0",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the euro-sterling long. It is still in the fourth percentile of the past year, from 0.8343 to 0.8360, and nothing here says that cheapness has converged. Euro-dollar at the bottom of its one-year range and the kiwi at the first percentile are more extreme ranks, but a rank is not a new spot long. Rates are not cleaner: there is no cross-market spread to show the currency is cheap because the rate is cheap. The closed Australia-kiwi short is a finished convergence, not a re-entry.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "Hold the euro-sterling long. It is still in the fourth percentile of the past year, from 0.8343 to 0.8360, and nothing here says that cheapness has converged. Euro-dollar at the bottom of its one-year range and the kiwi at the first percentile are more extreme ranks, but a rank is not a new spot long. Rates are not cleaner: there is no cross-market spread to show the currency is cheap because the rate is cheap. The closed Australia-kiwi short is a finished convergence, not a re-entry."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURGBP",
+          "notional_usd": null,
+          "position_id": "pos-5760dbd4ac3e",
+          "rationale": "Hold the euro-sterling long. The historical discount is intact.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T05:49:50.389382-05:00",
+      "conviction": null,
+      "decision_fingerprint": "cb694178bc1d0fa3f3912dfab6f1093d571983158f1927cfc2e3f46219c37043",
+      "event_id": "jde-a518621561924dd3",
+      "funding_view": null,
+      "invalidation": "The euro long is invalidated if euro-sterling stays pinned near 0.834 after euro-dollar and euro-yen have lifted off their lows, or if a renewed rise in crude marks that cheapness as fair.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-5760dbd4ac3e"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "3b139a30638b9634c32faf7896f8d223dea9d0d885f1e58878ae785a4b1aff12",
+      "outcome_links": [],
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "c7a4c4543ef46931c7ccc1fa363361669db35681a7622b4c1930b1f5e4f851d8"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "8af124b0f184bc29055a333b026df9e3b8ac44576c29e3397b4387fcc06fcc34",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the five million long euro versus sterling. Euro-sterling at 0.8356 is the 3rd percentile of the past year and the 11th of the past five years. The same euro cheapness is still there against the dollar at 1.1052 and against the yen at 176.83. The US ten-year at 5.15, the German ten-year at 3.37, and the Canadian ten-year at 3.78 are the policy path. They do not name one markable mean-reverting spread. Oil at 88.56 and 95.84 leaves the original crude test unmet.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "Hold the five million long euro versus sterling. Euro-sterling at 0.8356 is the 3rd percentile of the past year and the 11th of the past five years. The same euro cheapness is still there against the dollar at 1.1052 and against the yen at 176.83. The US ten-year at 5.15, the German ten-year at 3.37, and the Canadian ten-year at 3.78 are the policy path. They do not name one markable mean-reverting spread. Oil at 88.56 and 95.84 leaves the original crude test unmet."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURGBP",
+          "notional_usd": null,
+          "position_id": "pos-5760dbd4ac3e",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-17T05:39:57.066300-05:00",
+      "conviction": null,
+      "decision_fingerprint": "96c4c65380ec6887495511b243808929749ac1c19aaf4263203a8d21a438e167",
+      "event_id": "jde-1c307d0d580141dc",
+      "funding_view": null,
+      "invalidation": "The euro long is invalidated if euro-sterling stays pinned near 0.834 after euro-dollar and euro-yen have lifted off their lows, or if a renewed rise in crude marks that cheapness as fair.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-5760dbd4ac3e"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "c778b196b770ab41d4027eefc649aeba31fee7138c04a92c20e04b82b29bafc1",
+      "outcome_links": [],
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "105b0362a7da738f7417913f78d5ab66bd35e598f67aded0df673203770fee6f"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "567dc2df23e5d1778c06812198141701026cb6740cd176737d6a84db45e20c2b",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the five million euro-sterling long. At 0.8345 the cross is almost unchanged on the week, still a one-year z-score near minus 2.5 and about the 9th percentile of five years, so the discount versus sterling has not closed. Convergence is a drift back toward the middle of that one-year range. The US ten-year and the still-breaking dollar extremes are poorer fades because those trends have not failed.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "Hold the five million euro-sterling long. At 0.8345 the cross is almost unchanged on the week, still a one-year z-score near minus 2.5 and about the 9th percentile of five years, so the discount versus sterling has not closed. Convergence is a drift back toward the middle of that one-year range. The US ten-year and the still-breaking dollar extremes are poorer fades because those trends have not failed."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURGBP",
+          "notional_usd": null,
+          "position_id": "pos-5760dbd4ac3e",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": 54,
+      "decision_fingerprint": "b355795f5c91655fd5e0242b1d4afd107a905e9cec4a35945d389d058c723640",
+      "event_id": "jde-1d4b04ce1e6f47bb",
+      "funding_view": null,
+      "invalidation": "The long is disproved if the one-year floor gives way as a euro-specific break that sterling does not match against the dollar. Twelve pips under the entry is not that event.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-5760dbd4ac3e"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "f76486d70f12013d520097111fbc7b135121ee12a5599ff4c8c45fd8a97baf68",
+      "outcome_links": [],
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "512805722b9922be51fb43227fae8a619aaf163feb79626e6a61bfc7685801a8"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "f299af9f7cb7498970877e223bf7733f43e2bd2e4e0a48634f7ca5d96c50a086",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 5 million euro-sterling long. The cross is 0.8331, 12 pips under the 0.8343 entry, at the bottom of its one-year range and near the bottom of five years. Both the euro and sterling are already cheap against the dollar, so the cross is the residual dislocation. Euro-dollar at 1.0989 is still breaking, so a new euro buy waits. The front end is rich to cash because hikes are priced, and that is not a value receive.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Hold the 5 million euro-sterling long. The cross is 0.8331, 12 pips under the 0.8343 entry, at the bottom of its one-year range and near the bottom of five years. Both the euro and sterling are already cheap against the dollar, so the cross is the residual dislocation. Euro-dollar at 1.0989 is still breaking, so a new euro buy waits. The front end is rich to cash because hikes are priced, and that is not a value receive."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURGBP",
+          "notional_usd": null,
+          "position_id": "pos-5760dbd4ac3e",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "d1a3ce9eaa3c1247d43d793a2c9279d01d3d0d3405a7df596dfd6a64c381d8b6",
+      "event_id": "jde-aaaa86b28d0b4bce",
+      "funding_view": null,
+      "invalidation": "The close is wrong if euro-sterling reclaims the pre-break 20-day range and trades back through the 0.8343 entry while euro stops extending its own downside break.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-5760dbd4ac3e"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-value-guy-pos-5760dbd4ac3e"
+      ],
+      "memory_context_sha256": "f1d3e9c6d2dec7af296ee053dab7fe709f97eae752f73626ead56699c9b8180b",
+      "outcome_links": [],
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "43efe06bf1c5ba7176ff5f950335af513242308bd64e4356709464a7049adf00"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "a9ac1463ef524d996cd2a30a7fc95872c351962e68ca73b2bb583962e161215e",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The euro-sterling long is closed. A one-year percentile of 0.2 is a real dislocation, and the fresh 20-day break says that floor is still being left behind. Euro itself at 1.0968 is the stricter cheap leg and it is still breaking, so convergence has no start. Canada's two-year jump against Europe's 3.13 two-year is a dollar-bloc yield impulse, not a reason for this cross to mean-revert.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "The euro-sterling long is closed. A one-year percentile of 0.2 is a real dislocation, and the fresh 20-day break says that floor is still being left behind. Euro itself at 1.0968 is the stricter cheap leg and it is still breaking, so convergence has no start. Canada's two-year jump against Europe's 3.13 two-year is a dollar-bloc yield impulse, not a reason for this cross to mean-revert."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDCAD",
+          "notional_usd": 15000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "0e3fe19f325537e8eb8e77be327bad0163190d03e38a5910bf45142dca92c9c2",
+      "event_id": "jde-4ba9a60a74554966",
+      "funding_view": null,
+      "invalidation": "The short is wrong if crude reprices to a scare that makes 1.43004 fair, or if USDCAD stays pinned at or above 1.43004 for about 20 sessions while oil holds near these levels.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-2a96e5f2579c"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-value-guy-pos-2a96e5f2579c"
+      ],
+      "memory_context_sha256": "3bbd18e6c57f400e7957ac649272ea5184e0eba13418bacabb717feae0fb6db0",
+      "outcome_links": [],
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "70e50ab8d57d6c20177a4dbee932ac0f30df531c3a44e88bce9834f5a76ce484"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "edbc89d1af8c73d7fc1ac7403b5959f7db4c615cc560d8aa0d2c7e586530cb6f",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Sell 15 million USDCAD. The Canadian dollar is the currency still dislocated against its own anchor: the pair is at the 99th percentile of the past year while WTI near 83 and Brent near 92 are not a scare, and that oil bid has already shown up in the Norwegian krone. The other dollar extremes do not have a second anchor in this packet, and EURGBP was just closed.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "Sell 15 million USDCAD. The Canadian dollar is the currency still dislocated against its own anchor: the pair is at the 99th percentile of the past year while WTI near 83 and Brent near 92 are not a scare, and that oil bid has already shown up in the Norwegian krone. The other dollar extremes do not have a second anchor in this packet, and EURGBP was just closed."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDCAD",
+          "notional_usd": null,
+          "position_id": "pos-2a96e5f2579c",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "US 10Y",
+          "notional_usd": 15000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "8054cf2c8b8ec5604dfe21a699ac745f19b30e0ceb2a3a4c800f30f4479863c1",
+      "event_id": "jde-3b3ab9bca08c407f",
+      "funding_view": null,
+      "invalidation": "The receive is wrong if that 23bp rally is fully reversed and the ten-year makes a fresh five-year extreme from 4.92, or if the premium over Europe at 3.30 widens while the euro stays pinned at 1.099.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-2a96e5f2579c"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-value-guy-pos-2a96e5f2579c"
+      ],
+      "memory_context_sha256": "78abaa8521a21bcf75f859e5445835be9798e9c84f0dafce3e45c62fd46d3a1a",
+      "outcome_links": [],
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "cda16d168e547dcbae84594a52a81f05396a8f20499e8639adc4a4ffe3979cb2"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "d4306e8f99e5ef96482bc66cb8f90baa502d805ad3ebfc624e55d9968c14de95",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the unchanged USDCAD short and receive the US ten-year in 15 million. The ten-year at 4.92 is still near the 96th percentile of five years after a 23bp decline, so the crowded US yield premium is historically rich while convergence has already started. Europe's ten-year at 3.30 is the cross-market anchor. EURUSD at a one-year z-score of -2.70 is the widest spot stretch and is the comparison, not the position.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "Close the unchanged USDCAD short and receive the US ten-year in 15 million. The ten-year at 4.92 is still near the 96th percentile of five years after a 23bp decline, so the crowded US yield premium is historically rich while convergence has already started. Europe's ten-year at 3.30 is the cross-market anchor. EURUSD at a one-year z-score of -2.70 is the widest spot stretch and is the comparison, not the position."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "conviction": 40,
+      "decision_fingerprint": "681ffab9bb893e688b199750707d984ddbc3b30c3146e3699af75ebe0a460747",
+      "event_id": "jde-444e13faa7cc4c7e",
+      "funding_view": null,
+      "invalidation": "The flat book is wrong if oil breaks lower and dollar-Canada is still at or above 1.43, because 1.43 would no longer be explained by the terms of trade.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "fc86e4fc59eebc2bfc219bf3d94ab1f9418ebec7c5be120841ce1ad3a25b4542",
+      "outcome_links": [],
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "086c0f7effe3a2b7724d1cf0282048fee429c6b2dd992d183bf8d08ca001cf11"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "d6f63272f96a30bcc394ecbf3f0dae743cf7a00c4105c69872f5a7558c47f693",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Dollar-Canada at 1.4327 is a one-year extreme, but Brent at 91.40 and a 142bp premium of the US two-year over Canada still explain the level, so the percentile is not yet mispricing. Euro-dollar at 1.0963 is cheap on a one-year z-score of -2.72, and there is no purchasing-power anchor in the evidence that says convergence starts before the growth print.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "Stay flat. Dollar-Canada at 1.4327 is a one-year extreme, but Brent at 91.40 and a 142bp premium of the US two-year over Canada still explain the level, so the percentile is not yet mispricing. Euro-dollar at 1.0963 is cheap on a one-year z-score of -2.72, and there is no purchasing-power anchor in the evidence that says convergence starts before the growth print."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Stay flat. Refuse a long euro at 1.0975, one-year z-score -2.56, because the US ten-year at 4.85 versus the euro-area ten-year at 3.29 is still about 156bp and March 2027 SOFR at 4.525 is above cash SOFR at 3.94. Convergence would be that gap compressing and the euro z-score moving back toward zero.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "67ed0f365737054a62d99429607be656bc718b54e5c86f95a0c082dcd83d4a69",
+      "event_id": "jde-95a7749676c14161",
+      "funding_view": null,
+      "invalidation": "The flat is wrong if March 2027 SOFR implied falls from 4.525 to the 3.94 fixing while euro holds near 1.0975, or if the US ten-year gives back its one-year rise and the euro-area ten-year does not fall with it.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "0ec3fd4d06af02f846dd5b20c91eee0dae3e53edb7a93723d725544ee0173385",
+      "outcome_links": [],
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "5b231aae363a81392b2e87267b54e3505a5bad0ebd9ef5540b539f18dd1e8c2c"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Refuse a long euro at 1.0975, one-year z-score -2.56, because the US ten-year at 4.85 versus the euro-area ten-year at 3.29 is still about 156bp and March 2027 SOFR at 4.525 is above cash SOFR at 3.94. Convergence would be that gap compressing and the euro z-score moving back toward zero.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "Stay flat. Refuse a long euro at 1.0975, one-year z-score -2.56, because the US ten-year at 4.85 versus the euro-area ten-year at 3.29 is still about 156bp and March 2027 SOFR at 4.525 is above cash SOFR at 3.94. Convergence would be that gap compressing and the euro z-score moving back toward zero."
     }
   ],
   "schema_version": 1,

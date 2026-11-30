@@ -1025,6 +1025,523 @@
       "subject": {
         "session_pnl_change_usd": 160752.56
       }
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          250000.0,
+          500000.0,
+          100000.0,
+          50000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-11-12T04:50:23.662182-05:00",
+      "event_id": "pse-000044",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261112",
+      "seq": 44,
+      "skipped_reason": null
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          250000.0,
+          500000.0,
+          100000.0,
+          50000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "event_id": "pse-000045",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261113",
+      "seq": 45,
+      "skipped_reason": null
+    },
+    {
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "chase_pressure": -0.0002,
+        "complacency": 0.01,
+        "defensiveness": -0.0007,
+        "external_pressure": -0.0003,
+        "frustration": -0.0008,
+        "revenge_pressure": -0.0002,
+        "self_trust": 0.0023
+      },
+      "event_id": "pse-000046",
+      "kind": "session_gain",
+      "magnitude": 0.11470824,
+      "mismatch": false,
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261113",
+      "scale": 1.0,
+      "seq": 46,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "session_pnl_change_usd": 57354.12
+      }
+    },
+    {
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "complacency": -0.0011,
+        "defensiveness": 0.0039,
+        "frustration": 0.0075,
+        "revenge_pressure": 0.0084,
+        "self_trust": -0.0031,
+        "thesis_attachment": 0.0024
+      },
+      "event_id": "pse-000047",
+      "kind": "trade_loss_close",
+      "magnitude": 0.105,
+      "mismatch": false,
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261113",
+      "scale": 1.0,
+      "seq": 47,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "family": "corra",
+        "notional_usd": 50000000,
+        "realized_pnl_usd": -52500.0,
+        "side": "short",
+        "trade_id": "trd-trader-perma-bull-pos-dd6fdaf39119"
+      }
+    },
+    {
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "chase_pressure": -0.0032,
+        "complacency": 0.0483,
+        "external_pressure": -0.0108,
+        "frustration": -0.0033,
+        "self_trust": 0.01
+      },
+      "event_id": "pse-000048",
+      "kind": "rank_gain_major",
+      "magnitude": 1.0,
+      "mismatch": false,
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261113",
+      "scale": 1.0,
+      "seq": 48,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "rank_change": -4
+      }
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          250000.0,
+          500000.0,
+          100000.0,
+          50000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-11-16T05:49:50.389382-05:00",
+      "event_id": "pse-000049",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261116",
+      "seq": 49,
+      "skipped_reason": null
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          500000.0,
+          100000.0,
+          50000.0,
+          150000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-11-17T05:39:57.066300-05:00",
+      "event_id": "pse-000050",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261117",
+      "seq": 50,
+      "skipped_reason": null
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          100000.0,
+          50000.0,
+          150000.0,
+          50000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "event_id": "pse-000051",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261118",
+      "seq": 51,
+      "skipped_reason": null
+    },
+    {
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "complacency": -0.0022,
+        "defensiveness": 0.0059,
+        "external_pressure": 0.0024,
+        "frustration": 0.0096,
+        "revenge_pressure": 0.004,
+        "self_trust": -0.0027,
+        "thesis_attachment": 0.0021
+      },
+      "event_id": "pse-000052",
+      "kind": "session_loss",
+      "magnitude": 0.13433118,
+      "mismatch": false,
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261118",
+      "scale": 1.0,
+      "seq": 52,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "session_pnl_change_usd": -67165.59
+      }
+    },
+    {
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "complacency": 0.0038,
+        "defensiveness": -0.0003,
+        "frustration": -0.0004,
+        "revenge_pressure": -0.0002,
+        "self_trust": 0.0024,
+        "thesis_attachment": -0.0009
+      },
+      "event_id": "pse-000053",
+      "kind": "trade_win_close",
+      "magnitude": 0.082,
+      "mismatch": false,
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261118",
+      "scale": 1.0,
+      "seq": 53,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "family": "aonia",
+        "notional_usd": 25000000.0,
+        "realized_pnl_usd": 41000.0,
+        "side": "short",
+        "trade_id": "trd-trader-perma-bull-pos-78563c24fe05"
+      }
+    },
+    {
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "chase_pressure": 0.095,
+        "complacency": -0.0083,
+        "external_pressure": 0.1766,
+        "frustration": 0.0714,
+        "self_trust": -0.0152
+      },
+      "event_id": "pse-000054",
+      "kind": "rank_shock",
+      "magnitude": 1.0,
+      "mismatch": false,
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261118",
+      "scale": 1.0,
+      "seq": 54,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "rank_change": 4
+      }
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          100000.0,
+          50000.0,
+          150000.0,
+          50000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "event_id": "pse-000055",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261119",
+      "seq": 55,
+      "skipped_reason": null
+    },
+    {
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "complacency": -0.0014,
+        "defensiveness": 0.0041,
+        "frustration": 0.0075,
+        "revenge_pressure": 0.0092,
+        "self_trust": -0.0033,
+        "thesis_attachment": 0.0026
+      },
+      "event_id": "pse-000056",
+      "kind": "trade_loss_close",
+      "magnitude": 0.11246072,
+      "mismatch": false,
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261119",
+      "scale": 1.0,
+      "seq": 56,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "family": "AUDUSD",
+        "notional_usd": 15000000.0,
+        "realized_pnl_usd": -56230.36,
+        "side": "long",
+        "trade_id": "trd-trader-perma-bull-pos-471766cc8505"
+      }
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          50000.0,
+          150000.0,
+          50000.0,
+          150000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "event_id": "pse-000057",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261120",
+      "seq": 57,
+      "skipped_reason": null
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          50000.0,
+          150000.0,
+          50000.0,
+          150000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "event_id": "pse-000058",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261123",
+      "seq": 58,
+      "skipped_reason": null
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          150000.0,
+          50000.0,
+          150000.0,
+          50000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "event_id": "pse-000059",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261125",
+      "seq": 59,
+      "skipped_reason": null
+    },
+    {
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "frustration": 0.0172,
+        "revenge_pressure": 0.1516,
+        "thesis_attachment": 0.0232
+      },
+      "event_id": "pse-000060",
+      "kind": "reentry_same_family_after_loss",
+      "magnitude": 1.0,
+      "mismatch": false,
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261125",
+      "scale": 1.0,
+      "seq": 60,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "family": "AUDUSD"
+      }
+    },
+    {
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "cap_applied": false,
+      "deltas_applied": {},
+      "event_id": "pse-000061",
+      "kind": "verdict_inconclusive",
+      "magnitude": 1.0,
+      "mismatch": false,
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261125",
+      "scale": 1.0,
+      "seq": 61,
+      "soften": false,
+      "source": {
+        "layer": "verdict"
+      },
+      "subject": {
+        "pressure_effect": [],
+        "pressure_read": [],
+        "realized_pnl_usd": -39574.24,
+        "trade_id": "trd-trader-perma-bull-pos-d62db363ab83",
+        "verdict": "inconclusive"
+      }
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          150000.0,
+          50000.0,
+          150000.0,
+          50000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "event_id": "pse-000062",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261127",
+      "seq": 62,
+      "skipped_reason": null
     }
   ],
   "owner_id": "perma-bull",

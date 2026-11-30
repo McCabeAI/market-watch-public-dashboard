@@ -1,41 +1,40 @@
 {
-  "as_of": "2026-11-11T07:39:43.199212-05:00",
-  "assembled_dataset": "data/overnight/runs/overnight-20261111/assembled_dataset.json",
+  "as_of": "2026-11-27T11:25:54.895332-05:00",
+  "assembled_dataset": "data/overnight/runs/overnight-20261127/assembled_dataset.json",
   "books_path": "data/overnight/books/latest.json",
   "dry_run": false,
-  "overnight_run_id": "overnight-20261111",
+  "overnight_run_id": "overnight-20261127",
   "publication": {
     "catastrophic_families": [],
     "core_status": "ok",
     "families": {
       "central_bank_research": {
-        "as_of": "2026-11-11T06:25:27.481006-05:00",
+        "as_of": "2026-11-27T07:04:39.364763-05:00",
         "blocking": false,
         "catastrophic": false,
-        "digest": "f1b914823f34ed67e4c800e7bf22e774d36674655c9c3e919e6510d7e11a667b",
+        "digest": "58836f05dec242188e44995b3c0bfe25b7df119ceaeab3c605a0bcf2c1f89f5f",
         "notes": [
           "accepted current-cycle ACP central-bank research supplement"
         ],
         "status": "fresh"
       },
       "macro_hard": {
-        "as_of": "2026-11-10T04:50:36-05:00",
+        "as_of": "2026-11-25T06:28:51-05:00",
         "blocking": false,
         "catastrophic": false,
-        "digest": "c6f17973356ebee1de77947443c3f7ecf95a741c5e9bd35f1730e0eb90df5298",
+        "digest": "f6ce117915d675528773382595d8746144616b7f8f215f9c0b4a11ab22cd6559",
         "notes": [
           "calibration_as_of 2026-09-21 is the structural anchor, not the freshness clock",
-          "component exceptions: AU.Activity.business_surveys=due_missing, AU.Activity.gdp_domestic_demand=due_missing, AU.Consumer.confidence=due_missing, AU.Consumer.income=due_missing, AU.Consumer.retail=due_missing, AU.Consumer.spending=due_missing, AU.Inflation.headline=due_missing, AU.Inflation.underlying=due_missing (+55 more)",
-          "country-specific macro research coverage gaps: CA, AU, NZ, EA, JP",
-          "source-health carry-forward (not-due, prior vintage kept): US"
+          "component exceptions: AU.Activity.business_surveys=due_missing, AU.Activity.gdp_domestic_demand=due_missing, AU.Consumer.confidence=unverified, AU.Consumer.income=due_missing, AU.Consumer.retail=due_missing, AU.Consumer.spending=due_missing, AU.Inflation.headline=due_missing, AU.Inflation.underlying=due_missing (+37 more)",
+          "country-specific macro research coverage gaps: CA, AU, EA, JP"
         ],
         "status": "fresh"
       },
       "market_state": {
-        "as_of": "2026-11-11T12:39:42Z",
+        "as_of": "2026-11-27T16:25:54Z",
         "blocking": false,
         "catastrophic": false,
-        "digest": "f215431bdc6523ccec903ce15d1a4603abdabb41a9f37eac545fe1c13d179181",
+        "digest": "34856914f7d91a4321134818edc1308efa2bf06ca7145a3eabd75a411d74265a",
         "notes": [
           "non-preflight source staleness stays visible and does not block the market_state family: NZ_rates",
           "source-isolated unavailable feeds: CME_positioning, NZ_rates"
@@ -43,18 +42,18 @@
         "status": "fresh"
       },
       "news": {
-        "as_of": "2026-11-11T06:25:27.481006-05:00",
+        "as_of": "2026-11-27T07:04:39.364763-05:00",
         "blocking": false,
         "catastrophic": false,
-        "digest": "3fdd00b15a29d231c667fb084e359e6cd6c1f3352dd17b017dd9235004387d79",
+        "digest": "d3e73e7b2dcc80f293996f28b7bce816165383a9a40a106c3ec5cb961fcf913a",
         "notes": [
           "accepted current-cycle ACP research supplement"
         ],
         "status": "fresh"
       }
     },
-    "last_successful_pm_run_id": "overnight-20261111",
-    "last_successful_review_run_id": "overnight-20261111",
+    "last_successful_pm_run_id": "overnight-20261127",
+    "last_successful_review_run_id": "overnight-20261127",
     "may_publish": true,
     "pm_books_status": "fresh",
     "reason": "core inputs are structurally valid",

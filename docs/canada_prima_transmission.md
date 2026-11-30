@@ -3,6 +3,14 @@
 Additive `transmission` block alongside the legacy five-vote `canada_prima_pressure_v1` proxy.
 This is a deterministic Market Watch research view — **not** the Bank of Canada's proprietary PRiMA.
 
+**Country Detail current transmission** follows the same read model as the legacy PRiMA card: when a newer
+overnight review is verified frozen Stage 04 (pending trader acceptance), that snapshot drives both
+`current` and `shell["transmission"]`; otherwise the latest **accepted** overnight review does.
+`trend`, `transitions`, and `transmission_history` stay accepted-only (pending previews never append).
+Render does not refetch market data for transmission. Stored `provenance: live_observed` blocks are
+returned unchanged from the snapshot; v1-era snapshots reconstruct via `reconstructed_from_frozen_v1`
+and may stay partial.
+
 ## Method (summary)
 
 - **Numerical** direct-fuel coverage only (gasoline 4.01% + fuel oil 0.24%, 2025 basket).

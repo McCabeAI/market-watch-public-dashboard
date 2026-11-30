@@ -1,0 +1,55 @@
+{
+  "identities": "standing_traders_and_automated_pms",
+  "manifest_sha256": "222c2cec9035e8a1ed500255709507ae7f5d7ba57633d9482733c7fcb9540e50",
+  "obligations": [
+    {
+      "kind": "postmortem",
+      "memory_context_sha256": "df449f902cc7a7cb3198544b68ade5d048f38ebb5ef4bed84ace0c39f6f311dc",
+      "obligation_id": "pmd-792fc0fb7c9b",
+      "owner_id": "chatgpt",
+      "owner_type": "pm",
+      "reference": "trd-pm-chatgpt-pm-chatgpt-595561a1b90f",
+      "source_run_id": "overnight-20261109"
+    },
+    {
+      "kind": "postmortem",
+      "memory_context_sha256": "df449f902cc7a7cb3198544b68ade5d048f38ebb5ef4bed84ace0c39f6f311dc",
+      "obligation_id": "pmd-b6d58713e98c",
+      "owner_id": "chatgpt",
+      "owner_type": "pm",
+      "reference": "trd-pm-chatgpt-pm-chatgpt-aef5bacd43d3",
+      "source_run_id": "overnight-20261109"
+    },
+    {
+      "kind": "postmortem",
+      "memory_context_sha256": "6f74477907c42ea5fc26dd556c25a2d450bf69d6bd088e33a1fa4645d0fe4567",
+      "obligation_id": "pmd-8bac2c18fa85",
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "reference": "trd-trader-chart-guy-pos-da4b98a18cf3",
+      "source_run_id": "overnight-20261127"
+    },
+    {
+      "kind": "postmortem",
+      "memory_context_sha256": "0676d126c97853c386edf4c0ea83793446e112e4574b8f28f334f3ce74fdf7ca",
+      "obligation_id": "pmd-bf31caabe3ea",
+      "owner_id": "dollar-king",
+      "owner_type": "trader",
+      "reference": "trd-trader-dollar-king-pos-d419ff966f72",
+      "source_run_id": "overnight-20261127"
+    },
+    {
+      "kind": "postmortem",
+      "memory_context_sha256": "d92538af7f8d0c92b88710712ef275e1f59c2c6033866787fbb90acaf6a8011f",
+      "obligation_id": "pmd-09f9cd3dba0e",
+      "owner_id": "perma-bear",
+      "owner_type": "trader",
+      "reference": "trd-trader-perma-bear-pos-e767e0c310f7",
+      "source_run_id": "overnight-20261127"
+    }
+  ],
+  "overnight_run_id": "overnight-20261130",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "type": "LEARNING_OBLIGATION_MANIFEST"
+}

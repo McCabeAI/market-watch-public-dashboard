@@ -2020,6 +2020,586 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "Short Australian dollar-kiwi remains the clean non-dollar expression of a rich Australia against a cheap kiwi. Spot is 1.2266, a five-year z-score of 2.34 and the 96th percentile, after a 1.2 percent five-day decline and a close through the prior 20-session range. A fresh flat book would not reopen the full 20 million at this low, so 10 million comes off and 10 million stays while the extreme is unfinished. New Zealand yields stay research context. The spot cross is the leg."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDNZD",
+          "notional_usd": null,
+          "position_id": "pos-525ff12dcad9",
+          "rationale": "Hold the full 10 million AUDNZD short. The twenty-day decline is intact, and the failed breakdown is not a reason to add or to flip the cross.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-12T04:50:23.662182-05:00",
+      "conviction": null,
+      "decision_fingerprint": "00243aaf727300869c274a9a9525a1781649d74d972e29bdfdc42285ba4968e3",
+      "event_id": "jde-7acc88a289b341c9",
+      "funding_view": null,
+      "invalidation": "The short changes if AUDNZD reclaims the 1.2456 entry and lifts off the range floor while AUDCAD and EURAUD stop marking the Australian dollar as the weak leg.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-525ff12dcad9"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "3f6832d0ff2057d5b50b7bda81ff35dc995e0fe8dbaf2114b17ca0f8375ac260",
+      "outcome_links": [],
+      "owner_id": "cross-merchant",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "945dd911f135875ed74330bff0354e41923cf20fe0806e63777b4854480e348e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "40a775c6d29a3c2b4f5df0e2ec7b9b682856033c62352d9755b12193910c6f7a",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Short AUDNZD is the clean relative-value expression outside the dollar. The cross at 1.2285 is down 1.29% over five days and 1.61% over twenty, and AUDCAD and EURAUD still mark the Australian dollar as the weak leg. Spot sits at a 0.07 range position after a failed breakdown, so the ten million short from 1.2456 stays a multi-week hold: no add into the floor. EURGBP is a different valuation extreme and is not this position.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "Short AUDNZD is the clean relative-value expression outside the dollar. The cross at 1.2285 is down 1.29% over five days and 1.61% over twenty, and AUDCAD and EURAUD still mark the Australian dollar as the weak leg. Spot sits at a 0.07 range position after a failed breakdown, so the ten million short from 1.2456 stays a multi-week hold: no add into the floor. EURGBP is a different valuation extreme and is not this position."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDNZD",
+          "notional_usd": null,
+          "position_id": "pos-525ff12dcad9",
+          "rationale": "Close the 10 million Australia-kiwi short. A flat book would not re-initiate it at 1.2275.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": null,
+      "decision_fingerprint": "eb4a6bb66ec7d450f9f28c277d490c814b3c36672dcbaa38b2917955cdefd880",
+      "event_id": "jde-4cbb9483c58e4ba2",
+      "funding_view": null,
+      "invalidation": "The close is wrong only if a restored New Zealand curve still prices a clearly tighter path than Australia at this same 1.2275 cross and oil stops bidding the Australian dollar. Nothing available now restores that forward edge.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-525ff12dcad9"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-cross-merchant-pos-525ff12dcad9"
+      ],
+      "memory_context_sha256": "13a195e40f72af4a7eb782037b2843f1196e3cadd1b1267bc0af2df0cf1df4e9",
+      "outcome_links": [],
+      "owner_id": "cross-merchant",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "e75ea392a40b63d496d9579b3ee0bb1b327590f0d4d5508fa33803538cf9ae77"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "29db21f59908331ee8cd6c13304c83ec04658ceae75cbb9dac2d3904cf556ea0",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The Australia-versus-New-Zealand short has already fallen from 1.2456 to 1.2275, down 1.43 percent over five days. Australia's forwards are only flat to easier, New Zealand yields are not available, and Brent at 95.82 still bids the Australian commodity complex. That is not a fresh 10 million short at this level. Close it. Euro-sterling has no policy fact here and is not the replacement.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "The Australia-versus-New-Zealand short has already fallen from 1.2456 to 1.2275, down 1.43 percent over five days. Australia's forwards are only flat to easier, New Zealand yields are not available, and Brent at 95.82 still bids the Australian commodity complex. That is not a fresh 10 million short at this level. Close it. Euro-sterling has no policy fact here and is not the replacement."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "FLAT",
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "No non-dollar cross isolates a fresh gap that a flat book would initiate today.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T05:49:50.389382-05:00",
+      "conviction": null,
+      "decision_fingerprint": "f216bfb51cdb27b8f7db3ac7fbd42466861e4c739c7dd64ed147b07cd1d0646d",
+      "event_id": "jde-95137f82953c4e67",
+      "funding_view": null,
+      "invalidation": "Flat is wrong if Australia-kiwi is offered at a fresh extreme with an Australia-New Zealand policy gap actually in the tape, or if oil stops supporting Canada and Australian dollar-Canada develops a gap that is not a reverse of the closed fade.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "d374a8e8929491f73b94bf54ad506320418d6ca552e3c0bf163682c5acbe2761",
+      "outcome_links": [],
+      "owner_id": "cross-merchant",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "7c53d6b45a09be49f3a4f708277d39ac8c84a5b408e07ba85fa2374995871b4e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "8af124b0f184bc29055a333b026df9e3b8ac44576c29e3397b4387fcc06fcc34",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. Australia-kiwi at 1.2266 is the same neighborhood as the short that was closed on 13 November, and a flat book would not sell it again while Brent at 95.84 still bids Australia. Australian dollar-Canada at 0.9675 is not rich, and buying it would reverse a closed fade while oil still supports Canada. Euro-sterling at 0.8356 and euro-yen at 176.83 are one-year location extremes without a policy gap in this tape. Dollar pairs are outside this remit.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "The book stays flat. Australia-kiwi at 1.2266 is the same neighborhood as the short that was closed on 13 November, and a flat book would not sell it again while Brent at 95.84 still bids Australia. Australian dollar-Canada at 0.9675 is not rich, and buying it would reverse a closed fade while oil still supports Canada. Euro-sterling at 0.8356 and euro-yen at 176.83 are one-year location extremes without a policy gap in this tape. Dollar pairs are outside this remit."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-17T05:39:57.066300-05:00",
+      "conviction": null,
+      "decision_fingerprint": "672d5a59890e5e2c0d4078103bd35fc60d9e468d35cf108e21fff9ce7907332e",
+      "event_id": "jde-b4ce98d928b44c04",
+      "funding_view": null,
+      "invalidation": "Flat ends if euro-sterling lifts from 0.8345 while euro hike talk stays alive and sterling's front end prints easier than the euro two-year at 3.16, or if Australian dollar-Canada's break extends as oil falls out of the mid-80s and the rate gap narrows.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "9533ddfa23bb3dc17f445ef6f3d66e15c0b1d41ac834b67254a7a025212cb4e1",
+      "outcome_links": [],
+      "owner_id": "cross-merchant",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "9c6c8ca3662c1c00df79d6b523cabae3a5002d86f85e23b25ae8887bc4667b26"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "567dc2df23e5d1778c06812198141701026cb6740cd176737d6a84db45e20c2b",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. Australian dollar-Canada at 0.9652 remains near a high five-year percentile after a twenty-day downside break, while the two-year gap of 4.81 against 3.37 and cool Canadian labor point the other way and oil near 85 still favors Canada. Euro-sterling at 0.8345 is a one-year low, but sterling's front end is not quoted beside the euro two-year at 3.16. Australia-kiwi at 1.2251 is still a five-year high after only a twenty-day break.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "The book stays flat. Australian dollar-Canada at 0.9652 remains near a high five-year percentile after a twenty-day downside break, while the two-year gap of 4.81 against 3.37 and cool Canadian labor point the other way and oil near 85 still favors Canada. Euro-sterling at 0.8345 is a one-year low, but sterling's front end is not quoted beside the euro two-year at 3.16. Australia-kiwi at 1.2251 is still a five-year high after only a twenty-day break."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURGBP",
+          "notional_usd": 8000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": 56,
+      "decision_fingerprint": "f8ccd8eef2dc04a8a6016ae5319f87ed3c04aeb30e63eba728eacce073ee53ed",
+      "event_id": "jde-bc86420c2cac403b",
+      "funding_view": null,
+      "invalidation": "Close the long if euro-sterling extends through 0.8331 before any euro-positive impulse, or if a UK yield premium versus the euro-area ten-year at 3.35 explains the cheapness as carry.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-6b544dc561cc"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-cross-merchant-pos-6b544dc561cc"
+      ],
+      "memory_context_sha256": "85d8d3ccba5a6fd1585e493a1cd039e3429fc24835faaf2f900f4ae135b1043b",
+      "outcome_links": [],
+      "owner_id": "cross-merchant",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "fa2efbd8d490ab139a72f5b8935ea594307ed368aa5316bf0c2480603f97caf8"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "f299af9f7cb7498970877e223bf7733f43e2bd2e4e0a48634f7ca5d96c50a086",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Buy 8 million euro-sterling. The cross is 0.8331, the bottom of its one-year range and near the bottom of five years, while oil at 86 and 93 is not a blow-off and copper at 5.976 is not a sterling impulse. Euro-sterling cancels the dollar, the 5.10 US ten-year, and cash funding, which a long euro or a short sterling would keep. Aussie-Canada stays shut on this oil tape, and Aussie-kiwi richness agrees with the kiwi's floor break.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Buy 8 million euro-sterling. The cross is 0.8331, the bottom of its one-year range and near the bottom of five years, while oil at 86 and 93 is not a blow-off and copper at 5.976 is not a sterling impulse. Euro-sterling cancels the dollar, the 5.10 US ten-year, and cash funding, which a long euro or a short sterling would keep. Aussie-Canada stays shut on this oil tape, and Aussie-kiwi richness agrees with the kiwi's floor break."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURGBP",
+          "notional_usd": null,
+          "position_id": "pos-6b544dc561cc",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "f3d7e890bca8307d7fcd28ddd811f378011f0730f20fecec676ed34cb7f5dac7",
+      "event_id": "jde-727a61b73561488a",
+      "funding_view": null,
+      "invalidation": "The exit is wrong if euro-sterling reclaims the pre-break 20-day range and euro stops underperforming sterling. A later confirmed break in Aussie-Canada could be the next cross, and it is not this one.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-6b544dc561cc"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-cross-merchant-pos-6b544dc561cc"
+      ],
+      "memory_context_sha256": "c61b19983010e4361e7f151780e5e72010692cec8bacae736ec0e6c9891a4fbd",
+      "outcome_links": [],
+      "owner_id": "cross-merchant",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "a50936f47c0392dddd80ae490edfd0ed02247ee27cd493cd312f0ce91ae9e0a2"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "a9ac1463ef524d996cd2a30a7fc95872c351962e68ca73b2bb583962e161215e",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Euro-sterling is closed. The cross is the residual of a joint euro and sterling breakdown, and that residual has itself broken, with spot 0.8329, a 20-day downside break, and a one-year percentile of 0.2. Sterling is the firmer European leg. Aussie-Canada is not a cleaner replacement: the break is unconfirmed and the short would pay the Australia-versus-Canada carry.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "Euro-sterling is closed. The cross is the residual of a joint euro and sterling breakdown, and that residual has itself broken, with spot 0.8329, a 20-day downside break, and a one-year percentile of 0.2. Sterling is the firmer European leg. Aussie-Canada is not a cleaner replacement: the break is unconfirmed and the short would pay the Australia-versus-Canada carry."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURAUD",
+          "notional_usd": 10000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "5e2e79a7709c707ce2228f75ccf05ce8d3dad38541a43b538dbf504bb11841d8",
+      "event_id": "jde-2d3053df9f0742b5",
+      "funding_view": null,
+      "invalidation": "Flip the long if ECB communication walks back the hawkish inflation remarks, if AUDCAD and AUDNZD stop showing the Australian dollar as the offered leg, or if EURAUD fails the long-base breakout.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-cbb6d1944e8e"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-cross-merchant-pos-cbb6d1944e8e"
+      ],
+      "memory_context_sha256": "214414a5f13505e75e6b94432e10075649495aa1e3fba30b4624b7cf9483937e",
+      "outcome_links": [],
+      "owner_id": "cross-merchant",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "046b921d5fce0378ec1e6ef5c60f30bad7828dac15e675cf8cf97b2f7adfca72"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "edbc89d1af8c73d7fc1ac7403b5959f7db4c615cc560d8aa0d2c7e586530cb6f",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Buy 10 million EURAUD. The clean non-dollar wedge is hawkish ECB commentary against an Australian dollar that is already breaking down versus Canada and New Zealand, and firm oil is a reason to leave AUDCAD alone rather than a reason to own this cross. EURGBP is through the old 0.8331 invalidation, so that ticket stays closed.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "Buy 10 million EURAUD. The clean non-dollar wedge is hawkish ECB commentary against an Australian dollar that is already breaking down versus Canada and New Zealand, and firm oil is a reason to leave AUDCAD alone rather than a reason to own this cross. EURGBP is through the old 0.8331 invalidation, so that ticket stays closed."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURAUD",
+          "notional_usd": null,
+          "position_id": "pos-cbb6d1944e8e",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": "cross-merchant learning_gate: lesson_not_addressed les-a8f64a5fd921",
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDCAD",
+          "notional_usd": 10000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "blocked",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "conviction": 60,
+      "decision_fingerprint": "3c42649ede5a5ddca299dc7a3dd72054903c3f82af0991511e8039c958d9d781",
+      "event_id": "jde-0320cfe5af544174",
+      "funding_view": null,
+      "invalidation": "Close the AUDCAD short if Australia does not deliver the growth markdown, if Canada weakens on its own, or if AUDCAD trades back through the 20-day range it just closed below.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-cbb6d1944e8e"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-cross-merchant-pos-cbb6d1944e8e"
+      ],
+      "memory_context_sha256": "b31c7f7b218b5cace98f9291d8756e28aedea1a635539960a78d31d7eeeb7b78",
+      "outcome_links": [],
+      "owner_id": "cross-merchant",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "95eeada3296c20930f249881786ce3e335881c02855c1acda6e907e418080df6"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "d4306e8f99e5ef96482bc66cb8f90baa502d805ad3ebfc624e55d9968c14de95",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the euro-aussie long and short AUDCAD in 10 million. Australia will mark down nominal growth and sees unemployment peaking above 5 percent, while oil at 83.98 WTI and 92.57 Brent normally supports the Australian and Canadian dollars together. AUDCAD has closed its 20-day range low at 0.954, so the growth gap is cleaner against Canada than against the euro.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "Close the euro-aussie long and short AUDCAD in 10 million. Australia will mark down nominal growth and sees unemployment peaking above 5 percent, while oil at 83.98 WTI and 92.57 Brent normally supports the Australian and Canadian dollars together. AUDCAD has closed its 20-day range low at 0.954, so the growth gap is cleaner against Canada than against the euro."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "5444d9dca4c449587e144fc4d25e8a08bd08a6582f62cf8b6a58bc5e192dcd3b",
+      "event_id": "jde-206a27027f1c4fbb",
+      "funding_view": null,
+      "invalidation": "The flat stance breaks if euro-Aussie rebuilds a base below this extension while the hawkish European lean is intact and Aussie-Canada still shows the Australian dollar offered, or if that lean is walked back.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "9daad469c5e91a9000837a4111b8e583c7050cacecf4ceb37513670101b39737",
+      "outcome_links": [],
+      "owner_id": "cross-merchant",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "709c9581c96b37abdb48673cb7c7453cf7974ea085f7653e3bf3aacb32bd30bc"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "d6f63272f96a30bcc394ecbf3f0dae743cf7a00c4105c69872f5a7558c47f693",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Euro-Aussie at 1.6507 with RSI 72 is the same hawkish-Europe versus offered-Australia differential that was just sold near 1.65, and it is too extended to re-enter. Aussie-Canada at 0.9515 with RSI 26 is a multi-week richness fade, not a same-session short or a reversal to long, and the krone crosses are already on 20-day highs.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "Stay flat. Euro-Aussie at 1.6507 with RSI 72 is the same hawkish-Europe versus offered-Australia differential that was just sold near 1.65, and it is too extended to re-enter. Aussie-Canada at 0.9515 with RSI 26 is a multi-week richness fade, not a same-session short or a reversal to long, and the krone crosses are already on 20-day highs."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURJPY",
+          "notional_usd": 6000000,
+          "position_id": null,
+          "rationale": "Buy 6 million EURJPY. The ECB says it cannot fall behind the curve, Japan's 10-year yield is 2.704 after a 21bp five-day decline, and EURJPY at 174.79 has a one-year z-score of -2.38 after a small monthly decline and a bounce today. A euro-dollar long would fold that ECB line into a December Fed path priced for about 44bp of hikes and a US 10-year at 4.85.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "conviction": 64,
+      "decision_fingerprint": "a258e3080341b2126d4d619eda3be4c53cf71b3fa4bd1605dfd0744a5944530b",
+      "event_id": "jde-9040bf8f9d044c58",
+      "funding_view": null,
+      "invalidation": "The long ends if the ECB walks back the line that it cannot fall behind the curve, or if Japan's 10-year yield retraces the 21bp five-day decline from 2.704 and restores yen yield support. A further haven bid with the VIX still near 26.36 that extends yen strength through this valuation extreme also ends it.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-070a1e04a209"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-cross-merchant-pos-070a1e04a209"
+      ],
+      "memory_context_sha256": "dde7c7982a77c33f2e93e9aaf29f0c0f2bac7e6bf7ce7fb294ac7df4064d7c1f",
+      "outcome_links": [],
+      "owner_id": "cross-merchant",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "ea82c30d1803a569696314f94f6de5bde79f9c31c9faed2628819fb032c6aab1"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Buy 6 million EURJPY. The ECB says it cannot fall behind the curve, Japan's 10-year yield is 2.704 after a 21bp five-day decline, and EURJPY at 174.79 has a one-year z-score of -2.38 after a small monthly decline and a bounce today. A euro-dollar long would fold that ECB line into a December Fed path priced for about 44bp of hikes and a US 10-year at 4.85.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "Buy 6 million EURJPY. The ECB says it cannot fall behind the curve, Japan's 10-year yield is 2.704 after a 21bp five-day decline, and EURJPY at 174.79 has a one-year z-score of -2.38 after a small monthly decline and a bounce today. A euro-dollar long would fold that ECB line into a December Fed path priced for about 44bp of hikes and a US 10-year at 4.85."
     }
   ],
   "schema_version": 1,

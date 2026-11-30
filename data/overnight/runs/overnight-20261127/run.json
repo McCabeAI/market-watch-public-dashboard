@@ -1,0 +1,92 @@
+{
+  "created_at": "2026-11-27T07:04:39.364763-05:00",
+  "dry_run": false,
+  "model_calls": 0,
+  "overnight_run_id": "overnight-20261127",
+  "schema_version": 1,
+  "session_date": "2026-11-27",
+  "stages": {
+    "assemble": {
+      "as_of": "2026-11-27T11:25:56.053043-05:00",
+      "errors": [],
+      "finished_at": "2026-11-27T11:25:56.053043-05:00",
+      "inputs": {},
+      "name": "assemble",
+      "outputs": {},
+      "started_at": "2026-11-27T11:25:56.053012-05:00",
+      "status": "succeeded"
+    },
+    "collect": {
+      "as_of": null,
+      "errors": [],
+      "finished_at": null,
+      "inputs": {},
+      "name": "collect",
+      "outputs": {},
+      "started_at": null,
+      "status": "pending"
+    },
+    "final_delta": {
+      "as_of": "2026-11-27T11:25:54.760224-05:00",
+      "errors": [],
+      "finished_at": "2026-11-27T11:25:54.760224-05:00",
+      "inputs": {},
+      "name": "final_delta",
+      "outputs": {},
+      "started_at": "2026-11-27T11:25:54.760194-05:00",
+      "status": "succeeded"
+    },
+    "freeze_evidence": {
+      "as_of": null,
+      "errors": [],
+      "finished_at": null,
+      "inputs": {},
+      "name": "freeze_evidence",
+      "outputs": {},
+      "started_at": null,
+      "status": "pending"
+    },
+    "pre_trader_delta": {
+      "as_of": null,
+      "errors": [],
+      "finished_at": null,
+      "inputs": {},
+      "name": "pre_trader_delta",
+      "outputs": {},
+      "started_at": null,
+      "status": "pending"
+    },
+    "publish": {
+      "as_of": null,
+      "errors": [],
+      "finished_at": null,
+      "inputs": {},
+      "name": "publish",
+      "outputs": {},
+      "started_at": null,
+      "status": "pending"
+    },
+    "trader_review": {
+      "as_of": "2026-11-27T11:21:52.424421-05:00",
+      "errors": [],
+      "finished_at": "2026-11-27T11:21:52.424421-05:00",
+      "inputs": {
+        "base_packet_sha256": "1fa8fa4ea4a8744e802c82b749cdd880f9faa219e769c54d8a6e7de09ce6467c",
+        "review_id": "review-001",
+        "schedule_id": "market-watch-weekday-0205",
+        "source": "acp-scheduled-output"
+      },
+      "name": "trader_review",
+      "outputs": {
+        "model_calls": 21,
+        "packet_sha256": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+        "review_id": "review-001",
+        "source": "acp-scheduled-output"
+      },
+      "started_at": "2026-11-27T11:21:52.424405-05:00",
+      "status": "succeeded"
+    }
+  },
+  "status": "running",
+  "timezone": "America/New_York"
+}

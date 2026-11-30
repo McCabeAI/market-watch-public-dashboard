@@ -4,75 +4,75 @@
     "chase_pressure": {
       "band": "calm",
       "baseline": 0.1,
-      "delta_last_cycle": -0.0001,
+      "delta_last_cycle": 0.038,
       "half_life_cycles": 4.0,
-      "value": 0.1007
+      "value": 0.1855
     },
     "complacency": {
       "band": "calm",
       "baseline": 0.1,
-      "delta_last_cycle": -0.0015,
+      "delta_last_cycle": -0.0008,
       "half_life_cycles": 5.0,
-      "value": 0.1098
+      "value": 0.1056
     },
     "defensiveness": {
       "band": "calm",
       "baseline": 0.2,
       "delta_last_cycle": 0.0001,
       "half_life_cycles": 6.0,
-      "value": 0.199
+      "value": 0.1994
     },
     "external_pressure": {
       "band": "calm",
       "baseline": 0.1,
-      "delta_last_cycle": -0.0007,
+      "delta_last_cycle": 0.0155,
       "half_life_cycles": 6.0,
-      "value": 0.1057
+      "value": 0.1355
     },
     "frustration": {
       "band": "calm",
       "baseline": 0.1,
-      "delta_last_cycle": 0.0002,
+      "delta_last_cycle": 0.0168,
       "half_life_cycles": 3.0,
-      "value": 0.0992
+      "value": 0.1381
     },
     "revenge_pressure": {
       "band": "calm",
       "baseline": 0.05,
-      "delta_last_cycle": 0.0001,
+      "delta_last_cycle": 0.0,
       "half_life_cycles": 2.0,
-      "value": 0.0497
+      "value": 0.0499
     },
     "self_trust": {
       "band": "steady",
       "baseline": 0.5,
-      "delta_last_cycle": -0.0003,
+      "delta_last_cycle": -0.0004,
       "half_life_cycles": 12.0,
-      "value": 0.5058
+      "value": 0.5075
     },
     "thesis_attachment": {
       "band": "calm",
       "baseline": 0.25,
-      "delta_last_cycle": 0.0,
+      "delta_last_cycle": 0.0001,
       "half_life_cycles": 8.0,
-      "value": 0.25
+      "value": 0.2492
     }
   },
-  "cycle_count": 30,
+  "cycle_count": 40,
   "engine_version": 1,
   "flags": [],
   "flat_cycles_pending": 0,
   "last_capital_owner_standing": null,
-  "last_event_seq": 33,
+  "last_event_seq": 46,
   "last_learning_status": "compliant",
   "last_repeated_error_counts": {},
   "last_review_id": "review-001",
-  "last_run_id": "overnight-20261111",
+  "last_run_id": "overnight-20261127",
   "metrics": {
     "conviction_volatility": 0.0,
     "distortion_verdicts": 0,
     "inconclusive_verdicts": 0,
-    "self_report_clean_cycles": 30,
+    "self_report_clean_cycles": 40,
     "self_report_mismatches": 0,
     "sharpened_verdicts": 0
   },
@@ -81,13 +81,13 @@
   "profile_version": 1,
   "provenance": "seeded_baseline_v1",
   "schema_version": 1,
-  "state_sha256": "76fb5a72b6349a617b5e40558cc0f3e9781e91f43cb40cbce4fbc3ccbcf9ff56",
+  "state_sha256": "777a888d4fca748735041ca652ce9ad2eb132f4be50e16e33c15f6bad979d036",
   "streaks": {
-    "flat_cycles": 0,
+    "flat_cycles": 4,
     "session_loss": 0,
     "session_win": 1,
     "trade_loss": 0,
-    "trade_win": 0
+    "trade_win": 1
   },
   "tags": {
     "hold_through_pain": {},
@@ -95,7 +95,8 @@
   },
   "trailing_open_risk_capital_usd": [
     50000.0,
-    50000.0
+    50000.0,
+    100000.0
   ],
   "type": "TRADER_PSYCHOLOGY_STATE"
 }

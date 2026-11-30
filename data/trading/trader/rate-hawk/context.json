@@ -1,17 +1,173 @@
 {
-  "active_lessons": [],
-  "as_of": "2026-11-11T06:25:27.481006-05:00",
+  "active_lessons": [
+    {
+      "contradiction_count": 0,
+      "future_rule": "Keep an Australian bill pay only while that contract is on a hike path above cash. A strip that is flat in front and lower in the back is an exit.",
+      "lesson_id": "les-0164a63a01f5",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-4e5db6894f03"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261116",
+      "status": "active",
+      "text": "An Australian bill pay is not an underpriced hiking cycle once the strip is flat at the front and lower in the back.",
+      "trade_ids": [
+        "trd-trader-rate-hawk-pos-9cbf3f27dfff"
+      ]
+    },
+    {
+      "contradiction_count": 0,
+      "future_rule": "Exit a back-contract policy pay when the preceding contract is already above cash and the back contract remains below cash, because that curve is residual easing and not an unfinished hike.",
+      "lesson_id": "les-95ded38a530c",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-ab735cb97507"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261117",
+      "status": "active",
+      "text": "Removing one priced cut and starting a hiking cycle are different policy paths, and the March-versus-September AONIA spread is the market's statement of which path is priced.",
+      "trade_ids": [
+        "trd-trader-rate-hawk-pos-069ec6c19021"
+      ]
+    },
+    {
+      "contradiction_count": 0,
+      "future_rule": "Invalidate a short-rate position on that contract's own path. If the forward falls and the strip is not pricing hikes, the hiking-cycle thesis is finished even when Brent is still in the low 90s. Do not pay Australian bills when the front is 5.00 and the back is 4.88.",
+      "lesson_id": "les-0d33d7320437",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-182754d61016"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261118",
+      "status": "active",
+      "text": "The position was the Canada forward, and that forward fell from 3.12 to 2.96. Oil near 105 was a stale premise and left the hawkish rethink without a rate path.",
+      "trade_ids": [
+        "trd-trader-rate-hawk-pos-2709875e8c9c"
+      ]
+    },
+    {
+      "contradiction_count": 0,
+      "future_rule": "Cover a front secured-funding short when that contract has built the path and fresh hawkish communication is showing up in the two-year rather than in the contract. Do not roll the closed front short into the peak contract to keep the thesis alive.",
+      "lesson_id": "les-57810c8f2420",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-0ee32782b38a"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261119",
+      "status": "active",
+      "text": "A short-rate short is finished when the contract that had room to price incremental hikes has built that path. A peak contract does not inherit the result just because the reaction function is still described as hawkish.",
+      "trade_ids": [
+        "trd-trader-rate-hawk-pos-6c7bcf0fe6af"
+      ]
+    },
+    {
+      "contradiction_count": 0,
+      "future_rule": "Invalidate a short-rate on that contract's own path, and do not open a new short in the peak contract merely to keep a hawkish story in the book.",
+      "lesson_id": "les-52db575636aa",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-40857a1c3c7f"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261120",
+      "status": "active",
+      "text": "Do not roll a finished front SOFR short into the peak contract just to keep a hawkish story.",
+      "trade_ids": [
+        "trd-trader-rate-hawk-pos-c9184707c12b"
+      ]
+    }
+  ],
+  "as_of": "2026-11-30T05:13:17.926341-05:00",
   "calibration": {
-    "average_holding_seconds": null,
-    "average_realized_pnl_usd": null,
+    "average_holding_seconds": 2468612,
+    "average_realized_pnl_usd": -9722.91,
     "breakeven": 0,
-    "by_asset_class": {},
-    "closed_trade_count": 0,
+    "by_asset_class": {
+      "rates": {
+        "count": 6,
+        "total_realized_pnl_usd": -58337.47
+      }
+    },
+    "closed_trade_count": 6,
     "conviction_buckets": {
       "high": {
-        "average_pnl_usd": null,
-        "count": 0,
-        "hit_rate": null
+        "average_pnl_usd": -33750.0,
+        "count": 2,
+        "hit_rate": 0.0
       },
       "low": {
         "average_pnl_usd": null,
@@ -19,37 +175,37 @@
         "hit_rate": null
       },
       "medium": {
-        "average_pnl_usd": null,
-        "count": 0,
-        "hit_rate": null
+        "average_pnl_usd": 3079.41,
+        "count": 3,
+        "hit_rate": 1.0
       }
     },
-    "losses": 0,
+    "losses": 3,
     "sample_note": "Calibration is descriptive only. No competence label is inferred from small samples.",
-    "total_realized_pnl_usd": 0.0,
-    "wins": 0
+    "total_realized_pnl_usd": -58337.47,
+    "wins": 3
   },
   "capital_owner": null,
   "consequence": {
     "competition_cohort_size": 15,
     "competition_eligible": true,
-    "competition_rank": 13,
-    "competitive_rank": 13,
-    "drawdown_usd": 211747.09,
-    "giveback_usd": 211747.09,
+    "competition_rank": 12,
+    "competitive_rank": 12,
+    "drawdown_usd": 154162.16,
+    "giveback_usd": 154162.16,
     "high_water_nav_usd": 100092016.81,
     "material_threshold_usd": 2000000.0,
-    "nav_usd": 99880269.72,
-    "net_pnl_usd": -119730.28,
+    "nav_usd": 99937854.65,
+    "net_pnl_usd": -62145.35,
     "pressure_flags": [],
-    "prior_competition_rank": 14,
-    "rank_change": -1,
-    "raw_pnl_rank": 13,
+    "prior_competition_rank": 12,
+    "rank_change": 0,
+    "raw_pnl_rank": 12,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
-    "risk_capital_usd": 531800.18,
-    "risk_capital_utilization": 0.0532,
-    "session_pnl_change_usd": -40283.63,
+    "risk_capital_usd": 0.0,
+    "risk_capital_utilization": 0.0,
+    "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
   "learning": {
@@ -60,254 +216,8 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "a629d2b2f53157113a2501a91bebcc77593b01c34553b6746baefaee1b1826ad",
-  "open_positions": [
-    {
-      "asset_class": "rates",
-      "conviction": 60,
-      "current_notional_usd": 12500000.0,
-      "entry_mark": 4.75,
-      "harvest": {
-        "asset_class": "rates",
-        "catalyst_by": null,
-        "catalyst_logic": null,
-        "current_mark": 4.435,
-        "current_notional_usd": 12500000.0,
-        "entry_mark": 4.755,
-        "expected_mark_direction": null,
-        "framing": null,
-        "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": 103750.0,
-        "holding_seconds": 4520917,
-        "horizon_elapsed_fraction": null,
-        "horizon_status": "unspecified",
-        "instrument": "SOFR_2027-09",
-        "intended_horizon_days": null,
-        "mae_usd": -97500.0,
-        "mechanical_order": false,
-        "mfe_usd": 70000.0,
-        "move_versus_entry_intent": "unknown",
-        "order_policy": "review_only",
-        "position_id": "pos-c9184707c12b",
-        "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-        "realization_logic": null,
-        "realized_pnl_usd": 6250.0,
-        "recorded_mfe_usd": 70000.0,
-        "retained_mfe_fraction": -0.4821,
-        "review_move_bp": null,
-        "review_required": false,
-        "review_threshold_usd": 500000.0,
-        "review_triggers": [],
-        "risk_context": "legacy_or_spot",
-        "side": "short",
-        "total_pnl_usd": -33750.0,
-        "trade_id": "trd-trader-rate-hawk-pos-c9184707c12b",
-        "unrealized_pnl_usd": -40000.0
-      },
-      "instrument": "SOFR_2027-09",
-      "opened_at": "2026-09-19T22:36:50.082404-04:00",
-      "position_id": "pos-c9184707c12b",
-      "risk_capital_usd": 125000.0,
-      "side": "short",
-      "trade_id": "trd-trader-rate-hawk-pos-c9184707c12b"
-    },
-    {
-      "asset_class": "rates",
-      "conviction": 67,
-      "current_notional_usd": 12500000.0,
-      "entry_mark": 3.12,
-      "harvest": {
-        "asset_class": "rates",
-        "catalyst_by": null,
-        "catalyst_logic": null,
-        "current_mark": 2.885,
-        "current_notional_usd": 12500000.0,
-        "entry_mark": 3.06,
-        "expected_mark_direction": null,
-        "framing": null,
-        "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": null,
-        "holding_seconds": 3721278,
-        "horizon_elapsed_fraction": null,
-        "horizon_status": "unspecified",
-        "instrument": "CORRA_2027-03",
-        "intended_horizon_days": null,
-        "mae_usd": -46250.0,
-        "mechanical_order": false,
-        "mfe_usd": 0.0,
-        "move_versus_entry_intent": "unknown",
-        "order_policy": "review_only",
-        "position_id": "pos-2709875e8c9c",
-        "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-        "realization_logic": null,
-        "realized_pnl_usd": -41875.0,
-        "recorded_mfe_usd": 0.0,
-        "retained_mfe_fraction": null,
-        "review_move_bp": null,
-        "review_required": false,
-        "review_threshold_usd": 250000.0,
-        "review_triggers": [],
-        "risk_context": "legacy_or_spot",
-        "side": "short",
-        "total_pnl_usd": -63750.0,
-        "trade_id": "trd-trader-rate-hawk-pos-2709875e8c9c",
-        "unrealized_pnl_usd": -21875.0
-      },
-      "instrument": "CORRA_2027-03",
-      "opened_at": "2026-09-29T04:44:08.485973-04:00",
-      "position_id": "pos-2709875e8c9c",
-      "risk_capital_usd": 125000.0,
-      "side": "short",
-      "trade_id": "trd-trader-rate-hawk-pos-2709875e8c9c"
-    },
-    {
-      "asset_class": "rates",
-      "conviction": 70,
-      "current_notional_usd": 25000000.0,
-      "entry_mark": 4.91,
-      "harvest": {
-        "asset_class": "rates",
-        "catalyst_by": null,
-        "catalyst_logic": null,
-        "current_mark": 4.83,
-        "current_notional_usd": 25000000.0,
-        "entry_mark": 4.91,
-        "expected_mark_direction": null,
-        "framing": null,
-        "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": 32500.0,
-        "holding_seconds": 3548070,
-        "horizon_elapsed_fraction": null,
-        "horizon_status": "unspecified",
-        "instrument": "AONIA_2027-06",
-        "intended_horizon_days": null,
-        "mae_usd": -25000.0,
-        "mechanical_order": false,
-        "mfe_usd": 12500.0,
-        "move_versus_entry_intent": "unknown",
-        "order_policy": "review_only",
-        "position_id": "pos-9cbf3f27dfff",
-        "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-        "realization_logic": null,
-        "realized_pnl_usd": 0.0,
-        "recorded_mfe_usd": 12500.0,
-        "retained_mfe_fraction": -1.6,
-        "review_move_bp": null,
-        "review_required": false,
-        "review_threshold_usd": 250000.0,
-        "review_triggers": [],
-        "risk_context": "legacy_or_spot",
-        "side": "short",
-        "total_pnl_usd": -20000.0,
-        "trade_id": "trd-trader-rate-hawk-pos-9cbf3f27dfff",
-        "unrealized_pnl_usd": -20000.0
-      },
-      "instrument": "AONIA_2027-06",
-      "opened_at": "2026-10-01T04:50:57.400664-04:00",
-      "position_id": "pos-9cbf3f27dfff",
-      "risk_capital_usd": 250000.0,
-      "side": "short",
-      "trade_id": "trd-trader-rate-hawk-pos-9cbf3f27dfff"
-    },
-    {
-      "asset_class": "rates",
-      "conviction": 60,
-      "current_notional_usd": 10000000.0,
-      "entry_mark": 4.12,
-      "harvest": {
-        "asset_class": "rates",
-        "catalyst_by": null,
-        "catalyst_logic": "The US jobs report is the catalyst. Oil near Brent 98.29 and a Fed still watching price risks are what should push the front-end yield back up.",
-        "current_mark": 4.165,
-        "current_notional_usd": 10000000.0,
-        "entry_mark": 4.115,
-        "expected_mark_direction": "higher",
-        "framing": "tactical",
-        "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": 2875.0,
-        "holding_seconds": 431978,
-        "horizon_elapsed_fraction": 0.25,
-        "horizon_status": "within",
-        "instrument": "SOFR_2026-12",
-        "intended_horizon_days": 20,
-        "mae_usd": 0.0,
-        "mechanical_order": false,
-        "mfe_usd": 4125.0,
-        "move_versus_entry_intent": "with_intent",
-        "order_policy": "review_only",
-        "position_id": "pos-6c7bcf0fe6af",
-        "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-        "realization_logic": "The short pays if December SOFR implied yield rises as the jobs-report gap closes and the 12bp front-end rally is retraced.",
-        "realized_pnl_usd": 0.0,
-        "recorded_mfe_usd": 4125.0,
-        "retained_mfe_fraction": 0.303,
-        "review_move_bp": 5.0,
-        "review_required": false,
-        "review_threshold_usd": 100000.0,
-        "review_triggers": [],
-        "risk_context": "instrument_dv01_small_move",
-        "side": "short",
-        "total_pnl_usd": 1250.0,
-        "trade_id": "trd-trader-rate-hawk-pos-6c7bcf0fe6af",
-        "unrealized_pnl_usd": 1250.0
-      },
-      "instrument": "SOFR_2026-12",
-      "opened_at": "2026-11-06T06:25:49.281876-05:00",
-      "position_id": "pos-6c7bcf0fe6af",
-      "risk_capital_usd": 100000.0,
-      "side": "short",
-      "trade_id": "trd-trader-rate-hawk-pos-6c7bcf0fe6af"
-    },
-    {
-      "asset_class": "rates",
-      "conviction": 64,
-      "current_notional_usd": 20000000.0,
-      "entry_mark": 4.71,
-      "harvest": {
-        "asset_class": "rates",
-        "catalyst_by": null,
-        "catalyst_logic": "Later Australian inflation prints and RBA meetings while the inflation impulse stays warm. This is not a bet on this morning's unknown US CPI.",
-        "current_mark": 4.71,
-        "current_notional_usd": 10000000.0,
-        "entry_mark": 4.71,
-        "expected_mark_direction": "higher",
-        "framing": "swing",
-        "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": null,
-        "holding_seconds": 92090,
-        "horizon_elapsed_fraction": 0.0118,
-        "horizon_status": "within",
-        "instrument": "AONIA_2027-09",
-        "intended_horizon_days": 90,
-        "mae_usd": -34.05,
-        "mechanical_order": false,
-        "mfe_usd": 0.0,
-        "move_versus_entry_intent": "flat",
-        "order_policy": "review_only",
-        "position_id": "pos-069ec6c19021",
-        "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-        "realization_logic": "September AONIA implied rises from 4.71 back through cash at 4.85 as the priced cut is removed.",
-        "realized_pnl_usd": 0.0,
-        "recorded_mfe_usd": 0.0,
-        "retained_mfe_fraction": null,
-        "review_move_bp": 10.0,
-        "review_required": false,
-        "review_threshold_usd": 100000.0,
-        "review_triggers": [],
-        "risk_context": "instrument_dv01_small_move",
-        "side": "short",
-        "total_pnl_usd": 0.0,
-        "trade_id": "trd-trader-rate-hawk-pos-069ec6c19021",
-        "unrealized_pnl_usd": 0.0
-      },
-      "instrument": "AONIA_2027-09",
-      "opened_at": "2026-11-10T04:50:36.940059-05:00",
-      "position_id": "pos-069ec6c19021",
-      "risk_capital_usd": 100000.0,
-      "side": "short",
-      "trade_id": "trd-trader-rate-hawk-pos-069ec6c19021"
-    }
-  ],
+  "memory_context_sha256": "ca71b6e93a2b4d20ac3364b53449effa03e1ca6cd66101be508bf56dab355f79",
+  "open_positions": [],
   "owner_id": "rate-hawk",
   "owner_type": "trader",
   "postmortems_due": [],
@@ -326,7 +236,7 @@
       "chase_pressure": {
         "band": "calm",
         "trend": "flat",
-        "value": 0.12
+        "value": 0.1
       },
       "complacency": {
         "band": "calm",
@@ -336,17 +246,17 @@
       "defensiveness": {
         "band": "calm",
         "trend": "flat",
-        "value": 0.21
+        "value": 0.2
       },
       "external_pressure": {
         "band": "calm",
-        "trend": "down",
-        "value": 0.17
+        "trend": "flat",
+        "value": 0.12
       },
       "frustration": {
         "band": "calm",
         "trend": "flat",
-        "value": 0.11
+        "value": 0.1
       },
       "revenge_pressure": {
         "band": "calm",
@@ -372,28 +282,84 @@
       "sharpened_verdicts": 0
     },
     "profile_version": 1,
-    "recent_events": [
-      {
-        "kind": "session_loss",
-        "magnitude": 0.0913868,
-        "run_id": "overnight-20261106"
-      },
-      {
-        "kind": "session_gain",
-        "magnitude": 0.08056726,
-        "run_id": "overnight-20261111"
-      }
-    ],
+    "recent_events": [],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "ceb3302612e26243f029b7d3bf98cb5b9e73e38cf3845a721a7aa76e96fe0646",
+    "state_sha256": "92fd1b4f2577f903878517d9095670cb69e5681d34103249b51b8f65821dfb2b",
     "streaks": {
-      "flat_cycles": 0,
+      "flat_cycles": 1,
       "session_loss": 0,
       "session_win": 1
     }
   },
-  "recent_closed_trades": [],
+  "recent_closed_trades": [
+    {
+      "asset_class": "rates",
+      "closed_at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": 60,
+      "holding_duration_seconds": 5208929,
+      "instrument": "SOFR_2027-09",
+      "opened_at": "2026-09-19T22:36:50.082404-04:00",
+      "realized_pnl_usd": 3750.0,
+      "side": "short",
+      "trade_id": "trd-trader-rate-hawk-pos-c9184707c12b"
+    },
+    {
+      "asset_class": "rates",
+      "closed_at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": 60,
+      "holding_duration_seconds": 1031253,
+      "instrument": "SOFR_2026-12",
+      "opened_at": "2026-11-06T06:25:49.281876-05:00",
+      "realized_pnl_usd": 4250.0,
+      "side": "short",
+      "trade_id": "trd-trader-rate-hawk-pos-6c7bcf0fe6af"
+    },
+    {
+      "asset_class": "rates",
+      "closed_at": "2026-11-17T05:39:57.066300-05:00",
+      "conviction": 67,
+      "holding_duration_seconds": 4236948,
+      "instrument": "CORRA_2027-03",
+      "opened_at": "2026-09-29T04:44:08.485973-04:00",
+      "realized_pnl_usd": -55000.0,
+      "side": "short",
+      "trade_id": "trd-trader-rate-hawk-pos-2709875e8c9c"
+    },
+    {
+      "asset_class": "rates",
+      "closed_at": "2026-11-16T05:49:50.389382-05:00",
+      "conviction": 64,
+      "holding_duration_seconds": 521953,
+      "instrument": "AONIA_2027-09",
+      "opened_at": "2026-11-10T04:50:36.940059-05:00",
+      "realized_pnl_usd": 1238.22,
+      "side": "short",
+      "trade_id": "trd-trader-rate-hawk-pos-069ec6c19021"
+    },
+    {
+      "asset_class": "rates",
+      "closed_at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": 70,
+      "holding_duration_seconds": 3720678,
+      "instrument": "AONIA_2027-06",
+      "opened_at": "2026-10-01T04:50:57.400664-04:00",
+      "realized_pnl_usd": -12500.0,
+      "side": "short",
+      "trade_id": "trd-trader-rate-hawk-pos-9cbf3f27dfff"
+    },
+    {
+      "asset_class": "rates",
+      "closed_at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": null,
+      "holding_duration_seconds": 91912,
+      "instrument": "AONIA_2027-12",
+      "opened_at": "2026-11-12T04:50:23.662182-05:00",
+      "realized_pnl_usd": -75.69,
+      "side": "short",
+      "trade_id": "trd-trader-rate-hawk-pos-1b79b84070a7"
+    }
+  ],
   "recent_funding_views": [],
   "recent_performance_reflections": [],
   "reflections_due": [],

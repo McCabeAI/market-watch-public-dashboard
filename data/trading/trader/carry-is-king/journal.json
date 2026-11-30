@@ -2238,6 +2238,582 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "The Canada March 2027 receive stays at 25 million. Cash is unchanged at 2.52 and the fresh implied rate is 2.965, still about 44 basis points over cash and below the 2.995 entry, so the book is paid to wait. The backup from the book mark is not a change in cash policy. A new US receive would fight the post-inflation path, and Australia at 4.885 versus 4.85 cash does not pay enough to re-enter."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-23b8d2f30846",
+          "rationale": "Hold the 25 million CORRA March 2027 receive. Do not flatten a sub-5bp move while cash policy is unchanged, and do not add.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-12T04:50:23.662182-05:00",
+      "conviction": null,
+      "decision_fingerprint": "8e17b87e05bece88eb15f5d4b7b2f8a5a35206e687c312d2a638b46e5c32703c",
+      "event_id": "jde-ce57e1043ad44c63",
+      "funding_view": null,
+      "invalidation": "The receive comes off if the cash policy rate is raised, or if CORRA March 2027 implied backs up by more than five basis points from 2.965.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-23b8d2f30846"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "4a02963feec828e15dc5bd2dda47b54b1d9a96da3bed70daaca1ce6c59c57826",
+      "outcome_links": [],
+      "owner_id": "carry-is-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "865342bbe48e3d1393e03c7993cd61f704033f3a75c0d8777c2e53ecdb98635e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "40a775c6d29a3c2b4f5df0e2ec7b9b682856033c62352d9755b12193910c6f7a",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The CORRA March 2027 receive stays. The mark at 2.965 versus the 2.995 entry is three basis points in favor, and that is not a cash-policy change. Official SOFR is 3.88 percent against Dec26 at 4.28 and Mar27 at 4.53, so the hot CPI and the hike rhetoric are a US shock, not a Canada policy reversal. WTI at 86.53 and Brent at 92.76 are a risk to the receive, not a reason to flatten a three-basis-point gain while the cash rate is unchanged.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "The CORRA March 2027 receive stays. The mark at 2.965 versus the 2.995 entry is three basis points in favor, and that is not a cash-policy change. Official SOFR is 3.88 percent against Dec26 at 4.28 and Mar27 at 4.53, so the hot CPI and the hike rhetoric are a US shock, not a Canada policy reversal. WTI at 86.53 and Brent at 92.76 are a risk to the receive, not a reason to flatten a three-basis-point gain while the cash rate is unchanged."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-23b8d2f30846",
+          "rationale": "Keep the CORRA March receive. The premium over cash is intact and there is no harvest flag.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": null,
+      "decision_fingerprint": "15bee8e70af30f1d824240eba85847256cde2356f2471b41bb902535b4132fcc",
+      "event_id": "jde-56b988d5798640e1",
+      "funding_view": null,
+      "invalidation": "The hold fails if Monday's Canada CPI reprices CORRA March up through the June implied rate of 3.185, or lifts expected cash high enough to erase the premium over 2.52.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-23b8d2f30846"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "104ec3d0bf21f9b114fa217b6c941250dffecb46c94e4f594e2d877b72e1bb9f",
+      "outcome_links": [],
+      "owner_id": "carry-is-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "d33280b8378758b4473f93fd8c85d50b77e47eb429f867471b8f82566a9d1735"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "29db21f59908331ee8cd6c13304c83ec04658ceae75cbb9dac2d3904cf556ea0",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the CORRA March receive. Cash CORRA is 2.52 and March is 3.025, so the contract still carries a premium over cash even after a 3 basis point mark against the 2.995 entry. The U.S. strip prices a steeper hike path, and Australia's March premium over cash is only about 6 basis points. Monday's Canada CPI can overwhelm the carry, so the receive is kept and not added.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "Hold the CORRA March receive. Cash CORRA is 2.52 and March is 3.025, so the contract still carries a premium over cash even after a 3 basis point mark against the 2.995 entry. The U.S. strip prices a steeper hike path, and Australia's March premium over cash is only about 6 basis points. Monday's Canada CPI can overwhelm the carry, so the receive is kept and not added."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-23b8d2f30846",
+          "rationale": "Hold the March Canada receive. The premium over cash is intact.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T05:49:50.389382-05:00",
+      "conviction": null,
+      "decision_fingerprint": "18752729155d018bbb895fc7ea8a45af9be44e16115dc6ee1923e2ebafc2dc56",
+      "event_id": "jde-e2bcfecae38340e3",
+      "funding_view": null,
+      "invalidation": "Exit if Canada cash rises from about 2.30 toward the March implied rate near 3.03, or if oil-driven inflation makes the Bank deliver the priced hikes.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-23b8d2f30846"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "78753bd9a6fd7bd7ce266fc3df2a6c7a34e44f8ccadedb8fa0e8c2454b5a53d8",
+      "outcome_links": [],
+      "owner_id": "carry-is-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "39088d0d23739ea504e9f49ddf800401488e6a707f2120cb5aa18950333e8a48"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "8af124b0f184bc29055a333b026df9e3b8ac44576c29e3397b4387fcc06fcc34",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 25 million March 2027 Canada bill receive. Cash near 2.30 against March near 3.03 is still a large premium over unchanged policy, and softer oil at Brent 95.84 and WTI 88.56 eases the energy threat that would force the Bank to deliver those hikes. The position is short that priced path by design. The path has not become more likely than the carry, and the missing Canada inflation print is not a reason to cut a markable receive.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "Hold the 25 million March 2027 Canada bill receive. Cash near 2.30 against March near 3.03 is still a large premium over unchanged policy, and softer oil at Brent 95.84 and WTI 88.56 eases the energy threat that would force the Bank to deliver those hikes. The position is short that priced path by design. The path has not become more likely than the carry, and the missing Canada inflation print is not a reason to cut a markable receive."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-23b8d2f30846",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "rates_rv",
+          "blocked_reason": "carry-is-king learning_gate: missing_setup_fingerprint",
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "US_2Y_vs_CA_2Y",
+          "notional_usd": 20000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "blocked",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-17T05:39:57.066300-05:00",
+      "conviction": null,
+      "decision_fingerprint": "94b807ca32d26d7b0e2f71087ed0684d4b0fd20cca9a3470fb14da321fde9809",
+      "event_id": "jde-f3bfd6216c6f41a1",
+      "funding_view": null,
+      "invalidation": "Exit the US-versus-Canada two-year receive if the US two-year yield falls into the Canada two-year yield, or if CORRA March 2027 reprices up through SOFR March 2027 and the policy gap disappears.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-23b8d2f30846"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-carry-is-king-pos-23b8d2f30846"
+      ],
+      "memory_context_sha256": "0c742c538f1065f953008c59e35a0cbbc15c77e27cb020532d4fbe7bff299f91",
+      "outcome_links": [],
+      "owner_id": "carry-is-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "d0a51c6f6a010307b346804b6621f93f22afe7469f536de12a20757a9f636a30"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "567dc2df23e5d1778c06812198141701026cb6740cd176737d6a84db45e20c2b",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the 25 million long CORRA March 2027 and open 20 million receiving the US two-year against paying the Canada two-year. Live CORRA March 2027 at 2.955 is through the 2.995 entry, so the receive is ahead, but it still sits far under SOFR March 2027 at 4.58 while the Canada strip keeps rising. The replacement is the 146 basis point gap between the US two-year at 4.83 and the Canada two-year at 3.37. Dollar-yen carries a larger yield gap but spot is already elevated at 159.60.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "Close the 25 million long CORRA March 2027 and open 20 million receiving the US two-year against paying the Canada two-year. Live CORRA March 2027 at 2.955 is through the 2.995 entry, so the receive is ahead, but it still sits far under SOFR March 2027 at 4.58 while the Canada strip keeps rising. The replacement is the 146 basis point gap between the US two-year at 4.83 and the Canada two-year at 3.37. Dollar-yen carries a larger yield gap but spot is already elevated at 159.60."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": 64,
+      "decision_fingerprint": "6cc2baf208087dc58c70bf7a851b81fc0acdc6436e48c826d5d5aeeef52f5ba7",
+      "event_id": "jde-467e893154b243c4",
+      "funding_view": null,
+      "invalidation": "Add risk only if a receive again clears live cash after this path, with the SOFR strip giving back the jump so the forward is a premium over funding again. A further rise in cash policy keeps the book flat.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "20c79ce5804156f27f83418a4ff5128453498bac1fe5cb8d9ea4a941383aed89",
+      "outcome_links": [],
+      "owner_id": "carry-is-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "dca750e12e8da611fc03b6250e77246cccbde2197ed8c2c5c60987c77649420a"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "f299af9f7cb7498970877e223bf7733f43e2bd2e4e0a48634f7ca5d96c50a086",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Cash SOFR is 3.93 against March SOFR at 4.545, up 61.5bp, so receiving the strip pays for hikes instead of earning a premium over funding. Canada March at 2.965 is up 41.5bp and no longer clears a cash rate that was already rising toward the old forward. Currency carry stays off while oil is 86 and 93 and VIX is 22.91.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Stay flat. Cash SOFR is 3.93 against March SOFR at 4.545, up 61.5bp, so receiving the strip pays for hikes instead of earning a premium over funding. Canada March at 2.965 is up 41.5bp and no longer clears a cash rate that was already rising toward the old forward. Currency carry stays off while oil is 86 and 93 and VIX is 22.91."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "21e14d5930419d58c22cbd37a482b407419fc3dd67ca33f82fe6eaca6915af1e",
+      "event_id": "jde-7fa58a22ecfb4e97",
+      "funding_view": null,
+      "invalidation": "The flat stance ends if a receiver or a higher-yielding currency shows a forward spread that is still a cushion once the hawkish path is treated as delivered, and if that spot is no longer breaking down.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "fad44c22ab8cfc1d30b82c649c12c5576c145a6ef59b8740d496b262ae6b2008",
+      "outcome_links": [],
+      "owner_id": "carry-is-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "20c4963fbf51be101ffc93591f6ee01de25e836efc9b4fa1b3d311440c322375"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "a9ac1463ef524d996cd2a30a7fc95872c351962e68ca73b2bb583962e161215e",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Nothing is put on. Receiving the secured-funding strip earns the gap over cash at 3.92 only if the priced hikes are not delivered, and the minutes say those hikes are the path. Australian spot carry is being overwhelmed by a breakdown at 0.6731. Canada's two-year jump of 17 basis points is a live repricing, not settled carry.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "Nothing is put on. Receiving the secured-funding strip earns the gap over cash at 3.92 only if the priced hikes are not delivered, and the minutes say those hikes are the path. Australian spot carry is being overwhelmed by a breakdown at 0.6731. Canada's two-year jump of 17 basis points is a live repricing, not settled carry."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": 10000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "conviction": 61,
+      "decision_fingerprint": "c469efe527fed14852a00a4df7a6ede34dc8e50a2e654cc69f713f01b6689804",
+      "event_id": "jde-e834f4e9c6d34b34",
+      "funding_view": null,
+      "invalidation": "Close the long if the US-Japan two-year differential compresses materially from about 290 basis points, or if a yen-strength impulse gives back the holding-period forward points. An oil headline alone does not invalidate the ticket.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-f9d4174687a1"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-carry-is-king-pos-f9d4174687a1"
+      ],
+      "memory_context_sha256": "563c083a29c25604118c4a3e33621aa208c28f2795f40e38ed03aec44822084e",
+      "outcome_links": [],
+      "owner_id": "carry-is-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "3eb01b06ba4215d765606e9ca3dd966c7de3e9d68147e4af293d0251f620f973"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "edbc89d1af8c73d7fc1ac7403b5959f7db4c615cc560d8aa0d2c7e586530cb6f",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Buy 10 million USDJPY and hold it for about two months. The verified carry is the US two-year at 4.76 against Japan at 1.85, and Fed communication that is still hawkish supports the long-dollar leg instead of taxing it. A Canada receive is the wrong twin while Brent near 92 is a Canadian-dollar beta, and AUDJPY has already given back carry over five days.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "Buy 10 million USDJPY and hold it for about two months. The verified carry is the US two-year at 4.76 against Japan at 1.85, and Fed communication that is still hawkish supports the long-dollar leg instead of taxing it. A Canada receive is the wrong twin while Brent near 92 is a Canadian-dollar beta, and AUDJPY has already given back carry over five days."
+    },
+    {
+      "actions": [
+        {
+          "action": "REDUCE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": 5000000,
+          "position_id": "pos-f9d4174687a1",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "conviction": 63,
+      "decision_fingerprint": "22166d76adf0b112bcd86cc715bfee7b5e0fb299ee3499de94dc471dda9ff152",
+      "event_id": "jde-90d30e0b5f3f4b99",
+      "funding_view": null,
+      "invalidation": "Close the residual if the Bank of Japan hikes and narrows the two-year gap while USDJPY is still below 159.97, or if the US two-year falls to the 4.42 March 2027 implied rate.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-f9d4174687a1"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-carry-is-king-pos-f9d4174687a1"
+      ],
+      "memory_context_sha256": "dcad5e7aa540abb1060d46ac53f84355c2aba6265e90e0db571652927fe0bbe5",
+      "outcome_links": [],
+      "owner_id": "carry-is-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "b0543e4721ea7f9df39bb73b2c5dca7ed26dec156b69f8b27afe1fed6232a00c"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "d4306e8f99e5ef96482bc66cb8f90baa502d805ad3ebfc624e55d9968c14de95",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Reduce the long USDJPY by 5 million and keep a 5 million residual. The residual still earns the US two-year at 4.63 against Japan at 1.853, and that US yield still clears March 2027 implied funding at 4.42. Full size is the wrong distribution with spot at 158.64 versus the 159.97 entry, a haven bid that cut US yields 23 to 27bp, VIX at 28.44, and Ueda open to a hike.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "Reduce the long USDJPY by 5 million and keep a 5 million residual. The residual still earns the US two-year at 4.63 against Japan at 1.853, and that US yield still clears March 2027 implied funding at 4.42. Full size is the wrong distribution with spot at 158.64 versus the 159.97 entry, a haven bid that cut US yields 23 to 27bp, VIX at 28.44, and Ueda open to a hike."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": null,
+          "position_id": "pos-f9d4174687a1",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "conviction": 55,
+      "decision_fingerprint": "3f9d169bcbb306b56cb1ede3eab5ef5503f34858d7b8c093e9e7794faa027eaf",
+      "event_id": "jde-d64b1f2bb5b24773",
+      "funding_view": null,
+      "invalidation": "The long ends on a cash-policy change or a large path reprice that takes the US-Japan two-year gap through 290bp.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-f9d4174687a1"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "c6929bdd944cddd4947311a471a02e4e08098598377c334eaa76bbd334581bb8",
+      "outcome_links": [],
+      "owner_id": "carry-is-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "a545a2215d4bd6c3e64e17ba802cc0d3e354ca4658deee9bb6705981829f41a0"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "d6f63272f96a30bcc394ecbf3f0dae743cf7a00c4105c69872f5a7558c47f693",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 5 million dollar-yen long from 159.97, with spot now 159.07. The US two-year at 4.63 versus Japan at 1.783 is still about 285bp, near the 290bp gap that would end the carry, and the 17bp US rally is the small backup the rule tolerates rather than a cash-policy change. Fresh risk waits while the morning growth print is unknown and the gap is already on that reference.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "Hold the 5 million dollar-yen long from 159.97, with spot now 159.07. The US two-year at 4.63 versus Japan at 1.783 is still about 285bp, near the 290bp gap that would end the carry, and the 17bp US rally is the small backup the rule tolerates rather than a cash-policy change. Fresh risk waits while the morning growth print is unknown and the gap is already on that reference."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": null,
+          "position_id": "pos-f9d4174687a1",
+          "rationale": "Hold the 5 million long dollar-yen for about two months. The US two-year at 4.61 versus Japan at 1.747 still leaves about 286bp, a modest narrowing from the gap at entry, and that differential still earns the long-dollar leg. Spot near 159.26 has drifted against the entry but has not given back the carry.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "conviction": 55,
+      "decision_fingerprint": "53ab91e125edfc1c82409c8388d84dfd2cbd0da84735267817a99905e143e6c2",
+      "event_id": "jde-146ca0c3b54f4c26",
+      "funding_view": null,
+      "invalidation": "Close the long if the US-Japan two-year differential compresses materially from about 290bp, or if a yen-strength impulse gives back the holding-period forward points. An oil headline alone does not invalidate it; Brent is 94.61.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-f9d4174687a1"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "9645a90fd0651c036150c4dc21d76d3c7f17100383d37226d7fa7a4a5e83ab47",
+      "outcome_links": [],
+      "owner_id": "carry-is-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "cbd1d0ea1695243ec963f7575096b22980666781522b80b63930fc1d5491fffa"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 5 million long dollar-yen for about two months. The US two-year at 4.61 versus Japan at 1.747 still leaves about 286bp, a modest narrowing from the gap at entry, and that differential still earns the long-dollar leg. Spot near 159.26 has drifted against the entry but has not given back the carry.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "Hold the 5 million long dollar-yen for about two months. The US two-year at 4.61 versus Japan at 1.747 still leaves about 286bp, a modest narrowing from the gap at entry, and that differential still earns the long-dollar leg. Spot near 159.26 has drifted against the entry but has not given back the carry."
     }
   ],
   "schema_version": 1,

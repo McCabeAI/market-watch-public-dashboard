@@ -73,24 +73,84 @@
       "trade_ids": [
         "trd-trader-positioning-cynic-pos-ccb6655acbad"
       ]
+    },
+    {
+      "contradiction_count": 0,
+      "future_rule": "Skip a new front-end pay or receive when the only crowding evidence is the gap to cash, unless a listed instrument shows the other side is the owned position and the working flow has stalled.",
+      "lesson_id": "les-33ecc3e88cfe",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-77f7d2d700a4"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261116",
+      "status": "active",
+      "text": "A front-end pay is not an unowned fade just because the contract looks rich to cash. Once that pay is the public hike story, it is the crowded side.",
+      "trade_ids": [
+        "trd-trader-positioning-cynic-pos-df316f59e974"
+      ]
+    },
+    {
+      "contradiction_count": 0,
+      "future_rule": "Do not re-short dollar-yen on stretch after 159.60 has been reclaimed, and do not treat a spot percentile as positioning while the public hike path remains the consensus.",
+      "lesson_id": "les-e9b42b48da39",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-f93cef64feda"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261120",
+      "status": "active",
+      "text": "A cover of the dollar-yen short from 159.60 to 159.42 does not show ownership asymmetry. The reclaim through 159.60 to 159.97 shows that short was the crowded fade.",
+      "trade_ids": [
+        "trd-trader-positioning-cynic-pos-42a60282429f"
+      ]
     }
   ],
-  "as_of": "2026-11-11T06:25:27.481006-05:00",
+  "as_of": "2026-11-30T05:13:17.926341-05:00",
   "calibration": {
-    "average_holding_seconds": 628505,
-    "average_realized_pnl_usd": 70711.68,
+    "average_holding_seconds": 773741,
+    "average_realized_pnl_usd": 55981.83,
     "breakeven": 1,
     "by_asset_class": {
       "rates": {
-        "count": 2,
-        "total_realized_pnl_usd": 6750.0
+        "count": 3,
+        "total_realized_pnl_usd": -27250.0
       },
       "spot_fx": {
-        "count": 1,
-        "total_realized_pnl_usd": 205385.05
+        "count": 3,
+        "total_realized_pnl_usd": 363140.96
       }
     },
-    "closed_trade_count": 3,
+    "closed_trade_count": 6,
     "conviction_buckets": {
       "high": {
         "average_pnl_usd": null,
@@ -103,37 +163,37 @@
         "hit_rate": null
       },
       "medium": {
-        "average_pnl_usd": 70711.68,
-        "count": 3,
-        "hit_rate": 1.0
+        "average_pnl_usd": 64940.44,
+        "count": 5,
+        "hit_rate": 0.75
       }
     },
-    "losses": 0,
+    "losses": 1,
     "sample_note": "Calibration is descriptive only. No competence label is inferred from small samples.",
-    "total_realized_pnl_usd": 212135.05,
-    "wins": 2
+    "total_realized_pnl_usd": 335890.96,
+    "wins": 4
   },
   "capital_owner": null,
   "consequence": {
     "competition_cohort_size": 15,
     "competition_eligible": true,
-    "competition_rank": 2,
-    "competitive_rank": 2,
-    "drawdown_usd": 37.82,
-    "giveback_usd": 37.82,
-    "high_water_nav_usd": 100293097.3,
+    "competition_rank": 3,
+    "competitive_rank": 3,
+    "drawdown_usd": 7706.7,
+    "giveback_usd": 7706.7,
+    "high_water_nav_usd": 100342034.64,
     "material_threshold_usd": 2000000.0,
-    "nav_usd": 100293059.48,
-    "net_pnl_usd": 293059.48,
+    "nav_usd": 100334327.94,
+    "net_pnl_usd": 334327.94,
     "pressure_flags": [],
-    "prior_competition_rank": 2,
+    "prior_competition_rank": 3,
     "rank_change": 0,
-    "raw_pnl_rank": 2,
+    "raw_pnl_rank": 3,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
-    "risk_capital_usd": 250000.0,
-    "risk_capital_utilization": 0.025,
-    "session_pnl_change_usd": -24739.81,
+    "risk_capital_usd": 50000.0,
+    "risk_capital_utilization": 0.005,
+    "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
   "learning": {
@@ -144,116 +204,56 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "8051ab0dc8407dea61a4a4ce072997f9986cb47122d6a8e59900b59c8e34e09d",
+  "memory_context_sha256": "947d628066a07cfc289c8cc08631c57b699deb9251dae0abe98f776724a67f06",
   "open_positions": [
     {
-      "asset_class": "rates",
-      "conviction": 55,
-      "current_notional_usd": 15000000.0,
-      "entry_mark": 3.0,
-      "harvest": {
-        "asset_class": "rates",
-        "catalyst_by": null,
-        "catalyst_logic": "Flattening of the existing 4.45bn receive, or CRAH27 implied moving up toward the Canada 2Y 3.33 cash yield.",
-        "current_mark": 2.885,
-        "current_notional_usd": 15000000.0,
-        "entry_mark": 2.995,
-        "expected_mark_direction": null,
-        "framing": "swing",
-        "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": 70000.0,
-        "holding_seconds": 1807399,
-        "horizon_elapsed_fraction": 0.6973,
-        "horizon_status": "within",
-        "instrument": "CORRA_2027-03",
-        "intended_horizon_days": 30,
-        "mae_usd": -40000.0,
-        "mechanical_order": false,
-        "mfe_usd": 15000.0,
-        "move_versus_entry_intent": "unknown",
-        "order_policy": "review_only",
-        "position_id": "pos-df316f59e974",
-        "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-        "realization_logic": "The crowded CORRA Mar27 receive is reduced or fails to compress toward cash if oil-driven Canada inflation pressure keeps the hike path alive.",
-        "realized_pnl_usd": -38500.0,
-        "recorded_mfe_usd": 15000.0,
-        "retained_mfe_fraction": -3.6667,
-        "review_move_bp": null,
-        "review_required": false,
-        "review_threshold_usd": 500000.0,
-        "review_triggers": [],
-        "risk_context": "legacy_or_spot",
-        "side": "short",
-        "total_pnl_usd": -55000.0,
-        "trade_id": "trd-trader-positioning-cynic-pos-df316f59e974",
-        "unrealized_pnl_usd": -16500.0
-      },
-      "instrument": "CORRA_2027-03",
-      "opened_at": "2026-10-21T08:22:07.869994-04:00",
-      "position_id": "pos-df316f59e974",
-      "risk_capital_usd": 150000.0,
-      "side": "short",
-      "trade_id": "trd-trader-positioning-cynic-pos-df316f59e974"
-    },
-    {
       "asset_class": "spot_fx",
-      "conviction": 56,
+      "conviction": 58,
       "current_notional_usd": 5000000.0,
-      "entry_mark": 1.25,
+      "entry_mark": 1.1,
       "harvest": {
         "asset_class": "spot_fx",
         "catalyst_by": null,
-        "catalyst_logic": "Both legs already print at opposite five-year tails, so the crowded long-Australian-dollar versus washed-out kiwi is the extreme being faded.",
-        "current_mark": 1.2281966001478197,
-        "current_notional_usd": 10000000.0,
-        "entry_mark": 1.2453065552298384,
-        "expected_mark_direction": "lower",
+        "catalyst_logic": "A stall in December hike pricing after the overnight 6.6bp rise, or a bounce in euro off 1.0975 that shows the extreme is being sold rather than extended.",
+        "current_mark": 1.0975,
+        "current_notional_usd": 5000000.0,
+        "entry_mark": 1.0975,
+        "expected_mark_direction": null,
         "framing": "swing",
         "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": 0.0,
-        "holding_seconds": 431978,
-        "horizon_elapsed_fraction": 0.25,
+        "giveback_usd": null,
+        "holding_seconds": 252518,
+        "horizon_elapsed_fraction": 0.1461,
         "horizon_status": "within",
-        "instrument": "AUDNZD",
+        "instrument": "EURUSD",
         "intended_horizon_days": 20,
-        "mae_usd": -0.0,
+        "mae_usd": 0.0,
         "mechanical_order": false,
-        "mfe_usd": 212476.67,
-        "move_versus_entry_intent": "with_intent",
+        "mfe_usd": 0.0,
+        "move_versus_entry_intent": "unknown",
         "order_policy": "review_only",
-        "pending_review": {
-          "mechanical_order": false,
-          "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-          "residual_notional_usd": 5000000.0,
-          "status": "due",
-          "triggers": [
-            "material_winner"
-          ]
-        },
-        "position_id": "pos-be9eaa63695e",
+        "position_id": "pos-0f631a7750c2",
         "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-        "realization_logic": "The short pays if Australian-kiwi mean-reverts off the 99th percentile while kiwi-dollar stays cheap at 0.5622.",
-        "realized_pnl_usd": 75081.14,
-        "recorded_mfe_usd": 137395.53,
-        "retained_mfe_fraction": 1.0,
+        "realization_logic": "Euro lifts off the one-year extreme once December hike pricing stops being marked higher and dollar longs have no fresh information to buy.",
+        "realized_pnl_usd": 0.0,
+        "recorded_mfe_usd": 0.0,
+        "retained_mfe_fraction": null,
         "review_move_bp": null,
-        "review_required": true,
+        "review_required": false,
         "review_threshold_usd": 100000.0,
-        "review_triggers": [
-          "material_winner"
-        ],
+        "review_triggers": [],
         "risk_context": "legacy_or_spot",
-        "side": "short",
-        "total_pnl_usd": 212476.67,
-        "trade_id": "trd-trader-positioning-cynic-pos-be9eaa63695e",
-        "unrealized_pnl_usd": 137395.53
+        "side": "long",
+        "total_pnl_usd": 0.0,
+        "trade_id": "trd-trader-positioning-cynic-pos-0f631a7750c2",
+        "unrealized_pnl_usd": 0.0
       },
-      "instrument": "AUDNZD",
-      "opened_at": "2026-11-06T06:25:49.281876-05:00",
-      "position_id": "pos-be9eaa63695e",
-      "risk_capital_usd": 100000.0,
-      "side": "short",
-      "trade_id": "trd-trader-positioning-cynic-pos-be9eaa63695e"
+      "instrument": "EURUSD",
+      "opened_at": "2026-11-27T07:04:39.364763-05:00",
+      "position_id": "pos-0f631a7750c2",
+      "risk_capital_usd": 50000.0,
+      "side": "long",
+      "trade_id": "trd-trader-positioning-cynic-pos-0f631a7750c2"
     }
   ],
   "owner_id": "positioning-cynic",
@@ -262,14 +262,10 @@
   "profit_harvest": {
     "mechanical_orders": false,
     "note": "Thresholds trigger a harvest review. They are not take-profit or stop orders. An intact thesis does not by itself justify holding full size.",
-    "obligations_due": [
-      "pos-be9eaa63695e"
-    ],
+    "obligations_due": [],
     "order_policy": "review_only",
     "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-    "review_required_position_ids": [
-      "pos-be9eaa63695e"
-    ]
+    "review_required_position_ids": []
   },
   "psychology": {
     "active_flags": [],
@@ -278,12 +274,12 @@
       "chase_pressure": {
         "band": "calm",
         "trend": "flat",
-        "value": 0.1
+        "value": 0.12
       },
       "complacency": {
         "band": "calm",
         "trend": "flat",
-        "value": 0.12
+        "value": 0.11
       },
       "defensiveness": {
         "band": "calm",
@@ -298,7 +294,7 @@
       "frustration": {
         "band": "calm",
         "trend": "flat",
-        "value": 0.1
+        "value": 0.11
       },
       "revenge_pressure": {
         "band": "calm",
@@ -326,14 +322,14 @@
     "profile_version": 1,
     "recent_events": [
       {
-        "kind": "session_gain",
-        "magnitude": 0.20559560000000002,
-        "run_id": "overnight-20261110"
+        "kind": "flat_with_market",
+        "magnitude": 1.0,
+        "run_id": "overnight-20261125"
       }
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "9ff9da9c7fde0645f01313ca41ed6f3e1f1107b9de83a06be150bd3abd989844",
+    "state_sha256": "0a48fd7258ae67fa7a1d6424e22ee820e2f6c442be3d5b755eb69749c9393dc5",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 0,
@@ -341,6 +337,39 @@
     }
   },
   "recent_closed_trades": [
+    {
+      "asset_class": "spot_fx",
+      "closed_at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": null,
+      "holding_duration_seconds": 172342,
+      "instrument": "USDJPY",
+      "opened_at": "2026-11-17T05:39:57.066300-05:00",
+      "realized_pnl_usd": 11188.75,
+      "side": "short",
+      "trade_id": "trd-trader-positioning-cynic-pos-42a60282429f"
+    },
+    {
+      "asset_class": "rates",
+      "closed_at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": 55,
+      "holding_duration_seconds": 1980007,
+      "instrument": "CORRA_2027-03",
+      "opened_at": "2026-10-21T08:22:07.869994-04:00",
+      "realized_pnl_usd": -34000.0,
+      "side": "short",
+      "trade_id": "trd-trader-positioning-cynic-pos-df316f59e974"
+    },
+    {
+      "asset_class": "spot_fx",
+      "closed_at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": 56,
+      "holding_duration_seconds": 604586,
+      "instrument": "AUDNZD",
+      "opened_at": "2026-11-06T06:25:49.281876-05:00",
+      "realized_pnl_usd": 146567.16,
+      "side": "short",
+      "trade_id": "trd-trader-positioning-cynic-pos-be9eaa63695e"
+    },
     {
       "asset_class": "spot_fx",
       "closed_at": "2026-10-21T08:22:07.869994-04:00",

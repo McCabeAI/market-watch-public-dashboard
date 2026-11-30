@@ -161,6 +161,568 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "No spot is opened. Australian dollar-kiwi closed beyond its recent range at 1.2266 and is still a multi-year rich cross, but the five-day decline and that richness do not agree as a clean continuation. The other notable closes failed back inside their ranges or are mixed, and dollar-yen is not a fresh break. Percentile location alone is not a reversal signal."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 10000000,
+          "position_id": null,
+          "rationale": "Short 10 million EURUSD on the aligned 5-day and 20-day breakdown.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-12T04:50:23.662182-05:00",
+      "conviction": null,
+      "decision_fingerprint": "a01a8005e42b9ce58bf1d11ff9d68498cceb132ab3fbf8ed11e91a387d825696",
+      "event_id": "jde-12c2aba8d5904ece",
+      "funding_view": null,
+      "invalidation": "A daily close in EURUSD above the 20-day average at 1.1195.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-a4867f05b3bb"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-chart-guy-pos-a4867f05b3bb"
+      ],
+      "memory_context_sha256": "3d7480afaad399c22ad1e5927c3f7291d9c39cd7040f0aab1d12332c32f4001d",
+      "outcome_links": [],
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "62bc111ea42836000be6b5b31cf713d97e111505ad47147a39fee1d33e427329"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "40a775c6d29a3c2b4f5df0e2ec7b9b682856033c62352d9755b12193910c6f7a",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "EURUSD and AUDUSD are both down on the 5-day and 20-day marks. EURUSD at 1.1127 is the cleaner short: the 11 November close is a 20-session breakdown at the bottom of the range, the upside break has failed, and the close sits under the 20-day, 50-day, and 200-day averages. USDJPY and USDCAD agree higher, but USDJPY's shorter averages are still under the 200-day, and USDCAD's five-day spike sits on a nearly flat twenty-day change. AUDNZD is stretched lower with the 20-day breakdown failed, so that cross stays untouched.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "EURUSD and AUDUSD are both down on the 5-day and 20-day marks. EURUSD at 1.1127 is the cleaner short: the 11 November close is a 20-session breakdown at the bottom of the range, the upside break has failed, and the close sits under the 20-day, 50-day, and 200-day averages. USDJPY and USDCAD agree higher, but USDJPY's shorter averages are still under the 200-day, and USDCAD's five-day spike sits on a nearly flat twenty-day change. AUDNZD is stretched lower with the 20-day breakdown failed, so that cross stays untouched."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pos-a4867f05b3bb",
+          "rationale": "Hold the 10 million euro-dollar short. Both the five-session and one-month closes are down.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": null,
+      "decision_fingerprint": "4be7b89736cfd0ec04a6e78b176323f29ee24f4304266a22d2ce3b9487791151",
+      "event_id": "jde-6c1fb4bc1fa74083",
+      "funding_view": null,
+      "invalidation": "No adverse close bound was supplied, so none is invented. The short stays on while the five-session and one-month closes remain down. A close back through the 1.1127 entry would take the position off.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-a4867f05b3bb"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "b0d6157531abc34bb08d6c9951c63ee205f35378062e02ec3811b95e85657d30",
+      "outcome_links": [],
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "9bbace855cd10692be8afa5cb9b0c54bd922b062c4ff5693fbff102f1aed2553"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "29db21f59908331ee8cd6c13304c83ec04658ceae75cbb9dac2d3904cf556ea0",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the euro-dollar short. The close is 1.1081 against an entry of 1.1127, the five-session close return is down 1.27 percent, and the one-month close return is down 1.02 percent. The one-year close percentile is at the bottom of the range, so the decline is extended and there is no lower close target to justify an add. Australian dollar, dollar-yen and dollar-Canada closes agree that the dollar is bid, and they are context only. No new cross.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "Hold the euro-dollar short. The close is 1.1081 against an entry of 1.1127, the five-session close return is down 1.27 percent, and the one-month close return is down 1.02 percent. The one-year close percentile is at the bottom of the range, so the decline is extended and there is no lower close target to justify an add. Australian dollar, dollar-yen and dollar-Canada closes agree that the dollar is bid, and they are context only. No new cross."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pos-a4867f05b3bb",
+          "rationale": "Hold the euro-dollar short. The 1.1052 close is still a five-session break of the prior 20-observation range.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T05:49:50.389382-05:00",
+      "conviction": null,
+      "decision_fingerprint": "21c2acfb6f92ba8bb30dfe2158eede0c83cdeb4f50385db4365079c66d9fd91d",
+      "event_id": "jde-5b8dd6618de04fc6",
+      "funding_view": null,
+      "invalidation": "The short ends on a daily close back inside the prior 20-observation range that the 1.1052 fixing closed beyond.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-a4867f05b3bb"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "788d909e2ad1ea608655135f96f68ee8e1db26e1388e39a4dff370c30531a0b6",
+      "outcome_links": [],
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "1f8b7dca23bba16cb490eaac7c50fae2607073f09ea50bfabe19669d702bc03f"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "8af124b0f184bc29055a333b026df9e3b8ac44576c29e3397b4387fcc06fcc34",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 10 million euro-dollar short. The 13 November close at 1.1052 is still beyond the prior 20-observation range, so the five-session breakdown from 12 November remains the signal. The other dollar breakouts are not cleaner than this euro short, and the disagreement pairs stay untouched.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "Hold the 10 million euro-dollar short. The 13 November close at 1.1052 is still beyond the prior 20-observation range, so the five-session breakdown from 12 November remains the signal. The other dollar breakouts are not cleaner than this euro short, and the disagreement pairs stay untouched."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pos-a4867f05b3bb",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-17T05:39:57.066300-05:00",
+      "conviction": null,
+      "decision_fingerprint": "aa044386f64238fe9f02c91ee78f866d723bef287bd0d39ddda128b3812bdfa7",
+      "event_id": "jde-5ad8d0ea30e748f1",
+      "funding_view": null,
+      "invalidation": "The euro short stays off until a daily close is back inside the broken 20-session range and a later close breaks that range again.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-a4867f05b3bb"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-chart-guy-pos-a4867f05b3bb"
+      ],
+      "memory_context_sha256": "f52034db3a0d3bfcf7974b41c355aa7037938a1b923be84f645ac1d365c862b0",
+      "outcome_links": [],
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "47cdbe4537cad7572b3cda7eb768944ff6531ecf7c1fae3672a6f23d174bf8ab"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "567dc2df23e5d1778c06812198141701026cb6740cd176737d6a84db45e20c2b",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the 10 million euro-dollar short. The 1.1014 fixing is a 20-session downside break that is still intact, and the pair is about 1.60 percent lower over five sessions. Percent-b near -0.12 leaves that close outside the lower band after the declared holding window has finished, so this size would not be started again from 1.1014. Dollar-yen near 159.60 remains extended after a failed upside break, and the other dollar closes are extended or incomplete, so the book goes flat.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "Close the 10 million euro-dollar short. The 1.1014 fixing is a 20-session downside break that is still intact, and the pair is about 1.60 percent lower over five sessions. Percent-b near -0.12 leaves that close outside the lower band after the declared holding window has finished, so this size would not be started again from 1.1014. Dollar-yen near 159.60 remains extended after a failed upside break, and the other dollar closes are extended or incomplete, so the book goes flat."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": 40,
+      "decision_fingerprint": "90710e9885e816635f9ccb436d8fa58177f6047313d68cf71f8254a915a7e8aa",
+      "event_id": "jde-f2d50027bf0547d1",
+      "funding_view": null,
+      "invalidation": "Size goes on only after a later daily close that still holds one listed break and that comes with an explicit adverse close beyond entry.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "4842feb508d648706e4a60bdfae9dfac5306af0c85ec5633c914ebe6ad266674",
+      "outcome_links": [],
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "307de122f752d0db40a10ff36aeb7167785c92f1bae756881d58259899830666"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "f299af9f7cb7498970877e223bf7733f43e2bd2e4e0a48634f7ca5d96c50a086",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat in G10 spot. The euro close at 1.0989 is a fresh downside break on the same fixing that finished the five-session short from 1.11 to 1.10, so selling euro again is a chase of a trade the horizon already harvested. Kiwi, Aussie-Canada, dollar-Norway, and dollar-Sweden are clean breaks, but this freeze gives only the break closes and no adverse daily close, so none is a complete five-session expression.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Stay flat in G10 spot. The euro close at 1.0989 is a fresh downside break on the same fixing that finished the five-session short from 1.11 to 1.10, so selling euro again is a chase of a trade the horizon already harvested. Kiwi, Aussie-Canada, dollar-Norway, and dollar-Sweden are clean breaks, but this freeze gives only the break closes and no adverse daily close, so none is a complete five-session expression."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": 35,
+      "decision_fingerprint": "f3a8befb7963786863f0f0a518d05e164818315bfe3d9ee9436c54004779b72d",
+      "event_id": "jde-b75fd3e275524c6c",
+      "funding_view": null,
+      "invalidation": "A later pass needs one 20-day break with RSI outside the 30 and 70 extension band and a visible adverse daily close. A further extension of the same stretched breaks does not by itself create the trade.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "4c30f57a8ffe28e5dcecf95931b68d97660f43f643b463ab87618375ad11b5e3",
+      "outcome_links": [],
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "c53393fbc36254161dbfeb4f3a4e5af38c7da65fea6c67609e4afa5a875f569a"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "a9ac1463ef524d996cd2a30a7fc95872c351962e68ca73b2bb583962e161215e",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "No new spot is taken. The confirmed breaks are real, but the upside names are already extended, with dollar-Canada and dollar-franc RSIs at 72 and 71, and the cleanest downside names are late, with euro RSI at 28.8 and the Australian dollar at 23.4. Dollar-yen is not a break, and Aussie-Canada has not confirmed one. Without a visible adverse close to define the stop, none of these is a 5-day or 20-day trade today.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "No new spot is taken. The confirmed breaks are real, but the upside names are already extended, with dollar-Canada and dollar-franc RSIs at 72 and 71, and the cleanest downside names are late, with euro RSI at 28.8 and the Australian dollar at 23.4. Dollar-yen is not a break, and Aussie-Canada has not confirmed one. Without a visible adverse close to define the stop, none of these is a 5-day or 20-day trade today."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "conviction": 52,
+      "decision_fingerprint": "78548654be75ab15140b099e049012e553d1352c22d10a60f14828c9548c6898",
+      "event_id": "jde-21f67b8589914647",
+      "funding_view": null,
+      "invalidation": "The flat call stands until a later daily close isolates one G10 breakout beyond a prior 20-observation bound that is already printed, with the adverse close and a target farther than the risk also in the packet.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "38abde7d4f874f6a69a17bb32d658e7b96250c43fe7ffa022bed583dbcde4aa6",
+      "outcome_links": [],
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "642f7025966d1f3d7f5a0e9ccd077e24d642d83f013c9bc0f5923cc8e19f1572"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "edbc89d1af8c73d7fc1ac7403b5959f7db4c615cc560d8aa0d2c7e586530cb6f",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. USDNOK closed beyond its prior 20-observation range, but this packet does not print that range bound or a target farther than the risk, so no notional is sized. AUDUSD and GBPAUD are mixed, and the failed breaks back inside the range on NZDUSD and EURUSD are not fades.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "Stay flat. USDNOK closed beyond its prior 20-observation range, but this packet does not print that range bound or a target farther than the risk, so no notional is sized. AUDUSD and GBPAUD are mixed, and the failed breaks back inside the range on NZDUSD and EURUSD are not fades."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDNOK",
+          "notional_usd": 10000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "conviction": 60,
+      "decision_fingerprint": "fc4a1228b37c44c40bc14d2d8115ccf359d1825ac1c6d3e252c700d93e5dab4c",
+      "event_id": "jde-abc4962f2b27429b",
+      "funding_view": null,
+      "invalidation": "The long dies if USDNOK records a daily close back inside the 20-session range broken at 9.753, or if EURNOK, GBPNOK, CHFNOK, or USDSEK close back inside their ranges and remove the cross-sectional break.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-da4b98a18cf3"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-chart-guy-pos-da4b98a18cf3"
+      ],
+      "memory_context_sha256": "e1f328c2394037830dc5d4af154219187b24e066242291341a967f30f94f05e9",
+      "outcome_links": [],
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "a31feac6e9a4330ed223bda1b34535dbad742f390216f1cadb268b4f7fcea366"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "d4306e8f99e5ef96482bc66cb8f90baa502d805ad3ebfc624e55d9968c14de95",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Buy USDNOK in 10 million on a five-session horizon. The Nov 20 close at 9.753 is a breakout up, and the same fixing broke up in EURNOK, GBPNOK, CHFNOK, and USDSEK, so the offer is in the krone and the krona together. AUDUSD and AUDJPY disagree, NZDUSD has failed back inside its range, and AUDCAD is only sitting on its 20-day low.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "Buy USDNOK in 10 million on a five-session horizon. The Nov 20 close at 9.753 is a breakout up, and the same fixing broke up in EURNOK, GBPNOK, CHFNOK, and USDSEK, so the offer is in the krone and the krona together. AUDUSD and AUDJPY disagree, NZDUSD has failed back inside its range, and AUDCAD is only sitting on its 20-day low."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDNOK",
+          "notional_usd": null,
+          "position_id": "pos-da4b98a18cf3",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "265ad8e5b5ab387c104b4f6dc476ca08bdbab4b2bade0b5571aa7b62e50fdfba",
+      "event_id": "jde-debdc30aeed24843",
+      "funding_view": null,
+      "invalidation": "A daily close back through 9.753 closes the long.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-da4b98a18cf3"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "401f3894355e4b4160ac52a0208eb979fa03c734bffcef319a204a9fdb01c9d9",
+      "outcome_links": [],
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "ba987952d3f2c08daf980c10d4466c3ab7a643647c7676a40a8925c00b5d3e51"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "d6f63272f96a30bcc394ecbf3f0dae743cf7a00c4105c69872f5a7558c47f693",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold long dollar-krone, 10 million, for the five-session daily mark. The Nov 24 close at 9.792 is still above the booked invalidation at 9.753, the five-session return is up 1.75 percent and the twenty-session return is up 5.10 percent, and RSI at 77 is upside momentum with that advance rather than an automatic sell. The close is just inside the 20-day high at 9.808, so this is an extended hold, not a fresh breakout.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "Hold long dollar-krone, 10 million, for the five-session daily mark. The Nov 24 close at 9.792 is still above the booked invalidation at 9.753, the five-session return is up 1.75 percent and the twenty-session return is up 5.10 percent, and RSI at 77 is upside momentum with that advance rather than an automatic sell. The close is just inside the 20-day high at 9.808, so this is an extended hold, not a fresh breakout."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDNOK",
+          "notional_usd": null,
+          "position_id": "pos-da4b98a18cf3",
+          "rationale": "Close the 10 million long dollar-krone. The five-session upside break that printed on 20 November at 9.753 has failed: the 26 November technical close at 9.7658 reversed back inside the range within five observations. Euro-krone, sterling-krone and dollar-Sweden carry the same failed-breakout read, so the joint break that backed the long has unwound.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "conviction": 60,
+      "decision_fingerprint": "3566f035dfdcf4b45df72330fa12e96ada2d5f85d4b88b3addddc3dea03aba73",
+      "event_id": "jde-097727767c68485e",
+      "funding_view": null,
+      "invalidation": "The long was invalid once dollar-krone recorded a daily close back inside the range broken at 9.753, or once the krone and krona crosses closed back inside their ranges. Those failed-breakout reads are in, and the position is closed.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-da4b98a18cf3"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-chart-guy-pos-da4b98a18cf3"
+      ],
+      "memory_context_sha256": "38e4150ec9242a7b3ca078a120d9ce16923c52fbbf3fa1a43e4a107d548bf8bd",
+      "outcome_links": [],
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "2c51f800e7bc88a6aff905793038b38d306bddd02f95293b0a404d3e3cb64f11"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the 10 million long dollar-krone. The five-session upside break that printed on 20 November at 9.753 has failed: the 26 November technical close at 9.7658 reversed back inside the range within five observations. Euro-krone, sterling-krone and dollar-Sweden carry the same failed-breakout read, so the joint break that backed the long has unwound.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "Close the 10 million long dollar-krone. The five-session upside break that printed on 20 November at 9.753 has failed: the 26 November technical close at 9.7658 reversed back inside the range within five observations. Euro-krone, sterling-krone and dollar-Sweden carry the same failed-breakout read, so the joint break that backed the long has unwound."
     }
   ],
   "schema_version": 1,

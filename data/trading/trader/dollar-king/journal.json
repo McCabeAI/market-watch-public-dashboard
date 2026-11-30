@@ -2012,6 +2012,715 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "A 0.4 percent inflation print lifted the two-year to 4.73 and the ten-year to 4.98, with December futures at 4.28 against cash at 3.88. Dollar-yen at 158.18 is back through the 158.06 entry and in the 88th percentile of five years, so the existing long is the dollar spot that took the hike premium. The euro rose on the day, and dollar-Canada or the Australian dollar would each add a second central bank. The 20 million long stays."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": null,
+          "position_id": "pos-012b8f0c252c",
+          "rationale": "Hold the 20 million dollar-yen long. The fresher spot is 159.23, a 20-day breakout, and dollar-Canada is not a fresh entry while oil is elevated into a dual central-bank week.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-12T04:50:23.662182-05:00",
+      "conviction": null,
+      "decision_fingerprint": "c8756cd45890b951af4fb9cd0ad3d499f06cdcad4534caa6c1e6def9ad8c6c65",
+      "event_id": "jde-6167247f71df4eeb",
+      "funding_view": null,
+      "invalidation": "The long is invalidated if dollar-yen loses the 20-day breakout and trades back through the 158.06 entry while the two-year gives back 4.73, or if the 13 November producer-price print kills the hike rhetoric and the dollar bid reverses together.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-012b8f0c252c"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "3ebf415686dc104a9dc89c6834158b24f42e2c708a00f7cf7cabb043794754c5",
+      "outcome_links": [],
+      "owner_id": "dollar-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "9337e4889c0c5876f9b700278cff69bb1329c6162190271faab01f00c6ebbff2"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "40a775c6d29a3c2b4f5df0e2ec7b9b682856033c62352d9755b12193910c6f7a",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hot October CPI and hike rhetoric have the dollar bid. Euro 1.1127 broke down over 20 days, Aussie 0.6859 broke down, and dollar-yen 159.23 broke out through the 158.06 entry. The two-year at 4.73 and the ten-year at 4.98 carry that bid into producer prices on 13 November and the 9 December meeting. Dollar-Canada at 1.4235 is also breaking higher, but Brent at 92.76 is still elevated and December has both the Fed and the Bank of Canada, so Canada is not a fresh dollar entry. The 20 million dollar-yen long stays.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "Hot October CPI and hike rhetoric have the dollar bid. Euro 1.1127 broke down over 20 days, Aussie 0.6859 broke down, and dollar-yen 159.23 broke out through the 158.06 entry. The two-year at 4.73 and the ten-year at 4.98 carry that bid into producer prices on 13 November and the 9 December meeting. Dollar-Canada at 1.4235 is also breaking higher, but Brent at 92.76 is still elevated and December has both the Fed and the Bank of Canada, so Canada is not a fresh dollar entry. The 20 million dollar-yen long stays."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": null,
+          "position_id": "pos-012b8f0c252c",
+          "rationale": "Keep the 20 million dollar-yen long. It is working from 158.06 to 159.70 and does not need to be added.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 10000000,
+          "position_id": null,
+          "rationale": "Sell 10 million euro-dollar. The euro is the cleaner incremental dollar than adding yen or chasing dollar-Canada.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": null,
+      "decision_fingerprint": "8c47ca0c17d59213f6e55b75fff8815534649d2e13ddf4d69c66248555d196da",
+      "event_id": "jde-dab0b92def6c4cf2",
+      "funding_view": null,
+      "invalidation": "The long-dollar book fails if producer prices disappoint and the ten-year gives back the 12 basis point rise, or if euro, sterling, Australia and New Zealand stabilize together. The existing dollar-yen long is invalidated by a move back through 158.06.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-012b8f0c252c",
+        "pos-d419ff966f72"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-dollar-king-pos-d419ff966f72"
+      ],
+      "memory_context_sha256": "3510e53c2dd12c8b0830f4164cad2c6db9853244819f546fcb4072659d54949b",
+      "outcome_links": [],
+      "owner_id": "dollar-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "8e33f4df1594e496403fea7d41d0bc94d3851b1817855235f2bfe0bea902fa4f"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "29db21f59908331ee8cd6c13304c83ec04658ceae75cbb9dac2d3904cf556ea0",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The dollar is the clean expression of the rates bid. The book is already long dollar-yen from 158.06 to 159.70. Euro, sterling, the Australian dollar and the kiwi have all fallen, while dollar-Canada and dollar-Swiss are already near one-year highs. Hold the yen long and sell 10 million euro-dollar as the incremental dollar, rather than adding more yen or chasing the extremes.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "The dollar is the clean expression of the rates bid. The book is already long dollar-yen from 158.06 to 159.70. Euro, sterling, the Australian dollar and the kiwi have all fallen, while dollar-Canada and dollar-Swiss are already near one-year highs. Hold the yen long and sell 10 million euro-dollar as the incremental dollar, rather than adding more yen or chasing the extremes."
+    },
+    {
+      "actions": [
+        {
+          "action": "REDUCE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": 12000000,
+          "position_id": "pos-012b8f0c252c",
+          "rationale": "Cut 12 million of the dollar-yen long, leaving 8 million. The rate gap still supports a smaller long at 160.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pos-d419ff966f72",
+          "rationale": "Hold the 10 million euro-dollar short. The 1.1052 close is still a downside break.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T05:49:50.389382-05:00",
+      "conviction": null,
+      "decision_fingerprint": "4c10a135092521ee1a0e0ae824b6dec15603ef0af9f0e012181ed7fed0971f08",
+      "event_id": "jde-7c1283ca1b2c4ff5",
+      "funding_view": null,
+      "invalidation": "The smaller dollar-yen long is wrong if the pair falls back through 158 or Japan closes the policy gap. The euro short is wrong if the ten-year gives back Friday's backup from 5.15 and the other dollar pairs stabilize together.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-012b8f0c252c",
+        "pos-d419ff966f72"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-dollar-king-pos-012b8f0c252c"
+      ],
+      "memory_context_sha256": "cb24d5bedb38bf107af6ef1545bbeefa24684cae84353ab3ce21fe8cb652c140",
+      "outcome_links": [],
+      "owner_id": "dollar-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "8e10e97e18dd2ca996b08a9ac78db5c98e38c7e2c0a8e7ddaf03e2357429f908"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "8af124b0f184bc29055a333b026df9e3b8ac44576c29e3397b4387fcc06fcc34",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Cut the dollar-yen long from 20 million to 8 million and hold the 10 million euro-dollar short. Friday's two-year at 4.88 and ten-year at 5.15, with SOFR cash at 3.90 against December near 4.31 and March near 4.60, still support the dollar. Euro-dollar at 1.1052 is a fresh downside break. Dollar-yen at 160 is a five-year extreme, so the rate gap justifies a smaller long, not the full 20 million. Dollar-Canada and dollar-Swiss are already one-year extremes and are not new trades.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "Cut the dollar-yen long from 20 million to 8 million and hold the 10 million euro-dollar short. Friday's two-year at 4.88 and ten-year at 5.15, with SOFR cash at 3.90 against December near 4.31 and March near 4.60, still support the dollar. Euro-dollar at 1.1052 is a fresh downside break. Dollar-yen at 160 is a five-year extreme, so the rate gap justifies a smaller long, not the full 20 million. Dollar-Canada and dollar-Swiss are already one-year extremes and are not new trades."
+    },
+    {
+      "actions": [
+        {
+          "action": "REDUCE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": 4000000,
+          "position_id": "pos-012b8f0c252c",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pos-d419ff966f72",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDCHF",
+          "notional_usd": 10000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-17T05:39:57.066300-05:00",
+      "conviction": null,
+      "decision_fingerprint": "3bede49bc2c4eb32926268a72fcbaf96f954a4f2ef5b9c0cc3328612d05ce6a9",
+      "event_id": "jde-315514527ee748f2",
+      "funding_view": null,
+      "invalidation": "EURUSD reclaims its 20-day downside break and USDCHF loses its 20-day upside break while the US two-year premium over Europe and Japan compresses.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-012b8f0c252c",
+        "pos-d419ff966f72",
+        "pos-e7cd1ee0a3d9"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-dollar-king-pos-012b8f0c252c",
+        "trd-trader-dollar-king-pos-e7cd1ee0a3d9"
+      ],
+      "memory_context_sha256": "a75737ae15013b1f1d19c1b2995f6a7fc4bd7cf787d80af7bf7de50014be8db0",
+      "outcome_links": [],
+      "owner_id": "dollar-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "3a2574516b90ce1b36686044a41617d73e8d0cc033857ded1a07bdb36e1d1d80"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "567dc2df23e5d1778c06812198141701026cb6740cd176737d6a84db45e20c2b",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Short 10 million EURUSD is the dollar book: spot 1.1014 is down about 1.6 percent in five days on a 20-day downside break, with the US two-year at 4.83 well above Europe at 3.16. The 8 million USDJPY long is cut by 4 million at 159.60, a five-year extreme where the 20-day upside break has failed, leaving 4 million against the US-Japan rate gap. Long 10 million USDCHF at 0.839 adds the dollar where the 20-day upside break is still intact.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "Short 10 million EURUSD is the dollar book: spot 1.1014 is down about 1.6 percent in five days on a 20-day downside break, with the US two-year at 4.83 well above Europe at 3.16. The 8 million USDJPY long is cut by 4 million at 159.60, a five-year extreme where the 20-day upside break has failed, leaving 4 million against the US-Japan rate gap. Long 10 million USDCHF at 0.839 adds the dollar where the 20-day upside break is still intact."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": null,
+          "position_id": "pos-012b8f0c252c",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pos-d419ff966f72",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        },
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDCHF",
+          "notional_usd": null,
+          "position_id": "pos-e7cd1ee0a3d9",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "45a1833f19de1dd0fb0828766bac15171b21bc46939707aec7a173673e858600",
+      "event_id": "jde-ece4f681cc0b4217",
+      "funding_view": null,
+      "invalidation": "The euro short fails if euro, sterling, the Australian dollar and the kiwi stabilize together. The franc long fails if euro reclaims the downside break and dollar-franc loses its five-day extension. Dollar-yen is closed, so it no longer has a live stop.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-012b8f0c252c",
+        "pos-d419ff966f72",
+        "pos-e7cd1ee0a3d9"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-dollar-king-pos-012b8f0c252c"
+      ],
+      "memory_context_sha256": "61f8f83533ad3ea6e004ed6562d4b70cb9ed254c566421b022f97e637807d1fc",
+      "outcome_links": [],
+      "owner_id": "dollar-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "95504a44c5ddab35a39e1dac6ded45e5781fe8dee98abbff36b9b822354c6f65"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "f299af9f7cb7498970877e223bf7733f43e2bd2e4e0a48634f7ca5d96c50a086",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the 4 million dollar-yen winner and keep the 10 million euro short and the 10 million dollar-franc long. Euro at 1.0989 is a fresh downside break, down 2 percent in five days at the bottom of its one-year range, with the two-year at 4.80 and March SOFR at 4.545. Dollar-yen at 159.30 is a five-year extreme that is up only 0.7 percent in five days, and a fresh 4 million long at that print is not a trade to put on. Dollar-franc at 0.8402 is still the open extension off a 0.8393 entry.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Close the 4 million dollar-yen winner and keep the 10 million euro short and the 10 million dollar-franc long. Euro at 1.0989 is a fresh downside break, down 2 percent in five days at the bottom of its one-year range, with the two-year at 4.80 and March SOFR at 4.545. Dollar-yen at 159.30 is a five-year extreme that is up only 0.7 percent in five days, and a fresh 4 million long at that print is not a trade to put on. Dollar-franc at 0.8402 is still the open extension off a 0.8393 entry."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pos-d419ff966f72",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        },
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDCHF",
+          "notional_usd": null,
+          "position_id": "pos-e7cd1ee0a3d9",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": 64,
+      "decision_fingerprint": "dda9b0adb3a5395bb1a90876f5a2327c05a4f003e475e942e0f5b04be5262fec",
+      "event_id": "jde-c8fd65d902514058",
+      "funding_view": null,
+      "invalidation": "The euro short comes off if euro reclaims the broken 20-day range or trades back through 1.1081. The franc long comes off if dollar-franc loses the upside break or trades back through 0.8393.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-d419ff966f72",
+        "pos-e7cd1ee0a3d9"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "fdbf9ceadc2338cff49313123ef2db2ea9c6b28c07f4a40969536f77c7db4168",
+      "outcome_links": [],
+      "owner_id": "dollar-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "b08fe53ac221cbc4db4a2d670fed8fd398e3b183db7e9c4af35577e21eb93b49"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "a9ac1463ef524d996cd2a30a7fc95872c351962e68ca73b2bb583962e161215e",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The euro short and the dollar-franc long stay on. Euro at 1.0968 is still through the 20-day low, and dollar-franc at 0.8427 is still through the 20-day high, with the two-year at 4.80 after a hawkish set of minutes. Dollar-yen at 159.42 is not a breakout, and dollar-Canada is an oil-linked extra rather than a third dollar ticket. Nothing is added.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "The euro short and the dollar-franc long stay on. Euro at 1.0968 is still through the 20-day low, and dollar-franc at 0.8427 is still through the 20-day high, with the two-year at 4.80 after a hawkish set of minutes. Dollar-yen at 159.42 is not a breakout, and dollar-Canada is an oil-linked extra rather than a third dollar ticket. Nothing is added."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "conviction": 66,
+      "decision_fingerprint": "ced8ba885837976de80abdc25732b324b04db32d5a25b22d26be61faa1a59d1f",
+      "event_id": "jde-89c216a31081460c",
+      "funding_view": null,
+      "invalidation": "The euro short fails if producer prices disappoint and the ten-year gives back its rise, or if euro, sterling, Australia and New Zealand stabilize together. The franc long fails if EURUSD reclaims its 20-day downside break and USDCHF loses its 20-day upside break while the US two-year premium compresses.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "29da0df8ff16a6accd8f0ac87cf4413a9f949377d9e97f065ca0b4ab9f6d767a",
+      "outcome_links": [],
+      "owner_id": "dollar-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "cd2dac12ad0a38139fc090bbc0efc6a835bad4d85a66991500b725c8c341a225"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "edbc89d1af8c73d7fc1ac7403b5959f7db4c615cc560d8aa0d2c7e586530cb6f",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Keep the 10 million EURUSD short and the 10 million USDCHF long. The dollar leg still works because the US two-year at 4.76 holds a large premium over Europe at 3.14, Fed minutes still discuss hikes, and sterling is breaking down with the complex. Yields have already fallen on a safe-haven bid, so both booked stops stay armed and nothing is added in dollar-yen or dollar-Canada.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "Keep the 10 million EURUSD short and the 10 million USDCHF long. The dollar leg still works because the US two-year at 4.76 holds a large premium over Europe at 3.14, Fed minutes still discuss hikes, and sterling is breaking down with the complex. Yields have already fallen on a safe-haven bid, so both booked stops stay armed and nothing is added in dollar-yen or dollar-Canada."
+    },
+    {
+      "actions": [
+        {
+          "action": "REDUCE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 5000000,
+          "position_id": "pos-d419ff966f72",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        },
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDCHF",
+          "notional_usd": null,
+          "position_id": "pos-e7cd1ee0a3d9",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "conviction": 61,
+      "decision_fingerprint": "5140c5b6463fc3c2ae1ac4fb142762f755e58af2796f37e8d64b83ca985fea59",
+      "event_id": "jde-ff0286ee938742e2",
+      "funding_view": null,
+      "invalidation": "The reduced euro short is invalidated if spot reclaims 1.108 or the US-Europe two-year premium compresses because the Fed drops the hike discussion. The franc long is invalidated by a sustained break back through 0.839.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-d419ff966f72",
+        "pos-e7cd1ee0a3d9"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-dollar-king-pos-d419ff966f72"
+      ],
+      "memory_context_sha256": "63546a078dad8a1955e0799e733786fefef54219c705970682fbbb9917e3e3a3",
+      "outcome_links": [],
+      "owner_id": "dollar-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "b88944e6642981bce5a7df21b588e16fd3514b6a57d01d3398c5c71431730937"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "d4306e8f99e5ef96482bc66cb8f90baa502d805ad3ebfc624e55d9968c14de95",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The euro short is cut to 5 million. The dollar leg still works because the US two-year at 4.63 holds a wide premium over Europe at 3.07, Fed minutes still discuss further hikes, and Brent at 92.57 leaves the euro area the worse energy importer. A fresh 10 million short at 1.099 is the wrong size with a one-year z-score of -2.70. The 10 million franc long stays, and it breaks if the franc trades back through the 0.839 entry.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "The euro short is cut to 5 million. The dollar leg still works because the US two-year at 4.63 holds a wide premium over Europe at 3.07, Fed minutes still discuss further hikes, and Brent at 92.57 leaves the euro area the worse energy importer. A fresh 10 million short at 1.099 is the wrong size with a one-year z-score of -2.70. The 10 million franc long stays, and it breaks if the franc trades back through the 0.839 entry."
+    },
+    {
+      "actions": [
+        {
+          "action": "REDUCE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 2500000,
+          "position_id": "pos-d419ff966f72",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        },
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDCHF",
+          "notional_usd": null,
+          "position_id": "pos-e7cd1ee0a3d9",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "conviction": 57,
+      "decision_fingerprint": "ea119fdd565eafd9b623d5e802dc5b66cee54fb82be361cebc6c2e35733292f4",
+      "event_id": "jde-7faec663454d4625",
+      "funding_view": null,
+      "invalidation": "The remaining euro short is wrong if the US-Europe two-year gap narrows further after the already recorded five-session decline in US yields, or if the ECB follows the latest hawkish remarks and the unknown 08:30 prints remove the US side of the gap.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-d419ff966f72",
+        "pos-e7cd1ee0a3d9"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-dollar-king-pos-d419ff966f72",
+        "trd-trader-dollar-king-pos-e7cd1ee0a3d9"
+      ],
+      "memory_context_sha256": "eb81ed7b8713078f135388f1a84eb093a2ed0437eafb02b0b45d3d38d62a3fef",
+      "outcome_links": [],
+      "owner_id": "dollar-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "5aa0de41f4efe055b2dba8ee7419f03d12faaa9811ce48200ebdc54c93364315"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "d6f63272f96a30bcc394ecbf3f0dae743cf7a00c4105c69872f5a7558c47f693",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Cut the euro short from 5 million to 2.5 million, with spot at 1.0963 against an entry at 1.1081. The dollar leg still works because the US two-year at 4.63 remains about 162bp over the euro-area two-year at 3.01, but a one-year z-score of -2.72 is the wrong size for a fresh full short ahead of the 08:30 data. Close the 10 million dollar-franc long at 0.8376 after the failed break reversed back inside the 20-day range.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "Cut the euro short from 5 million to 2.5 million, with spot at 1.0963 against an entry at 1.1081. The dollar leg still works because the US two-year at 4.63 remains about 162bp over the euro-area two-year at 3.01, but a one-year z-score of -2.72 is the wrong size for a fresh full short ahead of the 08:30 data. Close the 10 million dollar-franc long at 0.8376 after the failed break reversed back inside the 20-day range."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pos-d419ff966f72",
+          "rationale": "Close the entire short euro, residual size zero. The seat would not sell euro fresh at 1.0975 after a one-year z-score of -2.56 and yesterday's joint bounce in euro, sterling, Australia and New Zealand. The US rate bid at a 4.85 ten-year and about 44bp of December hikes remains the dollar case, and it is not a reason to leave a euro stub waiting on a recapture of the low. No replacement pair is opened.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "13bf32458bd3c62623c72a289e71d922907ce613387fa6b8603769f9e83a3403",
+      "event_id": "jde-86154f47d3ac4f43",
+      "funding_view": null,
+      "invalidation": "This flatten is wrong if the joint bounce fails and the euro downside break extends again while December Fed hike pricing stays near 44bp. That would be a new short from flat, not a residual of the closed ticket.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-d419ff966f72"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-dollar-king-pos-d419ff966f72"
+      ],
+      "memory_context_sha256": "c0868620ecf81dd5d89eba494eb7fc682a47e60e7443b54249708d4984e2ad50",
+      "outcome_links": [],
+      "owner_id": "dollar-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "6a5d270458a79045656a783adfab394c7ff84f95a4eb618add497744280eabb7"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the entire short euro, residual size zero. The seat would not sell euro fresh at 1.0975 after a one-year z-score of -2.56 and yesterday's joint bounce in euro, sterling, Australia and New Zealand. The US rate bid at a 4.85 ten-year and about 44bp of December hikes remains the dollar case, and it is not a reason to leave a euro stub waiting on a recapture of the low. No replacement pair is opened.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "Close the entire short euro, residual size zero. The seat would not sell euro fresh at 1.0975 after a one-year z-score of -2.56 and yesterday's joint bounce in euro, sterling, Australia and New Zealand. The US rate bid at a 4.85 ten-year and about 44bp of December hikes remains the dollar case, and it is not a reason to leave a euro stub waiting on a recapture of the low. No replacement pair is opened."
     }
   ],
   "schema_version": 1,

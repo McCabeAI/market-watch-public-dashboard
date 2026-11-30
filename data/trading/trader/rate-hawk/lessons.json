@@ -1,5 +1,201 @@
 {
-  "lessons": [],
+  "lessons": [
+    {
+      "contradiction_count": 0,
+      "created_at": "2026-11-16T05:49:50.389382-05:00",
+      "future_rule": "Keep an Australian bill pay only while that contract is on a hike path above cash. A strip that is flat in front and lower in the back is an exit.",
+      "history": [
+        {
+          "at": "2026-11-16T05:49:50.389382-05:00",
+          "op": "add",
+          "run_id": "overnight-20261116"
+        }
+      ],
+      "lesson_id": "les-0164a63a01f5",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-4e5db6894f03"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261116",
+      "status": "active",
+      "text": "An Australian bill pay is not an underpriced hiking cycle once the strip is flat at the front and lower in the back.",
+      "trade_ids": [
+        "trd-trader-rate-hawk-pos-9cbf3f27dfff"
+      ],
+      "updated_at": "2026-11-16T05:49:50.389382-05:00"
+    },
+    {
+      "contradiction_count": 0,
+      "created_at": "2026-11-17T05:39:57.066300-05:00",
+      "future_rule": "Exit a back-contract policy pay when the preceding contract is already above cash and the back contract remains below cash, because that curve is residual easing and not an unfinished hike.",
+      "history": [
+        {
+          "at": "2026-11-17T05:39:57.066300-05:00",
+          "op": "add",
+          "run_id": "overnight-20261117"
+        }
+      ],
+      "lesson_id": "les-95ded38a530c",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-ab735cb97507"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261117",
+      "status": "active",
+      "text": "Removing one priced cut and starting a hiking cycle are different policy paths, and the March-versus-September AONIA spread is the market's statement of which path is priced.",
+      "trade_ids": [
+        "trd-trader-rate-hawk-pos-069ec6c19021"
+      ],
+      "updated_at": "2026-11-17T05:39:57.066300-05:00"
+    },
+    {
+      "contradiction_count": 0,
+      "created_at": "2026-11-18T04:53:22.859808-05:00",
+      "future_rule": "Invalidate a short-rate position on that contract's own path. If the forward falls and the strip is not pricing hikes, the hiking-cycle thesis is finished even when Brent is still in the low 90s. Do not pay Australian bills when the front is 5.00 and the back is 4.88.",
+      "history": [
+        {
+          "at": "2026-11-18T04:53:22.859808-05:00",
+          "op": "add",
+          "run_id": "overnight-20261118"
+        }
+      ],
+      "lesson_id": "les-0d33d7320437",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-182754d61016"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261118",
+      "status": "active",
+      "text": "The position was the Canada forward, and that forward fell from 3.12 to 2.96. Oil near 105 was a stale premise and left the hawkish rethink without a rate path.",
+      "trade_ids": [
+        "trd-trader-rate-hawk-pos-2709875e8c9c"
+      ],
+      "updated_at": "2026-11-18T04:53:22.859808-05:00"
+    },
+    {
+      "contradiction_count": 0,
+      "created_at": "2026-11-19T05:32:19.294844-05:00",
+      "future_rule": "Cover a front secured-funding short when that contract has built the path and fresh hawkish communication is showing up in the two-year rather than in the contract. Do not roll the closed front short into the peak contract to keep the thesis alive.",
+      "history": [
+        {
+          "at": "2026-11-19T05:32:19.294844-05:00",
+          "op": "add",
+          "run_id": "overnight-20261119"
+        }
+      ],
+      "lesson_id": "les-57810c8f2420",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-0ee32782b38a"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261119",
+      "status": "active",
+      "text": "A short-rate short is finished when the contract that had room to price incremental hikes has built that path. A peak contract does not inherit the result just because the reaction function is still described as hawkish.",
+      "trade_ids": [
+        "trd-trader-rate-hawk-pos-6c7bcf0fe6af"
+      ],
+      "updated_at": "2026-11-19T05:32:19.294844-05:00"
+    },
+    {
+      "contradiction_count": 0,
+      "created_at": "2026-11-20T05:40:17.809566-05:00",
+      "future_rule": "Invalidate a short-rate on that contract's own path, and do not open a new short in the peak contract merely to keep a hawkish story in the book.",
+      "history": [
+        {
+          "at": "2026-11-20T05:40:17.809566-05:00",
+          "op": "add",
+          "run_id": "overnight-20261120"
+        }
+      ],
+      "lesson_id": "les-52db575636aa",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-40857a1c3c7f"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261120",
+      "status": "active",
+      "text": "Do not roll a finished front SOFR short into the peak contract just to keep a hawkish story.",
+      "trade_ids": [
+        "trd-trader-rate-hawk-pos-c9184707c12b"
+      ],
+      "updated_at": "2026-11-20T05:40:17.809566-05:00"
+    }
+  ],
   "schema_version": 1,
   "type": "TRADING_LESSONS"
 }

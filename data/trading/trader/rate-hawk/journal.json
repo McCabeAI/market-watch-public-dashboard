@@ -2907,6 +2907,817 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "US consumer prices rose 0.4 percent, the two-year is 4.73, and the ten-year is 4.98. Cash funding is 3.88, December futures are 4.28, March 2027 is 4.53, and September 2027 is 4.655, so the US pays stay because the hikes are already the book rather than a new chase. Canada cash at 2.52 against March at 2.965 is the same story in smaller size. September Australia at 4.705 is still 14 basis points under 4.85 cash, so that priced cut is the add."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-09",
+          "notional_usd": null,
+          "position_id": "pos-c9184707c12b",
+          "rationale": "Hold September 2027 SOFR. The stored mark is 4.655 versus a 4.755 entry, and the 11 November strip is already 4.735, so this is not the place to add.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-2709875e8c9c",
+          "rationale": "Hold the March 2027 CORRA pay. The mark is 2.965 versus a 3.06 entry, and the US CPI print does not identify a larger Bank of Canada step.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AONIA_2027-06",
+          "notional_usd": null,
+          "position_id": "pos-9cbf3f27dfff",
+          "rationale": "Hold June 2027 AONIA. It is near cash, not the contract that prices the later ease.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2026-12",
+          "notional_usd": null,
+          "position_id": "pos-6c7bcf0fe6af",
+          "rationale": "Hold December 2026 SOFR. The pay is ahead of the 4.115 entry, and the December meeting step is already in the price.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AONIA_2027-09",
+          "notional_usd": null,
+          "position_id": "pos-069ec6c19021",
+          "rationale": "Hold September 2027 AONIA at the current size. The wider gap is December 2027, so new risk goes there rather than a second add here.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AONIA_2027-12",
+          "notional_usd": 8231044,
+          "position_id": null,
+          "rationale": "Pay December 2027 AONIA. The frozen implied is 4.65, under the cash rate already on the front of the same strip.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-12T04:50:23.662182-05:00",
+      "conviction": null,
+      "decision_fingerprint": "450059f43938d2bc1667251483c8dd6465589312cf77624ea28a15637d2971ad",
+      "event_id": "jde-0c6943f6228e46c3",
+      "funding_view": null,
+      "invalidation": "The new pay is wrong if December 2027 AONIA falls further below 4.65 while the front of the Australian strip drops back and the US December step is marked back toward an unchanged path.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-069ec6c19021",
+        "pos-1b79b84070a7",
+        "pos-2709875e8c9c",
+        "pos-6c7bcf0fe6af",
+        "pos-9cbf3f27dfff",
+        "pos-c9184707c12b"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-rate-hawk-pos-1b79b84070a7"
+      ],
+      "memory_context_sha256": "eb016fe98a7af45364426b233a542c4eae9dca148df2eee740458f53645e4e80",
+      "outcome_links": [],
+      "owner_id": "rate-hawk",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "ceb3302612e26243f029b7d3bf98cb5b9e73e38cf3845a721a7aa76e96fe0646"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "40a775c6d29a3c2b4f5df0e2ec7b9b682856033c62352d9755b12193910c6f7a",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "October prices rose 0.4 percent and the US two-year is 4.73, but the front of the US strip has already done the hawkish work: December SOFR implied is 4.295 against cash SOFR at 3.88. Australia has not. The frozen December 2027 AONIA implied is 4.65, below the cash rate already in the Australian strip, while the front of that strip is flat. Keep every existing pay. Add a short in December 2027 AONIA rather than chasing the US contracts that have already repriced.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "October prices rose 0.4 percent and the US two-year is 4.73, but the front of the US strip has already done the hawkish work: December SOFR implied is 4.295 against cash SOFR at 3.88. Australia has not. The frozen December 2027 AONIA implied is 4.65, below the cash rate already in the Australian strip, while the front of that strip is flat. Keep every existing pay. Add a short in December 2027 AONIA rather than chasing the US contracts that have already repriced."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-09",
+          "notional_usd": null,
+          "position_id": "pos-c9184707c12b",
+          "rationale": "Keep the September SOFR pay. It is marked up from 4.755 to 4.815. Do not add size at a 98th-percentile two-year.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-2709875e8c9c",
+          "rationale": "Keep the Canada March pay. The two-year backup is the confirmation, and the contract is still near the entry.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AONIA_2027-06",
+          "notional_usd": null,
+          "position_id": "pos-9cbf3f27dfff",
+          "rationale": "Exit the June AONIA pay. The strip steps down from March and this pay is marked from 4.91 to 4.86.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2026-12",
+          "notional_usd": null,
+          "position_id": "pos-6c7bcf0fe6af",
+          "rationale": "Keep the December SOFR pay. It is marked up from 4.115 to 4.315 against cash at 3.89.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AONIA_2027-09",
+          "notional_usd": null,
+          "position_id": "pos-069ec6c19021",
+          "rationale": "Keep the September AONIA pay. It is marked up from 4.7075 to 4.75. Add nothing further in Australia.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AONIA_2027-12",
+          "notional_usd": null,
+          "position_id": "pos-1b79b84070a7",
+          "rationale": "Exit the December AONIA pay. The strip prices 4.635 against cash of 4.85.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": null,
+      "decision_fingerprint": "2a325f86f36727a5ea03cb6ca289854fb3d72bc7b689c2ff723ff1cd44956559",
+      "event_id": "jde-aaf46da5af8d4da2",
+      "funding_view": null,
+      "invalidation": "The U.S. pays fail if December SOFR trades back through 4.115 and September SOFR trades back through 4.755. The Canada pay fails if the Canada two-year gives back today's rise and CORRA March stays below 3.025. The September AONIA pay fails if it trades back through 4.7075.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-069ec6c19021",
+        "pos-1b79b84070a7",
+        "pos-2709875e8c9c",
+        "pos-6c7bcf0fe6af",
+        "pos-9cbf3f27dfff",
+        "pos-c9184707c12b"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-rate-hawk-pos-1b79b84070a7",
+        "trd-trader-rate-hawk-pos-9cbf3f27dfff"
+      ],
+      "memory_context_sha256": "89aa250d81080e205974cbaddc945f83f4e8d5e99cd73b61b35135247164be0e",
+      "outcome_links": [],
+      "owner_id": "rate-hawk",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "7a41028fdb2ff8257191171b45c68b34c4e19c5218565052ed2fc1356129b6c9"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "29db21f59908331ee8cd6c13304c83ec04658ceae75cbb9dac2d3904cf556ea0",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "U.S. pays stay on. The two-year is 4.86 after a 13 basis point rise, cash SOFR is 3.89, and the SOFR strip is 4.315 in December, 4.615 in March and 4.815 in September. The Canada two-year rose 12 basis points while CORRA March is only slightly through the entry, so that pay stays. The Australian strip is flat to lower, so the June and December pays that have been marked down come off. The September Australia pay, which has been marked up, stays. No new Australia on a U.S. CPI print.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "U.S. pays stay on. The two-year is 4.86 after a 13 basis point rise, cash SOFR is 3.89, and the SOFR strip is 4.315 in December, 4.615 in March and 4.815 in September. The Canada two-year rose 12 basis points while CORRA March is only slightly through the entry, so that pay stays. The Australian strip is flat to lower, so the June and December pays that have been marked down come off. The September Australia pay, which has been marked up, stays. No new Australia on a U.S. CPI print."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-09",
+          "notional_usd": null,
+          "position_id": "pos-c9184707c12b",
+          "rationale": "Hold 12.5 million September 2027 SOFR. The contract near 4.82 is still a hike above 3.90 cash.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-2709875e8c9c",
+          "rationale": "Hold 12.5 million March 2027 Canada. The contract near 3.03 is still a hike above cash near 2.30.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2026-12",
+          "notional_usd": null,
+          "position_id": "pos-6c7bcf0fe6af",
+          "rationale": "Hold 10 million December 2026 SOFR. The contract near 4.31 is still a hike above 3.90 cash.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AONIA_2027-09",
+          "notional_usd": null,
+          "position_id": "pos-069ec6c19021",
+          "rationale": "Close the 20 million September 2027 Australia pay. The strip prices a flat front and cuts in the back, not a hiking cycle.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T05:49:50.389382-05:00",
+      "conviction": null,
+      "decision_fingerprint": "2753cd3a3e0caa984305fdb8d451d7a03494f107c68ee398a0f586b11a7a3421",
+      "event_id": "jde-23f453c9bd81440f",
+      "funding_view": null,
+      "invalidation": "The US holds fail if December SOFR prices less than one hike above cash and the longer contracts give back the September jump. The Canada hold fails if March falls back toward 2.30 cash. The Australia close would be wrong only if September later repriced as a hike through the March contract.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-069ec6c19021",
+        "pos-2709875e8c9c",
+        "pos-6c7bcf0fe6af",
+        "pos-c9184707c12b"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-rate-hawk-pos-069ec6c19021"
+      ],
+      "memory_context_sha256": "3087c32705cdd1a9a3a83f3684667cea1b0723ca81a90dd7e7d30194a5b01d29",
+      "outcome_links": [],
+      "owner_id": "rate-hawk",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "4ba5bee3b21f3eac7f09ea3817c59c971d9f3f1dcae810071df8547d1b23d104"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "8af124b0f184bc29055a333b026df9e3b8ac44576c29e3397b4387fcc06fcc34",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the US and Canada pays and close the Australia September pay. September 2027 SOFR near 4.82 and December 2026 near 4.31 are still hikes above 3.90 percent cash, and March 2027 Canada near 3.03 is still a hike above cash near 2.30. The two-year at 4.88 already sits above the front US futures. Australia September near 4.87 is not a hiking cycle against cash near 4.85, with March near 5.00 and the back priced for cuts. A hawkish seat is not a reason to keep the easy side of that strip. Euro September near 3.14 already matches the three-hike story, so no new euro pay is opened.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "Hold the US and Canada pays and close the Australia September pay. September 2027 SOFR near 4.82 and December 2026 near 4.31 are still hikes above 3.90 percent cash, and March 2027 Canada near 3.03 is still a hike above cash near 2.30. The two-year at 4.88 already sits above the front US futures. Australia September near 4.87 is not a hiking cycle against cash near 4.85, with March near 5.00 and the back priced for cuts. A hawkish seat is not a reason to keep the easy side of that strip. Euro September near 3.14 already matches the three-hike story, so no new euro pay is opened."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-09",
+          "notional_usd": null,
+          "position_id": "pos-c9184707c12b",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-2709875e8c9c",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2026-12",
+          "notional_usd": null,
+          "position_id": "pos-6c7bcf0fe6af",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-17T05:39:57.066300-05:00",
+      "conviction": null,
+      "decision_fingerprint": "fdea228185e1eb47080751321ce7f1f77d0ac9da5a89f4426fdde20386ee27e7",
+      "event_id": "jde-5c6d55791b68430f",
+      "funding_view": null,
+      "invalidation": "The December pay is wrong if inflation cools and the Fed validates cuts, pulling December implied back toward cash at 3.90. The September pay is wrong if that easier path pulls September implied back through the 4.755 entry.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-2709875e8c9c",
+        "pos-6c7bcf0fe6af",
+        "pos-c9184707c12b"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-rate-hawk-pos-2709875e8c9c"
+      ],
+      "memory_context_sha256": "45e56a261ca348197138f99db756d56a2962c3a1c4160b184e88271c82d34996",
+      "outcome_links": [],
+      "owner_id": "rate-hawk",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "55ca8210a26635d75bbf5d003b86bf3b288cdc62deb773775b739eebd86d4fcb"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "567dc2df23e5d1778c06812198141701026cb6740cd176737d6a84db45e20c2b",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The live book keeps both US pays and takes off the Canadian pay. December 2026 SOFR at 4.2975 still prices a higher path than cash SOFR at 3.90, and September 2027 SOFR at 4.77 sits with the two-year at 4.83 while US inflation is warm and oil is firm. March 2027 CORRA at 2.955 is through the 3.06 entry while Canadian labor is cool, so that pay comes off in full.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "The live book keeps both US pays and takes off the Canadian pay. December 2026 SOFR at 4.2975 still prices a higher path than cash SOFR at 3.90, and September 2027 SOFR at 4.77 sits with the two-year at 4.83 while US inflation is warm and oil is firm. March 2027 CORRA at 2.955 is through the 3.06 entry while Canadian labor is cool, so that pay comes off in full."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2026-12",
+          "notional_usd": null,
+          "position_id": "pos-6c7bcf0fe6af",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-09",
+          "notional_usd": null,
+          "position_id": "pos-c9184707c12b",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": 56,
+      "decision_fingerprint": "fa6f0cf355d266a4bee59d85429ec6716aef74e9dd9e010e13db28cccfcca8ad",
+      "event_id": "jde-9ddd8f1d8f594f12",
+      "funding_view": null,
+      "invalidation": "The September short changes if that contract falls to the June price of 4.675, which would mark the peak as passed and the fourth hike as rejected. December stays covered unless the hike comes back out of a contract that already prices it.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-6c7bcf0fe6af",
+        "pos-c9184707c12b"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-rate-hawk-pos-6c7bcf0fe6af"
+      ],
+      "memory_context_sha256": "70d065115f4141112ff309aec85ee4572e433de8affa6768fd15d0284bb70102",
+      "outcome_links": [],
+      "owner_id": "rate-hawk",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "revenge_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "f9518e503aa97e52c36336231de0cc6e1c00d66c058abc13911006284d6603ba"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "f299af9f7cb7498970877e223bf7733f43e2bd2e4e0a48634f7ca5d96c50a086",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Cover the 10 million December SOFR short and hold the 12.5 million September SOFR short. December at 4.285 already holds the near-dated hike versus cash at 3.93 and is 17bp through the 4.115 entry, so that part of the path has been paid. September at 4.710 is the strip peak and is still short of a four-hike destination near 4.93, which is the residual hawkish gap. Australian bills are 5.00 at the front and 4.88 in the back, so they are not a fresh hiking cycle to pay.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Cover the 10 million December SOFR short and hold the 12.5 million September SOFR short. December at 4.285 already holds the near-dated hike versus cash at 3.93 and is 17bp through the 4.115 entry, so that part of the path has been paid. September at 4.710 is the strip peak and is still short of a four-hike destination near 4.93, which is the residual hawkish gap. Australian bills are 5.00 at the front and 4.88 in the back, so they are not a fresh hiking cycle to pay."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-09",
+          "notional_usd": null,
+          "position_id": "pos-c9184707c12b",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "b9e5845b2e9a4642bf65f97778dd1563639347fa983cdda4664195634602ad61",
+      "event_id": "jde-9098a6be937d4edf",
+      "funding_view": null,
+      "invalidation": "The cover is wrong if September implied rises through the two-year at 4.80, which would mean the terminal peak is still being repriced and this contract is leading rather than lagging.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-c9184707c12b"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-rate-hawk-pos-c9184707c12b"
+      ],
+      "memory_context_sha256": "02f6ed3e18893bfbf96912c0cb7fead4e723691f9fa20f907113c7a559be2964",
+      "outcome_links": [],
+      "owner_id": "rate-hawk",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "revenge_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "71650b09f0583402e022beae551baabadc6f9bd7f9a18dfb1fc882eca397ca61"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "a9ac1463ef524d996cd2a30a7fc95872c351962e68ca73b2bb583962e161215e",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The September 2027 secured-funding short is covered. The strip already peaks there at 4.735, only a couple of basis points above June, and the contract fell from the 4.755 entry while the two-year rose seven basis points to 4.80. The hawkish minutes have been marked into the front end. September is the priced peak, not an underpriced hike, and no new short is opened further along the strip.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "The September 2027 secured-funding short is covered. The strip already peaks there at 4.735, only a couple of basis points above June, and the contract fell from the 4.755 entry while the two-year rose seven basis points to 4.80. The hawkish minutes have been marked into the front end. September is the priced peak, not an underpriced hike, and no new short is opened further along the strip."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "conviction": 71,
+      "decision_fingerprint": "d05db1ece7be4cef44c222fe81a60a07cb16b6fea7e6b6e1e8e1308ad3aff646",
+      "event_id": "jde-83e2daf9a7894274",
+      "funding_view": null,
+      "invalidation": "Stay flat until a known contract's own implied rate cheapens so that a further Fed hike is no longer in that contract. A fresh hawkish adjective, or a haven-led dip in cash yields, does not by itself open a short.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "663924169a836c29c1898c781e1eb66041e4e99381771bfda02b0ec4b550a391",
+      "outcome_links": [],
+      "owner_id": "rate-hawk",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "revenge_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "5e1d47c78b12b13ffb2385a25c59e236f0231ec0436c0ee26aa8b703cc999f46"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "edbc89d1af8c73d7fc1ac7403b5959f7db4c615cc560d8aa0d2c7e586530cb6f",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. The Fed minutes and Waller still discuss further hikes, including a possible half point, but that path is already in the price: SOFR is 3.90, the December contract implies 4.29, and March 2027 is marked 4.575. The two-year at 4.76 sits near the level where the September 2027 short was just closed, so a fresh short would extend a story the strip already contains.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "Stay flat. The Fed minutes and Waller still discuss further hikes, including a possible half point, but that path is already in the price: SOFR is 3.90, the December contract implies 4.29, and March 2027 is marked 4.575. The two-year at 4.76 sits near the level where the September 2027 short was just closed, so a fresh short would extend a story the strip already contains."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "US 2Y",
+          "notional_usd": 15000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "4cd0d3695795de7f91c220bbbaa7346744763760139c58eb40bd3b62f38b520b",
+      "event_id": "jde-b773087f1c5348f3",
+      "funding_view": null,
+      "invalidation": "Cover the two-year short if the Committee stops guiding toward further hikes or withdraws the half-point option, or if inflation and demand cool enough that the five-day rally is the start of an easier path.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "f3cf58fb39f3ae9cb16854d8aaddfb2b16e760fe5c46717c4d488eaa30b64c15",
+      "outcome_links": [],
+      "owner_id": "rate-hawk",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "16d28728e87dbaf6e1ec56ef55751842aab5c5251d44a5ae73506dc1a00dc7bd"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "d4306e8f99e5ef96482bc66cb8f90baa502d805ad3ebfc624e55d9968c14de95",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Short the US two-year in 15 million. SOFR is 3.91 and the December futures already imply 4.235, with the path still rising toward 4.51 by September 2027, while the minutes and Waller are still describing more hikes. The dislocation is the cash rally: the two-year fell about 25bp in five days to 4.63 on a haven bid, with the reaction function unchanged.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "Short the US two-year in 15 million. SOFR is 3.91 and the December futures already imply 4.235, with the path still rising toward 4.51 by September 2027, while the minutes and Waller are still describing more hikes. The dislocation is the cash rally: the two-year fell about 25bp in five days to 4.63 on a haven bid, with the reaction function unchanged."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "US_2Y",
+          "notional_usd": 10000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "conviction": 55,
+      "decision_fingerprint": "4fa623d48048386cddba64045ce5de697c3f333aff44a0a0b8d220cb4ed73788",
+      "event_id": "jde-af11c53b89a84ae5",
+      "funding_view": null,
+      "invalidation": "The pay is wrong if the 08:30 growth and income prints show a demand break that makes the 17bp decline information, or if the December contract no longer implies about 37bp above the 3.83 baseline.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "3f46fa1f4ea7c5349e9a25a33d79d664bcbe8958133070c6eb664927ca53b48c",
+      "outcome_links": [],
+      "owner_id": "rate-hawk",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "e6d1ff4577315727241ce515eead2a8fb9999874c77f61178c53d0a37fcd68bc"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "d6f63272f96a30bcc394ecbf3f0dae743cf7a00c4105c69872f5a7558c47f693",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Pay the US two-year at 4.63. The five-session 17bp decline looks like a volatility bid while Brent is 91.40 and the December meeting contract still prices a hike, with the front contract at 4.095 against a 3.83 baseline. March 2027 SOFR at 4.525 versus cash SOFR at 3.92 already marks the hike path, so the cheapened leg is the cash two-year rather than another pay of the strip.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "Pay the US two-year at 4.63. The five-session 17bp decline looks like a volatility bid while Brent is 91.40 and the December meeting contract still prices a hike, with the front contract at 4.095 against a 3.83 baseline. March 2027 SOFR at 4.525 versus cash SOFR at 3.92 already marks the hike path, so the cheapened leg is the cash two-year rather than another pay of the strip."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Stay flat. A short in March 2027 SOFR is refused because the contract implies 4.525, about 58bp above the 3.94 fixing, and the 9 December meeting already prices about 44bp of tightening to a 4.31 post rate after rising 6.6bp on the day. The US two-year at 4.61 and the ten-year at 4.85 remain above that March implied after their five-day declines, and Canada already prices about 20bp into 9 December.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "1921a927b9c284d9375b7a723751c62c35380f065a4722574474d32f910794e1",
+      "event_id": "jde-e459d8b7186b422b",
+      "funding_view": null,
+      "invalidation": "Reopen a short in March 2027 SOFR only if that implied rate falls back toward the 3.94 cash fixing, or the 9 December cumulative path falls back toward flat, and inflation composition still points to a higher terminal.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "71b5a775f5edb58a91e98d446e75f8ec1eb82ded1fb85144261eb0b680e88cdf",
+      "outcome_links": [],
+      "owner_id": "rate-hawk",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "b3ba303676732197821be2398d5a1582cbf5935be25cf55db01bf42e8b0548af"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. A short in March 2027 SOFR is refused because the contract implies 4.525, about 58bp above the 3.94 fixing, and the 9 December meeting already prices about 44bp of tightening to a 4.31 post rate after rising 6.6bp on the day. The US two-year at 4.61 and the ten-year at 4.85 remain above that March implied after their five-day declines, and Canada already prices about 20bp into 9 December.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "Stay flat. A short in March 2027 SOFR is refused because the contract implies 4.525, about 58bp above the 3.94 fixing, and the 9 December meeting already prices about 44bp of tightening to a 4.31 post rate after rising 6.6bp on the day. The US two-year at 4.61 and the ten-year at 4.85 remain above that March implied after their five-day declines, and Canada already prices about 20bp into 9 December."
     }
   ],
   "schema_version": 1,

@@ -2036,6 +2036,614 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "The US front end is in a higher-yield trend after the inflation print. The two-year is 4.73 and the ten-year is 4.98. March SOFR at 4.53 is above both the 4.28 entry and the 4.32 book mark, so the receive that expected a lower mark is offside. The long comes off. The Australian dollar-kiwi five-day drop is a short swing inside a cross that is still historically rich, so it is not the continuation."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": 10000000,
+          "position_id": null,
+          "rationale": "Open a 10 million USDJPY long with the 20-day breakout. Do not pay the ten-year without a confirmed new yield high.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-12T04:50:23.662182-05:00",
+      "conviction": null,
+      "decision_fingerprint": "49e56765ff33a18ea2c601f4d4dacf288f123897fd4fc20493676f1ace3796c1",
+      "event_id": "jde-691404d0812545b6",
+      "funding_view": null,
+      "invalidation": "The view changes if USDJPY falls back inside the pre-breakout 20-day range, or if the hike reprice fails with the US two-year back below 4.67 and March 2027 SOFR implied back below 4.53.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-111b627e5627"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-trend-follower-pos-111b627e5627"
+      ],
+      "memory_context_sha256": "f007ac094eb0defae8ffd8602f8add3d7731eff7a297a98114b8f84d3ead9448",
+      "outcome_links": [],
+      "owner_id": "trend-follower",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "d62c64da5f3ab99eeb27c8886eb2d66f4d74489aa2baa07bf5411f57d0a1cd0c"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "40a775c6d29a3c2b4f5df0e2ec7b9b682856033c62352d9755b12193910c6f7a",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The live trend is a higher US policy path after October CPI at +0.4 percent: the two-year is 4.73, through 4.67, and March 2027 SOFR implied is 4.53 after a receive was stopped out from 4.33. The dollar is already trading that trend. USDJPY at 159.23 is a 20-day upside breakout, with EURUSD and AUDUSD breaking down and USDCAD breaking up over the same window. Long USDJPY is the continuation. A ten-year pay at 4.98 stays off until that tenor prints a confirmed new yield high, which is not established.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "The live trend is a higher US policy path after October CPI at +0.4 percent: the two-year is 4.73, through 4.67, and March 2027 SOFR implied is 4.53 after a receive was stopped out from 4.33. The dollar is already trading that trend. USDJPY at 159.23 is a 20-day upside breakout, with EURUSD and AUDUSD breaking down and USDCAD breaking up over the same window. Long USDJPY is the continuation. A ten-year pay at 4.98 stays off until that tenor prints a confirmed new yield high, which is not established."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": null,
+          "position_id": "pos-111b627e5627",
+          "rationale": "Hold the dollar-yen long. The five-day dollar advance is intact and there is no reversal signal.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": null,
+      "decision_fingerprint": "22030702b30cd17d75135b069360568bb875333290cae06ae92a59d2ce530ffb",
+      "event_id": "jde-a0e66373536f4881",
+      "funding_view": null,
+      "invalidation": "The hold fails if dollar-yen trades back through 159.23 and the five-day dollar gain is gone, with the euro and Australian dollar no longer declining and the yield backup reversed.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-111b627e5627"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "d71be8e3313f552d2dcb3f8bc90f276d21c32b73f929e75ff2efcc216000c98a",
+      "outcome_links": [],
+      "owner_id": "trend-follower",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "5e31b868ad9f1469c022965666ccf3f096ad1924f2b02c77f355d5c4814e9940"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "29db21f59908331ee8cd6c13304c83ec04658ceae75cbb9dac2d3904cf556ea0",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the dollar-yen long. The pair is 159.70, up 0.78 percent over five days, and the long from 159.23 is with the move. Euro-dollar and Australian dollar are in persistent declines, and the U.S. yield backup agrees with long dollars. Spot is the cleaner continuation because the dollar trend is already there across five-day and one-month closes, while the rates backup is a same-session rise.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "Hold the dollar-yen long. The pair is 159.70, up 0.78 percent over five days, and the long from 159.23 is with the move. Euro-dollar and Australian dollar are in persistent declines, and the U.S. yield backup agrees with long dollars. Spot is the cleaner continuation because the dollar trend is already there across five-day and one-month closes, while the rates backup is a same-session rise."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": null,
+          "position_id": "pos-111b627e5627",
+          "rationale": "Hold 10 million dollar-yen. The five-day upside break at 160 is still in force.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "rates",
+          "blocked_reason": "trend-follower learning_gate: missing_setup_fingerprint",
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": 20000000,
+          "position_id": null,
+          "rationale": "Pay 20 million March 2027 SOFR. The hike continuation is the contract still above cash.",
+          "rationale_status": "present",
+          "result": "blocked",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-16T05:49:50.389382-05:00",
+      "conviction": null,
+      "decision_fingerprint": "21bc595238d9dbfbb776f5d63dc60b3b21541225feacffdc24d4571007476ad2",
+      "event_id": "jde-a4eac955aed846b9",
+      "funding_view": null,
+      "invalidation": "The dollar-yen hold ends if the pair falls back inside the pre-breakout range, or if the two-year falls back below 4.67 and March 2027 SOFR implied falls back below 4.53. The new SOFR pay ends on that same hike failure.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-111b627e5627"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "b066e202d0add73f848fc7df559ce0149e75b22072d6127500e4c88452f3c278",
+      "outcome_links": [],
+      "owner_id": "trend-follower",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "1a01c8a52044eb99a54140b56752493dfa6b351fd2416c1ffbb3ff9751d72fa8"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "8af124b0f184bc29055a333b026df9e3b8ac44576c29e3397b4387fcc06fcc34",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 10 million dollar-yen long and pay March 2027 SOFR. Dollar-yen at 160 is a five-day upside break and the 96th percentile of five years, so the long opened on 12 November is still with the trend. The hike path underneath it is cash SOFR at 3.90 against March 2027 near 4.60, with the two-year at 4.88 and the ten-year at 5.15. WTI at 88.56 and Brent at 95.84 are lower, and yields and the dollar are still higher.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "Hold the 10 million dollar-yen long and pay March 2027 SOFR. Dollar-yen at 160 is a five-day upside break and the 96th percentile of five years, so the long opened on 12 November is still with the trend. The hike path underneath it is cash SOFR at 3.90 against March 2027 near 4.60, with the two-year at 4.88 and the ten-year at 5.15. WTI at 88.56 and Brent at 95.84 are lower, and yields and the dollar are still higher."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": null,
+          "position_id": "pos-111b627e5627",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "rates",
+          "blocked_reason": "trend-follower learning_gate: missing_setup_fingerprint",
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "US_2Y",
+          "notional_usd": 15000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "blocked",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-17T05:39:57.066300-05:00",
+      "conviction": null,
+      "decision_fingerprint": "c88b29253c57922b77e247e94197286b3439f8c0827cab683cc6441029e7fb61",
+      "event_id": "jde-c7b163c42a384ff2",
+      "funding_view": null,
+      "invalidation": "The two-year short is done if the five-day yield backup is fully retraced or the hike path falls back toward SOFR cash at 3.90. The yen long is done if spot trades back through the 159.23 entry.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-111b627e5627"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "fc1148c60d38efff3bf4b45f022bb3ec305b6bd1c101c2fd32f530fa00678626",
+      "outcome_links": [],
+      "owner_id": "trend-follower",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "ea216194f6f8296076e88d0b7f978b6b62dc9a57321eece48f07fe3b20a82695"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "567dc2df23e5d1778c06812198141701026cb6740cd176737d6a84db45e20c2b",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 10 million USDJPY long and open a 15 million short in the US two-year. Dollar strength and the yield backup are still the trends in force: the two-year is 4.83 and the ten-year is 5.12 after a 26 to 32 basis point rise in five days, and the growth currencies are breaking down. The yen long stays a ride because spot at 159.60 is above the 159.23 entry. The failed 20-day upside break blocks an add and is not a trend reversal.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "Hold the 10 million USDJPY long and open a 15 million short in the US two-year. Dollar strength and the yield backup are still the trends in force: the two-year is 4.83 and the ten-year is 5.12 after a 26 to 32 basis point rise in five days, and the growth currencies are breaking down. The yen long stays a ride because spot at 159.60 is above the 159.23 entry. The failed 20-day upside break blocks an add and is not a trend reversal."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": null,
+          "position_id": "pos-111b627e5627",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": 25000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": 71,
+      "decision_fingerprint": "3d15bed53b8cb34693b5fe072fc6b16cf0bbc5ac9a1fc3fe7971946ae49ac2f7",
+      "event_id": "jde-a5920fe64ba144fc",
+      "funding_view": null,
+      "invalidation": "Cover the March pay if March implied stops rising together with the two-year and the ten-year, or if March gives back the day's 61.5bp reprice. A September print that keeps extending while March stalls would move the pay to September.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-111b627e5627",
+        "pos-9ff89eedf5b8"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-trend-follower-pos-111b627e5627",
+        "trd-trader-trend-follower-pos-9ff89eedf5b8"
+      ],
+      "memory_context_sha256": "6426a56bf8e8661bd115cb76e8c8040c504331cf7527bac922d7c8ecd0139e65",
+      "outcome_links": [],
+      "owner_id": "trend-follower",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "c10b4cf06d66710ca2b7fd0ef6d951604a6d53ca5712b87159369af7a937de6d"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "f299af9f7cb7498970877e223bf7733f43e2bd2e4e0a48634f7ca5d96c50a086",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the 10 million dollar-yen long and pay 25 million of March 2027 SOFR. Dollar-yen at 159.30 is only slightly ahead of the 159.23 entry and the five-day rise is 0.7 percent, so that momentum has stalled. The live trend is the higher US policy path: March implied is 4.545, up 61.5bp, with the two-year at 4.80 and the ten-year at 5.10.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Close the 10 million dollar-yen long and pay 25 million of March 2027 SOFR. Dollar-yen at 159.30 is only slightly ahead of the 159.23 entry and the five-day rise is 0.7 percent, so that momentum has stalled. The live trend is the higher US policy path: March implied is 4.545, up 61.5bp, with the two-year at 4.80 and the ten-year at 5.10."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-9ff89eedf5b8",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": 74,
+      "decision_fingerprint": "1159be22382f9790b7e27f33c8c56ce52b3cc561a836557160d7bd51ec67724b",
+      "event_id": "jde-71f46b3d71264d74",
+      "funding_view": null,
+      "invalidation": "Close the March short if implied is back below 4.53 and the U.S. two-year is back below 4.67. Until that prints, the hawkish repricing is the trend.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-9ff89eedf5b8"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "6216955bceade5902cba9b9a63d3da8ea42a40540f95819527fb8dec024c1f5e",
+      "outcome_links": [],
+      "owner_id": "trend-follower",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "3035071636d3e8a99c24453aa97702f99e39e761c29f0c653bf64194d8a99d8a"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "a9ac1463ef524d996cd2a30a7fc95872c351962e68ca73b2bb583962e161215e",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The March 2027 secured-funding short stays. Implied has moved from 4.545 to 4.575, with the trend, and the two-year at 4.80 and the 10-year at 5.07 are revising the same way. Euro at 1.0968 is a real downside break of the same impulse. The booked short is the cleaner continuation because the catalyst is the policy path. Dollar-yen is not the spot break and is not reopened.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "The March 2027 secured-funding short stays. Implied has moved from 4.545 to 4.575, with the trend, and the two-year at 4.80 and the 10-year at 5.07 are revising the same way. Euro at 1.0968 is a real downside break of the same impulse. The booked short is the cleaner continuation because the catalyst is the policy path. Dollar-yen is not the spot break and is not reopened."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": "pos-9ff89eedf5b8",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "conviction": 68,
+      "decision_fingerprint": "998a788de5c0074c6b6d0679d042b9ac78d132421988be0908d9acb4c8c7dc1d",
+      "event_id": "jde-3b6130c001db4280",
+      "funding_view": null,
+      "invalidation": "Cover the March pay if March implied stops rising together with the two-year and the ten-year, or if March gives back the day's reprice.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-9ff89eedf5b8"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "3bb67526c0569484f014ea692cd6707416846cfa29407c18f49e395c546c04d5",
+      "outcome_links": [],
+      "owner_id": "trend-follower",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "a663eb1acfb11931f189f9b552abe171aab409c2cf75737aba193e0fe042fe21"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "edbc89d1af8c73d7fc1ac7403b5959f7db4c615cc560d8aa0d2c7e586530cb6f",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 25 million short in March 2027 SOFR. Implied has extended from 4.545 to 4.575, so the pay is still riding the higher-yield trend, and minutes are still discussing hikes. The two-year at 4.76 and the ten-year at 5.04 eased on a safe-haven bid, but that cash dip is not a reversal in March.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "Hold the 25 million short in March 2027 SOFR. Implied has extended from 4.545 to 4.575, so the pay is still riding the higher-yield trend, and minutes are still discussing hikes. The two-year at 4.76 and the ten-year at 5.04 eased on a safe-haven bid, but that cash dip is not a reversal in March."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-9ff89eedf5b8",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "5aa0d4b8b5b21df2fab4be2bc1f541a7f2083b070fc93ee87524d653121e6985",
+      "event_id": "jde-3685ea48fd4a4651",
+      "funding_view": null,
+      "invalidation": "Close the short if the March 2027 implied rate rises back through the 4.545 entry, or if US cash yields reverse the five-day decline and hold higher.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-9ff89eedf5b8"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "36107edb13f57fc6f75cf3430bcd0e74baf77178768f4565e586be94b3c2c1f6",
+      "outcome_links": [],
+      "owner_id": "trend-follower",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "f2161e0e42ad6950716e41e7758f971d0af2ddb20b39934fa093894a861a9681"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "d4306e8f99e5ef96482bc66cb8f90baa502d805ad3ebfc624e55d9968c14de95",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 25 million short in March 2027 SOFR. US cash yields fell about 23 to 27bp over five days even while the Fed still sounds hawkish, and the March 2027 implied rate at 4.42 still sits above SOFR at 3.91. The short stays with that decline. The book mark at 4.555 is not the frozen implied rate used to judge the hold.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "Hold the 25 million short in March 2027 SOFR. US cash yields fell about 23 to 27bp over five days even while the Fed still sounds hawkish, and the March 2027 implied rate at 4.42 still sits above SOFR at 3.91. The short stays with that decline. The book mark at 4.555 is not the frozen implied rate used to judge the hold."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-9ff89eedf5b8",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "cab87b1b23c1794385070291a079d2f6e961b964efb83722613b315e696b6831",
+      "event_id": "jde-bad64221ac124973",
+      "funding_view": null,
+      "invalidation": "A new pay requires a new ten-year yield high and March 2027 implied back above 4.545. A receive stays off while December at 4.28 and March at 4.525 remain above cash SOFR at 3.92.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-9ff89eedf5b8"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-trend-follower-pos-9ff89eedf5b8"
+      ],
+      "memory_context_sha256": "c83ae8ee58c45f774779dc2fdb2c074cf41e33e789692036ca8cb7caa6f37052",
+      "outcome_links": [],
+      "owner_id": "trend-follower",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "309393ff08e1e2f15c70edf74756b7f6e98a32b89d55b0dc677d638f160a5bba"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "d6f63272f96a30bcc394ecbf3f0dae743cf7a00c4105c69872f5a7558c47f693",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the 25 million short in March 2027 SOFR. The higher-yield trend has failed: the ten-year is 4.91 after a 19bp decline over five sessions and has not printed a new yield high, and the two-year is 4.63 after a 17bp decline. March implied at 4.525 is only 2bp through the 4.545 entry, so the pay has not extended and the book goes flat while the morning growth print is unknown.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "Close the 25 million short in March 2027 SOFR. The higher-yield trend has failed: the ten-year is 4.91 after a 19bp decline over five sessions and has not printed a new yield high, and the two-year is 4.63 after a 17bp decline. March implied at 4.525 is only 2bp through the 4.545 entry, so the pay has not extended and the book goes flat while the morning growth print is unknown."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "US_10Y",
+          "notional_usd": 20000000,
+          "position_id": null,
+          "rationale": "Receive 20 million of the US ten-year. The yield at 4.85 is down 22bp over five sessions and another 6bp yesterday, with Australia and Japan ten-years down about 26bp and 21bp, so the duration rally is still extending. Close the receive if the ten-year reverses higher with the 9 December hike price, which rose 6.6bp overnight to about 44bp of hikes.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "conviction": 60,
+      "decision_fingerprint": "58bd4bd57bac51719277769e5d11776313d013b72bff31100263ae92e8582386",
+      "event_id": "jde-59a712d6f0d045e4",
+      "funding_view": null,
+      "invalidation": "Close the US ten-year receive if the ten-year yield rises together with a further increase in the 9 December hike price, or if the five-day change stops being a decline. A one-day bounce that leaves the five-day yield change lower is not the close.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "67c76b2f4fde6ae39e2f5afe9e7e3284dbfea764992afa3cc943224a4189601e",
+      "outcome_links": [],
+      "owner_id": "trend-follower",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "63f8cae2977823d70845738a24db9e42855412a5bc7ac0df95756f3a79fbd07d"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Receive 20 million of the US ten-year. The yield at 4.85 is down 22bp over five sessions and another 6bp yesterday, with Australia and Japan ten-years down about 26bp and 21bp, so the duration rally is still extending. Close the receive if the ten-year reverses higher with the 9 December hike price, which rose 6.6bp overnight to about 44bp of hikes.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "Receive 20 million of the US ten-year. The yield at 4.85 is down 22bp over five sessions and another 6bp yesterday, with Australia and Japan ten-years down about 26bp and 21bp, so the duration rally is still extending. Close the receive if the ten-year reverses higher with the 9 December hike price, which rose 6.6bp overnight to about 44bp of hikes."
     }
   ],
   "schema_version": 1,

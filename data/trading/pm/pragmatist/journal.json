@@ -2346,6 +2346,575 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "The Canada March receive stays at 150 million. The fresh mid at 2.965 is still through the 3.13 entry and about 44 basis points above cash at 2.52, so the receive still points at a lower implied rate. The Australian dollar-kiwi short is cut from 20 million to 10 million because a full-size hold would not be initiated again at 1.2266. The Australia September pay at 4.705 versus 4.85 cash is skipped. The gap is too tight, and a higher Australia rate leans against the cross short."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pm-pragmatist-4e0cbc4e0b05",
+          "rationale": "Keep the 150 million CORRA March 2027 receive. Canada at 2.965 versus US March 2027 SOFR at 4.53 is still the clean gap.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDNZD",
+          "notional_usd": null,
+          "position_id": "pm-pragmatist-fb7a9dedff4a",
+          "rationale": "Flatten the 10 million AUDNZD short. The residual is complete at range position 0.07.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-12T06:25:17.642533-05:00",
+      "conviction": null,
+      "decision_fingerprint": "5bde276cfa4c6a86386b34720c42970f88f86365e1651628ac4ff109483b1b90",
+      "event_id": "jde-99aec56c9845416d",
+      "funding_view": null,
+      "invalidation": "The view changes if CORRA March 2027 reprices back through 3.13, or if AUDNZD accepts under the failed breakdown and leaves range position 0.07 behind.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-pragmatist-4e0cbc4e0b05",
+        "pm-pragmatist-fb7a9dedff4a"
+      ],
+      "linked_trade_ids": [
+        "trd-pm-pragmatist-pm-pragmatist-fb7a9dedff4a"
+      ],
+      "memory_context_sha256": "1f3c55faafc3785125f44e23b91c257be26e3971d11d2d0a4df6a93ddae1e1ed",
+      "outcome_links": [],
+      "owner_id": "pragmatist",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "55f442969e18c4613a2c433903b3f464cdf8cdb96f8d28825240d2768cd11f9e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "0445fb35f08d4a7b2e639319b81d79873c4cd730ad5bd8a420ab0a7421da5d2d",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": "prp-pragmatist-overnight-20261112-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hot October CPI leaves December 2026 SOFR implied at 4.295 and March 2027 at 4.53, so the US tightening is priced, while the CORRA March 2027 receive at 2.965 is ahead of the 3.13 entry and remains the clean Canada-versus-US gap. AUDNZD at 1.2285 sits at range position 0.07 after a failed breakdown, and that short residual is finished. Cover the cross and keep the receive. A new pay in SOFR, the US 10-year, or AONIA does not improve the book.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "Hot October CPI leaves December 2026 SOFR implied at 4.295 and March 2027 at 4.53, so the US tightening is priced, while the CORRA March 2027 receive at 2.965 is ahead of the 3.13 entry and remains the clean Canada-versus-US gap. AUDNZD at 1.2285 sits at range position 0.07 after a failed breakdown, and that short residual is finished. Cover the cross and keep the receive. A new pay in SOFR, the US 10-year, or AONIA does not improve the book."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pm-pragmatist-4e0cbc4e0b05",
+          "rationale": "Keep the 150 million CORRA March receive. Do not add before Monday's CPI.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-13T07:15:27.829618-05:00",
+      "conviction": null,
+      "decision_fingerprint": "d28a38dd6f8fe5088acfeb2816fcb889af464892488fa08890a66f714cb737a9",
+      "event_id": "jde-4bca8cd9f46445bc",
+      "funding_view": null,
+      "invalidation": "The receive fails if CORRA March reprices back through 3.13 and the gap versus cash widens, especially if Monday's Canada CPI is hot enough to drag Canada toward the larger U.S. hike premium. A sustained move above 3.20 after that print ends the hold.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-pragmatist-4e0cbc4e0b05"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "c57b26fa7fbb40ed790849a76e53f6c6c7b8a913de64b73990338e7c56cb3bbb",
+      "outcome_links": [],
+      "owner_id": "pragmatist",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "20c88382bbfe19b46c172f53733f982381e4f9494281114d4c80929e46b705a0"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "2bfa12401d04fe50b49b232dd29b5746b3d8aa0a1aaf434cec4d149509320575",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": "prp-pragmatist-overnight-20261113-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the Canada front-end receive. CORRA March at 3.025 is below the 3.13 entry and still about 50 basis points over Canadian cash at 2.52, a smaller hike premium than SOFR March at 4.615 versus cash 3.89. Hot U.S. CPI and Brent at 95.82 keep a U.S. pay impulse alive into producer prices, so neither paying more U.S. front end nor receiving the two-year is a clean add. Monday's Canada CPI is the invalidation, not a reason to bolt on unrelated dollar risk.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "Hold the Canada front-end receive. CORRA March at 3.025 is below the 3.13 entry and still about 50 basis points over Canadian cash at 2.52, a smaller hike premium than SOFR March at 4.615 versus cash 3.89. Hot U.S. CPI and Brent at 95.82 keep a U.S. pay impulse alive into producer prices, so neither paying more U.S. front end nor receiving the two-year is a clean add. Monday's Canada CPI is the invalidation, not a reason to bolt on unrelated dollar risk."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pm-pragmatist-4e0cbc4e0b05",
+          "rationale": "Hold the March Canada receive at 150 million. The premium over cash is intact and Canada inflation is not in the packet yet.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T09:04:33.907073-05:00",
+      "conviction": null,
+      "decision_fingerprint": "dbbed369ce381eec48f6f86c02081268151080c4dbae2936fa55bd9fb232a97b",
+      "event_id": "jde-b68cf3fef255462d",
+      "funding_view": null,
+      "invalidation": "Flatten the receive if March Canada implied reverses back through 3.13 and holds there while WTI remains 88.56 and Brent remains 95.84.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-pragmatist-4e0cbc4e0b05"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "ed1fdab90032d07effc0dd87447be67f026f690bb8a5b1f8ca9e7f4c21a74418",
+      "outcome_links": [],
+      "owner_id": "pragmatist",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "b6fdb763f7ad3b3f6a0d0de8d1a5b45f25c6d29456d3c040127a4fd702358c89"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "0aa5554db49238a1099b7a4433dd168724a234b86872e140c9e2bf516fd036c2",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": "prp-pragmatist-overnight-20261116-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 150 million March 2027 Canada receive. The contract near 3.03 still prices a large hike premium over cash near 2.30, and that is the size that would be initiated if the book were flat. Canada inflation sits after this cutoff, so there is no new print to resize against. The US SOFR pay and the dollar legs leave a Canada-only backup intact.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "Hold the 150 million March 2027 Canada receive. The contract near 3.03 still prices a large hike premium over cash near 2.30, and that is the size that would be initiated if the book were flat. Canada inflation sits after this cutoff, so there is no new print to resize against. The US SOFR pay and the dollar legs leave a Canada-only backup intact."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pm-pragmatist-4e0cbc4e0b05",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-17T11:34:02.079540-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "63e1e134ceb2ebb44c5699d2d33863394dcefd0d571338a9e8a5eee22c67d7d2",
+      "event_id": "jde-dc2e001b39b24340",
+      "funding_view": null,
+      "invalidation": "Cut the receive if March 2027 CORRA settles back through the 3.13 entry, or if a backup toward the 3.37 Canada two-year erases the open gain.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-pragmatist-4e0cbc4e0b05"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "e8ae3b62347a0f3c332b5ab58096a64703aa591a1707d1345098877cc0049001",
+      "outcome_links": [],
+      "owner_id": "pragmatist",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "d4fc03c674d705effa787de40b9ce9cc400a3d64b6c9693e093045456727990b"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "74259852e6fe30314001250a8923ec3d1471076d80083caa03e00a4a4e229107",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": "prp-pragmatist-overnight-20261117-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays a receive in March 2027 CORRA. Fresh settlement at 2.955 is ahead of the 3.13 entry, with shocked risk still a small slice of the limit. I am not adding through a future that sits well below the 3.37 Canada two-year, and I am not opening dollar trades that fail to pay if that future backs up.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "The book stays a receive in March 2027 CORRA. Fresh settlement at 2.955 is ahead of the 3.13 entry, with shocked risk still a small slice of the limit. I am not adding through a future that sits well below the 3.37 Canada two-year, and I am not opening dollar trades that fail to pay if that future backs up."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pm-pragmatist-4e0cbc4e0b05",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-18T06:45:35.338970-05:00",
+      "conviction": 61,
+      "decision_fingerprint": "a2de643da97623fbb06c88e2e5a66e48eec66d809017a9492e9ad2585aed48f8",
+      "event_id": "jde-4de33735de554edf",
+      "funding_view": null,
+      "invalidation": "The close is early if Canada March settles back through 2.70 while March funding futures hold near 4.545, which would show the jump as a one-session spillover. A move through 3.13 confirms the exit.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-pragmatist-4e0cbc4e0b05"
+      ],
+      "linked_trade_ids": [
+        "trd-pm-pragmatist-pm-pragmatist-4e0cbc4e0b05"
+      ],
+      "memory_context_sha256": "819095514ec23b77dc767d4869fc33c1d8ec2b85fb06c5f9bdd183986ffb442a",
+      "outcome_links": [],
+      "owner_id": "pragmatist",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "e647aec630b6da19f21e6ba43541e8da1bf1d22b8a83e7ffd892e30a022d4a23"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "6ae5b9e25ec33dd209eab42053109f5e17076de43c0bb930dc56d50e9b378106",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": "prp-pragmatist-overnight-20261118-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the Canada March receive. The freeze is 2.965 versus a 3.13 entry, so the line is still through entry, but today's 41.5 basis point jump is larger than the 16.5 basis points left back to that entry. March funding futures rose 61.5 basis points and September rose 78. The residual is smaller than the session that just printed, so the receive comes off and no new rates ticket is added.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Close the Canada March receive. The freeze is 2.965 versus a 3.13 entry, so the line is still through entry, but today's 41.5 basis point jump is larger than the 16.5 basis points left back to that entry. March funding futures rose 61.5 basis points and September rose 78. The residual is smaller than the session that just printed, so the receive comes off and no new rates ticket is added."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-19T06:43:46.570272-05:00",
+      "conviction": 42,
+      "decision_fingerprint": "ea0b289408161ad14ddc30ff290b0c1fe8e2abe1fc2e3699e35fe59083ad87a5",
+      "event_id": "jde-c09086040c5945ec",
+      "funding_view": null,
+      "invalidation": "The flat stance is wrong if dollar-yen completes a breakout while euro holds 1.0968 and dollar-franc holds 0.8427, or if a new Canada anchor appears that is separate from the finished March sleeve.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "4299a7001a93e7be15b2949fa8abf323f1c30e72b882cceccbf2d87cca28894e",
+      "outcome_links": [],
+      "owner_id": "pragmatist",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "9cedac377932fdb35a513292447e914a4a60934fb506f5bd5bf2efecc3c5e207"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "30cf37099a9fe69d3c3c53ff6feab01b08ea648f9c94aef9a012fe87869ad2c3",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": "prp-pragmatist-overnight-20261119-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. The March Canadian funding receive already completed from 3.13 to 2.96 and is not reloaded at 3.00. The dollar breaks are real, and yen is not confirming them. March secured funding at 4.575 already sits far above cash at 3.92. With equity vol at 25.46, preservation beats a second copy of risks the desk already holds.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "The book stays flat. The March Canadian funding receive already completed from 3.13 to 2.96 and is not reloaded at 3.00. The dollar breaks are real, and yen is not confirming them. March secured funding at 4.575 already sits far above cash at 3.92. With equity vol at 25.46, preservation beats a second copy of risks the desk already holds."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-20T07:05:54.862235-05:00",
+      "conviction": 46,
+      "decision_fingerprint": "9249c8fcb5848a30850be0c8d4d6e15f424fccbe06be97820581c085b590fe6d",
+      "event_id": "jde-c5e65783f15f4c45",
+      "funding_view": null,
+      "invalidation": "The flat book ends if one side of the haven-versus-hikes fork clears and a handoff spot is no longer extended or fighting that gap.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "5c570ddb073bd7ab90d7db513423caf6ef37f7a49913b481a96b8eaf5e9e7c46",
+      "outcome_links": [],
+      "owner_id": "pragmatist",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "654ec9e953f57aaed7cf402029e6bc479b800b367ed34c05962a584217880f9c"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "f8a514c553d91437075960e080cb65faeb3f2ee9cb939e8688d8c2f169b303d3",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": "prp-pragmatist-overnight-20261120-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. The Fed is still discussing hikes while yields fell on a haven bid, so the next leg in the dollar is unresolved. Dollar-yen sits on intervention risk, the Canada short fights the policy gap, euro-aussie fights firm crude, and the euro is already a crowded dollar short.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "The book stays flat. The Fed is still discussing hikes while yields fell on a haven bid, so the next leg in the dollar is unresolved. Dollar-yen sits on intervention risk, the Canada short fights the policy gap, euro-aussie fights firm crude, and the euro is already a crowded dollar short."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-23T09:25:36.539856-05:00",
+      "conviction": 61,
+      "decision_fingerprint": "fbbf14c9dc1d02c5e7925beceefd116c68115b8c833a4297034e3e21f5315b5e",
+      "event_id": "jde-3f5bb0a36993435c",
+      "funding_view": null,
+      "invalidation": "A modest line becomes warranted once the Nov 25 reports pick a side: a firm inflation print that lifts the two-year would justify a small short, and a soft print that leaves the euro near 1.099 while the VIX cools would justify a small long euro.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "f199c6c0d220a42148ec48e44a561b3e30f038d28cf35be12399cf65af761813",
+      "outcome_links": [],
+      "owner_id": "pragmatist",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "e42aad0b23445af509374eeec738f580427b8bb9c398cddaa2c87a1b73cce52a"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "ccdeae6c10054988a3835bc3a6977e98487da7870074948a72752211a2e4c577",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": "prp-pragmatist-overnight-20261123-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. Yields fell 23 to 27 basis points in five days while the Fed still sounds hawkish, SOFR is 3.91, and March 2027 SOFR still implies 4.42, so the front end has already rallied and still prices a higher path. EURUSD at a one-year z-score of -2.70, AUDCAD at its 20-day low, and USDNOK through its range all resolve through the Nov 25 inflation and growth cluster. A 10 to 25 million line today is a two-day data bet.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "The book stays flat. Yields fell 23 to 27 basis points in five days while the Fed still sounds hawkish, SOFR is 3.91, and March 2027 SOFR still implies 4.42, so the front end has already rallied and still prices a higher path. EURUSD at a one-year z-score of -2.70, AUDCAD at its 20-day low, and USDNOK through its range all resolve through the Nov 25 inflation and growth cluster. A 10 to 25 million line today is a two-day data bet."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-25T09:10:20.513400-05:00",
+      "conviction": 46,
+      "decision_fingerprint": "30d47774ea77b906e366946843909b026d82da263e1e17761d4bb589ad873854",
+      "event_id": "jde-3fe9f48c8d914922",
+      "funding_view": null,
+      "invalidation": "The flat stance is reconsidered after the print if the Australian dollar or the front end is left at a fresh one-way extreme with a defined stop and no second immediate catalyst.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "e58795669cfab227858b1287c47a086e446a1045898bda2f8cecb4bbd45eee52",
+      "outcome_links": [],
+      "owner_id": "pragmatist",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "354e009707c502fd5726c6fc7200b3746a9c9853475db513d35b50055b9d6c15"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "a320227ea153f497e1a9d6b44ab5e56ac2001ba022a8b941ffa176cef9ebefdb",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": "prp-pragmatist-overnight-20261125-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat into the 08:30 growth print, with VIX at 26.62, so preservation outranks forcing a return versus cash SOFR. The Australian dollar at 0.6641 is oversold, euro-dollar at 1.0963 is a one-year extreme, and the US two-year at 4.63 has already fallen 17bp, while March SOFR implies 4.525 against cash at 3.92. Those levels are markable, and each is a directional bet on the same unknown print.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "The book stays flat into the 08:30 growth print, with VIX at 26.62, so preservation outranks forcing a return versus cash SOFR. The Australian dollar at 0.6641 is oversold, euro-dollar at 1.0963 is a one-year extreme, and the US two-year at 4.63 has already fallen 17bp, while March SOFR implies 4.525 against cash at 3.92. Those levels are markable, and each is a directional bet on the same unknown print."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Reject the euro-yen long, the US ten-year receive, and the euro long, and do not replace them with the Australian dollar or dollar-yen. The hike path firmed overnight, the dollar extreme is already being treated as priced, and the long-end rally is late, so none of the handoffs is a clean single or a useful complement to a flat book.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-27T11:21:51.246446-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "ca162e11381f974340e599acdb85c64b391b91ee74d63fc3ae7f98ab220cafde",
+      "event_id": "jde-71c7c63deb9f4c70",
+      "funding_view": null,
+      "invalidation": "Reopen a small euro long only if December hike pricing gives back the overnight firming and the bounce holds. Reopen a ten-year receive only if yields give back a meaningful part of the five-day rally while the front end stays firm. Reopen euro-yen only after a yen reversal that clears the gap at 159.26.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "dd6cf04ad426d1a2a5f3c5ee40287d7168ffb03ca10bbeff2d41d154c55659a5",
+      "outcome_links": [],
+      "owner_id": "pragmatist",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "3e5bcab73b68260f9ac0e065fc7f5d9d934feee1fb7cc16fad0888a89e619c6b"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "2bf28da48d520ef600aa79f82ba19a0eed35700882735c96e5a6e00b7f404bcf",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": "prp-pragmatist-overnight-20261127-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Reject the euro-yen long, the US ten-year receive, and the euro long, and do not replace them with the Australian dollar or dollar-yen. The hike path firmed overnight, the dollar extreme is already being treated as priced, and the long-end rally is late, so none of the handoffs is a clean single or a useful complement to a flat book.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "Reject the euro-yen long, the US ten-year receive, and the euro long, and do not replace them with the Australian dollar or dollar-yen. The hike path firmed overnight, the dollar extreme is already being treated as priced, and the long-end rally is late, so none of the handoffs is a clean single or a useful complement to a flat book."
     }
   ],
   "schema_version": 1,

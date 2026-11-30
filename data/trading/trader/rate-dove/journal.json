@@ -2006,6 +2006,586 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "The Canada 2027 receive stays at full size. Cash is 2.52, March is 2.965, and the strip is still marked near 3.04 against a 3.40 entry, so the book is receiving a hike premium the US inflation print has not removed. The US path already contains that print, with December futures at 4.28 and the two-year at 4.73. Australia is flat to cash, so there is nowhere better to add."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027H-Z",
+          "notional_usd": null,
+          "position_id": "pos-9849cf751c27",
+          "rationale": "Hold the 42.5 million Canada 2027 receive. Do not add a US receive against a strip that already prices a higher US path.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-12T04:50:23.662182-05:00",
+      "conviction": null,
+      "decision_fingerprint": "53de95da4580d5849cb93411a0e63624e793da5492f7238eca70c330aff1360d",
+      "event_id": "jde-16f0093a1ed44831",
+      "funding_view": null,
+      "invalidation": "The receive comes off if the 2027 Canada curve is marked back at the 3.40 entry, or if the 16 November Canada consumer-price print matches the US 0.4 percent rise and the curve keeps trading up through that entry.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-9849cf751c27"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "1284cf35c11c7cf55dd3768f1badeb2d11a2c25639147c320c2176ff2c042a50",
+      "outcome_links": [],
+      "owner_id": "rate-dove",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "ef37e9d97c79e373a6b324d365717f67c44c1dd62eb5bfd4e399358ac64359e3"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "40a775c6d29a3c2b4f5df0e2ec7b9b682856033c62352d9755b12193910c6f7a",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The Canada 2027 receive stays at full size. The mark is 3.13875 against a 3.40 entry, about 26 basis points through the entry, into a 0.4 percent US consumer-price rise, a two-year at 4.73 and a ten-year at 4.98. Williams has asked for more information on price risks, and that does not open a fresh easing path or a reason to add. Canada prices on 16 November are still ahead, so this curve has not confirmed the US heat.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "The Canada 2027 receive stays at full size. The mark is 3.13875 against a 3.40 entry, about 26 basis points through the entry, into a 0.4 percent US consumer-price rise, a two-year at 4.73 and a ten-year at 4.98. Williams has asked for more information on price risks, and that does not open a fresh easing path or a reason to add. Canada prices on 16 November are still ahead, so this curve has not confirmed the US heat."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027H-Z",
+          "notional_usd": null,
+          "position_id": "pos-9849cf751c27",
+          "rationale": "Hold the Canada curve receive. The hike premium over cash is the underpriced-ease gap, and Monday's CPI is the test rather than a reason to flip.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": null,
+      "decision_fingerprint": "04dc1f388acf695488194f81af227bdc4766e264edfaea91bf25279ba5395c30",
+      "event_id": "jde-7fe88882063f4d69",
+      "funding_view": null,
+      "invalidation": "The receive fails if Monday's Canada CPI lifts the CORRA 2027 curve mark sustainably above the 3.40 entry and extends December above 3.385. A soft print is not an exit.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-9849cf751c27"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "a5b95fb92ce1ba85122d01a2b060d8c95b1466b6c2e4b49eb770087109d95030",
+      "outcome_links": [],
+      "owner_id": "rate-dove",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "0654f9f0b25064f5e4fdeb06d944550e785c8cd7dba206c5a21d3192cbac0e44"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "29db21f59908331ee8cd6c13304c83ec04658ceae75cbb9dac2d3904cf556ea0",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the existing Canada 2027 curve receive. Cash CORRA is 2.52, March is 3.025 and December is 3.385, so the strip still embeds a hike extension that easing has not been paid for. The U.S. path is a fresh hike reprice, with SOFR March at 4.615 versus cash 3.89, and there is no new labor or disinflation fact that would justify a new U.S. receive. Australia already prices ease after March. Euro-area yields eased and Japan was flat.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "Hold the existing Canada 2027 curve receive. Cash CORRA is 2.52, March is 3.025 and December is 3.385, so the strip still embeds a hike extension that easing has not been paid for. The U.S. path is a fresh hike reprice, with SOFR March at 4.615 versus cash 3.89, and there is no new labor or disinflation fact that would justify a new U.S. receive. Australia already prices ease after March. Euro-area yields eased and Japan was flat."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027H-Z",
+          "notional_usd": null,
+          "position_id": "pos-9849cf751c27",
+          "rationale": "Hold the Canada 2027 strip receive. Softer oil keeps the hike premium an energy assumption.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T05:49:50.389382-05:00",
+      "conviction": null,
+      "decision_fingerprint": "249a7826be08e4168b2d8b1fb46e12b4c2ff0b2e25c869a0eba2c1e85a6ead10",
+      "event_id": "jde-11e38a4b75ef4804",
+      "funding_view": null,
+      "invalidation": "Exit the receive if the Bank of Canada delivers or signals the priced 2027 path, or if oil reverses the softer tape and March widens further from about 3.03 against cash near 2.30.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-9849cf751c27"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "d1f2b6b11195a92cf1a4fb6b4df62bae3ac79aa21d1157324925990bcee54100",
+      "outcome_links": [],
+      "owner_id": "rate-dove",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "78987a050cac8161292404bab8793be1a9ddbad8c34e446a72f0918c7f12878e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "8af124b0f184bc29055a333b026df9e3b8ac44576c29e3397b4387fcc06fcc34",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 2027 Canada strip receive. Cash near 2.30 and March near 3.03 still leave a hike premium, and WTI at 88.56 with Brent at 95.84 weakens the energy pass-through case that put it there. The US front end has not eased: SOFR cash is 3.90, December is about 4.31, and the two-year is 4.88, with no labor or disinflation fact that would open a new US receive. Equities are firm and the VIX is 18.7, so this is not a growth break and the line is not increased. Canada inflation is after this cutoff.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "Hold the 2027 Canada strip receive. Cash near 2.30 and March near 3.03 still leave a hike premium, and WTI at 88.56 with Brent at 95.84 weakens the energy pass-through case that put it there. The US front end has not eased: SOFR cash is 3.90, December is about 4.31, and the two-year is 4.88, with no labor or disinflation fact that would open a new US receive. Equities are firm and the VIX is 18.7, so this is not a growth break and the line is not increased. Canada inflation is after this cutoff."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027H-Z",
+          "notional_usd": null,
+          "position_id": "pos-9849cf751c27",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-17T05:39:57.066300-05:00",
+      "conviction": null,
+      "decision_fingerprint": "dfe7093ba68afc0792f4747c00c92e3cbf8d1f166f2d7d5f5520584417741128",
+      "event_id": "jde-2b46005bd8824006",
+      "funding_view": null,
+      "invalidation": "The receive is invalidated if the Bank of Canada delivers or signals the priced 2027 mid-3s path, or if inflation cools no further while jobs stop contracting.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-9849cf751c27"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "8ba1343b07527bea962bda4aae6a3670ae0deef7c03c0b7575294c2ecb60596e",
+      "outcome_links": [],
+      "owner_id": "rate-dove",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "df8273da7419a95f4d143d1032aa9f02dfecc87fc1007d2294a04f83816b7d8d"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "567dc2df23e5d1778c06812198141701026cb6740cd176737d6a84db45e20c2b",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 42.5 million CORRA 2027 March-to-December receive, marked at 3.2425 against the 3.4 entry. The strip still rises from 2.73 in December 2026 to 3.235 by September 2027 while unemployment is 6.7, so the remaining hike premium can reprice lower. The US gap from 3.90 cash to March 2027 SOFR at 4.58 is not a receive, and a Canada two-year at 3.37 that is higher on the week keeps size at the booked 42.5 million.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "Hold the 42.5 million CORRA 2027 March-to-December receive, marked at 3.2425 against the 3.4 entry. The strip still rises from 2.73 in December 2026 to 3.235 by September 2027 while unemployment is 6.7, so the remaining hike premium can reprice lower. The US gap from 3.90 cash to March 2027 SOFR at 4.58 is not a receive, and a Canada two-year at 3.37 that is higher on the week keeps size at the booked 42.5 million."
+    },
+    {
+      "actions": [
+        {
+          "action": "REDUCE",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027H-Z",
+          "notional_usd": 21250000,
+          "position_id": "pos-9849cf751c27",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": 52,
+      "decision_fingerprint": "c98c401b9f8baf8ea08a511757b886f41e3eccccaaed169f4661cec38f2667d9",
+      "event_id": "jde-5f38f8a4a60545fa",
+      "funding_view": null,
+      "invalidation": "The residual dies if the 2027 Canada strip is marked through the 3.40 entry into the mid-3s, or if today's euro-area inflation print or tomorrow's Australia jobs report extends the March selloff instead of stalling it.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-9849cf751c27"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-rate-dove-pos-9849cf751c27"
+      ],
+      "memory_context_sha256": "4be9e2ddc420ffa7c843cbf152f028b3483ca5c172e6c96806bfb108274db1c5",
+      "outcome_links": [],
+      "owner_id": "rate-dove",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "605b446509c170ad297ed46ee0717ab6c3e551cbdee025722037cfb80bab7772"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "f299af9f7cb7498970877e223bf7733f43e2bd2e4e0a48634f7ca5d96c50a086",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Cut the Canada 2027 strip receive in half, leaving 21.25 million. March Canada rose 41.5bp to 2.965 and March US SOFR rose 61.5bp to 4.545 in the same session, which is too fast to own at full size against copper at a seven-month low of 5.976. Brent at 93.14 puts energy pass-through back into the Canada strip, so full size is no longer the receive. The known 2027 contracts are still below a mid-3s path, so the other half stays.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Cut the Canada 2027 strip receive in half, leaving 21.25 million. March Canada rose 41.5bp to 2.965 and March US SOFR rose 61.5bp to 4.545 in the same session, which is too fast to own at full size against copper at a seven-month low of 5.976. Brent at 93.14 puts energy pass-through back into the Canada strip, so full size is no longer the receive. The known 2027 contracts are still below a mid-3s path, so the other half stays."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027H-Z",
+          "notional_usd": null,
+          "position_id": "pos-9849cf751c27",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "c0529fc13b7646387cca14f21d16cf46b506ba461db57620260197e74ec0b1bb",
+      "event_id": "jde-eefa7dc31e5a43b6",
+      "funding_view": null,
+      "invalidation": "The hold dies if the Canada 2027 curve revisits the 3.4 entry, if December Canadian funding lifts through March at 3.00 and away from the 2.83 terminal, or if the Bank of Canada validates a hike path rather than scenarios.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-9849cf751c27"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "024f9d4ce8e1a149375116be2c9155c572b768e3efca3e687795a05df7f04708",
+      "outcome_links": [],
+      "owner_id": "rate-dove",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "a2e1c69924b8e1f2c0a9c5df8de2beb4d93cb6d7bfc8f8e5882802b28bdafd4a"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "a9ac1463ef524d996cd2a30a7fc95872c351962e68ca73b2bb583962e161215e",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The Canada 2027 curve long stays, and nothing is added. December Canadian funding at 2.795 already sits on a February terminal near 2.83, so further cuts are not the underpriced easing. The underpriced path is the re-hike premium from that terminal out to December 2027 at 3.325. The five-day selloff in Canada's two-year, up 17 basis points to 3.30, looks like U.S. spillover. A U.S. receive is not the replacement.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "The Canada 2027 curve long stays, and nothing is added. December Canadian funding at 2.795 already sits on a February terminal near 2.83, so further cuts are not the underpriced easing. The underpriced path is the re-hike premium from that terminal out to December 2027 at 3.325. The five-day selloff in Canada's two-year, up 17 basis points to 3.30, looks like U.S. spillover. A U.S. receive is not the replacement."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": "pos-9849cf751c27",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "conviction": 56,
+      "decision_fingerprint": "cd6cc3140219aa617a88743c62d5ec4624d1cb494ef8e8c066badc5ef8b7a8f2",
+      "event_id": "jde-2cbf7564724e49f5",
+      "funding_view": null,
+      "invalidation": "Close the receive if the Bank of Canada delivers or signals the priced 2027 mid-3s path, or if inflation trim stays near 2 percent while jobs stop contracting.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-9849cf751c27"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "131a43fd814df6681ea6c726317934a51a856a59ebcabe021ff40f14ec8be2c2",
+      "outcome_links": [],
+      "owner_id": "rate-dove",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "3314cd3c928c8ed4bf7c0e54890041769d1ebf70e3f2d0a58c6ef2ea3da20b1e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "edbc89d1af8c73d7fc1ac7403b5959f7db4c615cc560d8aa0d2c7e586530cb6f",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 21.25 million 2027 CORRA receive. The strip's hike cycle is still an energy pass-through assumption, and the Bank of Canada has not delivered the mid-3s path the invalidation names. The contract is marked 3.18 versus a 3.40 entry, so part of the easier path is already priced, and firm oil is a reason to keep the size unchanged into today's retail release and the 9 December meeting.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "Hold the 21.25 million 2027 CORRA receive. The strip's hike cycle is still an energy pass-through assumption, and the Bank of Canada has not delivered the mid-3s path the invalidation names. The contract is marked 3.18 versus a 3.40 entry, so part of the easier path is already priced, and firm oil is a reason to keep the size unchanged into today's retail release and the 9 December meeting."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027H-Z",
+          "notional_usd": null,
+          "position_id": "pos-9849cf751c27",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": 15000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "conviction": 61,
+      "decision_fingerprint": "d4123e8db2826e4f971196de4cb17279621631db3a1fb465b04e4f102e6e1bcb",
+      "event_id": "jde-b334917b224f4ff5",
+      "funding_view": null,
+      "invalidation": "Sell the March 2027 SOFR receive if its implied rate holds above 4.42, if SOFR rises toward 4.42, or if US cash yields retrace the 23 to 27bp decline.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-009872bd62b6",
+        "pos-9849cf751c27"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-rate-dove-pos-009872bd62b6",
+        "trd-trader-rate-dove-pos-9849cf751c27"
+      ],
+      "memory_context_sha256": "0e63df7db89192eb8da5cce36ed0d3b948569fbda10ab6df19d06b11b045415e",
+      "outcome_links": [],
+      "owner_id": "rate-dove",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "3bb22b3f8d19e3c3a47f0a97bafbc50f07f30bbe6cf6b7fb624fe55b189cfdfd"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "d4306e8f99e5ef96482bc66cb8f90baa502d805ad3ebfc624e55d9968c14de95",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the long CORRA March-December calendar and receive March 2027 SOFR in 15 million. The Canadian strip still rises from 2.77 in December 2026 to 3.16 in September 2027, so that calendar is not where an easing reprice pays. US cash yields fell 23 to 27bp while March 2027 SOFR still implies 4.42 against a 3.91 fixing.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "Close the long CORRA March-December calendar and receive March 2027 SOFR in 15 million. The Canadian strip still rises from 2.77 in December 2026 to 3.16 in September 2027, so that calendar is not where an easing reprice pays. US cash yields fell 23 to 27bp while March 2027 SOFR still implies 4.42 against a 3.91 fixing."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-009872bd62b6",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "conviction": 76,
+      "decision_fingerprint": "9bf9e3a8cdc61ffab706f387790807772bd0c789bd2287323fc6a532e690dc43",
+      "event_id": "jde-ad7812b7fb1d4d46",
+      "funding_view": null,
+      "invalidation": "Staying flat is reconsidered only if March implied funding is back at or below 4.42 while cash SOFR is still near 3.92 and the December meeting premium over the 3.83 baseline is unwinding.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-009872bd62b6"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-rate-dove-pos-009872bd62b6"
+      ],
+      "memory_context_sha256": "ee00d5a6e6fd428258b9515b5d4dddbf5ecaf1ff4a712e8c497484cb26ffee0c",
+      "outcome_links": [],
+      "owner_id": "rate-dove",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "06bc97988e511717242f04a03921f98faed48ec50d48c16de2935c53b1f3247d"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "d6f63272f96a30bcc394ecbf3f0dae743cf7a00c4105c69872f5a7558c47f693",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the 15 million long in March 2027 SOFR. The entry implied rate was 4.42 and the frozen contract now implies 4.525, so the written level stop is met. Coupon yields have already repriced lower, with the two-year down 17bp to 4.63, while March funding still sits well above cash SOFR at 3.92. A later easing case is a new decision at a new level, not an add to a stopped receive.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "Close the 15 million long in March 2027 SOFR. The entry implied rate was 4.42 and the frozen contract now implies 4.525, so the written level stop is met. Coupon yields have already repriced lower, with the two-year down 17bp to 4.63, while March funding still sits well above cash SOFR at 3.92. A later easing case is a new decision at a new level, not an add to a stopped receive."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Stay flat. March 2027 SOFR still implies 4.525, above the 4.42 path stop that closed the receive, and December prices about 44bp of hikes to 4.31, firmer by 6.6bp overnight. Cash SOFR is 3.94 and the US two-year and ten-year have already rallied. A new receive needs March implied back through 4.42 with December hike pricing fading.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "conviction": 60,
+      "decision_fingerprint": "13057617736aaefb999b19233d75135d4c794db032dd780bde525a29bf546595",
+      "event_id": "jde-8584504fa3184821",
+      "funding_view": null,
+      "invalidation": "A new long March SOFR receive becomes the trade if the implied rate is back below 4.42 and December hike pricing is fading. The dovish bias dies if SOFR rises toward 4.42 or if US cash yields retrace the recent decline.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "649a471bf2fef9637038dae4de8d20efba7ac9c4985b92c2730049f2b8e82ca1",
+      "outcome_links": [],
+      "owner_id": "rate-dove",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "436839447839b5eb819ebf9a03057fb1ac441c753cbde281e4752cbf17d91ffb"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. March 2027 SOFR still implies 4.525, above the 4.42 path stop that closed the receive, and December prices about 44bp of hikes to 4.31, firmer by 6.6bp overnight. Cash SOFR is 3.94 and the US two-year and ten-year have already rallied. A new receive needs March implied back through 4.42 with December hike pricing fading.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "Stay flat. March 2027 SOFR still implies 4.525, above the 4.42 path stop that closed the receive, and December prices about 44bp of hikes to 4.31, firmer by 6.6bp overnight. Cash SOFR is 3.94 and the US two-year and ten-year have already rallied. A new receive needs March implied back through 4.42 with December hike pricing fading."
     }
   ],
   "schema_version": 1,

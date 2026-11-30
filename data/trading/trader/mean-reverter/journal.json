@@ -2034,6 +2034,560 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "Cut half of the Australian dollar-kiwi short and keep 5 million. Spot at 1.2266 is still a z-score of 2.34 and the 96th percentile, with kiwi-dollar at 0.5628 on the 4th percentile, so a higher kiwi can still drag the cross lower. The full 10 million would not be reopened after a 1.2 percent five-day decline that has already broken the range. New Zealand yields are research-only, so the residual stays in spot."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDNZD",
+          "notional_usd": null,
+          "position_id": "pos-9a020b7cffca",
+          "rationale": "Cover the full 5 million AUDNZD short. A fresh short at 1.2285 would not be opened.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-12T04:50:23.662182-05:00",
+      "conviction": null,
+      "decision_fingerprint": "4bc60bdee29d13bed6d1a8dff71a3acad513d9af1796efad276f237d51947454",
+      "event_id": "jde-788152149ef74cbf",
+      "funding_view": null,
+      "invalidation": "The cover is wrong if AUDNZD closes and holds below the 20-day floor at 1.2266, so the failed breakdown becomes a fresh range break.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-9a020b7cffca"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-mean-reverter-pos-9a020b7cffca"
+      ],
+      "memory_context_sha256": "5be3c89a23d01986e12a3d82f94db57dfc913960fd6eb6d7489200cf7a9950f2",
+      "outcome_links": [],
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "76fb5a72b6349a617b5e40558cc0f3e9781e91f43cb40cbce4fbc3ccbcf9ff56"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "40a775c6d29a3c2b4f5df0e2ec7b9b682856033c62352d9755b12193910c6f7a",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The Australian-kiwi fade has already arrived at the 20-day floor. Spot is 1.2285, range position is 0.07, and the downside break has failed, so the open short is late. The one-year z-score has cooled to +0.94. The five-year richness is a reason to look again only after a bounce back into the range, not a reason to stay short on the floor. Euro-dollar at 1.1127 remains a live 20-day breakdown, so a dollar fade is the wrong substitute. Cover the 5 million.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "The Australian-kiwi fade has already arrived at the 20-day floor. Spot is 1.2285, range position is 0.07, and the downside break has failed, so the open short is late. The one-year z-score has cooled to +0.94. The five-year richness is a reason to look again only after a bounce back into the range, not a reason to stay short on the floor. Euro-dollar at 1.1127 remains a live 20-day breakdown, so a dollar fade is the wrong substitute. Cover the 5 million."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "The stretch is real and the catalyst is still live. No fade yet.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": null,
+      "decision_fingerprint": "e4ab1955cfe5674f843f8e550a7c537b422d9cfaff0823769bc0f38efed80c1e",
+      "event_id": "jde-b11407fe43d2401c",
+      "funding_view": null,
+      "invalidation": "The flat stance changes only once producer prices are out and the extreme fails to extend: the two-year does not hold a new high beyond 4.86, or euro-dollar and the kiwi do not make fresh lows. Price stretch before the print is not an entry.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "b7d654b90f815e180d6010bfbfc2bee19cae979f836f5bf7a51ccdb1ec772a96",
+      "outcome_links": [],
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "7b962b35b877df8457da505b941b2bf781b8a87c7baba56544b462e9a9556ed5"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "29db21f59908331ee8cd6c13304c83ec04658ceae75cbb9dac2d3904cf556ea0",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Euro-dollar is at the bottom of its one-year range and the kiwi is at the first percentile, while the U.S. two-year is at the 98th percentile of its level. Brent is firm and the VIX is not an exhaustion spike. A stretch is not a fade while producer prices are still ahead of the cutoff, because a hot print can extend 4.86 and push the dollar through the lows. The closed Australia-kiwi short was a completed normalization and does not license a new fade.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "Stay flat. Euro-dollar is at the bottom of its one-year range and the kiwi is at the first percentile, while the U.S. two-year is at the 98th percentile of its level. Brent is firm and the VIX is not an exhaustion spike. A stretch is not a fade while producer prices are still ahead of the cutoff, because a hot print can extend 4.86 and push the dollar through the lows. The closed Australia-kiwi short was a completed normalization and does not license a new fade."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "FLAT",
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "No reversal is in the 13 November tape. The stretches are still extending.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T05:49:50.389382-05:00",
+      "conviction": null,
+      "decision_fingerprint": "19baf5a16ce0bcbdd087197cbfad20ee543dd8648ca7ea12fa140541479d7a3b",
+      "event_id": "jde-376a53123ace408c",
+      "funding_view": null,
+      "invalidation": "The flat stance ends when one of those stretches stops extending and turns: the euro or kiwi fails the breakdown, dollar-yen turns down from 160, or the five-day rise in the US two-year reverses.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "156e88ff30a2ea1ebe8bad178df5d3b1672ce5b0ec58b4faf3ac106d424e6a10",
+      "outcome_links": [],
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "d448c1bd96a162885554e4a9db112345aec4eb2df762e9c8b0c49ad5025acefc"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "8af124b0f184bc29055a333b026df9e3b8ac44576c29e3397b4387fcc06fcc34",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Euro-dollar at 1.1052 and the kiwi at 0.5532 are at multi-year lows and still breaking down. Dollar-yen at 160 and dollar-Swiss at 0.8384 are still extending. Euro-sterling at 0.8356 has only drifted 0.17 percent over five days. The US two-year at 4.88 is high, and the five-day move was still higher. A fresh break is not a reversal, so there is nothing to fade yet.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "Stay flat. Euro-dollar at 1.1052 and the kiwi at 0.5532 are at multi-year lows and still breaking down. Dollar-yen at 160 and dollar-Swiss at 0.8384 are still extending. Euro-sterling at 0.8356 has only drifted 0.17 percent over five days. The US two-year at 4.88 is high, and the five-day move was still higher. A fresh break is not a reversal, so there is nothing to fade yet."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": 10000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-17T05:39:57.066300-05:00",
+      "conviction": null,
+      "decision_fingerprint": "84e4fb00f9064b6cd2a472061aca7617c34f19508f5303e3340cd6cf47722257",
+      "event_id": "jde-f32cfc4ec10e402c",
+      "funding_view": null,
+      "invalidation": "The short ends if USDJPY reasserts the failed 20-day upside break.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-35399779720e"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-mean-reverter-pos-35399779720e"
+      ],
+      "memory_context_sha256": "92945b453b0f1ae3283615ad07ca7189ecaa661e28e1f2aba949a6cec54bf052",
+      "outcome_links": [],
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "45ca3920ecc42470446748838a5cfe3e1cc4e555570ad3f8213861f81fd43320"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "567dc2df23e5d1778c06812198141701026cb6740cd176737d6a84db45e20c2b",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Sell 10 million USDJPY. At 159.60 the pair is a five-year 94th percentile and the 20-day upside break has failed, so the stretch has a reversal condition. The position ends if that upside break reasserts. The US 10-year at 5.12 is a five-year extreme, but a 3 basis point dip after a five-day backup is only a pause, so receiving duration is the worse fade.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "Sell 10 million USDJPY. At 159.60 the pair is a five-year 94th percentile and the 20-day upside break has failed, so the stretch has a reversal condition. The position ends if that upside break reasserts. The US 10-year at 5.12 is a five-year extreme, but a 3 basis point dip after a five-day backup is only a pause, so receiving duration is the worse fade."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": null,
+          "position_id": "pos-35399779720e",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": 60,
+      "decision_fingerprint": "761f281a000de573d97ea99fc527f5f504d65053700c7976760ad88422aa9a84",
+      "event_id": "jde-cb83a13c07914516",
+      "funding_view": null,
+      "invalidation": "The short ends if dollar-yen reasserts the failed 20-day upside break. The original ten-day tactical horizon from the 159.60 entry still governs.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-35399779720e"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "89e2e3b1d67325e55e2510f1e4e1223f3e9a36b3ad0f6a5395f9dea01e46cc08",
+      "outcome_links": [],
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "c4d627251f380cf29df1b8b5afc9013a4c347b615b53b9413bb3c4a637522883"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "f299af9f7cb7498970877e223bf7733f43e2bd2e4e0a48634f7ca5d96c50a086",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 10 million dollar-yen short. At 159.30 it is a five-year extreme, the five-day gain is only 0.7 percent, and the failed 20-day upside break at the 159.60 entry is still the reversal that is set up. Euro at 1.0989 and kiwi at 0.5499 are one-day breakdowns while the 61bp March SOFR jump and today's euro-area inflation print are live, so those fades stay blocked.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Hold the 10 million dollar-yen short. At 159.30 it is a five-year extreme, the five-day gain is only 0.7 percent, and the failed 20-day upside break at the 159.60 entry is still the reversal that is set up. Euro at 1.0989 and kiwi at 0.5499 are one-day breakdowns while the 61bp March SOFR jump and today's euro-area inflation print are live, so those fades stay blocked."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": null,
+          "position_id": "pos-35399779720e",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": 66,
+      "decision_fingerprint": "6858ab1d0c973b5ade89206d68216b67808412562e70fe622b0603d8d6ba8bf1",
+      "event_id": "jde-e6d410141c9849ca",
+      "funding_view": null,
+      "invalidation": "A later fade needs a named reversal, such as a failed break or a rejection close, on one of the stretched markets. The yen short is not kept as a substitute for that missing condition.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-35399779720e"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-mean-reverter-pos-35399779720e"
+      ],
+      "memory_context_sha256": "4c09cb4b5bf4e3a4292c7957d1b2af62c6fc11a7080da46962365b9a570889fd",
+      "outcome_links": [],
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "b6bdded21de9f6146c5752a07912d74ede6672fcc95b2d9aa52efd106f505b3f"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "a9ac1463ef524d996cd2a30a7fc95872c351962e68ca73b2bb583962e161215e",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The dollar-yen short is closed. It is a small gain from 159.60 to 159.42, and it is not the stretch: the one-year z-score is 0.52 and RSI is 59. The stretches are euro, dollar-franc, dollar-Canada, and euro-sterling, and each of those is a fresh break. A break that started this week is not a reversal condition, so none of them is faded.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "The dollar-yen short is closed. It is a small gain from 159.60 to 159.42, and it is not the stretch: the one-year z-score is 0.52 and RSI is 59. The stretches are euro, dollar-franc, dollar-Canada, and euro-sterling, and each of those is a fresh break. A break that started this week is not a reversal condition, so none of them is faded."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "conviction": 64,
+      "decision_fingerprint": "7765ff543e7862edef0976cada9ad648693aa32f79e9781ff2599ebc3b5c4d48",
+      "event_id": "jde-48b8963a4eb6483c",
+      "funding_view": null,
+      "invalidation": "The flat stance is open to a new dollar or front-end fade only after the 25 November prints, and only if the stretch is still extended and the print did not extend it. A further pre-print decline does not authorize entry.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "31b3ce6928acabe90cc6117132a3302e7631b7e26890b1a2ed55ede7ddcf82bc",
+      "outcome_links": [],
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "85a65699cddb7da45c9d13c78125331051c844685527fe8c25f69b1f257a4aca"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "edbc89d1af8c73d7fc1ac7403b5959f7db4c615cc560d8aa0d2c7e586530cb6f",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. The dollar and the front end are stretched, with EURUSD at the first percentile of the past year and the US two-year at 4.76 after a haven-led decline, but neither has a reversal condition that precedes the 25 November inflation prints. A finished Australia-New Zealand normalization is not a reason to sell the dollar, and the closed dollar-yen short is not reopened with spot back at 159.97.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "Stay flat. The dollar and the front end are stretched, with EURUSD at the first percentile of the past year and the US two-year at 4.76 after a haven-led decline, but neither has a reversal condition that precedes the 25 November inflation prints. A finished Australia-New Zealand normalization is not a reason to sell the dollar, and the closed dollar-yen short is not reopened with spot back at 159.97."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "conviction": 22,
+      "decision_fingerprint": "c9badf794c4fd5581919e7cc329a3ebec7e9ddeba485fa8e537027b1ef88fe2f",
+      "event_id": "jde-d9d42bfd27d3486f",
+      "funding_view": null,
+      "invalidation": "The flat stance ends only when a later packet shows both what snaps back and a level that confirms the fade has failed.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "3ac12069c1e73ef17dbfd5a20badb1ac48c0069a840c78531e8314c187744c9b",
+      "outcome_links": [],
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "24009d75ba9b74de365729e3842c12ef46c19c5812b28c982a36aa10aa6ab329"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "d4306e8f99e5ef96482bc66cb8f90baa502d805ad3ebfc624e55d9968c14de95",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold flat. The US ten-year at 4.92 is still a high five-year level, but the five-day move is already a 23bp rally, so there is no live rates overshoot to fade. EURUSD at 1.099 is statistically cheap and has no failed-break confirmation. USDNOK and USDSEK are still breaking higher, which is the wrong pattern to fade.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "Hold flat. The US ten-year at 4.92 is still a high five-year level, but the five-day move is already a 23bp rally, so there is no live rates overshoot to fade. EURUSD at 1.099 is statistically cheap and has no failed-break confirmation. USDNOK and USDSEK are still breaking higher, which is the wrong pattern to fade."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "conviction": 64,
+      "decision_fingerprint": "251a44f679eb9b23e35c397a7f92f8293f84e26003071307fbf6dc40c00da5af",
+      "event_id": "jde-e10e47d41e8f49c4",
+      "funding_view": null,
+      "invalidation": "Reopen after the growth print if March 2027 remains 4.525 while the two-year at 4.63 reverses its decline, or if dollar-Canada at 1.4327 turns lower against Brent at 91.40.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "cec4713b6ae93b09d0a463d36c8caecf306aa1951f837d08d6364e9dd9cd25c1",
+      "outcome_links": [],
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "c966b371ca1bd6a81e123aaedf8329196fb4d5738d54a4195b05bb78b6ee5f81"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "d6f63272f96a30bcc394ecbf3f0dae743cf7a00c4105c69872f5a7558c47f693",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Euro-dollar at 1.0963, the Australian dollar at 0.6641 with RSI 22, and dollar-Canada at 1.4327 near a one-year extreme are stretched, as are US yields after five-day declines of 17bp and 19bp. March 2027 SOFR still implies 4.525 against cash at 3.92, and with VIX at 26.62 these stretches can keep running until a turn actually prints.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "Stay flat. Euro-dollar at 1.0963, the Australian dollar at 0.6641 with RSI 22, and dollar-Canada at 1.4327 near a one-year extreme are stretched, as are US yields after five-day declines of 17bp and 19bp. March 2027 SOFR still implies 4.525 against cash at 3.92, and with VIX at 26.62 these stretches can keep running until a turn actually prints."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Stay flat. The euro at 1.0975 is a one-year extreme after a 0.37 percent bounce, and the Australian dollar at 0.6635 is stretched after a 5.65 percent monthly drop, but US CPI on 10 December is still ahead. The ten-year at 4.85 is down 22bp in five days inside a higher-yield year and was still falling on the last session, so the dip has not turned. Dollar-yen at 159.26 is not a stretch.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "conviction": 56,
+      "decision_fingerprint": "a8e15600d3720e9f6ebd6d6160169e9f2e4eaedde30c330352b48b73646e7e5b",
+      "event_id": "jde-5db51043a7d641fc",
+      "funding_view": null,
+      "invalidation": "The flat ends after the 10 December CPI if euro is still a one-year extreme and the bounce is intact, or if the ten-year reverses the five-day drop back up from 4.85 toward the higher-yield year.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "d87e171fee108ca99cc74eb71f1b110927523af3c42542fc713c13457e1d7a38",
+      "outcome_links": [],
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "a0651b3d25734b964fc8a9da58b3eeb9e5a1da0c579e167e41e28cea38b20a44"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. The euro at 1.0975 is a one-year extreme after a 0.37 percent bounce, and the Australian dollar at 0.6635 is stretched after a 5.65 percent monthly drop, but US CPI on 10 December is still ahead. The ten-year at 4.85 is down 22bp in five days inside a higher-yield year and was still falling on the last session, so the dip has not turned. Dollar-yen at 159.26 is not a stretch.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "Stay flat. The euro at 1.0975 is a one-year extreme after a 0.37 percent bounce, and the Australian dollar at 0.6635 is stretched after a 5.65 percent monthly drop, but US CPI on 10 December is still ahead. The ten-year at 4.85 is down 22bp in five days inside a higher-yield year and was still falling on the last session, so the dip has not turned. Dollar-yen at 159.26 is not a stretch."
     }
   ],
   "schema_version": 1,

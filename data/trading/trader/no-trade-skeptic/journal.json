@@ -2589,6 +2589,712 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "The book stays in cash. Official funding is 3.88 percent and December futures already imply 4.28, with the two-year at 4.73 after the inflation print. The Australian dollar-kiwi break lower is also already in the spot. Paying funding on new shocked-risk capital to chase or fade that path does not clear the hurdle, and flat cash itself is not a source of alpha."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "The hike, the dollar, and the crosses look already priced. No new risk before PPI.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-12T04:50:23.662182-05:00",
+      "conviction": null,
+      "decision_fingerprint": "5d2630cd4532df7e606ade326a27d20e9389d42bbbda22fd89cc4bcebea1ad0b",
+      "event_id": "jde-deb970c7f51f4132",
+      "funding_view": {
+        "current_sofr": {
+          "observation_date": "2026-11-09",
+          "rate": 3.88,
+          "source": "NY_FED"
+        },
+        "forward_funding_assessment": "about_the_same",
+        "implication": "Realized funding is judged about the same as that strip, so staying at the zero official-SOFR benchmark does not leave an unpriced funding edge, and paying SOFR on shocked-risk capital would fund a hike and a dollar move the forwards and the spots already discount.",
+        "sr3_forward_view": "From cash SOFR 3.88 the strip already prices Dec26 at 4.28, Mar27 at 4.53 and Sep27 at 4.655, a front-loaded hike with little left between March and September."
+      },
+      "invalidation": "The view changes if the 13 November PPI pushes the SOFR strip off 4.28, 4.53 and 4.655 in the same direction as a fresh dollar extension that holds beyond the breaks already printed, or if the strip falls back toward cash 3.88 and those spots reverse together before the 9 December meeting.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "34ae864bb5b091c631666c77600743db02c74190bc820bde3218640f0ddd54af",
+      "outcome_links": [],
+      "owner_id": "no-trade-skeptic",
+      "owner_type": "trader",
+      "payload": {
+        "funding_view": {
+          "current_sofr": {
+            "observation_date": "2026-11-09",
+            "rate": 3.88,
+            "source": "NY_FED"
+          },
+          "forward_funding_assessment": "about_the_same",
+          "implication": "Realized funding is judged about the same as that strip, so staying at the zero official-SOFR benchmark does not leave an unpriced funding edge, and paying SOFR on shocked-risk capital would fund a hike and a dollar move the forwards and the spots already discount.",
+          "sr3_forward_view": "From cash SOFR 3.88 the strip already prices Dec26 at 4.28, Mar27 at 4.53 and Sep27 at 4.655, a front-loaded hike with little left between March and September."
+        },
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "43d16d7c251df185d878cd886c585002ed0223c635ba5e9796a75ae719843125"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "40a775c6d29a3c2b4f5df0e2ec7b9b682856033c62352d9755b12193910c6f7a",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Cash SOFR is 3.88 against a strip that already has Dec26 at 4.28, Mar27 at 4.53 and Sep27 at 4.655, and with the US 2-year at 4.73 and the 10-year at 4.98 the October 0.4% CPI is the public story already in the price. EURUSD at 1.1127, USDJPY at 159.23, AUDUSD at 0.6859 and USDCAD at 1.4235 have already broken. A new dollar long or a new paid front end into PPI on 13 November is a crowded chase with the information one session away. Flat cash at the 3.88 fixing is the zero benchmark.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "Cash SOFR is 3.88 against a strip that already has Dec26 at 4.28, Mar27 at 4.53 and Sep27 at 4.655, and with the US 2-year at 4.73 and the 10-year at 4.98 the October 0.4% CPI is the public story already in the price. EURUSD at 1.1127, USDJPY at 159.23, AUDUSD at 0.6859 and USDCAD at 1.4235 have already broken. A new dollar long or a new paid front end into PPI on 13 November is a crowded chase with the information one session away. Flat cash at the 3.88 fixing is the zero benchmark."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "No new risk into the producer-price print. The hike and the dollar are already in the price.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": null,
+      "decision_fingerprint": "670b91508d4ca361bb9b74b0b6cb01f1869a4785bb55a3c7765f58a0296c6cfb",
+      "event_id": "jde-7fa810de5f2341fc",
+      "funding_view": {
+        "current_sofr": {
+          "observation_date": "2026-11-10",
+          "rate": 3.89,
+          "source": "NY_FED"
+        },
+        "forward_funding_assessment": "about_the_same",
+        "implication": "Realized funding is judged about the same as that strip, so staying at the zero official SOFR benchmark does not leave an unpriced funding edge. Paying SOFR on shocked-risk capital would fund a hike and a dollar move the forwards and the spots already discount.",
+        "sr3_forward_view": "From cash SOFR 3.89 the strip prices December 2026 at 4.315, March 2027 at 4.615 and September 2027 at 4.815."
+      },
+      "invalidation": "A trade becomes actionable only after producer prices are out and the response is observable: a soft print that cheapens the strip versus cash, or a hot print that fails to extend the front end and the dollar. Until one of those is in the price, there is no entry.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "063d8c31885496859f44fa156846d159e8deb34a25a4502237de2b4961db4925",
+      "outcome_links": [],
+      "owner_id": "no-trade-skeptic",
+      "owner_type": "trader",
+      "payload": {
+        "funding_view": {
+          "current_sofr": {
+            "observation_date": "2026-11-10",
+            "rate": 3.89,
+            "source": "NY_FED"
+          },
+          "forward_funding_assessment": "about_the_same",
+          "implication": "Realized funding is judged about the same as that strip, so staying at the zero official SOFR benchmark does not leave an unpriced funding edge. Paying SOFR on shocked-risk capital would fund a hike and a dollar move the forwards and the spots already discount.",
+          "sr3_forward_view": "From cash SOFR 3.89 the strip prices December 2026 at 4.315, March 2027 at 4.615 and September 2027 at 4.815."
+        },
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "2a58f2f237fa75ae7f7ac67be239c498272f29d8d054313039fd393c4270eeda"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "29db21f59908331ee8cd6c13304c83ec04658ceae75cbb9dac2d3904cf556ea0",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The apparent edge is already priced. October CPI of 0.4 percent is the public story, the two-year is 4.86 after a 13 basis point rise, and euro-dollar, dollar-yen and dollar-Canada have already moved. The SOFR strip prices funding far above the 3.89 fixing. A new pay or a new dollar long restates a path the front end and the spots have marked, into a producer-price print that is still ahead. Flat matches the evidence.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "The apparent edge is already priced. October CPI of 0.4 percent is the public story, the two-year is 4.86 after a 13 basis point rise, and euro-dollar, dollar-yen and dollar-Canada have already moved. The SOFR strip prices funding far above the 3.89 fixing. A new pay or a new dollar long restates a path the front end and the spots have marked, into a producer-price print that is still ahead. Flat matches the evidence."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "FLAT",
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "No rates or spot expression is selected. The hike and the dollar move are already in the price.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T05:49:50.389382-05:00",
+      "conviction": null,
+      "decision_fingerprint": "49f804805e411e897109d6737fb13759e630480bb3ddba2e9bd498142d0f3fe0",
+      "event_id": "jde-278d6f4b77654ea2",
+      "funding_view": {
+        "current_sofr": {
+          "observation_date": "2026-11-12",
+          "rate": 3.9,
+          "source": "NY_FED"
+        },
+        "forward_funding_assessment": "about_the_same",
+        "implication": "Realized funding is assessed about the same as that December, March, and September strip, not versus the 3.90 cash fixing. Staying flat is the zero official SOFR benchmark. Paying 3.90 percent on new shocked-risk capital would finance a hike path the strip already discounts.",
+        "sr3_forward_view": "The December 2026 SOFR future at 95.695 implies about 4.305, March 2027 at 95.40 implies about 4.60, and September 2027 at 95.18 implies about 4.82, a hike path above the 3.90 official fixing."
+      },
+      "invalidation": "Leave the flat book only if an outcome inside this evidence leaves those implied rates in place after a result the path did not absorb, on one executable instrument whose edge clears paying 3.90 percent SOFR on shocked-risk capital.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "5635beb6d13111a756757f59134307f04713ffff7c79343846a468f12c0a4eb2",
+      "outcome_links": [],
+      "owner_id": "no-trade-skeptic",
+      "owner_type": "trader",
+      "payload": {
+        "funding_view": {
+          "current_sofr": {
+            "observation_date": "2026-11-12",
+            "rate": 3.9,
+            "source": "NY_FED"
+          },
+          "forward_funding_assessment": "about_the_same",
+          "implication": "Realized funding is assessed about the same as that December, March, and September strip, not versus the 3.90 cash fixing. Staying flat is the zero official SOFR benchmark. Paying 3.90 percent on new shocked-risk capital would finance a hike path the strip already discounts.",
+          "sr3_forward_view": "The December 2026 SOFR future at 95.695 implies about 4.305, March 2027 at 95.40 implies about 4.60, and September 2027 at 95.18 implies about 4.82, a hike path above the 3.90 official fixing."
+        },
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "715e9bee0933a21340ceb57723a0243d4d4962789db27636d073ca39a4003d31"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "8af124b0f184bc29055a333b026df9e3b8ac44576c29e3397b4387fcc06fcc34",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Official SOFR is 3.90 percent. December SOFR implies about 4.31, March about 4.60, and September about 4.82, and the two-year at 4.88 already sits through that September rate. The dollar is at extremes and still trending. Oil at 88.56 and 95.84 does not reopen a fresh rates gap. Paying SOFR on new shocked-risk capital would fund a path the strip already discounts. Staying flat is the book's zero benchmark, not a source of alpha.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "Stay flat. Official SOFR is 3.90 percent. December SOFR implies about 4.31, March about 4.60, and September about 4.82, and the two-year at 4.88 already sits through that September rate. The dollar is at extremes and still trending. Oil at 88.56 and 95.84 does not reopen a fresh rates gap. Paying SOFR on new shocked-risk capital would fund a path the strip already discounts. Staying flat is the book's zero benchmark, not a source of alpha."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-17T05:39:57.066300-05:00",
+      "conviction": null,
+      "decision_fingerprint": "e7454cb1f5629dc095a096c3497ac7c8d527f9675b229a3339e0ca4dceb00f8c",
+      "event_id": "jde-d5648d3a9ed04173",
+      "funding_view": {
+        "current_sofr": "Official NY Fed SOFR is 3.90 percent, effective 2026-11-13, ACT/360.",
+        "forward_funding_assessment": "higher",
+        "implication": "Flat cash earns the 3.90 percent official SOFR fixing and is not alpha, and any new risk position has to clear a December-to-March path the strip already marks at 4.2975 and 4.58.",
+        "sr3_forward_view": "December SOFR implies 4.2975 and March 2027 SOFR implies 4.58, both above the 3.90 percent fixing."
+      },
+      "invalidation": "A trade becomes actionable if USDJPY reclaims the failed breakout with a defined stop, or if December SOFR and March 2027 SOFR move far enough through 4.2975 and 4.58 to clear carry on a modest risk budget.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "62018912f712d79946683c5b424e13ba6e923aedec02329e16a4ff65bdd07c80",
+      "outcome_links": [],
+      "owner_id": "no-trade-skeptic",
+      "owner_type": "trader",
+      "payload": {
+        "funding_view": {
+          "current_sofr": "Official NY Fed SOFR is 3.90 percent, effective 2026-11-13, ACT/360.",
+          "forward_funding_assessment": "higher",
+          "implication": "Flat cash earns the 3.90 percent official SOFR fixing and is not alpha, and any new risk position has to clear a December-to-March path the strip already marks at 4.2975 and 4.58.",
+          "sr3_forward_view": "December SOFR implies 4.2975 and March 2027 SOFR implies 4.58, both above the 3.90 percent fixing."
+        },
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "5530f5fdfb8e9d69f4df5aa057f85e5671dea42276e9418f174439e4d3665a64"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "567dc2df23e5d1778c06812198141701026cb6740cd176737d6a84db45e20c2b",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The dollar's five-day rise is already in spot, with USDJPY at 159.60 on a failed breakout, USDCAD at 1.4285, and NZDUSD at 0.5515. The US 10-year at 5.12 already includes a 26 to 32 basis point backup, and Hormuz tension is already in WTI at 85.72. December SOFR at 4.2975 and March 2027 SOFR at 4.58 sit above the 3.90 percent official fixing, so the higher funding path is the price the strip is quoting. The book stays flat until a fresh break clears that quoted path.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "The dollar's five-day rise is already in spot, with USDJPY at 159.60 on a failed breakout, USDCAD at 1.4285, and NZDUSD at 0.5515. The US 10-year at 5.12 already includes a 26 to 32 basis point backup, and Hormuz tension is already in WTI at 85.72. December SOFR at 4.2975 and March 2027 SOFR at 4.58 sit above the 3.90 percent official fixing, so the higher funding path is the price the strip is quoting. The book stays flat until a fresh break clears that quoted path."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": 66,
+      "decision_fingerprint": "74f90dd6c0118fbbbdb954e3ea41279fed5f79888afc5d8d71f00581ff6599a9",
+      "event_id": "jde-be34d350ed9747ce",
+      "funding_view": {
+        "current_sofr": {
+          "observation_date": "2026-11-16",
+          "rate": 3.93,
+          "source": "NY Fed"
+        },
+        "forward_funding_assessment": "about_the_same",
+        "implication": "Staying at the official cash fixing beats paying that fixing on shocked-risk capital. The post-jump strip is the funding path, and taking that price has no timed residual above the funding charge.",
+        "sr3_forward_view": "December at 4.285 rises through March at 4.545, already about 61bp above cash SOFR at 3.93, to September at 4.710. The October 2028 terminal at 4.5825 sits below that September peak."
+      },
+      "invalidation": "A trade becomes actionable when a still-ahead release has a printed clock and the two-year and ten-year move with the SOFR strip. This hold is invalidated if that confirmed path takes realized funding through the December-to-September strip, or if March gives back the 61bp day and the yield fix confirms the giveback.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "7846a78a6a93d9d151da21747f6ae73da18a156256654b72efc310eab322752a",
+      "outcome_links": [],
+      "owner_id": "no-trade-skeptic",
+      "owner_type": "trader",
+      "payload": {
+        "funding_view": {
+          "current_sofr": {
+            "observation_date": "2026-11-16",
+            "rate": 3.93,
+            "source": "NY Fed"
+          },
+          "forward_funding_assessment": "about_the_same",
+          "implication": "Staying at the official cash fixing beats paying that fixing on shocked-risk capital. The post-jump strip is the funding path, and taking that price has no timed residual above the funding charge.",
+          "sr3_forward_view": "December at 4.285 rises through March at 4.545, already about 61bp above cash SOFR at 3.93, to September at 4.710. The October 2028 terminal at 4.5825 sits below that September peak."
+        },
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "59a398b42eb1d463d9ac309be60f9b45d04cfd7b2bca8e0c9407488954b6e8c9"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "f299af9f7cb7498970877e223bf7733f43e2bd2e4e0a48634f7ca5d96c50a086",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold flat. March SOFR at 4.545 is already 61bp above the 3.93 fixing, September is 4.710, and the October 2028 terminal at 4.5825 sits below that peak. Realized funding over this horizon should print about the same as that strip, so staying in cash beats paying funding on shocked-risk capital to own the post-move price. The two-year at 4.80 and the ten-year at 5.10 did not show a comparable one-day story, and the dollar extremes are prints after the move rather than before it.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Hold flat. March SOFR at 4.545 is already 61bp above the 3.93 fixing, September is 4.710, and the October 2028 terminal at 4.5825 sits below that peak. Realized funding over this horizon should print about the same as that strip, so staying in cash beats paying funding on shocked-risk capital to own the post-move price. The two-year at 4.80 and the ten-year at 5.10 did not show a comparable one-day story, and the dollar extremes are prints after the move rather than before it."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": 63,
+      "decision_fingerprint": "8a9411923636590a6ef383248dc12c4ea654569423352463814cb11838e72a58",
+      "event_id": "jde-282b6834d9dc4cf2",
+      "funding_view": {
+        "current_sofr": {
+          "observation_date": "2026-11-17",
+          "rate": 3.92,
+          "source": "NY Fed"
+        },
+        "forward_funding_assessment": "about_the_same",
+        "implication": "Staying at the 3.92 official fixing beats paying that funding on new shocked-risk capital. The curve is already the price of the public hawkish news, so flat cash is a refusal to finance the chase, not a claim of alpha.",
+        "sr3_forward_view": "Implied secured funding is 4.30 in December 2026, 4.575 in March 2027, 4.71 in June, 4.735 in September, and 4.695 in December 2027, versus the 3.92 cash fixing."
+      },
+      "invalidation": "Leave cash only for a catalyst these marks have not already repriced, in an instrument whose expected move exceeds the funding cost of the risk capital. A further extension of the same breakdown does not qualify.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "e93efd3632f0f05f4bfbf162c7ba13f8b0ba2dabd4c951ae9a0dbb5a0d452574",
+      "outcome_links": [],
+      "owner_id": "no-trade-skeptic",
+      "owner_type": "trader",
+      "payload": {
+        "funding_view": {
+          "current_sofr": {
+            "observation_date": "2026-11-17",
+            "rate": 3.92,
+            "source": "NY Fed"
+          },
+          "forward_funding_assessment": "about_the_same",
+          "implication": "Staying at the 3.92 official fixing beats paying that funding on new shocked-risk capital. The curve is already the price of the public hawkish news, so flat cash is a refusal to finance the chase, not a claim of alpha.",
+          "sr3_forward_view": "Implied secured funding is 4.30 in December 2026, 4.575 in March 2027, 4.71 in June, 4.735 in September, and 4.695 in December 2027, versus the 3.92 cash fixing."
+        },
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "a0cf3cf0d5233ab7494f16d5da4188ef5cdd53b67889dbf98be42fcb7b2c0d01"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "a9ac1463ef524d996cd2a30a7fc95872c351962e68ca73b2bb583962e161215e",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays at cash. Secured funding is already 4.30 in December and 4.735 in September against a 3.92 fixing, and euro at 1.0968 has already broken. The hawkish minutes and the half-point remark are public. Paying funding on new risk to join that break is a post-catalyst chase.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "The book stays at cash. Secured funding is already 4.30 in December and 4.735 in September against a 3.92 fixing, and euro at 1.0968 has already broken. The hawkish minutes and the half-point remark are public. Paying funding on new risk to join that break is a post-catalyst chase."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "conviction": 68,
+      "decision_fingerprint": "8fcee5c0abdebfdba5c77731357537c24d0742f9c979297b18cc1a5197407a06",
+      "event_id": "jde-d953e161cf944d48",
+      "funding_view": {
+        "current_sofr": "Official NY Fed SOFR is 3.90 percent, effective 2026-11-18.",
+        "forward_funding_assessment": "higher",
+        "implication": "Forward funding sits above realized SOFR, and no duration, dollar, oil, or Canada-retail expression earns more than SOFR charged on shocked risk capital, so the book remains at the official SOFR benchmark.",
+        "sr3_forward_view": "SR3Z6, December 2026, implies 4.29 percent."
+      },
+      "invalidation": "A trade becomes worth doing only if one rates tenor, independent of the shared dollar factor, shows expected excess return above SOFR on shocked risk capital after the December forward and after the 25 November events.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "03aa9dad26ea8b302d7a0ccf79b942653d639cdd4bd3fafa9905f90f56bb9f5f",
+      "outcome_links": [],
+      "owner_id": "no-trade-skeptic",
+      "owner_type": "trader",
+      "payload": {
+        "funding_view": {
+          "current_sofr": "Official NY Fed SOFR is 3.90 percent, effective 2026-11-18.",
+          "forward_funding_assessment": "higher",
+          "implication": "Forward funding sits above realized SOFR, and no duration, dollar, oil, or Canada-retail expression earns more than SOFR charged on shocked risk capital, so the book remains at the official SOFR benchmark.",
+          "sr3_forward_view": "SR3Z6, December 2026, implies 4.29 percent."
+        },
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "47ab6a0ec687f7833a1726dd4d5c48a32be5cb4154db675fd6d3882ce83ef422"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "edbc89d1af8c73d7fc1ac7403b5959f7db4c615cc560d8aa0d2c7e586530cb6f",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. The safe-haven yield decline is already the price of the risk bid, and minutes that still discuss hikes leave both a duration long and a duration fade without a catalyst that clears funding before the 25 November prints. Euro at a one-year extreme is the same dollar factor as the other stretched currencies, and the Hormuz oil bid is short of a scare.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "Stay flat. The safe-haven yield decline is already the price of the risk bid, and minutes that still discuss hikes leave both a duration long and a duration fade without a catalyst that clears funding before the 25 November prints. Euro at a one-year extreme is the same dollar factor as the other stretched currencies, and the Hormuz oil bid is short of a scare."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "conviction": 66,
+      "decision_fingerprint": "6229e778fb0aa2b284b5a2b0544935db25fca2db785005591f9fb15bf352fd8a",
+      "event_id": "jde-e5a3f0e10b234ea6",
+      "funding_view": {
+        "current_sofr": {
+          "observation_date": "2026-11-19",
+          "percent_rate": 3.91,
+          "rate": 3.91
+        },
+        "forward_funding_assessment": "higher",
+        "implication": "New shocked risk has to clear a funding path that is already above the 3.91 fixing, and none of the visible expressions earn that before the Nov 25 data.",
+        "sr3_forward_view": "December 2026 SR3 implies 4.235 and March 2027 implies 4.42, both above the 3.91 official fixing, so forward funding is already higher."
+      },
+      "invalidation": "A trade becomes actionable only after a Nov 25 inflation or growth print moves Treasury yields or March 2027 SOFR off 4.42 by more than the carry of holding the risk, with a same-day markable stop.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "9b031dd79dcf924b1b4a2b008c148282b0d3a32fa83addcf8988a33ebf0bfc73",
+      "outcome_links": [],
+      "owner_id": "no-trade-skeptic",
+      "owner_type": "trader",
+      "payload": {
+        "funding_view": {
+          "current_sofr": {
+            "observation_date": "2026-11-19",
+            "percent_rate": 3.91,
+            "rate": 3.91
+          },
+          "forward_funding_assessment": "higher",
+          "implication": "New shocked risk has to clear a funding path that is already above the 3.91 fixing, and none of the visible expressions earn that before the Nov 25 data.",
+          "sr3_forward_view": "December 2026 SR3 implies 4.235 and March 2027 implies 4.42, both above the 3.91 official fixing, so forward funding is already higher."
+        },
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "f289c9f1b3c6df1977d3f6a705d7d5b519a343a4058c8644cac23c1df3e2979b"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "d4306e8f99e5ef96482bc66cb8f90baa502d805ad3ebfc624e55d9968c14de95",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "No trade. The book is flat. A five-day Treasury rally of 23 to 27bp printed while the Fed minutes were hawkish, so the story and the price disagree. March 2027 SOFR at 4.42 versus SOFR at 3.91 already states the hike path. EURUSD at 1.099 is a one-year extreme that can be value or an unfinished trend. The VIX at 28.44 and oil at 83.98 WTI and 92.57 Brent already carry the stress and the Hormuz headlines. The next marks that can change this are the Nov 25 releases.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "No trade. The book is flat. A five-day Treasury rally of 23 to 27bp printed while the Fed minutes were hawkish, so the story and the price disagree. March 2027 SOFR at 4.42 versus SOFR at 3.91 already states the hike path. EURUSD at 1.099 is a one-year extreme that can be value or an unfinished trend. The VIX at 28.44 and oil at 83.98 WTI and 92.57 Brent already carry the stress and the Hormuz headlines. The next marks that can change this are the Nov 25 releases."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "conviction": 48,
+      "decision_fingerprint": "7033a424cd937476e5edae0da47fd834a0b794f2448889e97bfac0253d59f25a",
+      "event_id": "jde-a9dab66f493a4be9",
+      "funding_view": {
+        "current_sofr": "3.92 percent official NY Fed fixing dated 2026-11-23",
+        "forward_funding_assessment": "higher",
+        "implication": "The forward path is already above official SOFR, so remaining at the cash benchmark avoids paying SOFR on shocked-risk capital before the growth print. Flat cash is not alpha. It is the refusal to fund a pre-data bet the strip has already marked higher.",
+        "sr3_forward_view": "December SOFR futures imply 4.28 and March 2027 implies 4.525, a strip above the 3.92 cash fixing."
+      },
+      "invalidation": "The stand-aside ends if the 08:30 releases leave a residual versus December implied 4.28 and March 4.525 that still clears funding after the print.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "33d79a676e0e7a2de4cdc00d04644bbc927477d5ef17a5b4f006db194daf56a2",
+      "outcome_links": [],
+      "owner_id": "no-trade-skeptic",
+      "owner_type": "trader",
+      "payload": {
+        "funding_view": {
+          "current_sofr": "3.92 percent official NY Fed fixing dated 2026-11-23",
+          "forward_funding_assessment": "higher",
+          "implication": "The forward path is already above official SOFR, so remaining at the cash benchmark avoids paying SOFR on shocked-risk capital before the growth print. Flat cash is not alpha. It is the refusal to fund a pre-data bet the strip has already marked higher.",
+          "sr3_forward_view": "December SOFR futures imply 4.28 and March 2027 implies 4.525, a strip above the 3.92 cash fixing."
+        },
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "0a95d606f3eae6e890aebc8ac95a17e1ad21e48ebf53cc559b449dd494dd2f91"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "d6f63272f96a30bcc394ecbf3f0dae743cf7a00c4105c69872f5a7558c47f693",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The cutoff sits before the 08:30 growth and income releases, so the prints that could reprice this tape are still unknown. Five-session yield declines of 17 to 19bp and March SOFR at 4.525 against cash SOFR of 3.92 already embed the easier-yield and higher-funding path visible in the freeze. Brent at 91.40, VIX at 26.62, and euro-dollar at 1.0963 describe a noisy, extended market, and a flat book stays at the official SOFR benchmark until a post-print residual is large enough to fund.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "The cutoff sits before the 08:30 growth and income releases, so the prints that could reprice this tape are still unknown. Five-session yield declines of 17 to 19bp and March SOFR at 4.525 against cash SOFR of 3.92 already embed the easier-yield and higher-funding path visible in the freeze. Brent at 91.40, VIX at 26.62, and euro-dollar at 1.0963 describe a noisy, extended market, and a flat book stays at the official SOFR benchmark until a post-print residual is large enough to fund."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Stay flat. Euro at 1.0975 is a one-year extreme that already bounced, with a data cluster hours to days away, so the dollar stretch is priced and poorly timed. December pricing embeds about 44bp of hikes to 4.31 and firmed overnight, the ten-year rallied 22bp in five days to 4.85, and March 2027 SOFR at 4.525 is above cash SOFR at 3.94.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "conviction": 48,
+      "decision_fingerprint": "59c327454394f1fbda8aa4f1c343af8adb65e6e7801473ba63186c875240d156",
+      "event_id": "jde-706860d5826b40ea",
+      "funding_view": {
+        "current_sofr": {
+          "observation_date": "2026-11-24",
+          "percent_rate": 3.94,
+          "rate": 3.94
+        },
+        "forward_funding_assessment": "higher",
+        "implication": "Paying up for forward dollars of funding is the consensus, not a residual edge, until the December path actually cheapens.",
+        "sr3_forward_view": "March 2027 SOFR implied at 4.525 percent is well above the 3.94 percent fixing, so forward funding is already priced richer than cash."
+      },
+      "invalidation": "Standing aside is wrong if December hike pricing cheapens clearly from 4.31 through the data cluster, or if euro loses the bounce and extends the one-year extreme while a fresh positioning print shows the move is still lightly owned.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "f806a41481c7d2ad475ef8927be6bf97c13bbb68b553d09df77f5af2f0d7b327",
+      "outcome_links": [],
+      "owner_id": "no-trade-skeptic",
+      "owner_type": "trader",
+      "payload": {
+        "funding_view": {
+          "current_sofr": {
+            "observation_date": "2026-11-24",
+            "percent_rate": 3.94,
+            "rate": 3.94
+          },
+          "forward_funding_assessment": "higher",
+          "implication": "Paying up for forward dollars of funding is the consensus, not a residual edge, until the December path actually cheapens.",
+          "sr3_forward_view": "March 2027 SOFR implied at 4.525 percent is well above the 3.94 percent fixing, so forward funding is already priced richer than cash."
+        },
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "0d7f0dbd7995ec0570b4189be492c336524ab5a968889ffee94202eacfdab9dc"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Euro at 1.0975 is a one-year extreme that already bounced, with a data cluster hours to days away, so the dollar stretch is priced and poorly timed. December pricing embeds about 44bp of hikes to 4.31 and firmed overnight, the ten-year rallied 22bp in five days to 4.85, and March 2027 SOFR at 4.525 is above cash SOFR at 3.94.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "Stay flat. Euro at 1.0975 is a one-year extreme that already bounced, with a data cluster hours to days away, so the dollar stretch is priced and poorly timed. December pricing embeds about 44bp of hikes to 4.31 and firmed overnight, the ten-year rallied 22bp in five days to 4.85, and March 2027 SOFR at 4.525 is above cash SOFR at 3.94."
     }
   ],
   "schema_version": 1,

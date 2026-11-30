@@ -2067,6 +2067,598 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "Australian dollar-kiwi at 1.2266 is still a five-year z-score of 2.34 and the 96th percentile, so the extreme that justified the short from 1.2456 has not closed. The five-day decline and the close beyond the prior range say that extreme is breaking lower. The same 300 million short would be initiated from a flat book here, because a one percent adverse move is about 3 million of shock inside the 100 million limit. Desks cutting the cross reduce crowding. They do not remove the extreme."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDNZD",
+          "notional_usd": null,
+          "position_id": "pm-swinger-f8f9feb515d2",
+          "rationale": "Close the full 300 million short. The breakdown that justified the concentration failed at range position 0.07.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-12T06:25:17.427247-05:00",
+      "conviction": null,
+      "decision_fingerprint": "47b481bab579d5d6e8bcf721ade5f1782ed5e372716b45140886a087b6d39489",
+      "event_id": "jde-2830c716555b4285",
+      "funding_view": null,
+      "invalidation": "The flat book changes if AUDNZD closes and holds under the 20-day low because the floor gave way rather than rejected, or if a further hawkish shock lifts December SOFR clear of 4.295 while USDJPY holds the breakout.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-swinger-f8f9feb515d2"
+      ],
+      "linked_trade_ids": [
+        "trd-pm-swinger-pm-swinger-f8f9feb515d2"
+      ],
+      "memory_context_sha256": "f8c77c217a944bb9614be8810c06b7f6049fb9229c0d5eb3343132e269981841",
+      "outcome_links": [],
+      "owner_id": "swinger",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "14c3ca6a5f0b44b68669d7cb74fc1b9a4a01ffc9ddb5998932510b49b795d719"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "c6922ad5dd8d219396f96a1a997c908e28656c57300aef4494378af7cfc7d31d",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": "prp-swinger-overnight-20261112-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The AUDNZD short was a breakdown continuation. The cross is still lower on the tape, but it sits at range position 0.07 after a failed 20-day breakdown, and the 11 November spot at 1.2285 is back through the 1.2266 book mark. From this floor the continuation is spent, and a rejection back into the range is the move that hurts a 300 million short, so the position comes off in full. December SOFR at 4.295 against cash SOFR at 3.88 shows the hike is already in the front end and does not clear a fresh pay or a chased dollar add.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "The AUDNZD short was a breakdown continuation. The cross is still lower on the tape, but it sits at range position 0.07 after a failed 20-day breakdown, and the 11 November spot at 1.2285 is back through the 1.2266 book mark. From this floor the continuation is spent, and a rejection back into the range is the move that hurts a 300 million short, so the position comes off in full. December SOFR at 4.295 against cash SOFR at 3.88 shows the hike is already in the front end and does not clear a fresh pay or a chased dollar add."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Flat sleeve remains. The new risk is the March SOFR pay, not a second overlay.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": 4000000000,
+          "position_id": null,
+          "rationale": "Pay March 2027 SOFR. Notional is set so a 100 basis point shock stays inside the 100 million risk-capital limit and near the 60 million adverse path the book can live with.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-13T07:15:27.559705-05:00",
+      "conviction": null,
+      "decision_fingerprint": "a7bc78439bbc0183c16b8695f8ce7d840c5877b6e20ee1704f153bfa2d348777",
+      "event_id": "jde-b24146789942496f",
+      "funding_view": null,
+      "invalidation": "Close the pay if March 2027 SOFR trades at or below 4.40, which would unwind the inflation impulse. Do not add a euro short or a yen short to soften it.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-swinger-169e52b857c1"
+      ],
+      "linked_trade_ids": [
+        "trd-pm-swinger-pm-swinger-169e52b857c1"
+      ],
+      "memory_context_sha256": "6464c1bf951743fa1fabf394df77a1fbccb70d1b994447babad2a771223b0f8e",
+      "outcome_links": [],
+      "owner_id": "swinger",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "5cf95b4908e36324c34849a49541bbad0cd81ab2e7540787cfe0790d1438efe2"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "cae9b1d3dccb54879e8ba3b9a2cc9131b11a89a10c64994f44d8c951f78893c8",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": "prp-swinger-overnight-20261113-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "October CPI at 0.4 percent and Brent at 95.82 leave cash SOFR at 3.89 low versus a path that is only 4.615 by March 2027. The two-year at 4.86 and the ten-year at 5.1 show the impulse is already in the cash curve, which is a reason to size the pay so a squeeze does not threaten the book, not a reason to receive in front of oil and the CPI print. Canada and Australia are different paths. Dollar-yen at 159.70 is the wrong dollar expression. The concentrated book is one outright March SOFR pay, plus a flat hold so the book is not only that new risk.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "October CPI at 0.4 percent and Brent at 95.82 leave cash SOFR at 3.89 low versus a path that is only 4.615 by March 2027. The two-year at 4.86 and the ten-year at 5.1 show the impulse is already in the cash curve, which is a reason to size the pay so a squeeze does not threaten the book, not a reason to receive in front of oil and the CPI print. Canada and Australia are different paths. Dollar-yen at 159.70 is the wrong dollar expression. The concentrated book is one outright March SOFR pay, plus a flat hold so the book is not only that new risk."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": null,
+          "position_id": "pm-swinger-169e52b857c1",
+          "rationale": "Hold the March 2027 SOFR short. The pay is intact and the book is already at the risk-capital cap.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T09:04:33.619264-05:00",
+      "conviction": null,
+      "decision_fingerprint": "a7f30efddd6fe7897e1fc073418842b5c12acb6ab69ade9d311480079177bec7",
+      "event_id": "jde-4c323877955648cd",
+      "funding_view": null,
+      "invalidation": "The view changes if March 2027 SOFR implied yield falls back toward the 3.90 fixing, or the two-year drops through the March implied level near 4.60, while oil breaks down from these levels and equities stop being firm.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-swinger-169e52b857c1"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "b0b320a1146ccfa9841e114d740178d29d90cf8d6ad98e069ed2c52333148b04",
+      "outcome_links": [],
+      "owner_id": "swinger",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "6adaa3e4a7c4387d2aa7af9e37c15d281e7213447690640d50b03f0085d5a221"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "1e08d8817473b4e4b04ca0f6268bcc00348ba1cdb7000cc8bbc1e9a428585b43",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": "prp-swinger-overnight-20261116-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The March 2027 SOFR short stays the hike-path pay. Implied yield near 4.60 is still well above the 3.90 fixing, and the two-year at 4.88 is higher than that future. WTI at 88.56 and Brent at 95.84 are softer than the old triple-digit case, but equities are firm and the VIX is 18.7, so the mix still supports the pay. Risk capital on this short is already at the 10 million limit, so the book holds and does not add.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "The March 2027 SOFR short stays the hike-path pay. Implied yield near 4.60 is still well above the 3.90 fixing, and the two-year at 4.88 is higher than that future. WTI at 88.56 and Brent at 95.84 are softer than the old triple-digit case, but equities are firm and the VIX is 18.7, so the mix still supports the pay. Risk capital on this short is already at the 10 million limit, so the book holds and does not add."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": null,
+          "position_id": "pm-swinger-169e52b857c1",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-17T11:34:01.862385-05:00",
+      "conviction": 72,
+      "decision_fingerprint": "42884aeb78f9f1b0ed123af41855f8e50928b5448d94e32d6351c3edd6126bf9",
+      "event_id": "jde-a47687537fb24e70",
+      "funding_view": null,
+      "invalidation": "The pay fails if March 2027 SOFR settles materially back toward cash at 3.90, or if Brent trades sharply lower while the two-year yield falls back through the backup.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-swinger-169e52b857c1"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "bd3d3372d668e2c4e2f97ffa11f40ed124a4627868a42133e6cfd656129fa8a3",
+      "outcome_links": [],
+      "owner_id": "swinger",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "00b0a90d19f2605d233fa30f2f8fc19b27602cca73d5ee6c80c542470b105729"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "5716486c22a9a11e1af84ba3c6a919eb85dabd28e4db957fd663c10d8695ba90",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": "prp-swinger-overnight-20261117-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "March 2027 SOFR at 4.58 still prices a large step up from 3.90 effective funding, and the strip keeps rising through September 2027. Firm oil and a two-year yield at 4.83, above the futures implied rate, support staying paid. The fresh settlement is only a few basis points through the 4.615 entry, which is not a reason to cut or to add a second clip. The book stays concentrated in that one pay.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "March 2027 SOFR at 4.58 still prices a large step up from 3.90 effective funding, and the strip keeps rising through September 2027. Firm oil and a two-year yield at 4.83, above the futures implied rate, support staying paid. The fresh settlement is only a few basis points through the 4.615 entry, which is not a reason to cut or to add a second clip. The book stays concentrated in that one pay."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": null,
+          "position_id": "pm-swinger-169e52b857c1",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-18T06:45:35.190838-05:00",
+      "conviction": 71,
+      "decision_fingerprint": "d85145a2d28355f39136731690899aa7c5734b8bb985f9bed8e5b8c3e1f8a0ad",
+      "event_id": "jde-68cf58d87e334531",
+      "funding_view": null,
+      "invalidation": "The close is wrong if March implied trades back through 4.615 while crude is rising again and the two-year is still near 4.80.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-swinger-169e52b857c1"
+      ],
+      "linked_trade_ids": [
+        "trd-pm-swinger-pm-swinger-169e52b857c1"
+      ],
+      "memory_context_sha256": "c8d35585b8db81646a88e4e7ec1ffef5e1cafad11082986b269abe73e731db03",
+      "outcome_links": [],
+      "owner_id": "swinger",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "bd82d39d9679cab1df2ffeadadc061d37574ec334c7d559e8ed9c07b0e142116"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "fd7d6e4b291654e8142bd798add2d5bef5e43a3c41140723334cfc9ccce6bc6a",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": "prp-swinger-overnight-20261118-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the March 2027 pay. The freeze is 4.545, through the 4.615 entry, and March now sits a few basis points under the October 2028 terminal at 4.5825. Oil is 86 and 93, not the prior spike, and a stall after that decline is not a reason to keep the full short. A small new March pay elsewhere does not validate the existing size. The March short comes off, and no replacement is opened.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Close the March 2027 pay. The freeze is 4.545, through the 4.615 entry, and March now sits a few basis points under the October 2028 terminal at 4.5825. Oil is 86 and 93, not the prior spike, and a stall after that decline is not a reason to keep the full short. A small new March pay elsewhere does not validate the existing size. The March short comes off, and no replacement is opened."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 1000000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-19T06:43:46.211967-05:00",
+      "conviction": 74,
+      "decision_fingerprint": "22b01c8958bf6d7241370ec219c277b7ac5c23e8ab45367bd3f020c406077d4f",
+      "event_id": "jde-691ec97a763c4546",
+      "funding_view": null,
+      "invalidation": "Close the euro short if euro trades back through 1.1120, or if the policy communication before December 4 clearly reverses the hawkish lean.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-swinger-cca5e82a9a1e"
+      ],
+      "linked_trade_ids": [
+        "trd-pm-swinger-pm-swinger-cca5e82a9a1e"
+      ],
+      "memory_context_sha256": "be6e1219dd91fc2e20084f6b4653e3337b3ddc700fe85be1070b99dceb0b2f90",
+      "outcome_links": [],
+      "owner_id": "swinger",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "revenge_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "83c1077a4d990248284817b137786a4166dcd2cd9011bb4c4e6a7b6a4e0118c7"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "b75154694be9425b5a0fa955c6c78b78c5c57053a8583c8dac343245549496d2",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": "prp-swinger-overnight-20261119-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The swing is a concentrated euro short. Euro at 1.0968 is through the 20-day low after hawkish minutes, dollar-franc and the Australian dollar confirm the dollar bid, and dollar-yen at 159.42 is not the break. The March funding short that was covered at 4.54 is not reopened, and the euro is a different expression of the same hawkish dollar path.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "The swing is a concentrated euro short. Euro at 1.0968 is through the 20-day low after hawkish minutes, dollar-franc and the Australian dollar confirm the dollar bid, and dollar-yen at 159.42 is not the break. The March funding short that was covered at 4.54 is not reopened, and the euro is a different expression of the same hawkish dollar path."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": "pm-swinger-cca5e82a9a1e",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-20T07:05:54.605450-05:00",
+      "conviction": 8,
+      "decision_fingerprint": "72c83c100286c9cf3ee65bc7fa239cfddc43f08cdd949920642566a94978c7d8",
+      "event_id": "jde-cd89d9e9e1ab48ef",
+      "funding_view": null,
+      "invalidation": "Close the short if EURUSD trades back through 1.1120, or if policy communication before December 4 reverses the hawkish lean.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-swinger-cca5e82a9a1e"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "7048f99627b8b241e3d5846ce2521b9b0558af9972cfdbde5ef04fe69698454d",
+      "outcome_links": [],
+      "owner_id": "swinger",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "revenge_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "516ecea4d9a75c09620ca207efdfebf97fa3cbf52f4975ad4fa36e60ef99bb85"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "ecee272cb9f47a80867604a800914007aa23475277bb27e638d9a34a1daaefc7",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": "prp-swinger-overnight-20261120-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Keep the concentrated euro short. Spot near 1.0992 is only a small bounce from the 1.0968 mark and is still well below 1.1120. Fed minutes still discuss hikes, and that lean has not been reversed before December 4, so the notional stays unchanged.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "Keep the concentrated euro short. Spot near 1.0992 is only a small bounce from the 1.0968 mark and is still well below 1.1120. Fed minutes still discuss hikes, and that lean has not been reversed before December 4, so the notional stays unchanged."
+    },
+    {
+      "actions": [
+        {
+          "action": "REDUCE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 700000000,
+          "position_id": "pm-swinger-cca5e82a9a1e",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-23T09:25:36.363080-05:00",
+      "conviction": 54,
+      "decision_fingerprint": "c59a3bb162ee27739fa8e76b2db4ea50603e5174904daac0cbee4ce3539b9371",
+      "event_id": "jde-42153981d97b4ebc",
+      "funding_view": null,
+      "invalidation": "The residual short is done if EURUSD trades back through 1.13 while the US two-year premium over Europe is shrinking, or if the Nov 25 data validate the yield drop and the hike discussion leaves the next Fed communication.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-swinger-cca5e82a9a1e"
+      ],
+      "linked_trade_ids": [
+        "trd-pm-swinger-pm-swinger-cca5e82a9a1e"
+      ],
+      "memory_context_sha256": "086ad5d451b5a1ae36a19a95d2619176c061a582a6602af605d7a335055e5e4b",
+      "outcome_links": [],
+      "owner_id": "swinger",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "revenge_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "d428e7b2619048ff9e4933a689372329f1b74af4c266f49501f89fdd9be440ec"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "a228ab2b1a06516189bdc686fad0b2a9dd05cba9c68510e385e69ee095468c90",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": "prp-swinger-overnight-20261123-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "EURUSD at 1.099 is a one-year z-score of -2.70 after a 1.9 percent decline in a month, and a billion-dollar short would not be initiated at this print. The two-year gap is still about 156 basis points in the dollar's favor, Fed minutes still discuss hikes, Brent at 92.57 is a cost for Europe, and the VIX at 28.44 keeps a haven bid under the dollar, so a smaller short still has room. The line is cut by 700 million, leaving 300 million.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "EURUSD at 1.099 is a one-year z-score of -2.70 after a 1.9 percent decline in a month, and a billion-dollar short would not be initiated at this print. The two-year gap is still about 156 basis points in the dollar's favor, Fed minutes still discuss hikes, Brent at 92.57 is a cost for Europe, and the VIX at 28.44 keeps a haven bid under the dollar, so a smaller short still has room. The line is cut by 700 million, leaving 300 million."
+    },
+    {
+      "actions": [
+        {
+          "action": "REDUCE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 150000000,
+          "position_id": "pm-swinger-cca5e82a9a1e",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-25T09:10:20.249310-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "e374c72c45065cb876cfb168921720df891a5d35a235cdc30f6a55caf16feb07",
+      "event_id": "jde-3e655e607dbc4322",
+      "funding_view": null,
+      "invalidation": "Cover the remaining euro short on a trade back through 1.1120, or on a clear reversal of the hawkish lean before December 4.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-swinger-cca5e82a9a1e"
+      ],
+      "linked_trade_ids": [
+        "trd-pm-swinger-pm-swinger-cca5e82a9a1e"
+      ],
+      "memory_context_sha256": "7c543126f49bc919343ba90e47e05cd562bf282b4ed3aadccca558fd30197c17",
+      "outcome_links": [],
+      "owner_id": "swinger",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "548c5f1c37426cbe155614f5e738e5e2825e3aa9c4e642661e7709132292c639"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "a4e321b91c5d67ee7e6e26c18fa887d6c2e83ac439c08f2a1be570048ea0b6f0",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": "prp-swinger-overnight-20261125-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Euro-dollar at 1.0963 is only a few pips through the 1.0968 short, with a one-year z-score of -2.72 and RSI at 32, so this decline is stretched and further downside is the tail. March 2027 SOFR at 4.525 versus cash SOFR at 3.92 still embeds a higher rate path, and the latest European remarks leave the hawkish lean intact. The full 300 million is more adverse-path exposure than the remaining upside can carry, so the short is cut in half.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "Euro-dollar at 1.0963 is only a few pips through the 1.0968 short, with a one-year z-score of -2.72 and RSI at 32, so this decline is stretched and further downside is the tail. March 2027 SOFR at 4.525 versus cash SOFR at 3.92 still embeds a higher rate path, and the latest European remarks leave the hawkish lean intact. The full 300 million is more adverse-path exposure than the remaining upside can carry, so the short is cut in half."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pm-swinger-cca5e82a9a1e",
+          "rationale": "The concentrated euro short remains the book. Euro trades at 1.0975, still beyond the 20-day low that followed the hawkish minutes, and 1.1120 has not been touched. December Fed pricing firmed another 6.6bp overnight to about 44bp of hikes, so the hawkish lean is intact. Dollar-yen was not the break, and the March funding short stays closed.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-11-27T11:21:51.069428-05:00",
+      "conviction": 70,
+      "decision_fingerprint": "31954a61f18d97a690cfc6d727f1e0a794f6e8dd479df518705b6151e0b91d17",
+      "event_id": "jde-87d2bcfac3e64518",
+      "funding_view": null,
+      "invalidation": "Close the euro short if euro trades back through 1.1120, or if policy communication reverses the hawkish lean. A one-year z-score of -2.56 and yesterday's 0.37 percent bounce are volatility to hold, not an exit, while price and the Fed path remain on the right side of those lines.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-swinger-cca5e82a9a1e"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "2962b269a417ed7f97e33528094b08153febd1eb46fd9c8e39b34e4407361f8f",
+      "outcome_links": [],
+      "owner_id": "swinger",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "ede68d9c931b46ef205018b4f196ad71c7c43982a6ce2df31173eb3ae751ac6f"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "e7148a876b013db2a47136613b254dd9aadbce95092a9fe8fe86f039e63443eb",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": "prp-swinger-overnight-20261127-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The concentrated euro short remains the book. Euro trades at 1.0975, still beyond the 20-day low that followed the hawkish minutes, and 1.1120 has not been touched. December Fed pricing firmed another 6.6bp overnight to about 44bp of hikes, so the hawkish lean is intact. Dollar-yen was not the break, and the March funding short stays closed.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "The concentrated euro short remains the book. Euro trades at 1.0975, still beyond the 20-day low that followed the hawkish minutes, and 1.1120 has not been touched. December Fed pricing firmed another 6.6bp overnight to about 44bp of hikes, so the hawkish lean is intact. Dollar-yen was not the break, and the March funding short stays closed."
     }
   ],
   "schema_version": 1,

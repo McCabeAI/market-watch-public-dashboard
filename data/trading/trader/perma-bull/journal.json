@@ -2569,6 +2569,788 @@
       "run_id": "overnight-20261111",
       "schema_version": 1,
       "thesis": "North American growth is firm enough to keep the front-end pays. March SOFR at 4.53 still sits below June and September, while cash at 3.88 already trails the December contract at 4.28. Canada March at 2.965 still faces a February terminal near 2.77, and Australia March at 4.885 remains a small premium to 4.85 cash with Brent near 91.50. Kiwi spot near the 4th percentile is the weaker expression of the same resilience, so that long comes off and the three pays stay."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-35db4e56bf42",
+          "rationale": "Hold the 50 million SOFR March 2027 pay. The mark is 4.53 versus a 4.52 entry, and the implied has not retraced enough to add.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AONIA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-78563c24fe05",
+          "rationale": "Hold the 35 million AONIA March 2027 pay. The mark is 4.885 versus 4.798, and a working mark is not permission to add.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-dd6fdaf39119",
+          "rationale": "Hold the 50 million CORRA March 2027 pay. Canada at 2.965 is behind the 3.13 entry, and that gap is not a thesis break.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-12T04:50:23.662182-05:00",
+      "conviction": null,
+      "decision_fingerprint": "36cb9d8e152a4260b70b6dd875b5960c2d94626fe4a45b61e77141f06f683e9d",
+      "event_id": "jde-47f68cc253814cb8",
+      "funding_view": null,
+      "invalidation": "Cut the payers if March 2027 SOFR trades back below 4.435 and the 20-day dollar breaks in the euro, the Australian dollar, and the Canadian dollar reverse.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-35db4e56bf42",
+        "pos-78563c24fe05",
+        "pos-dd6fdaf39119"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "1099d3263c067064468524c4e76cc26632b5788cc66c9e3b1a3c4db74880b9d0",
+      "outcome_links": [],
+      "owner_id": "perma-bull",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "cdea1099560e80553980bb504341d885abf18640b522e274f8f6570e785b97ce"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-12T04:50:23.662182-05:00",
+        "evidence_hash": "40a775c6d29a3c2b4f5df0e2ec7b9b682856033c62352d9755b12193910c6f7a",
+        "overnight_run_id": "overnight-20261112",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The expansion is absorbing a hot October CPI print of +0.4% rather than cracking: equities are still at the highs, VIX is 19.46, and oil is firm, so the growth-resilient trade is a higher policy path, not a rush back into duration. That view is already on in the March 2027 payers, with SOFR only a basis point through the 4.52 entry at 4.53, AONIA working from 4.798 to 4.885, and CORRA the laggard at 2.965 against SOFR at 4.53. All three stay on. The rank rule bars an add until the live implied retraces the path that was sold.",
+      "run_id": "overnight-20261112",
+      "schema_version": 1,
+      "thesis": "The expansion is absorbing a hot October CPI print of +0.4% rather than cracking: equities are still at the highs, VIX is 19.46, and oil is firm, so the growth-resilient trade is a higher policy path, not a rush back into duration. That view is already on in the March 2027 payers, with SOFR only a basis point through the 4.52 entry at 4.53, AONIA working from 4.798 to 4.885, and CORRA the laggard at 2.965 against SOFR at 4.53. All three stay on. The rank rule bars an add until the live implied retraces the path that was sold."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-35db4e56bf42",
+          "rationale": "Keep the March 2027 SOFR pay. Cash SOFR is 3.89 and March is 4.615, with equities still high, VIX at 17.49 and Brent at 95.82. The pay from 4.52 to 4.615 is with the move, and the two-year at the 98th percentile means the hold stays at current size.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AONIA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-78563c24fe05",
+          "rationale": "Keep the March 2027 AONIA pay. It is 4.91 versus a 4.85 cash rate and is the peak of a strip that then prices ease. The move from 4.798 agrees with firm commodities.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "CORRA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-dd6fdaf39119",
+          "rationale": "Remove the Canada March pay. SOFR March rose from 4.52 to 4.615 while CORRA March fell from 3.13 to 3.025, and dollar-Canada at 1.4249 is already at a one-year extreme. Canada is the wrong leg of the optimistic hike book.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-13T06:22:15.706647-05:00",
+      "conviction": null,
+      "decision_fingerprint": "765bda82e6ffafa5bd7ed1ab6e9e3ea690bd4b6c05f16e2e424d985e1d14115b",
+      "event_id": "jde-d35e3b6503664969",
+      "funding_view": null,
+      "invalidation": "The Canada exit is wrong if CORRA March trades back through 3.13 and Monday's CPI re-synchronizes Canada with SOFR. The SOFR hold fails if March implied falls back through 4.52. The AONIA hold fails if March implied falls through 4.798 and the later contracts pull it onto a cut path.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-35db4e56bf42",
+        "pos-78563c24fe05",
+        "pos-dd6fdaf39119"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-perma-bull-pos-dd6fdaf39119"
+      ],
+      "memory_context_sha256": "491c1a0b22e81a1804fdb140971d6eebacf64a48ecaf0769448acf85edc779d5",
+      "outcome_links": [],
+      "owner_id": "perma-bull",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "5fb885c3afa8659443e774b0f47ed7dc03308f4caa75c33a0eb3d73cb7628f8e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-13T06:22:15.706647-05:00",
+        "evidence_hash": "29db21f59908331ee8cd6c13304c83ec04658ceae75cbb9dac2d3904cf556ea0",
+        "overnight_run_id": "overnight-20261113",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The optimistic book stays with the U.S. and Australian March pays. Growth, equities and oil are still resilient, and SOFR March at 4.615 versus cash 3.89 is the live hike path after a 0.4 percent CPI print. The Canada March pay is the wrong country: it has been marked down from 3.13 to 3.025 while the U.S. premium has been marked up, and the Canadian dollar is already the weak leg.",
+      "run_id": "overnight-20261113",
+      "schema_version": 1,
+      "thesis": "The optimistic book stays with the U.S. and Australian March pays. Growth, equities and oil are still resilient, and SOFR March at 4.615 versus cash 3.89 is the live hike path after a 0.4 percent CPI print. The Canada March pay is the wrong country: it has been marked down from 3.13 to 3.025 while the U.S. premium has been marked up, and the Canadian dollar is already the weak leg."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-35db4e56bf42",
+          "rationale": "Hold the 50 million short March 2027 SOFR. The hike path is intact and weaker oil is not a reason to add.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AONIA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-78563c24fe05",
+          "rationale": "Hold the 35 million short March 2027 AONIA. Cash near 4.85 and the March bill near 5.00 are a shallow hump, not a reason to add.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-16T05:49:50.389382-05:00",
+      "conviction": null,
+      "decision_fingerprint": "d83f7e39d35de5431a3efa896d995f0d7a37a7ffbdbe9947cab25c5246b90575",
+      "event_id": "jde-fbb6eb9cb9a74590",
+      "funding_view": null,
+      "invalidation": "The pays are wrong if March 2027 SOFR implied yield falls back through the 4.52 entry, or March 2027 AONIA through about 4.80, and Friday's 4.88 percent two-year and 5.15 percent ten-year fixings break lower.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-35db4e56bf42",
+        "pos-78563c24fe05"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "687d5fa9aff3bd7546a8bc64cd49aeb4c52d9fcbaf8fb23c80ce1dfc4b6b6b79",
+      "outcome_links": [],
+      "owner_id": "perma-bull",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "revenge_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "f1925f7d06e709f4b37ce0f27bbf6f43e79bae90682318cd4205f1d378fa2450"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-16T05:49:50.389382-05:00",
+        "evidence_hash": "8af124b0f184bc29055a333b026df9e3b8ac44576c29e3397b4387fcc06fcc34",
+        "overnight_run_id": "overnight-20261116",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the pro-growth pays at current size: short March 2027 SOFR in 50 million and short March 2027 AONIA in 35 million. Friday's verified fixings are a 4.88 percent US two-year and a 5.15 percent ten-year, SOFR futures still price hikes from 3.90 percent cash to about 4.60 in March 2027, and the S&P at 7562 with the VIX at 18.7 says expansion is absorbing that path. Brent at 95.84 and WTI at 88.56 are well below the old oil scare, so the oil kicker is weaker and size stays unchanged.",
+      "run_id": "overnight-20261116",
+      "schema_version": 1,
+      "thesis": "Hold the pro-growth pays at current size: short March 2027 SOFR in 50 million and short March 2027 AONIA in 35 million. Friday's verified fixings are a 4.88 percent US two-year and a 5.15 percent ten-year, SOFR futures still price hikes from 3.90 percent cash to about 4.60 in March 2027, and the S&P at 7562 with the VIX at 18.7 says expansion is absorbing that path. Brent at 95.84 and WTI at 88.56 are well below the old oil scare, so the oil kicker is weaker and size stays unchanged."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-35db4e56bf42",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AONIA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-78563c24fe05",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDUSD",
+          "notional_usd": 15000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-17T05:39:57.066300-05:00",
+      "conviction": null,
+      "decision_fingerprint": "5db60b1ea2a86ae7e84f4e9fc167487104f44e0edf69e0c3430907517bb47d03",
+      "event_id": "jde-2089ced73a7e4ca3",
+      "funding_view": null,
+      "invalidation": "AUDUSD extends its 20-day downside break while SOFR March 2027 settles up through the June-September strip, so the yield backup becomes a parallel tightening shock.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-35db4e56bf42",
+        "pos-471766cc8505",
+        "pos-78563c24fe05"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-perma-bull-pos-471766cc8505"
+      ],
+      "memory_context_sha256": "0e27ae5bc4e68cd01d3bbdd4734933935d9234482fe06d5db2978b71713e12e5",
+      "outcome_links": [],
+      "owner_id": "perma-bull",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "revenge_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "17add3d5f3d4f9e1441d109d06872cf2a07d0097b8af2c521273f06110d5f30c"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-17T05:39:57.066300-05:00",
+        "evidence_hash": "567dc2df23e5d1778c06812198141701026cb6740cd176737d6a84db45e20c2b",
+        "overnight_run_id": "overnight-20261117",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the SOFR and AONIA March 2027 pays and buy fifteen million dollars of AUDUSD. Firm US activity, warm inflation, and resilient euro-area growth still leave room in the soft-landing path, while the pays already carry the higher-rate leg. AUDUSD is the new pro-cyclical leg after a 20-day downside break that ran with the other growth currencies even as crude eased on recovering exports. The view fails if that dollar break extends and front-end rates reprice from a grind into a financial-conditions shock.",
+      "run_id": "overnight-20261117",
+      "schema_version": 1,
+      "thesis": "Hold the SOFR and AONIA March 2027 pays and buy fifteen million dollars of AUDUSD. Firm US activity, warm inflation, and resilient euro-area growth still leave room in the soft-landing path, while the pays already carry the higher-rate leg. AUDUSD is the new pro-cyclical leg after a 20-day downside break that ran with the other growth currencies even as crude eased on recovering exports. The view fails if that dollar break extends and front-end rates reprice from a grind into a financial-conditions shock."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AONIA_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-78563c24fe05",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "CLOSE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-03",
+          "notional_usd": null,
+          "position_id": "pos-35db4e56bf42",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        },
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDUSD",
+          "notional_usd": null,
+          "position_id": "pos-471766cc8505",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-09",
+          "notional_usd": 20000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "95c531e4a6e384ab775f5cb6aa14aadbc40eecd454532d042a94d34eb14a9a41",
+      "event_id": "jde-880e8d85e1bb4b4a",
+      "funding_view": null,
+      "invalidation": "The September receive is invalidated if that contract holds 4.710 and the strip pushes further, or if oil moves back toward the prior scare zone. The Australian-dollar hold is invalidated if spot fails to stabilize while March SOFR at 4.545 and September at 4.710 hold the repricing.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-35db4e56bf42",
+        "pos-471766cc8505",
+        "pos-6e1d9b2083b8",
+        "pos-78563c24fe05"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-perma-bull-pos-35db4e56bf42",
+        "trd-trader-perma-bull-pos-6e1d9b2083b8",
+        "trd-trader-perma-bull-pos-78563c24fe05"
+      ],
+      "memory_context_sha256": "ecf2ba7b7d9854f8fdfb5ee6598710f59ba5fe7703ad536802f1eebeb5fa663c",
+      "outcome_links": [],
+      "owner_id": "perma-bull",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "revenge_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "ebf05f56f6958b90e89e7874daa78fb1371b5ded14c505b06f9bd1d686124ca4"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-18T04:53:22.859808-05:00",
+        "evidence_hash": "f299af9f7cb7498970877e223bf7733f43e2bd2e4e0a48634f7ca5d96c50a086",
+        "overnight_run_id": "overnight-20261118",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the Australian bill pay and the March SOFR pay, hold the 15 million Australian-dollar long, and receive 20 million of September 2027 SOFR. Cash SOFR is 3.93 while September is 4.710 after a 78bp jump, and oil is 86 and 93 rather than the old scare zone, so the pro-growth expression is that the one-session hike cycle was too much. The Australian dollar at 0.6735 is only a small drawdown from 0.6757 and stays as the cyclical long. The receive fails if September holds 4.710 and extends, or if oil returns to the scare zone.",
+      "run_id": "overnight-20261118",
+      "schema_version": 1,
+      "thesis": "Close the Australian bill pay and the March SOFR pay, hold the 15 million Australian-dollar long, and receive 20 million of September 2027 SOFR. Cash SOFR is 3.93 while September is 4.710 after a 78bp jump, and oil is 86 and 93 rather than the old scare zone, so the pro-growth expression is that the one-session hike cycle was too much. The Australian dollar at 0.6735 is only a small drawdown from 0.6757 and stays as the cyclical long. The receive fails if September holds 4.710 and extends, or if oil returns to the scare zone."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDUSD",
+          "notional_usd": null,
+          "position_id": "pos-471766cc8505",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        },
+        {
+          "action": "CLOSE",
+          "asset_class": "rates",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "SOFR_2027-09",
+          "notional_usd": null,
+          "position_id": "pos-6e1d9b2083b8",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": 72,
+      "decision_fingerprint": "a8e841c3d4d5a246b81e561ad839abd8ca22ddf36da694ec549a2f4fba339af0",
+      "event_id": "jde-d34e4222ef6f4a1a",
+      "funding_view": null,
+      "invalidation": "The flat stance is wrong if the Australian dollar reclaims the broken range and copper firms, and if September implied falls back through 4.71 because the hike lean fades.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-471766cc8505",
+        "pos-6e1d9b2083b8"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-perma-bull-pos-471766cc8505",
+        "trd-trader-perma-bull-pos-6e1d9b2083b8"
+      ],
+      "memory_context_sha256": "90835ef49ea1e721929da8742444db57ea9cc161f81862bc6439cd0b41313581",
+      "outcome_links": [],
+      "owner_id": "perma-bull",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "f414dc37ddc27ae31c5852325ce68e231fa53dd15c29f7cc05e65a0a6c27e406"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-19T05:32:19.294844-05:00",
+        "evidence_hash": "a9ac1463ef524d996cd2a30a7fc95872c351962e68ca73b2bb583962e161215e",
+        "overnight_run_id": "overnight-20261119",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Both cyclical legs come off. The Australian dollar at 0.6731 is through a 20-day low, with RSI at 23.4 and copper soft, so the long is the wrong pro-growth expression even with equities still high. September 2027 secured funding at 4.735 is above the 4.71 entry, and the minutes lean toward more hikes, so the receive is on the wrong side of the path. Nothing replaces them today.",
+      "run_id": "overnight-20261119",
+      "schema_version": 1,
+      "thesis": "Both cyclical legs come off. The Australian dollar at 0.6731 is through a 20-day low, with RSI at 23.4 and copper soft, so the long is the wrong pro-growth expression even with equities still high. September 2027 secured funding at 4.735 is above the 4.71 entry, and the minutes lean toward more hikes, so the receive is on the wrong side of the path. Nothing replaces them today."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 15000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-20T05:40:17.809566-05:00",
+      "conviction": 64,
+      "decision_fingerprint": "ae17d883febfd883a7c7a58aebcece4f08622b1cf6df4d52394506a33f9c1c11",
+      "event_id": "jde-3cde93e96b904266",
+      "funding_view": null,
+      "invalidation": "A closing break of EURUSD below 1.0992, with gold still elevated and VIX still above the mid-20s, would show the defensive dollar bid is a trend rather than a discount of growth.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-d62db363ab83"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-perma-bull-pos-d62db363ab83"
+      ],
+      "memory_context_sha256": "367f98dd9a887bf0507c3210a4c332d318faea6517e6c193b7ceff8a6abfa53f",
+      "outcome_links": [],
+      "owner_id": "perma-bull",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "revenge_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "e4c02041405c95b14f6a6d6088b5c5c21c7eaa6f9dd33f5063d9dc04a93a1fd9"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-20T05:40:17.809566-05:00",
+        "evidence_hash": "edbc89d1af8c73d7fc1ac7403b5959f7db4c615cc560d8aa0d2c7e586530cb6f",
+        "overnight_run_id": "overnight-20261120",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Buy 15 million dollars of EURUSD. The euro at 1.0992 is the first percentile of its one-year range after a five-day decline, while the Nasdaq near 23,879, the Dow near 49,097 and Brent near 92 still show an intact expansion, and euro-area inflation pressure is still building. The risk is that the haven bid, with gold near 3,686 and VIX near 24.6, extends and takes the euro through this spot.",
+      "run_id": "overnight-20261120",
+      "schema_version": 1,
+      "thesis": "Buy 15 million dollars of EURUSD. The euro at 1.0992 is the first percentile of its one-year range after a five-day decline, while the Nasdaq near 23,879, the Dow near 49,097 and Brent near 92 still show an intact expansion, and euro-area inflation pressure is still building. The risk is that the haven bid, with gold near 3,686 and VIX near 24.6, extends and takes the euro through this spot."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pos-d62db363ab83",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-23T07:00:05.353220-05:00",
+      "conviction": 68,
+      "decision_fingerprint": "ffb559e7149d81f4e0b5bcea7b776ffc8c56183171336a9050374f8b0d2bdc68",
+      "event_id": "jde-22c6709818ef4942",
+      "funding_view": null,
+      "invalidation": "The hold ends if the Nov 25 personal-income report puts a half-point hike back at the center of the dollar, or if the Dec 1 HICP flash reverses the claim that euro inflation pressure is still building.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-d62db363ab83"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "c1222bcb7aca487902c94760e530a7fe6c716ba1a76d1572f6125e030b37fab5",
+      "outcome_links": [],
+      "owner_id": "perma-bull",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "revenge_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "edcd61921c50592c5a64d1385a0479df8c95a9f11869dab9a0ce9148e9f1a356"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-23T07:00:05.353220-05:00",
+        "evidence_hash": "d4306e8f99e5ef96482bc66cb8f90baa502d805ad3ebfc624e55d9968c14de95",
+        "overnight_run_id": "overnight-20261123",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 15 million long EURUSD. That is the pro-growth leg: a one-year z-score of -2.70 prices a dollar-haven outcome a soft landing does not require, and Pereira's view that euro-area inflation pressure is still building keeps a rate floor under the euro. Soft-landing pricing still has room because Treasury yields fell 23 to 27bp in five days and the VIX is 28.44 even with the S&P 500 at 7176 and with Fed minutes and Waller still holding hikes in view.",
+      "run_id": "overnight-20261123",
+      "schema_version": 1,
+      "thesis": "Hold the 15 million long EURUSD. That is the pro-growth leg: a one-year z-score of -2.70 prices a dollar-haven outcome a soft landing does not require, and Pereira's view that euro-area inflation pressure is still building keeps a rate floor under the euro. Soft-landing pricing still has room because Treasury yields fell 23 to 27bp in five days and the VIX is 28.44 even with the S&P 500 at 7176 and with Fed minutes and Waller still holding hikes in view."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pos-d62db363ab83",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        },
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDUSD",
+          "notional_usd": 5000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-25T06:28:51.354917-05:00",
+      "conviction": 63,
+      "decision_fingerprint": "fab096bfe00924c12861ef0fe029d8402526d9c0056ed6bcbc20cf93a7331a69",
+      "event_id": "jde-8d034b7e73764d38",
+      "funding_view": null,
+      "invalidation": "The view changes if the 08:30 growth and income prints extend the Australian dollar selloff and pull copper through 5.36, or if the US two-year trades back through 4.80.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-be3bd26f6984",
+        "pos-d62db363ab83"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-perma-bull-pos-be3bd26f6984",
+        "trd-trader-perma-bull-pos-d62db363ab83"
+      ],
+      "memory_context_sha256": "8cccd22e0162993a278e8425bdffcf552017c83e1f66ee96c4ff3173bfd0d9f8",
+      "outcome_links": [],
+      "owner_id": "perma-bull",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "revenge_risk"
+          ],
+          "check": {
+            "answers": {
+              "revenge_risk": {
+                "size_vs_prior_loss": "smaller",
+                "what_changed_in_evidence": "The euro invalidation is now a traded fact at 1.0963. Over the same window the US two-year fell 17bp to 4.63, and the cyclical washout concentrated in the Australian dollar while euro-Aussie RSI reached 72. The new long is one-third the size of the closed euro line and it is a different instrument.",
+                "would_take_if_flat_and_unscarred": "yes"
+              }
+            },
+            "flags_acknowledged": [
+              "revenge_risk"
+            ],
+            "override_rationale": null,
+            "proceed_despite_flags": true,
+            "state_sha256": "378c69d9ea07c6fc28f3a336d1e66c5c4215975a090f479228dc0dfb3cfa7862"
+          },
+          "check_status": "provided",
+          "pressure_assessment": null,
+          "state_sha256": "378c69d9ea07c6fc28f3a336d1e66c5c4215975a090f479228dc0dfb3cfa7862"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-25T06:28:51.354917-05:00",
+        "evidence_hash": "d6f63272f96a30bcc394ecbf3f0dae743cf7a00c4105c69872f5a7558c47f693",
+        "overnight_run_id": "overnight-20261125",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the 15 million euro long. The Nov 24 close at 1.0963 is through the 1.0992 invalidation, and the pro-growth replacement is a 5 million Australian dollar long at 0.6641, where RSI 22 and a 5.5 percent one-month decline have priced a break that copper at 5.36 and the S&P at 7237 have not confirmed. Softer US yields, with the two-year down 17bp to 4.63, ease dollar financial conditions while the risk is an 08:30 growth print weak enough to extend the Australian dollar decline.",
+      "run_id": "overnight-20261125",
+      "schema_version": 1,
+      "thesis": "Close the 15 million euro long. The Nov 24 close at 1.0963 is through the 1.0992 invalidation, and the pro-growth replacement is a 5 million Australian dollar long at 0.6641, where RSI 22 and a 5.5 percent one-month decline have priced a break that copper at 5.36 and the S&P at 7237 have not confirmed. Softer US yields, with the two-year down 17bp to 4.63, ease dollar financial conditions while the risk is an 08:30 growth print weak enough to extend the Australian dollar decline."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDUSD",
+          "notional_usd": null,
+          "position_id": "pos-be3bd26f6984",
+          "rationale": "Hold the five million Australian dollar long, the pro-growth leg, at the same size. Soft-landing pricing still has room because the S&P is at 7201 and the Nasdaq is at 23586 while copper holds 5.33, and the US two-year at 4.61 has fallen 19 basis points over five days even as the Australian dollar, down 5.65 percent on the month, bounced 1 percent to 0.6635. The booked stop and the growth and income test stay in force.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-27T07:04:39.364763-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "e9242d29aa9c5886774bfba6e06f23420bdaac840f06b7ba0b43405a2cda4e39",
+      "event_id": "jde-75fb1768dde14414",
+      "funding_view": null,
+      "invalidation": "The booked invalidation is unchanged. It triggers if the growth and income prints extend the Australian dollar selloff and pull copper through 5.36, or if the US two-year trades back through 4.80. Those levels are not met, with copper at 5.33, the two-year at 4.61, and the Australian dollar at 0.6635.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-be3bd26f6984"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "3fb149d5232ac97ab46541f0c5f1418b9c21234806501ea89e5c98c080f32d0f",
+      "outcome_links": [],
+      "owner_id": "perma-bull",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "de7ba5dfe2c0af0cb9272cc69dcecf93db38e216339ff3910ea23e4f06566289"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-27T07:04:39.364763-05:00",
+        "evidence_hash": "11059bbe69b38b909ce91b16aceec217449d11e97d8cd833e8406b3a96e8078e",
+        "overnight_run_id": "overnight-20261127",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the five million Australian dollar long, the pro-growth leg, at the same size. Soft-landing pricing still has room because the S&P is at 7201 and the Nasdaq is at 23586 while copper holds 5.33, and the US two-year at 4.61 has fallen 19 basis points over five days even as the Australian dollar, down 5.65 percent on the month, bounced 1 percent to 0.6635. The booked stop and the growth and income test stay in force.",
+      "run_id": "overnight-20261127",
+      "schema_version": 1,
+      "thesis": "Hold the five million Australian dollar long, the pro-growth leg, at the same size. Soft-landing pricing still has room because the S&P is at 7201 and the Nasdaq is at 23586 while copper holds 5.33, and the US two-year at 4.61 has fallen 19 basis points over five days even as the Australian dollar, down 5.65 percent on the month, bounced 1 percent to 0.6635. The booked stop and the growth and income test stay in force."
     }
   ],
   "schema_version": 1,

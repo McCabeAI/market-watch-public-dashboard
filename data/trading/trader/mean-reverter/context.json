@@ -1,17 +1,52 @@
 {
-  "active_lessons": [],
-  "as_of": "2026-11-11T06:25:27.481006-05:00",
+  "active_lessons": [
+    {
+      "contradiction_count": 0,
+      "future_rule": "Do not use a finished Australia-kiwi normalization to fade the dollar or the front end while the inflation catalyst is still ahead of the entry.",
+      "lesson_id": "les-f683d77b3624",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-398011348f57"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261113",
+      "status": "active",
+      "text": "A completed cross normalization is ordinary bounded variance around a fade whose direction matched the anchor, and it does not loosen the rule that a live catalyst blocks the next fade.",
+      "trade_ids": [
+        "trd-trader-mean-reverter-pos-9a020b7cffca"
+      ]
+    }
+  ],
+  "as_of": "2026-11-30T05:13:17.926341-05:00",
   "calibration": {
-    "average_holding_seconds": 4088939,
-    "average_realized_pnl_usd": 250.0,
+    "average_holding_seconds": 1591318,
+    "average_realized_pnl_usd": 43643.54,
     "breakeven": 0,
     "by_asset_class": {
       "rates": {
         "count": 1,
         "total_realized_pnl_usd": 250.0
+      },
+      "spot_fx": {
+        "count": 2,
+        "total_realized_pnl_usd": 130680.63
       }
     },
-    "closed_trade_count": 1,
+    "closed_trade_count": 3,
     "conviction_buckets": {
       "high": {
         "average_pnl_usd": null,
@@ -24,37 +59,37 @@
         "hit_rate": null
       },
       "medium": {
-        "average_pnl_usd": 250.0,
-        "count": 1,
+        "average_pnl_usd": 59870.94,
+        "count": 2,
         "hit_rate": 1.0
       }
     },
     "losses": 0,
     "sample_note": "Calibration is descriptive only. No competence label is inferred from small samples.",
-    "total_realized_pnl_usd": 250.0,
-    "wins": 1
+    "total_realized_pnl_usd": 130930.63,
+    "wins": 3
   },
   "capital_owner": null,
   "consequence": {
     "competition_cohort_size": 15,
     "competition_eligible": true,
-    "competition_rank": 6,
-    "competitive_rank": 6,
-    "drawdown_usd": 10.81,
-    "giveback_usd": 10.81,
-    "high_water_nav_usd": 100113526.56,
+    "competition_rank": 5,
+    "competitive_rank": 5,
+    "drawdown_usd": 7706.7,
+    "giveback_usd": 7706.7,
+    "high_water_nav_usd": 100137730.97,
     "material_threshold_usd": 2000000.0,
-    "nav_usd": 100113515.75,
-    "net_pnl_usd": 113515.75,
+    "nav_usd": 100130024.27,
+    "net_pnl_usd": 130024.27,
     "pressure_flags": [],
     "prior_competition_rank": 5,
-    "rank_change": 1,
-    "raw_pnl_rank": 6,
+    "rank_change": 0,
+    "raw_pnl_rank": 5,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
-    "risk_capital_usd": 100000.0,
-    "risk_capital_utilization": 0.01,
-    "session_pnl_change_usd": -12786.09,
+    "risk_capital_usd": 0.0,
+    "risk_capital_utilization": 0.0,
+    "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
   "learning": {
@@ -65,83 +100,18 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "984fa52c076ebec6a7a4d487fc0629a22565adad4a457ddbb5aeb018519319e7",
-  "open_positions": [
-    {
-      "asset_class": "spot_fx",
-      "conviction": 60,
-      "current_notional_usd": 5000000.0,
-      "entry_mark": 1.25,
-      "harvest": {
-        "asset_class": "spot_fx",
-        "catalyst_by": null,
-        "catalyst_logic": "The cross at 1.2453 has left a flat Australian policy path behind, and kiwi-dollar at the 3rd percentile confirms the cheap leg.",
-        "current_mark": 1.2281966001478197,
-        "current_notional_usd": 10000000.0,
-        "entry_mark": 1.242376354537996,
-        "expected_mark_direction": "lower",
-        "framing": "tactical",
-        "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": 0.0,
-        "holding_seconds": 431978,
-        "horizon_elapsed_fraction": 0.5,
-        "horizon_status": "within",
-        "instrument": "AUDNZD",
-        "intended_horizon_days": 10,
-        "mae_usd": -0.0,
-        "mechanical_order": false,
-        "mfe_usd": 177599.63,
-        "move_versus_entry_intent": "with_intent",
-        "order_policy": "review_only",
-        "pending_review": {
-          "mechanical_order": false,
-          "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-          "residual_notional_usd": 5000000.0,
-          "status": "due",
-          "triggers": [
-            "material_winner"
-          ]
-        },
-        "position_id": "pos-9a020b7cffca",
-        "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-        "realization_logic": "The short pays if Australian-kiwi falls off the 99th percentile through the jobs report and the following sessions.",
-        "realized_pnl_usd": 63465.5,
-        "recorded_mfe_usd": 114134.13,
-        "retained_mfe_fraction": 1.0,
-        "review_move_bp": null,
-        "review_required": true,
-        "review_threshold_usd": 100000.0,
-        "review_triggers": [
-          "material_winner"
-        ],
-        "risk_context": "legacy_or_spot",
-        "side": "short",
-        "total_pnl_usd": 177599.63,
-        "trade_id": "trd-trader-mean-reverter-pos-9a020b7cffca",
-        "unrealized_pnl_usd": 114134.13
-      },
-      "instrument": "AUDNZD",
-      "opened_at": "2026-11-06T06:25:49.281876-05:00",
-      "position_id": "pos-9a020b7cffca",
-      "risk_capital_usd": 100000.0,
-      "side": "short",
-      "trade_id": "trd-trader-mean-reverter-pos-9a020b7cffca"
-    }
-  ],
+  "memory_context_sha256": "0207a78a88dfc05c3f033d4aba1c6e129e7711c742eabe796b22455c9abc9acc",
+  "open_positions": [],
   "owner_id": "mean-reverter",
   "owner_type": "trader",
   "postmortems_due": [],
   "profit_harvest": {
     "mechanical_orders": false,
     "note": "Thresholds trigger a harvest review. They are not take-profit or stop orders. An intact thesis does not by itself justify holding full size.",
-    "obligations_due": [
-      "pos-9a020b7cffca"
-    ],
+    "obligations_due": [],
     "order_policy": "review_only",
     "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-    "review_required_position_ids": [
-      "pos-9a020b7cffca"
-    ]
+    "review_required_position_ids": []
   },
   "psychology": {
     "active_flags": [],
@@ -149,8 +119,8 @@
     "axes": {
       "chase_pressure": {
         "band": "calm",
-        "trend": "flat",
-        "value": 0.1
+        "trend": "up",
+        "value": 0.19
       },
       "complacency": {
         "band": "calm",
@@ -164,13 +134,13 @@
       },
       "external_pressure": {
         "band": "calm",
-        "trend": "flat",
-        "value": 0.11
+        "trend": "up",
+        "value": 0.14
       },
       "frustration": {
         "band": "calm",
-        "trend": "flat",
-        "value": 0.1
+        "trend": "up",
+        "value": 0.14
       },
       "revenge_pressure": {
         "band": "calm",
@@ -198,21 +168,48 @@
     "profile_version": 1,
     "recent_events": [
       {
-        "kind": "session_gain",
-        "magnitude": 0.18107573999999999,
-        "run_id": "overnight-20261110"
+        "kind": "flat_with_market",
+        "magnitude": 1.0,
+        "run_id": "overnight-20261125"
+      },
+      {
+        "kind": "flat_with_market",
+        "magnitude": 1.0,
+        "run_id": "overnight-20261127"
       }
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "76fb5a72b6349a617b5e40558cc0f3e9781e91f43cb40cbce4fbc3ccbcf9ff56",
+    "state_sha256": "777a888d4fca748735041ca652ce9ad2eb132f4be50e16e33c15f6bad979d036",
     "streaks": {
-      "flat_cycles": 0,
+      "flat_cycles": 4,
       "session_loss": 0,
       "session_win": 1
     }
   },
   "recent_closed_trades": [
+    {
+      "asset_class": "spot_fx",
+      "closed_at": "2026-11-19T05:32:19.294844-05:00",
+      "conviction": null,
+      "holding_duration_seconds": 172342,
+      "instrument": "USDJPY",
+      "opened_at": "2026-11-17T05:39:57.066300-05:00",
+      "realized_pnl_usd": 11188.75,
+      "side": "short",
+      "trade_id": "trd-trader-mean-reverter-pos-35399779720e"
+    },
+    {
+      "asset_class": "spot_fx",
+      "closed_at": "2026-11-12T04:50:23.662182-05:00",
+      "conviction": 60,
+      "holding_duration_seconds": 512674,
+      "instrument": "AUDNZD",
+      "opened_at": "2026-11-06T06:25:49.281876-05:00",
+      "realized_pnl_usd": 119491.88,
+      "side": "short",
+      "trade_id": "trd-trader-mean-reverter-pos-9a020b7cffca"
+    },
     {
       "asset_class": "rates",
       "closed_at": "2026-11-06T06:25:49.281876-05:00",

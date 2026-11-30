@@ -19,6 +19,7 @@ from scripts.country_detail._prima_section import render_prima_pressure_block
 from scripts.country_detail.projection import build_projection
 from scripts.country_detail.render import render_country_detail, _esc
 from scripts.prima_pressure.presentation import build_presentation
+from tests.test_country_detail_prima_pressure import _presentation_root_through_run
 from scripts.temperature_level import load_state
 from scripts.prima_pressure.transmission import (
     collect_fx_history_points,
@@ -248,7 +249,7 @@ class CountryDetailPrimaTransmissionTest(unittest.TestCase):
     def test_glance_mixed_when_prior_roll_opposite(self) -> None:
         from scripts.country_detail._prima_section import _tx_glance_chip
 
-        presentation = build_presentation(ROOT)
+        presentation = _pinned_presentation()
         chip = _tx_glance_chip(presentation["transmission"])
         self.assertIn("mixed", chip.lower())
         self.assertNotIn("−0.18", chip)
@@ -258,6 +259,99 @@ class CountryDetailPrimaTransmissionTest(unittest.TestCase):
         html = render_prima_pressure_block(presentation, _esc)
         self.assertIn("crude-cost-share elasticity", html)
         self.assertNotIn("1.10 tax factor", html.split("prima-tx-caption", 1)[1][:500])
+
+    def test_through_nov27_transmission_matches_accepted_snapshot(self) -> None:
+        tmp_root = _presentation_root_through_run("overnight-20261127")
+        try:
+            pres = build_presentation(tmp_root)
+        finally:
+            shutil.rmtree(tmp_root)
+        self.assertEqual(pres["current_read_model"], "accepted_overnight_review")
+        self.assertEqual(pres["current"]["run_id"], "overnight-20261127")
+        trend_ids = [p["run_id"] for p in pres["trend"]]
+        self.assertEqual(trend_ids.count("overnight-20261120"), 1)
+        self.assertNotIn("overnight-20261130", trend_ids)
+        self.assertIn("transmission", pres)
+        tx = pres["transmission"]
+        self.assertEqual(tx.get("as_of"), "2026-11-27")
+        hist_ids = [p["source_id"] for p in pres.get("transmission_history") or []]
+        self.assertNotIn("overnight-20261130/review-001", hist_ids)
+        for row in pres.get("transmission_history") or []:
+            self.assertNotIn("overnight-20261130", row.get("source_id") or "")
+
+    def test_through_nov30_frozen_preview_transmission_and_html(self) -> None:
+        tmp_root = _presentation_root_through_run("overnight-20261130")
+        try:
+            pres = build_presentation(tmp_root)
+            html = render_country_detail(
+                "CA",
+                {**self.projection["countries"]["CA"], "prima_pressure": pres},
+                self.attention,
+                self.scores,
+            )
+        finally:
+            shutil.rmtree(tmp_root)
+        if pres["current_read_model"] != "verified_frozen_stage_04_preview":
+            self.assertEqual(pres["current"]["run_id"], "overnight-20261127")
+            self.assertIn("preview_excluded", pres["current"])
+            tx_run = pres.get("current", {}).get("run_id")
+            self.assertNotEqual(
+                pres["transmission"].get("as_of"),
+                "2026-11-30",
+                msg=f"rejected preview must not drive transmission (excluded {pres['current'].get('preview_excluded')})",
+            )
+            return
+        self.assertEqual(pres["current"]["acceptance_state"], "pending_trader_acceptance")
+        self.assertEqual(pres["current"]["run_id"], "overnight-20261130")
+        trend_ids = [p["run_id"] for p in pres["trend"]]
+        self.assertNotIn("overnight-20261130", trend_ids)
+        hist_ids = [p["source_id"] for p in pres.get("transmission_history") or []]
+        self.assertNotIn("overnight-20261130/review-001", hist_ids)
+        self.assertIn("class=\"prima-tx\"", html)
+        self.assertIn("Verified Stage 04 / pending trader acceptance", html)
+        self.assertIn('data-prima-source-id="overnight-20261130/review-001"', html)
+        self.assertIn("Legacy comparison", html)
+        self.assertIn("transmission", pres)
+        source_tx = pres["transmission"]
+        self.assertIn(source_tx.get("provenance") or "", (
+            "live_observed",
+            "reconstructed_from_frozen_v1",
+        ))
+
+    def test_through_nov30_post_acceptance_transmission_history_once(self) -> None:
+        tmp_root = _presentation_root_through_run("overnight-20261130")
+        try:
+            pres_before = build_presentation(tmp_root)
+            if pres_before["current_read_model"] != "verified_frozen_stage_04_preview":
+                self.skipTest(
+                    f"Nov 30 freeze did not verify ({pres_before['current'].get('preview_excluded')})"
+                )
+            tx_before = pres_before["transmission"]
+            idx_path = (
+                tmp_root / "data/overnight/runs/overnight-20261130/reviews/index.json"
+            )
+            idx = json.loads(idx_path.read_text(encoding="utf-8"))
+            idx["reviews"][0]["status"] = "accepted"
+            idx["reviews"][0]["accepted_at"] = idx["reviews"][0]["frozen_at"]
+            idx_path.write_text(json.dumps(idx, indent=2), encoding="utf-8")
+            rj_path = (
+                tmp_root
+                / "data/overnight/runs/overnight-20261130/reviews/review-001/review.json"
+            )
+            meta = json.loads(rj_path.read_text(encoding="utf-8"))
+            meta["status"] = "accepted"
+            meta["accepted_at"] = meta.get("frozen_at") or idx["reviews"][0]["accepted_at"]
+            rj_path.write_text(json.dumps(meta), encoding="utf-8")
+            pres_after = build_presentation(tmp_root)
+        finally:
+            shutil.rmtree(tmp_root)
+        self.assertEqual(pres_after["current_read_model"], "accepted_overnight_review")
+        trend_ids = [p["run_id"] for p in pres_after["trend"]]
+        self.assertEqual(trend_ids.count("overnight-20261130"), 1)
+        hist_ids = [p["source_id"] for p in pres_after.get("transmission_history") or []]
+        self.assertEqual(hist_ids.count("overnight-20261130/review-001"), 1)
+        self.assertEqual(pres_after["transmission"].get("provenance"), tx_before.get("provenance"))
+        self.assertEqual(pres_after["transmission"].get("as_of"), tx_before.get("as_of"))
 
 
 if __name__ == "__main__":
