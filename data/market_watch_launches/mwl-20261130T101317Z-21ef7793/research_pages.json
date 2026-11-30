@@ -1,0 +1,306 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-11-30T10:33:22+00:00",
+      "release_sha256": "049fde04ffabb7d3a4bc662709ceaa0c3efe1d4e1abd7c85871b8d4a134a8bdf",
+      "run_attempt": "1",
+      "run_id": "46397778882",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/46397778882",
+      "site_sha256": "5a8dd6ef11df1f202b0c16711e28d21f050d4e7646e15ecf8a97867beec6b7a1"
+    }
+  ],
+  "launch_id": "mwl-20261130T101317Z-21ef7793",
+  "launch_terminal": false,
+  "packet_sha256": "4a8f52df19626e984a6315977a53844627aa7161d09bd896cc51b6b1667493b3",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-11-27T11:25:54.895332-05:00",
+      "as_of": "2026-11-27T07:04:39.364763-05:00",
+      "books_run_id": "overnight-20261127",
+      "overnight_run_id": "overnight-20261127",
+      "packet_sha256": "1fa8fa4ea4a8744e802c82b749cdd880f9faa219e769c54d8a6e7de09ce6467c"
+    },
+    "channel": "production",
+    "frozen_at": "2026-11-30T05:13:17.926341-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 15,
+        "partial": true
+      },
+      "as_of": "2026-11-30T05:13:17.926341-05:00",
+      "counts": {
+        "considered": 13,
+        "eligible": 5,
+        "rejected": {
+          "unattributed": 8
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Polish Inflation Slows on Price Cap, Easing Rate Hike Chance",
+          "id": "news:5bd35e66a3841644",
+          "published_at": "2026-11-29T19:36:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-30/polish-inflation-slows-on-price-cap-easing-rate-hike-chance",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Diesel Prices Are the Thing to Watch for Signs of Hidden Inflation",
+          "id": "news:dd1bfe75c98287e1",
+          "published_at": "2026-11-29T11:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/opinion/articles/2026-11-30/diesel-prices-are-the-thing-to-watch-for-signs-of-hidden-inflation",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "India Growth Seen Near 8% Again With More Rate Hikes Ahead",
+          "id": "news:06637ab00dc450ab",
+          "published_at": "2026-11-29T11:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-30/india-growth-seen-near-8-again-with-more-rate-hikes-ahead",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg_equity",
+          "headline": "BlackRock Japan Upbeat on JGBs as Global Buyers Eye Lofty Yields",
+          "id": "news:cd59dde45945004b",
+          "published_at": "2026-11-29T08:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-29/blackrock-japan-upbeat-on-jgbs-as-global-buyers-eye-lofty-yields",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "UAE Agrees to Help Japan Replenish Its Depleted Crude Stockpiles",
+          "id": "news:9a046d5450661f6b",
+          "published_at": "2026-11-29T21:14:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-30/uae-agrees-to-help-japan-replenish-its-depleted-crude-stockpiles",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-11-30T05:13:17.926341-05:00",
+      "news_family_digest": "519882584eb3064375b8333fd4c0d05b10b82a5718e1808cbf1f13479df747e8",
+      "packet_sha256": "4a8f52df19626e984a6315977a53844627aa7161d09bd896cc51b6b1667493b3",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-11-30T05:13:17.926341-05:00",
+        "start": "2026-11-29T05:13:17.926341-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/freeze_binding.json",
+        "sha256": "6649f1f6fcf601f8c325ab407328795b5372fd97fcfefae102ee003ee1d0278d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/remote_freeze.json",
+        "sha256": "05ae2e5cbb6d26e76f60fa434b4dd8ba1a1106ff07459b7b02a90c70486eb193"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/artifacts/00_authenticate.json",
+        "sha256": "eb91875f763647be36aa74b70aa3dfaf883d1fd512899c536d3ec9d7296c2efe"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/artifacts/01_ingest.json",
+        "sha256": "4a4550c6bf5ca3d31c9eb4c59d44f8ef8aed24f9ec2d7db5251808d201ca58f2"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/artifacts/02_acquire.json",
+        "sha256": "2fa50f73e1f15b650ec1adbd4902b8b775ff04b479ccad2cd5e5da3c372a5a11"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/artifacts/03_quality_gate.json",
+        "sha256": "a3a1c5715c340e6ad97f10780ab24690a5ad33ab91b0184f1ab124fd5e590ce2"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/artifacts/04_freeze.json",
+        "sha256": "5f4c82ffbd1a10e1467f0b869b177992758c2dade08a3b2c9400ad7ef6266400"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/lineage/temperature_scores.json",
+        "sha256": "b90752177a0560dd61a712202aaf3e90fb77e997e59c676b70bd510a96939ea9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/lineage/history/au.json",
+        "sha256": "92170c6604c1e733cad64f384109dde27744ec16dd4fe6121a572f8ecbc486f6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/lineage/history/ca.json",
+        "sha256": "55703e20655ec35997a9655d59d8d039304ae834e229145b9551627937cb40e1"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/lineage/history/ea.json",
+        "sha256": "d746b93b67a2ee8aa905a55ee49bc52d24b7305627c02c5b065444fa8332a87e"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/lineage/history/jp.json",
+        "sha256": "bb1544ca08afd1e49a5fd9ea59245a6401a455cfd58dc7b29723357083cd1e5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261130T101317Z-21ef7793/lineage/history/us.json",
+        "sha256": "8d3532cbb3e0cd4ce4262610df1ab8b87aad7d30cd294441ea55924677b64846"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261130/reviews/review-001/evidence_snapshot.json",
+        "sha256": "3ef956c68336bd706b0efd1e9b489f0d4d565ebd889f59ca7a66f623fc977ba0"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "2bc746e26e55c225523623c1f8f58343801160ceef5aac9ea7ca145f77df054b"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261127/assembled_dataset.json",
+        "sha256": "077682e20b1ee4d0ddfea94139425eb1de9ea5d9c0f9b761703d40de18a44536"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "82e47366026d2b624a398952ab288a62ff5d6f34cecd3e53beefdadf07ae7625"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "54fab41c308fd88dc7aa268e083b5f9a0442b171d9f684cf54da947a16292e07"
+      }
+    ],
+    "launch_id": "mwl-20261130T101317Z-21ef7793",
+    "market_state": {
+      "as_of": "2026-11-30T10:32:00Z",
+      "digest": "48c462e619c64c76aaefaffc24a09035f855e5ec804551a17c361e82f8b38d1c",
+      "generated_at": "2026-11-30T10:32:00Z"
+    },
+    "news": {
+      "age_label": "70 h before this freeze",
+      "as_of": "2026-11-27T07:04:39.364763-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261127",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261130",
+    "packet_sha256": "4a8f52df19626e984a6315977a53844627aa7161d09bd896cc51b6b1667493b3",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "CA.Activity.gdp_domestic_demand",
+        "CA.Consumer.income",
+        "CA.Consumer.spending",
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Consumer.retail",
+        "AU.Consumer.retail",
+        "EA.Consumer.income",
+        "EA.Consumer.retail",
+        "EA.Activity.business_surveys",
+        "EA.Consumer.spending",
+        "EA.Labor.employment",
+        "EA.Labor.unemployment",
+        "JP.Consumer.income",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.spending",
+        "JP.Consumer.confidence",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "0fce3399a5ead925bf6a692e7fd1e5d7d1552f05",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 3,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-11-30T10:13:17Z",
+      "inputs_last_ingested_at": "2026-11-30T10:13:17Z",
+      "score_state_sha256": "b90752177a0560dd61a712202aaf3e90fb77e997e59c676b70bd510a96939ea9"
+    },
+    "session_date": "2026-11-30",
+    "site_sha256": "5a8dd6ef11df1f202b0c16711e28d21f050d4e7646e15ecf8a97867beec6b7a1",
+    "source_commit": "75da1c8892562c8e3249d5d6981152be7c00a8a5",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261130",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "049fde04ffabb7d3a4bc662709ceaa0c3efe1d4e1abd7c85871b8d4a134a8bdf",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-11-30",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
