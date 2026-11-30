@@ -48,6 +48,27 @@ def _pinned_presentation() -> dict:
     return {**base, "transmission": tx, "current": current, "transmission_history": base.get("transmission_history") or []}
 
 
+def _force_review_status(root: Path, run_id: str, status: str) -> None:
+    """Temp-copy only. Does not touch the repository's accepted overnight state."""
+    idx_path = root / "data/overnight/runs" / run_id / "reviews/index.json"
+    idx = json.loads(idx_path.read_text(encoding="utf-8"))
+    row = idx["reviews"][0]
+    row["status"] = status
+    if status == "accepted":
+        row["accepted_at"] = row.get("frozen_at")
+    else:
+        row.pop("accepted_at", None)
+    idx_path.write_text(json.dumps(idx, indent=2), encoding="utf-8")
+    rj_path = root / "data/overnight/runs" / run_id / "reviews/review-001/review.json"
+    meta = json.loads(rj_path.read_text(encoding="utf-8"))
+    meta["status"] = status
+    if status == "accepted":
+        meta["accepted_at"] = meta.get("frozen_at") or row.get("accepted_at")
+    else:
+        meta.pop("accepted_at", None)
+    rj_path.write_text(json.dumps(meta), encoding="utf-8")
+
+
 def _prima_excerpt(html: str) -> str:
     return html.split('data-prima-pressure="ca"', 1)[1].split('class="evidence-block context"', 1)[0]
 
@@ -279,9 +300,40 @@ class CountryDetailPrimaTransmissionTest(unittest.TestCase):
         for row in pres.get("transmission_history") or []:
             self.assertNotIn("overnight-20261130", row.get("source_id") or "")
 
-    def test_through_nov30_frozen_preview_transmission_and_html(self) -> None:
+    def test_through_nov30_accepted_canonical_once(self) -> None:
+        """The repository's accepted 30 Nov review is current once, not a pending preview."""
         tmp_root = _presentation_root_through_run("overnight-20261130")
         try:
+            pres = build_presentation(tmp_root)
+        finally:
+            shutil.rmtree(tmp_root)
+        self.assertEqual(pres["current_read_model"], "accepted_overnight_review")
+        self.assertEqual(pres["current"]["acceptance_state"], "accepted")
+        self.assertEqual(pres["current"]["run_id"], "overnight-20261130")
+        self.assertFalse(pres["current"].get("preview"))
+        trend_ids = [p["run_id"] for p in pres["trend"]]
+        self.assertEqual(trend_ids.count("overnight-20261130"), 1)
+        self.assertEqual(trend_ids.count("overnight-20261127"), 1)
+        self.assertEqual(trend_ids.count("overnight-20261120"), 1)
+        hist_ids = [p["source_id"] for p in pres.get("transmission_history") or []]
+        self.assertEqual(hist_ids.count("overnight-20261130/review-001"), 1)
+        tx = pres["transmission"]
+        self.assertEqual(tx.get("as_of"), "2026-11-30")
+        self.assertEqual(tx.get("provenance"), "reconstructed_from_frozen_v1")
+        fuel = tx["summary"]["direct_fuel"]["h1_3m"]
+        self.assertEqual(fuel["basis"], "directional")
+        self.assertEqual(fuel["direction"], "down")
+        self.assertIsNone(fuel["pp_mid"])
+        observed = tx["channels"]["energy_direct_fuel"]["observed_change"]
+        self.assertIn("cpi_overlap", observed.get("flags") or [])
+        self.assertAlmostEqual(observed["decomposition"]["combined"], -0.133, delta=0.002)
+        self.assertTrue(tx["summary"]["underlying_core"]["never_numeric"])
+
+    def test_through_nov30_frozen_preview_transmission_and_html(self) -> None:
+        """Pending state is the real 30 Nov snapshot with acceptance cleared in a temp copy."""
+        tmp_root = _presentation_root_through_run("overnight-20261130")
+        try:
+            _force_review_status(tmp_root, "overnight-20261130", "frozen")
             pres = build_presentation(tmp_root)
             html = render_country_detail(
                 "CA",
@@ -291,57 +343,34 @@ class CountryDetailPrimaTransmissionTest(unittest.TestCase):
             )
         finally:
             shutil.rmtree(tmp_root)
-        if pres["current_read_model"] != "verified_frozen_stage_04_preview":
-            self.assertEqual(pres["current"]["run_id"], "overnight-20261127")
-            self.assertIn("preview_excluded", pres["current"])
-            tx_run = pres.get("current", {}).get("run_id")
-            self.assertNotEqual(
-                pres["transmission"].get("as_of"),
-                "2026-11-30",
-                msg=f"rejected preview must not drive transmission (excluded {pres['current'].get('preview_excluded')})",
-            )
-            return
+        self.assertEqual(pres["current_read_model"], "verified_frozen_stage_04_preview")
         self.assertEqual(pres["current"]["acceptance_state"], "pending_trader_acceptance")
         self.assertEqual(pres["current"]["run_id"], "overnight-20261130")
         trend_ids = [p["run_id"] for p in pres["trend"]]
         self.assertNotIn("overnight-20261130", trend_ids)
+        self.assertEqual(trend_ids.count("overnight-20261127"), 1)
         hist_ids = [p["source_id"] for p in pres.get("transmission_history") or []]
         self.assertNotIn("overnight-20261130/review-001", hist_ids)
-        self.assertIn("class=\"prima-tx\"", html)
+        self.assertIn('class="prima-tx"', html)
         self.assertIn("Verified Stage 04 / pending trader acceptance", html)
         self.assertIn('data-prima-source-id="overnight-20261130/review-001"', html)
         self.assertIn("Legacy comparison", html)
-        self.assertIn("transmission", pres)
         source_tx = pres["transmission"]
-        self.assertIn(source_tx.get("provenance") or "", (
-            "live_observed",
-            "reconstructed_from_frozen_v1",
-        ))
+        self.assertEqual(source_tx.get("provenance"), "reconstructed_from_frozen_v1")
+        self.assertEqual(source_tx.get("as_of"), "2026-11-30")
+        fuel = source_tx["summary"]["direct_fuel"]["h1_3m"]
+        self.assertIsNone(fuel["pp_mid"])
+        self.assertEqual(fuel["direction"], "down")
+        self.assertNotIn("−0.13", html.split('data-prima-legacy="v1"', 1)[0].split("prima-tx-fuel", 1)[-1][:240])
 
     def test_through_nov30_post_acceptance_transmission_history_once(self) -> None:
         tmp_root = _presentation_root_through_run("overnight-20261130")
         try:
+            _force_review_status(tmp_root, "overnight-20261130", "frozen")
             pres_before = build_presentation(tmp_root)
-            if pres_before["current_read_model"] != "verified_frozen_stage_04_preview":
-                self.skipTest(
-                    f"Nov 30 freeze did not verify ({pres_before['current'].get('preview_excluded')})"
-                )
+            self.assertEqual(pres_before["current_read_model"], "verified_frozen_stage_04_preview")
             tx_before = pres_before["transmission"]
-            idx_path = (
-                tmp_root / "data/overnight/runs/overnight-20261130/reviews/index.json"
-            )
-            idx = json.loads(idx_path.read_text(encoding="utf-8"))
-            idx["reviews"][0]["status"] = "accepted"
-            idx["reviews"][0]["accepted_at"] = idx["reviews"][0]["frozen_at"]
-            idx_path.write_text(json.dumps(idx, indent=2), encoding="utf-8")
-            rj_path = (
-                tmp_root
-                / "data/overnight/runs/overnight-20261130/reviews/review-001/review.json"
-            )
-            meta = json.loads(rj_path.read_text(encoding="utf-8"))
-            meta["status"] = "accepted"
-            meta["accepted_at"] = meta.get("frozen_at") or idx["reviews"][0]["accepted_at"]
-            rj_path.write_text(json.dumps(meta), encoding="utf-8")
+            _force_review_status(tmp_root, "overnight-20261130", "accepted")
             pres_after = build_presentation(tmp_root)
         finally:
             shutil.rmtree(tmp_root)
@@ -352,6 +381,10 @@ class CountryDetailPrimaTransmissionTest(unittest.TestCase):
         self.assertEqual(hist_ids.count("overnight-20261130/review-001"), 1)
         self.assertEqual(pres_after["transmission"].get("provenance"), tx_before.get("provenance"))
         self.assertEqual(pres_after["transmission"].get("as_of"), tx_before.get("as_of"))
+        self.assertEqual(
+            pres_after["transmission"]["channels"]["energy_direct_fuel"]["observed_change"]["decomposition"]["combined"],
+            tx_before["channels"]["energy_direct_fuel"]["observed_change"]["decomposition"]["combined"],
+        )
 
 
 if __name__ == "__main__":

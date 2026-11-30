@@ -173,6 +173,7 @@ M_c `2026-09` pump 150.0 c/L; M_r `2026-10` pump 155.0 c/L; RBOB wholesale used 
 ## Known limitations
 
 - **Roll / uncovered interval:** Reconstructed fuel `h1_3m` pp applies only to the **current front contract's own** 1m Brent-in-CAD window (no splicing across listed contracts). When CPI is partial, accepted snapshots may supply `prior_window_evidence` for the prior prompt contract's same-contract window near month-end; opposite-sign moves set `direction: mixed` and are **not** netted into the pp range.
+- **CPI overlap:** If the same-contract 1m base date falls on or before the CPI reference month-end, the fuel 1–3m impulse stays directional (`cpi_overlap`). The observed Brent-in-CAD change is still shown. No pp is invented for the part of that window already inside the CPI month. The 30 Nov 2026 snapshot is this case: base date 2026-10-28, CPI through 2026-10, combined about −13.3%, direction down, `pp_mid` null.
 - CPI evidence release dates use CPI breadth / `data/temperature_history/ca.json` only — not IPPI/RMPI release times.
 
 ## Public interfaces (`scripts/prima_pressure/transmission.py`)
