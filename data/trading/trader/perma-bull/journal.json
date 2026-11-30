@@ -3351,6 +3351,62 @@
       "run_id": "overnight-20261127",
       "schema_version": 1,
       "thesis": "Hold the five million Australian dollar long, the pro-growth leg, at the same size. Soft-landing pricing still has room because the S&P is at 7201 and the Nasdaq is at 23586 while copper holds 5.33, and the US two-year at 4.61 has fallen 19 basis points over five days even as the Australian dollar, down 5.65 percent on the month, bounced 1 percent to 0.6635. The booked stop and the growth and income test stay in force."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDUSD",
+          "notional_usd": null,
+          "position_id": "pos-be3bd26f6984",
+          "rationale": "Hold the existing long Australian dollar at five million notional. AUDUSD is down 5.08 percent over the month with a one-year z-score of -1.87, and the five-day return is flat at 0.04 percent while oil marks stay firm, the dollar is soft versus the euro near 1.096, and the US ten-year near 4.94 has drifted lower. Equities remain elevated and the desk is cautious, so that growth discount in the Australian dollar still has room to retrace if activity holds. Booked size stays through Canada GDP, US ISM and employment, and the December FOMC and CPI.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-11-30T05:13:17.926341-05:00",
+      "conviction": 64,
+      "decision_fingerprint": "5ffe47bb23b552f5490e20beddb8b81eff56f38e04cd22bca6f2905f9e54a62e",
+      "event_id": "jde-3ae21ef568a24acf",
+      "funding_view": null,
+      "invalidation": "Close the long if AUDUSD loses the flat five-day tape and extends the 5.08 percent monthly decline while WTI and Brent stop holding firm, or if US ISM, employment, or CPI push the US two-year above 4.69 and the ten-year above 4.94 and the dollar strengthens against the euro and the Australian dollar together.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-be3bd26f6984"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "358dd010fd03fb386fa5f0a1eadd78bd325eca0d5658e7d34064b27d95cf021a",
+      "outcome_links": [],
+      "owner_id": "perma-bull",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "df1e564b458b4e3f5527da7b16a4caa3e3860ffc3545f6d9253918c0f4ad6a2e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-30T05:13:17.926341-05:00",
+        "evidence_hash": "8c35f7f23ae9ce7e52d4437f85aba467d103366f111707ed1d07e4917e5a3fae",
+        "overnight_run_id": "overnight-20261130",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the existing long Australian dollar at five million notional. AUDUSD is down 5.08 percent over the month with a one-year z-score of -1.87, and the five-day return is flat at 0.04 percent while oil marks stay firm, the dollar is soft versus the euro near 1.096, and the US ten-year near 4.94 has drifted lower. Equities remain elevated and the desk is cautious, so that growth discount in the Australian dollar still has room to retrace if activity holds. Booked size stays through Canada GDP, US ISM and employment, and the December FOMC and CPI.",
+      "run_id": "overnight-20261130",
+      "schema_version": 1,
+      "thesis": "Hold the existing long Australian dollar at five million notional. AUDUSD is down 5.08 percent over the month with a one-year z-score of -1.87, and the five-day return is flat at 0.04 percent while oil marks stay firm, the dollar is soft versus the euro near 1.096, and the US ten-year near 4.94 has drifted lower. Equities remain elevated and the desk is cautious, so that growth discount in the Australian dollar still has room to retrace if activity holds. Booked size stays through Canada GDP, US ISM and employment, and the December FOMC and CPI."
     }
   ],
   "schema_version": 1,

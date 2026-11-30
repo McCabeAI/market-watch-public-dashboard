@@ -4,7 +4,7 @@
     "start": "2025-09-21",
     "end": "2026-09-21"
   },
-  "retrieved_at": "2026-11-25T11:28:51Z",
+  "retrieved_at": "2026-11-30T10:13:17Z",
   "notes": "Japan G0 macro backfill via e-Stat file downloads, ESRI GDP CSV, METI commerce survey, and Statistics Bureau FIES longtime tables. PMI merged separately via harvest_jp_pmi.py.",
   "components": {
     "Inflation.headline": {
@@ -1188,6 +1188,32 @@
           "retrieved_at": "2026-10-30T10:33:05Z",
           "publisher": "Ministry of Economy, Trade and Industry",
           "source_url": "https://www.meti.go.jp/statistics/tyo/syoudou/result/excel/DB_202609S.xlsx",
+          "series_id": "METI_CSC_RETAIL_SALES_YOY",
+          "sa": true,
+          "revision_status": "final"
+        },
+        {
+          "reference_period": "2026-09",
+          "value": 2.4,
+          "units": "percent",
+          "transformation": "yoy_pct",
+          "vintage": "latest_available",
+          "retrieved_at": "2026-11-30T10:13:17Z",
+          "publisher": "Ministry of Economy, Trade and Industry",
+          "source_url": "https://www.meti.go.jp/statistics/tyo/syoudou/result/excel/DB_202610S.xlsx",
+          "series_id": "METI_CSC_RETAIL_SALES_YOY",
+          "sa": true,
+          "revision_status": "final"
+        },
+        {
+          "reference_period": "2026-10",
+          "value": 3.6,
+          "units": "percent",
+          "transformation": "yoy_pct",
+          "vintage": "latest_available",
+          "retrieved_at": "2026-11-30T10:13:17Z",
+          "publisher": "Ministry of Economy, Trade and Industry",
+          "source_url": "https://www.meti.go.jp/statistics/tyo/syoudou/result/excel/DB_202610S.xlsx",
           "series_id": "METI_CSC_RETAIL_SALES_YOY",
           "sa": true,
           "revision_status": "final"

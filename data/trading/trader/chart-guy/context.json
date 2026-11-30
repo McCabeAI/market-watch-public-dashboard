@@ -64,45 +64,12 @@
     "learning_status": "compliant",
     "repeated_error_escalations": []
   },
-  "learning_obligations": [
-    {
-      "kind": "postmortem",
-      "obligation_id": "pmd-8bac2c18fa85",
-      "owner_id": "chart-guy",
-      "owner_type": "trader",
-      "reference": "trd-trader-chart-guy-pos-da4b98a18cf3",
-      "source_run_id": "overnight-20261127"
-    }
-  ],
-  "memory_context_sha256": "6f74477907c42ea5fc26dd556c25a2d450bf69d6bd088e33a1fa4645d0fe4567",
+  "learning_obligations": [],
+  "memory_context_sha256": "1849f7e73f0695cd3604e1ee6185a19609d42a44c2520f9a89d999a853ce80bb",
   "open_positions": [],
   "owner_id": "chart-guy",
   "owner_type": "trader",
-  "postmortems_due": [
-    {
-      "created_at": "2026-11-27T07:04:39.364763-05:00",
-      "created_run_id": "overnight-20261127",
-      "facts": {
-        "asset_class": "spot_fx",
-        "closed_at": "2026-11-27T07:04:39.364763-05:00",
-        "conviction": 60,
-        "entry_mark": 9.75,
-        "exit_mark": 9.77,
-        "exit_reason_category": null,
-        "expression": null,
-        "holding_duration_seconds": 345874,
-        "instrument": "USDNOK",
-        "invalidation": "The long dies if USDNOK records a daily close back inside the 20-session range broken at 9.753, or if EURNOK, GBPNOK, CHFNOK, or USDSEK close back inside their ranges and remove the cross-sectional break.",
-        "opened_at": "2026-11-23T07:00:05.353220-05:00",
-        "rationale_status": "present",
-        "realized_pnl_usd": 13667.43,
-        "side": "long",
-        "thesis": null
-      },
-      "postmortem_id": "pmd-8bac2c18fa85",
-      "trade_id": "trd-trader-chart-guy-pos-da4b98a18cf3"
-    }
-  ],
+  "postmortems_due": [],
   "profit_harvest": {
     "mechanical_orders": false,
     "note": "Thresholds trigger a harvest review. They are not take-profit or stop orders. An intact thesis does not by itself justify holding full size.",
@@ -118,7 +85,7 @@
       "chase_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.14
+        "value": 0.13
       },
       "complacency": {
         "band": "calm",
@@ -166,11 +133,6 @@
     "profile_version": 1,
     "recent_events": [
       {
-        "kind": "flat_with_market",
-        "magnitude": 1.0,
-        "run_id": "overnight-20261120"
-      },
-      {
         "kind": "session_gain",
         "magnitude": 0.0810135,
         "run_id": "overnight-20261125"
@@ -178,9 +140,9 @@
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "37920ca77c61d143a5d425fe1da7e11721c3093072d48f8258dfc55157d98ae7",
+    "state_sha256": "a70ce834674c250f088a9af3f7fb21fff565e8f3862961e67de6b61c9b232a11",
     "streaks": {
-      "flat_cycles": 0,
+      "flat_cycles": 1,
       "session_loss": 0,
       "session_win": 2
     }

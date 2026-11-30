@@ -723,6 +723,60 @@
       "run_id": "overnight-20261127",
       "schema_version": 1,
       "thesis": "Close the 10 million long dollar-krone. The five-session upside break that printed on 20 November at 9.753 has failed: the 26 November technical close at 9.7658 reversed back inside the range within five observations. Euro-krone, sterling-krone and dollar-Sweden carry the same failed-breakout read, so the joint break that backed the long has unwound."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Stay flat. USDNOK spot at 9.7518 is back on the old range break near 9.753, with a five-session change of about zero against a one-month change of 5.05 percent, so the break is no longer a live continuation. Other G10 five-session changes are small, with USDJPY at 0.57 percent the largest, and none are large enough to book.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-30T05:13:17.926341-05:00",
+      "conviction": 46,
+      "decision_fingerprint": "c549d3e4d1452f0c7eaa4f1be0d5bcfcaddfb260bf49271eabfd81a9c98d021f",
+      "event_id": "jde-c5edc5c8187c4749",
+      "funding_view": null,
+      "invalidation": "The call changes only on a later daily close that leaves 9.753 with a five-session move large enough to be a continuation.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "6f74477907c42ea5fc26dd556c25a2d450bf69d6bd088e33a1fa4645d0fe4567",
+      "outcome_links": [],
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "37920ca77c61d143a5d425fe1da7e11721c3093072d48f8258dfc55157d98ae7"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-30T05:13:17.926341-05:00",
+        "evidence_hash": "8c35f7f23ae9ce7e52d4437f85aba467d103366f111707ed1d07e4917e5a3fae",
+        "overnight_run_id": "overnight-20261130",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. USDNOK spot at 9.7518 is back on the old range break near 9.753, with a five-session change of about zero against a one-month change of 5.05 percent, so the break is no longer a live continuation. Other G10 five-session changes are small, with USDJPY at 0.57 percent the largest, and none are large enough to book.",
+      "run_id": "overnight-20261130",
+      "schema_version": 1,
+      "thesis": "Stay flat. USDNOK spot at 9.7518 is back on the old range break near 9.753, with a five-session change of about zero against a one-month change of 5.05 percent, so the break is no longer a live continuation. Other G10 five-session changes are small, with USDJPY at 0.57 percent the largest, and none are large enough to book."
     }
   ],
   "schema_version": 1,

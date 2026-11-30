@@ -2588,6 +2588,60 @@
       "run_id": "overnight-20261127",
       "schema_version": 1,
       "thesis": "Stay flat. The euro at 1.0975 is a one-year extreme after a 0.37 percent bounce, and the Australian dollar at 0.6635 is stretched after a 5.65 percent monthly drop, but US CPI on 10 December is still ahead. The ten-year at 4.85 is down 22bp in five days inside a higher-yield year and was still falling on the last session, so the dip has not turned. Dollar-yen at 159.26 is not a stretch."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Stay flat. Euro at 1.0957 is a one-year extreme and still fell 0.30 percent over five sessions, the New Zealand dollar at 0.5481 is a deeper one-year extreme and still fell 0.41 percent, and the Australian dollar at 0.6668 is down 5.08 percent on the month with only a 0.04 percent five-session bounce. Dollar-Canada at 1.4245 eased 0.43 percent over five sessions, but VIX at 26.8, gold at 3639.60 and Brent at 95.44 still point with the dollar bid. The ten-year at 4.94 is only about 10 basis points lower over five sessions, and payrolls on December 4 plus CPI on December 10 are still ahead of any fade.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-30T05:13:17.926341-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "db17a70d96c86c89b4f47f8b85ca68e798f7cce6580bf92ce6e5358268bad905",
+      "event_id": "jde-f8077e7a4d554b77",
+      "funding_view": null,
+      "invalidation": "The flat book ends if, after the December 4 payrolls, euro's five-session return has turned up from 1.0957 and VIX is no longer 26.8, or if the ten-year's five-session dip extends before the December 10 CPI.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "0207a78a88dfc05c3f033d4aba1c6e129e7711c742eabe796b22455c9abc9acc",
+      "outcome_links": [],
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "777a888d4fca748735041ca652ce9ad2eb132f4be50e16e33c15f6bad979d036"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-30T05:13:17.926341-05:00",
+        "evidence_hash": "8c35f7f23ae9ce7e52d4437f85aba467d103366f111707ed1d07e4917e5a3fae",
+        "overnight_run_id": "overnight-20261130",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Euro at 1.0957 is a one-year extreme and still fell 0.30 percent over five sessions, the New Zealand dollar at 0.5481 is a deeper one-year extreme and still fell 0.41 percent, and the Australian dollar at 0.6668 is down 5.08 percent on the month with only a 0.04 percent five-session bounce. Dollar-Canada at 1.4245 eased 0.43 percent over five sessions, but VIX at 26.8, gold at 3639.60 and Brent at 95.44 still point with the dollar bid. The ten-year at 4.94 is only about 10 basis points lower over five sessions, and payrolls on December 4 plus CPI on December 10 are still ahead of any fade.",
+      "run_id": "overnight-20261130",
+      "schema_version": 1,
+      "thesis": "Stay flat. Euro at 1.0957 is a one-year extreme and still fell 0.30 percent over five sessions, the New Zealand dollar at 0.5481 is a deeper one-year extreme and still fell 0.41 percent, and the Australian dollar at 0.6668 is down 5.08 percent on the month with only a 0.04 percent five-session bounce. Dollar-Canada at 1.4245 eased 0.43 percent over five sessions, but VIX at 26.8, gold at 3639.60 and Brent at 95.44 still point with the dollar bid. The ten-year at 4.94 is only about 10 basis points lower over five sessions, and payrolls on December 4 plus CPI on December 10 are still ahead of any fade."
     }
   ],
   "schema_version": 1,

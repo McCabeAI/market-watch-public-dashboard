@@ -3718,6 +3718,60 @@
       "run_id": "overnight-20261127",
       "schema_version": 1,
       "thesis": "Stay flat. A short in March 2027 SOFR is refused because the contract implies 4.525, about 58bp above the 3.94 fixing, and the 9 December meeting already prices about 44bp of tightening to a 4.31 post rate after rising 6.6bp on the day. The US two-year at 4.61 and the ten-year at 4.85 remain above that March implied after their five-day declines, and Canada already prices about 20bp into 9 December."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Stay flat. The US two-year at 4.69 is up 8 basis points on the last session and down about 7 basis points over five sessions, with the ten-year at 4.94 and cash SOFR at 3.95, so the hike is already in the front end. The next clean test is the December 9 decision and the December 10 inflation print. Australia's two-year at 4.586 is a completed hiking strip relative to that cash backdrop, and euro-dollar at 1.0957 is already a deep one-year stretch, a weaker hawkish expression than waiting.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-30T05:13:17.926341-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "f9d67946623f54836d1d2dea9d59069969fb31751a2ecd0603e75a092c002129",
+      "event_id": "jde-4d6d83d445a54a63",
+      "funding_view": null,
+      "invalidation": "The flat stance breaks if the front end gives back its premium over the 3.95 cash fixing while inflation and labor evidence still point to a higher terminal. A further rise in the two-year that leaves the hike premium intact does not open a new pay.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "ca71b6e93a2b4d20ac3364b53449effa03e1ca6cd66101be508bf56dab355f79",
+      "outcome_links": [],
+      "owner_id": "rate-hawk",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "92fd1b4f2577f903878517d9095670cb69e5681d34103249b51b8f65821dfb2b"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-30T05:13:17.926341-05:00",
+        "evidence_hash": "8c35f7f23ae9ce7e52d4437f85aba467d103366f111707ed1d07e4917e5a3fae",
+        "overnight_run_id": "overnight-20261130",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. The US two-year at 4.69 is up 8 basis points on the last session and down about 7 basis points over five sessions, with the ten-year at 4.94 and cash SOFR at 3.95, so the hike is already in the front end. The next clean test is the December 9 decision and the December 10 inflation print. Australia's two-year at 4.586 is a completed hiking strip relative to that cash backdrop, and euro-dollar at 1.0957 is already a deep one-year stretch, a weaker hawkish expression than waiting.",
+      "run_id": "overnight-20261130",
+      "schema_version": 1,
+      "thesis": "Stay flat. The US two-year at 4.69 is up 8 basis points on the last session and down about 7 basis points over five sessions, with the ten-year at 4.94 and cash SOFR at 3.95, so the hike is already in the front end. The next clean test is the December 9 decision and the December 10 inflation print. Australia's two-year at 4.586 is a completed hiking strip relative to that cash backdrop, and euro-dollar at 1.0957 is already a deep one-year stretch, a weaker hawkish expression than waiting."
     }
   ],
   "schema_version": 1,

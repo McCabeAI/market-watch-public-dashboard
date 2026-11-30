@@ -177,7 +177,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 50000.0,
     "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": 0.0,
+    "session_pnl_change_usd": -24875.2,
     "status": "ok"
   },
   "learning": {
@@ -188,7 +188,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "358dd010fd03fb386fa5f0a1eadd78bd325eca0d5658e7d34064b27d95cf021a",
+  "memory_context_sha256": "92babb9db6302e67c86d93eaad53bdf35c56fb6a18473d32313fd3e4ffdcfdf4",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -205,7 +205,7 @@
         "expected_mark_direction": null,
         "framing": "swing",
         "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": null,
+        "giveback_usd": 24891.66,
         "holding_seconds": 427466,
         "horizon_elapsed_fraction": 0.1099,
         "horizon_status": "within",
@@ -213,15 +213,15 @@
         "intended_horizon_days": 45,
         "mae_usd": -4513.78,
         "mechanical_order": false,
-        "mfe_usd": 0.0,
+        "mfe_usd": 20377.88,
         "move_versus_entry_intent": "unknown",
         "order_policy": "review_only",
         "position_id": "pos-be3bd26f6984",
         "question": "If flat today, would you initiate this exact trade at this exact size and level?",
         "realization_logic": "Hold the 5 million Australian dollar long for catch-up toward copper at 5.36 and equities at the highs, and flatten it if the daily tape extends the one-month decline.",
         "realized_pnl_usd": 0.0,
-        "recorded_mfe_usd": 0.0,
-        "retained_mfe_fraction": null,
+        "recorded_mfe_usd": 20377.88,
+        "retained_mfe_fraction": -0.2215,
         "review_move_bp": null,
         "review_required": false,
         "review_threshold_usd": 100000.0,
@@ -258,7 +258,7 @@
       "chase_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.14
+        "value": 0.13
       },
       "complacency": {
         "band": "calm",
@@ -273,7 +273,7 @@
       "external_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.21
+        "value": 0.2
       },
       "frustration": {
         "band": "calm",
@@ -283,7 +283,7 @@
       "revenge_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.16
+        "value": 0.13
       },
       "self_trust": {
         "band": "steady",
@@ -293,7 +293,7 @@
       "thesis_attachment": {
         "band": "calm",
         "trend": "flat",
-        "value": 0.43
+        "value": 0.42
       }
     },
     "boundary": "Private decision machinery. Never quote or paraphrase in public prose. This state never sizes, forces, or blocks a trade.",
@@ -318,7 +318,7 @@
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "df1e564b458b4e3f5527da7b16a4caa3e3860ffc3545f6d9253918c0f4ad6a2e",
+    "state_sha256": "7edfc1ccbf86a4ab557e8031d4d9c023f9654d184ffa228de39d711a78111c75",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 1,

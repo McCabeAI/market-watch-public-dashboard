@@ -2618,6 +2618,62 @@
       "run_id": "overnight-20261127",
       "schema_version": 1,
       "thesis": "The book stays flat. Euro at 1.0975 is a one-year extreme that already bounced, and the US ten-year at 4.85 has already rallied 22bp in five days while December pricing embeds about 44bp of hikes. Long euro-yen, a ten-year receive, and long euro do not show expected edge above 3.94 percent SOFR when March 2027 implied funding is already 4.525."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Official NY Fed SOFR at 3.95 percent, effective 2026-11-25, is the zero-alpha hurdle, and no new risk is added. Buying EURUSD at 1.0957 does not clear that hurdle into the December 9 FOMC: the spot pays no coupon, the US two-year at 4.69 leaves dollar funding expensive, and VIX at 26.8 prices an adverse move larger than the accrual. Selling AUDUSD at 0.6668 fails the same test, with Brent at 95.44 still a bid for the commodity currency. Traders are on hold, so the book stays flat until a markable expression beats SOFR on its own economics.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-11-30T06:48:11.241286-05:00",
+      "conviction": 46,
+      "decision_fingerprint": "6af9525b059ad372899b39003138cb4cb5c86e79703fc9c758c37f38e985fd27",
+      "event_id": "jde-7ee69cb8c2e64e5d",
+      "funding_view": null,
+      "invalidation": "The hold breaks if euro or the Australian dollar offers an entry where the expected move through December 9, after the 3.95 percent SOFR hurdle, is positive with a catalyst before the meeting.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "4bba8e65132b157f9b25849aad08a822a6c6080c577f654a5680bc1fb21c9fa0",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "65ba33c2669f41b27f7e969344ffced9d241c4ad11e8201a52fd355aa21a2f78"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-11-30T05:13:17.926341-05:00",
+        "evidence_hash": "57e403b876258f25e0250d6faa6ec1ccd3b4907ec5bb72fd7a430e20148c58e3",
+        "overnight_run_id": "overnight-20261130",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261130-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Official NY Fed SOFR at 3.95 percent, effective 2026-11-25, is the zero-alpha hurdle, and no new risk is added. Buying EURUSD at 1.0957 does not clear that hurdle into the December 9 FOMC: the spot pays no coupon, the US two-year at 4.69 leaves dollar funding expensive, and VIX at 26.8 prices an adverse move larger than the accrual. Selling AUDUSD at 0.6668 fails the same test, with Brent at 95.44 still a bid for the commodity currency. Traders are on hold, so the book stays flat until a markable expression beats SOFR on its own economics.",
+      "run_id": "overnight-20261130",
+      "schema_version": 1,
+      "thesis": "Official NY Fed SOFR at 3.95 percent, effective 2026-11-25, is the zero-alpha hurdle, and no new risk is added. Buying EURUSD at 1.0957 does not clear that hurdle into the December 9 FOMC: the spot pays no coupon, the US two-year at 4.69 leaves dollar funding expensive, and VIX at 26.8 prices an adverse move larger than the accrual. Selling AUDUSD at 0.6668 fails the same test, with Brent at 95.44 still a bid for the commodity currency. Traders are on hold, so the book stays flat until a markable expression beats SOFR on its own economics."
     }
   ],
   "schema_version": 1,

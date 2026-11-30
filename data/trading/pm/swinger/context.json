@@ -91,7 +91,7 @@
       ]
     }
   ],
-  "as_of": "2026-11-30T05:13:17.926341-05:00",
+  "as_of": "2026-11-30T06:51:57.562144-05:00",
   "calibration": {
     "average_holding_seconds": 1378559,
     "average_realized_pnl_usd": 1249382.2,
@@ -138,23 +138,23 @@
   },
   "consequence": {
     "best_trader_net_pnl_usd": 443927.7,
-    "best_trader_outearn_streak": 1,
+    "best_trader_outearn_streak": 0,
     "best_trader_seat": "dollar-king",
     "capital_normalized": false,
     "competition_cohort_size": 4,
     "competition_eligible": true,
     "competition_rank": 1,
     "competitive_rank": 1,
-    "drawdown_usd": 2588036.9,
-    "gap_to_best_trader_usd": 1811513.54,
+    "drawdown_usd": 2342359.97,
+    "gap_to_best_trader_usd": 2057190.47,
     "high_water_nav_usd": 1004843478.14,
     "max_drawdown_usd": 50000000.0,
-    "net_after_funding_pnl_usd": 2255441.24,
+    "net_after_funding_pnl_usd": 2501118.17,
     "pressure_flags": [],
     "raw_pnl_rank": 1,
     "spread_to_leader_pm_usd": 0.0,
     "status": "ok",
-    "total_pnl_usd": 2316709.68
+    "total_pnl_usd": 2562880.36
   },
   "learning": {
     "competition_eligible": true,
@@ -164,7 +164,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "d1dc73a23bdf0ef2e265e4799131022caedb968dacd2d4e2d145f09a10435f1c",
+  "memory_context_sha256": "f89e7a79b64105c8f6cb732e0f5f5b3f98a6d5cf7481b24cd240bb98a1448435",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -175,38 +175,38 @@
         "asset_class": "spot_fx",
         "catalyst_by": "2026-12-04",
         "catalyst_logic": "The catalyst is the hawkish minutes and the half-point remark. If the break cannot extend after that communication, the catalyst has been spent.",
-        "current_mark": 1.0975,
+        "current_mark": 1.0957,
         "current_notional_usd": 150000000.0,
         "entry_mark": 1.0968,
         "expected_mark_direction": "lower",
         "framing": "swing",
         "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": 1499817.65,
-        "holding_seconds": 944971,
-        "horizon_elapsed_fraction": 0.7291,
+        "giveback_usd": 1335703.87,
+        "holding_seconds": 950891,
+        "horizon_elapsed_fraction": 0.7337,
         "horizon_status": "within",
         "instrument": "EURUSD",
         "intended_horizon_days": 15,
         "mae_usd": -2188183.81,
         "mechanical_order": false,
-        "mfe_usd": 68380.74,
-        "move_versus_entry_intent": "against_intent",
+        "mfe_usd": 150437.64,
+        "move_versus_entry_intent": "with_intent",
         "order_policy": "review_only",
         "position_id": "pm-swinger-cca5e82a9a1e",
         "question": "If flat today, would you initiate this exact trade at this exact size and level?",
         "realization_logic": "The short pays if the 20-day downside break extends while dollar-franc and the Australian dollar keep the dollar bid.",
         "realized_pnl_usd": -1335703.87,
-        "recorded_mfe_usd": 68380.74,
-        "retained_mfe_fraction": -20.9333,
+        "recorded_mfe_usd": 150437.64,
+        "retained_mfe_fraction": -7.8788,
         "review_move_bp": null,
         "review_required": false,
         "review_threshold_usd": 10000000.0,
         "review_triggers": [],
         "risk_context": "legacy_or_spot",
         "side": "short",
-        "total_pnl_usd": -1431436.91,
+        "total_pnl_usd": -1185266.23,
         "trade_id": "trd-pm-swinger-pm-swinger-cca5e82a9a1e",
-        "unrealized_pnl_usd": -95733.04
+        "unrealized_pnl_usd": 150437.64
       },
       "instrument": "EURUSD",
       "opened_at": "2026-11-19T06:43:46.211967-05:00",
@@ -249,7 +249,7 @@
       "external_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.15
+        "value": 0.14
       },
       "frustration": {
         "band": "calm",
@@ -283,7 +283,7 @@
     "recent_events": [],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "51ce4396c357c88932e1bf0daa5856c2edcacdd4903992238008519f510e05d6",
+    "state_sha256": "950aeef027f00ea2b2966f5a5dd23aa1bf4526eb58d6964bc8dd90f0d5aada0a",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 0,
