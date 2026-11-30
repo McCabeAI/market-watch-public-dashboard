@@ -6,8 +6,8 @@
   "calibration_anchor_date": "2026-09-21",
   "scoring_cutoff": "2026-11",
   "score_inputs_latest_reference_period": "2026-11",
-  "score_inputs_last_ingested_at": "2026-11-27T12:04:39Z",
-  "last_refresh_date": "2026-11-27",
+  "score_inputs_last_ingested_at": "2026-11-30T10:13:17Z",
+  "last_refresh_date": "2026-11-30",
   "date_semantics": {
     "as_of": "Immutable calibration anchor for the 1\u2013100 LEVEL engine (not the latest scored input).",
     "calibration_anchor_date": "Same as as_of; when the structural anchors were fixed.",
@@ -1224,12 +1224,12 @@
       },
       "Consumer": {
         "level": 33.22,
-        "impulse": 3.66,
+        "impulse": 9.29,
         "direction": "warming",
         "coverage": 1.0,
         "temperature_class": "cool",
-        "as_of": "2026-09",
-        "latest_reference_period": "2026-09",
+        "as_of": "2026-10",
+        "latest_reference_period": "2026-10",
         "components": {
           "retail": 0.25,
           "income": 0.25,
@@ -1239,14 +1239,14 @@
         "component_state": {
           "retail": {
             "observed": true,
-            "as_of": "2026-09",
+            "as_of": "2026-10",
             "transform_value": 2.9667,
             "level": 54.58,
-            "impulse": -7.5,
+            "impulse": 15.0,
             "weight": 0.25,
             "coverage_contribution": 0.25,
             "short_window": false,
-            "retrieved_at": "2026-10-30T10:33:05Z",
+            "retrieved_at": "2026-11-30T10:13:17Z",
             "release_date": null,
             "release_date_status": "not_recorded"
           },
