@@ -1,0 +1,342 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-01T21:09:59+00:00",
+      "release_sha256": "4bb39d1869ccb905dbc4bb36c07fe9f1392b646c9093a11c1a77fb057d490d57",
+      "run_attempt": "1",
+      "run_id": "46742289039",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/46742289039",
+      "site_sha256": "7b7c8aff764a8e1cc3f6131a5b6b980d0a5faedaf10b634512e104b2efc2f273"
+    }
+  ],
+  "launch_id": "mwl-20261201T104631Z-2af4dd48",
+  "launch_terminal": false,
+  "packet_sha256": "999fe38b9b8776a2de99746088be1937a999be21329717dc33cff0ea63612f8f",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-11-30T06:51:56.802985-05:00",
+      "as_of": "2026-11-30T05:13:17.926341-05:00",
+      "books_run_id": "overnight-20261130",
+      "overnight_run_id": "overnight-20261130",
+      "packet_sha256": "4a8f52df19626e984a6315977a53844627aa7161d09bd896cc51b6b1667493b3"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-01T15:51:56.673142-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 15,
+        "partial": true
+      },
+      "as_of": "2026-12-01T15:51:56.673142-05:00",
+      "counts": {
+        "considered": 12,
+        "eligible": 8,
+        "rejected": {
+          "unattributed": 4
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg_equity",
+          "headline": "US 10-Year Yield Tops 5% as Wagers on Fed Rate Hikes Mount",
+          "id": "news:a6c1ba5c35a93168",
+          "published_at": "2026-12-01T03:13:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-01/us-10-year-yield-rises-past-5-as-risk-assets-recover-oil-gains",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Bob Michele Sees \u2018Good-as-It-Gets\u2019 Bond Market Before Fed Hike",
+          "id": "news:7c83a0505140dcbe",
+          "published_at": "2026-12-01T01:51:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-01/jpmorgan-s-michele-sees-good-as-it-gets-market-before-fed-hike",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "credit_spreads",
+            "UST"
+          ],
+          "channel": "credit_funding",
+          "currency": "current",
+          "discovery_source": "cnbc_credit",
+          "headline": "SpaceX, CoreWeave tap structured deals as AI financing shifts beyond bonds",
+          "id": "news:1073148a19ae26e8",
+          "published_at": "2026-12-01T03:48:00-05:00",
+          "source_name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/01/spacex-coreweave-ai-financing.html",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "CAD"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "boc_press",
+          "headline": "Bank of Canada announces finalists for the twelfth annual Governor\u2019s Challenge",
+          "id": "news:8ed9187788654771",
+          "published_at": "2026-12-01T05:00:54-05:00",
+          "source_name": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/2026/12/bank-canada-announces-finalists-twelfth-annual-governors-challenge/",
+          "verification_status": "official"
+        },
+        {
+          "affected_assets": [],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Yen at Weakest Since July Puts Traders on Intervention Watch",
+          "id": "news:bdf468812260486b",
+          "published_at": "2026-12-01T03:55:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-01/yen-at-weakest-since-july-puts-traders-on-intervention-watch",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Apollo\u2019s Slok Says Fed Risks \u2018Big Mistake\u2019 With a December Hike",
+          "id": "news:38adc47cd683d19c",
+          "published_at": "2026-12-01T02:31:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-01/apollo-s-slok-says-fed-risks-big-mistake-with-december-hike",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Microsoft Exploring Mexico for Energy to Power Data Centers",
+          "id": "news:9ff242394998294a",
+          "published_at": "2026-12-01T07:07:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-01/microsoft-exploring-mexico-for-energy-to-power-data-centers",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Socar\u2019s Refinery in Turkey Ditches Russian Crude for Iraqi Oil",
+          "id": "news:a18e0c784ea8c6c3",
+          "published_at": "2026-12-01T03:10:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-01/socar-s-refinery-in-turkey-ditches-russian-crude-for-iraqi-oil",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-12-01T15:51:56.673142-05:00",
+      "news_family_digest": "90414bf8bb028155c03963c8dc8dd354cc7945918dea3531baeae055164e2416",
+      "packet_sha256": "999fe38b9b8776a2de99746088be1937a999be21329717dc33cff0ea63612f8f",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-01T15:51:56.673142-05:00",
+        "start": "2026-11-30T15:51:56.673142-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/freeze_binding.json",
+        "sha256": "7f3f85f61e563524702c3c5caa49ef5618f02cc4ed776abdb5d5e0254be1f0c9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/remote_freeze.json",
+        "sha256": "71305a00e754be246c5573bf6cb7e78aa564b744efef8359aa1d8b949ca53dc8"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/artifacts/00_authenticate.json",
+        "sha256": "9d5070781bab5d5e762eb1d321e99d13f8f9668ab1d7595be604153ab3c4e5a3"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/artifacts/01_ingest.json",
+        "sha256": "207ca0cecac15b545d37845a2868b98299836551b61a97d91141d3befd0af2da"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/artifacts/02_acquire.json",
+        "sha256": "a2b898ed33cc49cd3b3c40cf9025f8e3717fabf80f9dcc9eef77987b61668f17"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/artifacts/03_quality_gate.json",
+        "sha256": "efdc4bf7b69735f6d20ef88fe3e336d2dbfecbc7140399a1b5d12e416baa1c3f"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/artifacts/04_freeze.json",
+        "sha256": "65ed1306ba81c81167528ba2d12bdc9c6a1c7c97eb27cea1756359e1ea4deccd"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/lineage/temperature_scores.json",
+        "sha256": "96c6ed2b8284b29ad4534b41b48dfbfa31189ab879306e83b4524afc49ef82ee"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/lineage/history/au.json",
+        "sha256": "92170c6604c1e733cad64f384109dde27744ec16dd4fe6121a572f8ecbc486f6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/lineage/history/ca.json",
+        "sha256": "567554f0b341f5b093811bc39cc28dacba58cbcaa433d3968a42cd27046feb72"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/lineage/history/ea.json",
+        "sha256": "145a7ecf9095bfb331c8065fa6425f8f8c86c26f33db16c211552399db74bbf1"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/lineage/history/jp.json",
+        "sha256": "bb1544ca08afd1e49a5fd9ea59245a6401a455cfd58dc7b29723357083cd1e5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/lineage/history/us.json",
+        "sha256": "6481ab1d2aa3870e2ba697978c0c2a5b1d15242f759af883f35af29a332b6370"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261201/reviews/review-001/evidence_snapshot.json",
+        "sha256": "5b0f47f56bd4eccfbcf761197590f0affd0345222af49124fae44c2ff5d0ae23"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "9ae28757f0bc7d6c00a60fd8938e3f0bbb663443779968a2b84e473ac587a26c"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261130/assembled_dataset.json",
+        "sha256": "e2119e46e1a5a8b7894b664fc321ea10dca2bd3bb3b0b35400842fc43c5241a6"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "0e293eca24cf710957558108382b0b0a3cdfc999a36cd742ae6c57aa59522e95"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "d84fd5a4c47bc6813e11cce95541842541a3394cad0158525bad605abde20e59"
+      }
+    ],
+    "launch_id": "mwl-20261201T104631Z-2af4dd48",
+    "market_state": {
+      "as_of": "2026-12-01T21:08:25Z",
+      "digest": "86adbeae6d36ef5a41f7f33ce9ba5fa384ca45eda3d2561483a6f1e717a89672",
+      "generated_at": "2026-12-01T21:08:25Z"
+    },
+    "news": {
+      "age_label": "34 h before this freeze",
+      "as_of": "2026-11-30T05:13:17.926341-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261130",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261201",
+    "packet_sha256": "999fe38b9b8776a2de99746088be1937a999be21329717dc33cff0ea63612f8f",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Consumer.retail",
+        "AU.Consumer.retail",
+        "EA.Consumer.income",
+        "EA.Consumer.retail",
+        "EA.Activity.business_surveys",
+        "EA.Consumer.spending",
+        "EA.Labor.employment",
+        "EA.Labor.unemployment",
+        "JP.Consumer.income",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.confidence",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "e3c16db1e38f3b7a7bd1b05cf17416bb00c7d5bb",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 6,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-01T20:51:56Z",
+      "inputs_last_ingested_at": "2026-12-01T20:51:56Z",
+      "score_state_sha256": "96c6ed2b8284b29ad4534b41b48dfbfa31189ab879306e83b4524afc49ef82ee"
+    },
+    "session_date": "2026-12-01",
+    "site_sha256": "7b7c8aff764a8e1cc3f6131a5b6b980d0a5faedaf10b634512e104b2efc2f273",
+    "source_commit": "77638ccc8464ec22b32758d5e937c887578f053b",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261201",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "4bb39d1869ccb905dbc4bb36c07fe9f1392b646c9093a11c1a77fb057d490d57",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-01",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
