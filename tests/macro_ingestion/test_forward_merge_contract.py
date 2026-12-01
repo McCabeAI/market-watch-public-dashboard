@@ -28,12 +28,16 @@ from scripts.temperature_level import (
     parse_period,
     period_sort_key,
 )
+from tests.dec1_lineage_fixture import (
+    CHECKED_AT as CHECKED_AT_DEC01,
+    OBSERVATIONS_DIR as DEC1_OBSERVATIONS,
+    load_dec1_calibration,
+    load_dec1_catalog,
+    load_dec1_history,
+)
 
 HISTORY_PATH_CA = HISTORY_DIR / "ca.json"
 SCORES_PATH = ROOT / "data" / "temperature_scores.json"
-LAUNCH_DEC01 = ROOT / "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48"
-OBS_DIR_DEC01 = LAUNCH_DEC01 / "ingestion/observations"
-CHECKED_AT_DEC01 = "2026-12-01T10:46:31Z"
 CHECKED_AT_FORWARD = "2027-06-15T12:00:00Z"
 
 FORWARD_LABEL_EXPECTED: dict[str, tuple[bool, bool]] = {
@@ -328,11 +332,12 @@ class ForwardMergeContractTests(unittest.TestCase):
                 self.assertIsNotNone(before_prev, concept_id)
                 before_val = float(before_prev["value"])
 
+                _kind, checked_year, checked_month = parse_period(next_period)
                 result = merge_scored_points(
                     work,
                     self.calibration,
                     [point],
-                    checked_at=CHECKED_AT_FORWARD,
+                    checked_at=f"{checked_year}-{checked_month:02d}-28T00:00:00Z",
                 )
                 appended = [e for e in result.get("appended") or [] if e.get("id") == concept_id]
                 self.assertEqual(
@@ -431,24 +436,25 @@ class ForwardMergeContractTests(unittest.TestCase):
     def test_dec01_ca_consumer_forward_only_merge(self) -> None:
         ca_sha_before = _sha256_file(HISTORY_PATH_CA)
         scores_sha_before = _sha256_file(SCORES_PATH)
+        pinned_history = load_dec1_history()
+        pinned_calibration = load_dec1_calibration()
 
         with tempfile.TemporaryDirectory() as tmp:
             obs_dir = Path(tmp) / "observations"
             obs_dir.mkdir()
-            shutil.copy2(OBS_DIR_DEC01 / "ca.json", obs_dir / "ca.json")
-            catalog = load_catalog()
+            shutil.copy2(DEC1_OBSERVATIONS / "ca.json", obs_dir / "ca.json")
             points = points_from_observation_stores(
                 observations_dir=obs_dir,
-                catalog=catalog,
+                catalog=load_dec1_catalog(),
                 checked_at=CHECKED_AT_DEC01,
             )
 
-        work = copy.deepcopy(self.histories)
+        work = copy.deepcopy(pinned_history)
         other_countries = {c: copy.deepcopy(v) for c, v in work.items() if c != "CA"}
 
         merge_scored_points(
             work,
-            self.calibration,
+            pinned_calibration,
             points,
             checked_at=CHECKED_AT_DEC01,
         )

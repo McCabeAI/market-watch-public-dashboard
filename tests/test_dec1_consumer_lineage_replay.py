@@ -2,9 +2,10 @@
 
 The launch mwl-20261201T104631Z-2af4dd48 failed before freeze because the
 Canadian household income and spending prints kept their source ids. This
-replay uses those saved observations and the canonical histories, in scratch
+replay uses the observation stores and temperature histories pinned from
+commit a874c4cf5f0ad0191f36a84fc600c333c700d2f7, copied into scratch
 directories, and builds the research evidence packet through the offline
-fixture freeze.
+fixture freeze. It does not read the live history or the live launch store.
 """
 
 from __future__ import annotations
@@ -15,6 +16,8 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+
+from unittest import mock
 
 from scripts.dashboard_repair.source_health import build_source_health_snapshot
 from scripts.macro_ingestion.score_bridge import points_from_observation_stores
@@ -30,14 +33,20 @@ from scripts.temperature_level import (
     STATE_PATH,
     build_score_state,
     compute_state,
-    load_calibration,
     load_history,
+)
+from tests.dec1_lineage_fixture import (
+    CALIBRATION_PATH as FIXTURE_CALIBRATION,
+    CHECKED_AT,
+    HISTORY_DIR as FIXTURE_HISTORY,
+    OBSERVATIONS_DIR as OBS_DIR,
+    SOURCE_COMMIT,
+    load_dec1_catalog,
+    verify_fixture,
 )
 
 LAUNCH_ID = "mwl-20261201T104631Z-2af4dd48"
 LAUNCH_DIR = ROOT / "data" / "market_watch_launches" / LAUNCH_ID
-OBS_DIR = LAUNCH_DIR / "ingestion" / "observations"
-CHECKED_AT = "2026-12-01T10:46:31Z"
 WHEN = parse_iso(CHECKED_AT)
 INCOME_SCORE = "household_disposable_income_v62305981"
 SPENDING_SCORE = "household_final_consumption_qq_v1594571755"
@@ -67,9 +76,11 @@ def _row(rows: list[dict], period: str, series_id: str) -> dict | None:
 
 class Dec1ConsumerLineageReplayTests(unittest.TestCase):
     def setUp(self) -> None:
+        verify_fixture()
         self.history_before = _history_shas()
         self.scores_before = _sha(STATE_PATH)
         self.launch_before = _sha(LAUNCH_DIR / "launch.json")
+        self.catalog = load_dec1_catalog()
 
     def tearDown(self) -> None:
         self.assertEqual(_history_shas(), self.history_before)
@@ -79,18 +90,30 @@ class Dec1ConsumerLineageReplayTests(unittest.TestCase):
     def _stage(self, root: Path, *, observations: Path | None = None, points: list | None = None, canonical: Path | None = None):
         if canonical is None:
             canonical = root / "canonical"
-            shutil.copytree(HISTORY_DIR, canonical)
+            shutil.copytree(FIXTURE_HISTORY, canonical)
         launch_dir = root / "launch"
         launch_dir.mkdir()
-        result = stage_verified_lineage(
-            launch_dir=launch_dir,
-            checked_at=CHECKED_AT,
-            canonical_history_dir=canonical,
-            observations_dir=observations,
-            points=points,
-            mode="fixture",
-        )
+        with mock.patch(
+            "scripts.market_watch_launch.lineage.load_catalog",
+            return_value=self.catalog,
+        ):
+            result = stage_verified_lineage(
+                launch_dir=launch_dir,
+                checked_at=CHECKED_AT,
+                canonical_history_dir=canonical,
+                calibration_path=FIXTURE_CALIBRATION,
+                observations_dir=observations,
+                points=points,
+                mode="fixture",
+            )
         return result, launch_dir
+
+    def _points(self) -> list:
+        return points_from_observation_stores(
+            observations_dir=OBS_DIR,
+            catalog=self.catalog,
+            checked_at=CHECKED_AT,
+        )
 
     def test_saved_dec1_observations_merge_q3_and_keep_other_updates(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -130,7 +153,8 @@ class Dec1ConsumerLineageReplayTests(unittest.TestCase):
             self.assertEqual(q2_spending["value"], 0.8)
 
             scores = json.loads((launch_dir / "lineage" / "temperature_scores.json").read_text(encoding="utf-8"))
-            recomputed = build_score_state(load_calibration(), compute_state(load_calibration(), load_history(staged)))
+            pinned_cal = json.loads(FIXTURE_CALIBRATION.read_text(encoding="utf-8"))
+            recomputed = build_score_state(pinned_cal, compute_state(pinned_cal, load_history(staged)))
             for component, value, as_of in (
                 ("income", 0.3281, "2026-Q3"),
                 ("spending", 0.5, "2026-Q3"),
@@ -143,7 +167,8 @@ class Dec1ConsumerLineageReplayTests(unittest.TestCase):
                     self.assertEqual(staged_block[key], fresh_block[key])
 
             canonical_input = root / "canonical" / "ca.json"
-            self.assertEqual(_sha(canonical_input), self.history_before["ca.json"])
+            self.assertEqual(_sha(canonical_input), _sha(FIXTURE_HISTORY / "ca.json"))
+            self.assertEqual(SOURCE_COMMIT, "a874c4cf5f0ad0191f36a84fc600c333c700d2f7")
 
             again_root = root / "again"
             again_root.mkdir()
@@ -173,7 +198,7 @@ class Dec1ConsumerLineageReplayTests(unittest.TestCase):
             )
 
     def test_wrong_identity_is_quarantined_and_other_updates_remain(self) -> None:
-        points = points_from_observation_stores(observations_dir=OBS_DIR, checked_at=CHECKED_AT)
+        points = self._points()
         income = next(
             point
             for point in points
@@ -270,7 +295,7 @@ class Dec1ConsumerLineageReplayTests(unittest.TestCase):
             self.assertEqual(second["quarantines"][0]["preserved_value"], 2.12)
 
     def test_wrong_transform_quarantines_without_scoring(self) -> None:
-        points = points_from_observation_stores(observations_dir=OBS_DIR, checked_at=CHECKED_AT)
+        points = self._points()
         income = next(
             point
             for point in points

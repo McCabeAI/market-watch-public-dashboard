@@ -23,6 +23,7 @@ from scripts.temperature_level import (
     load_calibration,
     load_history,
     load_state,
+    parse_period,
     period_sort_key,
     scoring_cutoff,
 )
@@ -32,11 +33,31 @@ ROOT = Path(__file__).resolve().parents[2]
 CHECKED_AT = "2026-11-04T15:00:00Z"
 
 
+def _month_after(period: str) -> str:
+    _kind, year, month = parse_period(period)
+    if month == 12:
+        return f"{year + 1}-01"
+    return f"{year}-{month + 1:02d}"
+
+
 def _ca_gdp_monthly_only_fixture_gap() -> str:
-    """CA GDP with a monthly-only newer print; does not read the live observation store."""
+    """CA GDP with one monthly context print after the scored period.
+
+    The store passed in replaces the live observation files. The period is the
+    month after the scored quarter, so a later promotion does not catch up.
+    """
     cal = load_calibration()
     histories = load_history()
     state = load_state()
+    scored = (
+        ((state.get("countries") or {}).get("CA") or {})
+        .get("Activity", {})
+        .get("component_state", {})
+        .get("gdp_domestic_demand", {})
+        .get("as_of")
+    )
+    if not isinstance(scored, str) or not scored:
+        scored = "2026-Q2"
     observations_by_country = {
         "CA": {
             "country": "CA",
@@ -44,7 +65,7 @@ def _ca_gdp_monthly_only_fixture_gap() -> str:
                 {
                     "series_id": "monthly_v65201210;quarterly_v1594571783",
                     "transformation": "mom_sa_pct_and_qoq_sa_pct",
-                    "period": "2099-01",
+                    "period": _month_after(scored),
                     "value": 0.1,
                     "revision_status": "final",
                 }
