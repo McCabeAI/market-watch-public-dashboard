@@ -173,6 +173,12 @@ class UsScorecardFreshnessTests(unittest.TestCase):
             hist_dir.mkdir()
             names = history_files()
             work = copy.deepcopy(histories)
+            income_hist = work["US"]["components"]["Consumer.income"]
+            income_hist["observations"] = [
+                row
+                for row in income_hist["observations"]
+                if str(row.get("reference_period") or "") <= "2026-08"
+            ]
             result = recompute_scores_after_observation(
                 persist_history=True,
                 persist_scores=True,

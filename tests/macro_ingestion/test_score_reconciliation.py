@@ -38,16 +38,17 @@ class ScoreReconciliationCommittedTests(unittest.TestCase):
         self.assertEqual(len(rows), 66)
         for row in rows:
             self.assertTrue(str(row.get("gap_reason") or "").strip())
-        self.assertEqual(
-            sum(1 for row in rows if row["gap_reason"] == "newer_source_not_scored"),
-            0,
+        newer = sorted(
+            row["catalog_id"] for row in rows if row["gap_reason"] == "newer_source_not_scored"
         )
+        self.assertEqual(newer, ["EA.Inflation.headline", "EA.Inflation.underlying"])
         by_id = {row["catalog_id"]: row for row in rows}
         self.assertEqual(by_id["AU.Consumer.retail"]["gap_reason"], "retired_unobserved")
         ca_gdp = by_id["CA.Activity.gdp_domestic_demand"]
-        self.assertEqual(ca_gdp["gap_reason"], "frequency_split_context")
+        self.assertEqual(ca_gdp["gap_reason"], "scored")
         self.assertEqual(ca_gdp["scored_period"], "2026-Q2")
         self.assertEqual(ca_gdp["history_period"], "2026-Q2")
+        self.assertEqual(ca_gdp["source_period"], "2026-09")
         self.assertEqual(
             by_id["NZ.Consumer.confidence"]["gap_reason"],
             "ambiguous_confidence_period",
@@ -143,7 +144,7 @@ class StageVerifiedLineageReconciliationTests(unittest.TestCase):
         rows = reconcile_weighted_components(cal, histories, state)
         by_id = {row["catalog_id"]: row for row in rows}
         self.assertEqual(by_id["AU.Consumer.retail"]["gap_reason"], "retired_unobserved")
-        self.assertEqual(by_id["CA.Activity.gdp_domestic_demand"]["gap_reason"], "frequency_split_context")
+        self.assertEqual(by_id["CA.Activity.gdp_domestic_demand"]["gap_reason"], "scored")
 
     def test_dropped_store_print_fails_through_stage_verified_lineage(self) -> None:
         cal = load_calibration(CALIBRATION_PATH)

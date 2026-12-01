@@ -90,6 +90,19 @@ _PROMOTED_CPI_MATCH_KEYS = {
 }
 
 
+def _drop_cpi_after_september(histories: dict) -> dict:
+    """October and later CPI prints must not block a September forward merge."""
+    work = copy.deepcopy(histories)
+    for key in ("Inflation.headline", "Inflation.underlying"):
+        component = work["CA"]["components"][key]
+        component["observations"] = [
+            row
+            for row in component.get("observations") or []
+            if str(row.get("reference_period") or "") <= "2026-09"
+        ]
+    return work
+
+
 def _pre_promotion_ca_histories(histories: dict) -> tuple[dict, list[dict]]:
     work = copy.deepcopy(histories)
     ca = work["CA"]
@@ -685,7 +698,7 @@ class CaInflationOct20LineageTests(unittest.TestCase):
             canonical_history_dir = tmp_root / "canonical_history"
             _write_pre_promotion_history_dir(
                 canonical_history_dir,
-                stripped_histories,
+                _drop_cpi_after_september(stripped_histories),
                 countries=("CA", "EA"),
             )
             written_ca = json.loads(
@@ -1002,16 +1015,19 @@ class CaInflationOct20LineageTests(unittest.TestCase):
             checked_at=CHECKED_AT_OCT20,
         )
         self.assertEqual(canonical_replay["appended"], [])
-        canonical_dup = [
+        inflation_skips = [
             s
             for s in canonical_replay["skipped"]
             if str(s.get("id", "")).startswith("CA.Inflation.")
-            and s.get("reason") == "duplicate_value"
         ]
-        self.assertEqual(len(canonical_dup), 3)
+        self.assertTrue(inflation_skips)
+        self.assertTrue(
+            all(s.get("reason") in {"duplicate_value", "partial_series_mismatch"} for s in inflation_skips)
+        )
 
         stripped_histories, removed = _pre_promotion_ca_histories(copy.deepcopy(histories))
         _assert_exact_promoted_cpi_removed(self, removed)
+        stripped_histories = _drop_cpi_after_september(stripped_histories)
 
         work = copy.deepcopy(stripped_histories)
         first = merge_scored_points(

@@ -123,8 +123,17 @@ class AuLaborTransformLineageTests(unittest.TestCase):
             before,
         )
 
-    def test_lineage_rejects_transform_mismatch_fail_closed(self) -> None:
-        next_period = _next_unemployment_period(load_history(ROOT / "data" / "temperature_history"))
+    def test_lineage_quarantines_transform_mismatch_without_scoring_it(self) -> None:
+        histories = load_history(ROOT / "data" / "temperature_history")
+        next_period = _next_unemployment_period(histories)
+        latest = max(
+            (
+                row["reference_period"]
+                for row in histories["AU"]["components"]["Labor.unemployment"]["observations"]
+                if row.get("series_id") == SERIES_ID and row.get("transformation") == TRANSFORM
+            ),
+            key=period_sort_key,
+        )
         bad_point = {
             "country": "AU",
             "catalog_id": CATALOG_ID,
@@ -145,13 +154,29 @@ class AuLaborTransformLineageTests(unittest.TestCase):
                 points=[bad_point],
                 mode="live",
             )
-            self.assertFalse(result["ok"])
+            self.assertTrue(result["ok"], result.get("rejections") or result.get("error"))
             self.assertEqual(result["appended_count"], 0)
-            self.assertTrue(result["rejections"])
-            self.assertEqual(result["rejections"][0]["reason"], "partial_transform_mismatch")
-            self.assertEqual(result["rejections"][0]["period"], next_period)
-            scores = launch_dir / "lineage" / "temperature_scores.json"
-            self.assertFalse(scores.is_file())
+            self.assertEqual(result.get("rejections"), [])
+            self.assertEqual(result["quarantines"][0]["reason"], "partial_transform_mismatch")
+            self.assertEqual(result["quarantines"][0]["period"], next_period)
+            self.assertEqual(result["quarantines"][0]["preserved_period"], latest)
+            self.assertTrue(result["quarantines"][0]["stale"])
+            staged = json.loads(
+                (launch_dir / "lineage" / "history" / "au.json").read_text(encoding="utf-8")
+            )
+            staged_periods = [
+                row.get("reference_period")
+                for row in staged["components"]["Labor.unemployment"]["observations"]
+                if row.get("transformation") == "unemployment_rate_sa"
+            ]
+            self.assertNotIn(next_period, staged_periods)
+            scores = json.loads(
+                (launch_dir / "lineage" / "temperature_scores.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(
+                scores["countries"]["AU"]["Labor"]["component_state"]["unemployment"]["as_of"],
+                latest,
+            )
 
     def test_fixture_replay_keeps_preexisting_alias_nonblocking(self) -> None:
         from datetime import datetime, timezone

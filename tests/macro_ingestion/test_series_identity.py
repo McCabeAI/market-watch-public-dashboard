@@ -250,6 +250,14 @@ class SeriesIdentityTests(unittest.TestCase):
     def test_ca_headline_forward_only_rewrite_oct20(self) -> None:
         cal = load_calibration(CALIBRATION_PATH)
         histories = load_history(HISTORY_DIR)
+        # Later committed months must not hide the October 20 case, where
+        # September was the next unscored print.
+        headline = histories["CA"]["components"]["Inflation.headline"]
+        headline["observations"] = [
+            row
+            for row in headline["observations"]
+            if str(row.get("reference_period") or "") <= "2026-08"
+        ]
         sept = _ca_base(
             catalog_id="CA.Inflation.headline",
             series_id="v41690973_derived_yoy",

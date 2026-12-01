@@ -109,6 +109,14 @@ def _nov3_as_of_history() -> dict:
                     and row["release_date"][:10] > cutoff_day
                 )
             ]
+    # A later confidence print has no release date, so the date filter keeps it.
+    # The Nov 3 information set ends at the promoted October print.
+    confidence = work["EA"]["components"]["Consumer.confidence"]
+    confidence["observations"] = [
+        row
+        for row in confidence["observations"]
+        if str(row.get("reference_period") or "") <= "2026-10"
+    ]
     return work
 
 
