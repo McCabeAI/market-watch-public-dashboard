@@ -119,7 +119,7 @@
       ]
     }
   ],
-  "as_of": "2026-11-30T05:13:17.926341-05:00",
+  "as_of": "2026-12-01T15:51:56.673142-05:00",
   "calibration": {
     "average_holding_seconds": 1508980,
     "average_realized_pnl_usd": -11807.31,
@@ -163,12 +163,12 @@
     "competition_eligible": true,
     "competition_rank": 13,
     "competitive_rank": 13,
-    "drawdown_usd": 135556.03,
-    "giveback_usd": 135556.03,
+    "drawdown_usd": 110680.83,
+    "giveback_usd": 110680.83,
     "high_water_nav_usd": 100042789.91,
     "material_threshold_usd": 2000000.0,
-    "nav_usd": 99907233.88,
-    "net_pnl_usd": -92766.12,
+    "nav_usd": 99932109.08,
+    "net_pnl_usd": -67890.92,
     "pressure_flags": [],
     "prior_competition_rank": 13,
     "rank_change": 0,
@@ -177,7 +177,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 50000.0,
     "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": -24875.2,
+    "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
   "learning": {
@@ -188,7 +188,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "92babb9db6302e67c86d93eaad53bdf35c56fb6a18473d32313fd3e4ffdcfdf4",
+  "memory_context_sha256": "55698c5fdedfc5758b6c5b94e7a5c99c3d28ba1f465b57d7da64a1b3b6e488ea",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -199,15 +199,15 @@
         "asset_class": "spot_fx",
         "catalyst_by": null,
         "catalyst_logic": "The 08:30 GDP and personal-income prints are the first test. A soft-landing outcome lets the oversold Australian dollar catch up as lower US yields ease the dollar.",
-        "current_mark": 0.6635429262394196,
+        "current_mark": 0.6668492483719797,
         "current_notional_usd": 5000000.0,
         "entry_mark": 0.664142485006361,
         "expected_mark_direction": null,
         "framing": "swing",
         "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": 24891.66,
-        "holding_seconds": 427466,
-        "horizon_elapsed_fraction": 0.1099,
+        "giveback_usd": 0.0,
+        "holding_seconds": 552185,
+        "horizon_elapsed_fraction": 0.142,
         "horizon_status": "within",
         "instrument": "AUDUSD",
         "intended_horizon_days": 45,
@@ -221,16 +221,16 @@
         "realization_logic": "Hold the 5 million Australian dollar long for catch-up toward copper at 5.36 and equities at the highs, and flatten it if the daily tape extends the one-month decline.",
         "realized_pnl_usd": 0.0,
         "recorded_mfe_usd": 20377.88,
-        "retained_mfe_fraction": -0.2215,
+        "retained_mfe_fraction": 1.0,
         "review_move_bp": null,
         "review_required": false,
         "review_threshold_usd": 100000.0,
         "review_triggers": [],
         "risk_context": "legacy_or_spot",
         "side": "long",
-        "total_pnl_usd": -4513.78,
+        "total_pnl_usd": 20377.88,
         "trade_id": "trd-trader-perma-bull-pos-be3bd26f6984",
-        "unrealized_pnl_usd": -4513.78
+        "unrealized_pnl_usd": 20377.88
       },
       "instrument": "AUDUSD",
       "opened_at": "2026-11-25T06:28:51.354917-05:00",

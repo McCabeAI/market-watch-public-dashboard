@@ -577,7 +577,7 @@
   {
     "series_id": "CA.Activity.gdp_domestic_demand",
     "country": "CA",
-    "status": "new_observation",
+    "status": "checked_unchanged",
     "error": null,
     "attempts": 1,
     "endpoint": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610043401",
@@ -631,7 +631,7 @@
   {
     "series_id": "CA.Consumer.income",
     "country": "CA",
-    "status": "new_observation",
+    "status": "checked_unchanged",
     "error": null,
     "attempts": 1,
     "endpoint": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610011201",
@@ -658,7 +658,7 @@
   {
     "series_id": "CA.Consumer.spending",
     "country": "CA",
-    "status": "new_observation",
+    "status": "checked_unchanged",
     "error": null,
     "attempts": 1,
     "endpoint": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610010401",
@@ -667,7 +667,7 @@
   {
     "series_id": "CA.Energy.ab_condensate_production",
     "country": "CA",
-    "status": "checked_unchanged",
+    "status": "revision_applied",
     "error": null,
     "attempts": 1,
     "endpoint": "https://www.aer.ca/documents/sts/st3/Oil_current.xlsx",
@@ -676,7 +676,7 @@
   {
     "series_id": "CA.Energy.ab_conventional_crude_production",
     "country": "CA",
-    "status": "checked_unchanged",
+    "status": "new_observation",
     "error": null,
     "attempts": 1,
     "endpoint": "https://www.aer.ca/documents/sts/st3/Oil_current.xlsx",
@@ -685,7 +685,7 @@
   {
     "series_id": "CA.Energy.ab_oil_sands_production",
     "country": "CA",
-    "status": "checked_unchanged",
+    "status": "revision_applied",
     "error": null,
     "attempts": 1,
     "endpoint": "https://www.aer.ca/documents/sts/st3/Oil_current.xlsx",
@@ -694,7 +694,7 @@
   {
     "series_id": "CA.Energy.ab_oil_total_production",
     "country": "CA",
-    "status": "checked_unchanged",
+    "status": "revision_applied",
     "error": null,
     "attempts": 1,
     "endpoint": "https://www.aer.ca/documents/sts/st3/Oil_current.xlsx",
@@ -937,7 +937,7 @@
   {
     "series_id": "EA.Inflation.headline",
     "country": "EA",
-    "status": "new_observation",
+    "status": "checked_unchanged",
     "error": null,
     "attempts": 1,
     "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/PRC_HICP_MINR?geo=EA21&unit=RCH_A&coicop18=TOTAL&sinceTimePeriod=2024-01",
@@ -946,7 +946,7 @@
   {
     "series_id": "EA.Inflation.hicp_de",
     "country": "EA",
-    "status": "new_observation",
+    "status": "checked_unchanged",
     "error": null,
     "attempts": 1,
     "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/PRC_HICP_MINR?geo=DE&unit=RCH_A&coicop18=TOTAL&sinceTimePeriod=2024-01",
@@ -955,7 +955,7 @@
   {
     "series_id": "EA.Inflation.hicp_es",
     "country": "EA",
-    "status": "revision_applied",
+    "status": "checked_unchanged",
     "error": null,
     "attempts": 1,
     "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/PRC_HICP_MINR?geo=ES&unit=RCH_A&coicop18=TOTAL&sinceTimePeriod=2024-01",
@@ -973,7 +973,7 @@
   {
     "series_id": "EA.Inflation.hicp_fr",
     "country": "EA",
-    "status": "revision_applied",
+    "status": "checked_unchanged",
     "error": null,
     "attempts": 1,
     "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/PRC_HICP_MINR?geo=FR&unit=RCH_A&coicop18=TOTAL&sinceTimePeriod=2024-01",
@@ -982,7 +982,7 @@
   {
     "series_id": "EA.Inflation.hicp_it",
     "country": "EA",
-    "status": "revision_applied",
+    "status": "checked_unchanged",
     "error": null,
     "attempts": 1,
     "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/PRC_HICP_MINR?geo=IT&unit=RCH_A&coicop18=TOTAL&sinceTimePeriod=2024-01",
@@ -991,7 +991,7 @@
   {
     "series_id": "EA.Inflation.hicp_pt",
     "country": "EA",
-    "status": "new_observation",
+    "status": "checked_unchanged",
     "error": null,
     "attempts": 1,
     "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/PRC_HICP_MINR?geo=PT&unit=RCH_A&coicop18=TOTAL&sinceTimePeriod=2024-01",
@@ -1018,7 +1018,7 @@
   {
     "series_id": "EA.Inflation.underlying",
     "country": "EA",
-    "status": "new_observation",
+    "status": "checked_unchanged",
     "error": null,
     "attempts": 1,
     "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/PRC_HICP_MINR?geo=EA21&unit=RCH_A&coicop18=TOT_X_NRG_FOOD&sinceTimePeriod=2024-01",
@@ -1414,7 +1414,7 @@
   {
     "series_id": "US.Activity.manufacturing_surveys",
     "country": "US",
-    "status": "checked_unchanged",
+    "status": "new_observation",
     "error": null,
     "attempts": 1,
     "endpoint": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/",
@@ -1936,7 +1936,7 @@
   {
     "series_id": "US.Labor.ism_manufacturing_employment",
     "country": "US",
-    "status": "checked_unchanged",
+    "status": "new_observation",
     "error": null,
     "attempts": 1,
     "endpoint": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/",
@@ -1945,7 +1945,7 @@
   {
     "series_id": "US.Labor.jolts_hires",
     "country": "US",
-    "status": "checked_unchanged",
+    "status": "revision_applied",
     "error": null,
     "attempts": 1,
     "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
@@ -1954,7 +1954,7 @@
   {
     "series_id": "US.Labor.jolts_hires_rate",
     "country": "US",
-    "status": "checked_unchanged",
+    "status": "new_observation",
     "error": null,
     "attempts": 1,
     "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
@@ -1963,7 +1963,7 @@
   {
     "series_id": "US.Labor.jolts_layoffs",
     "country": "US",
-    "status": "checked_unchanged",
+    "status": "revision_applied",
     "error": null,
     "attempts": 1,
     "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
@@ -1972,7 +1972,7 @@
   {
     "series_id": "US.Labor.jolts_layoffs_rate",
     "country": "US",
-    "status": "checked_unchanged",
+    "status": "new_observation",
     "error": null,
     "attempts": 1,
     "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
@@ -1981,7 +1981,7 @@
   {
     "series_id": "US.Labor.jolts_openings",
     "country": "US",
-    "status": "checked_unchanged",
+    "status": "new_observation",
     "error": null,
     "attempts": 1,
     "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
@@ -1990,7 +1990,7 @@
   {
     "series_id": "US.Labor.jolts_openings_rate",
     "country": "US",
-    "status": "checked_unchanged",
+    "status": "new_observation",
     "error": null,
     "attempts": 1,
     "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
@@ -1999,7 +1999,7 @@
   {
     "series_id": "US.Labor.jolts_quits",
     "country": "US",
-    "status": "checked_unchanged",
+    "status": "revision_applied",
     "error": null,
     "attempts": 1,
     "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
@@ -2008,7 +2008,7 @@
   {
     "series_id": "US.Labor.jolts_quits_rate",
     "country": "US",
-    "status": "checked_unchanged",
+    "status": "revision_applied",
     "error": null,
     "attempts": 1,
     "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/",

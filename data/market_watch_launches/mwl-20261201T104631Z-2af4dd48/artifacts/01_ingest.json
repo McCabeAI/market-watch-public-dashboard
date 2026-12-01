@@ -85,7 +85,7 @@
     "packet_sha256": "5ea3fdb21fb5312fd33d71818d1780ea8169e2f2f5e7849a91dcea1f666539aa",
     "partial": true
   },
-  "checked_at": "2026-12-01T10:46:31Z",
+  "checked_at": "2026-12-01T20:51:56Z",
   "countries": [
     "US",
     "CA",
@@ -380,14 +380,14 @@
     },
     {
       "country": "JP",
-      "error": "tankan_zip_unparsed",
-      "series_id": "JP.Activity.tankan_large_manufacturing",
+      "error": "meti_iip_page_unparsed",
+      "series_id": "JP.Activity.industrial_production",
       "status": "source_failed"
     },
     {
       "country": "JP",
-      "error": "meti_iip_page_unparsed",
-      "series_id": "JP.Activity.industrial_production",
+      "error": "tankan_zip_unparsed",
+      "series_id": "JP.Activity.tankan_large_manufacturing",
       "status": "source_failed"
     },
     {
@@ -411,28 +411,530 @@
   ],
   "invented_values": false,
   "lineage": {
-    "appended_count": 0,
-    "appended_points": [],
-    "checked_at": "2026-12-01T10:46:31Z",
-    "lineage_dir": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/lineage",
-    "provenance_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "rejections": [
+    "appended_count": 6,
+    "appended_points": [
       {
-        "id": "CA.Consumer.income",
-        "period": "2026-Q3",
-        "reason": "partial_series_mismatch",
-        "series_id": "v62305981_derived_qq",
-        "transformation": "qoq_sa_pct"
+        "catalog_id": "US.Activity.manufacturing_surveys",
+        "checked_at": "2026-12-01T20:51:56Z",
+        "country": "US",
+        "period": "2026-11",
+        "raw_sha256": "74486cd0adafd90a6d0ffc2515ef1a1a69857881d7539f023845da8d46dbc13a",
+        "release_date": "2026-12-01",
+        "transformation": "diffusion_index",
+        "value": 55.4,
+        "vintage": "latest_available"
       },
       {
-        "id": "CA.Consumer.spending",
+        "catalog_id": "CA.Activity.gdp_domestic_demand",
+        "checked_at": "2026-12-01T20:51:56Z",
+        "country": "CA",
         "period": "2026-Q3",
-        "reason": "partial_series_mismatch",
-        "series_id": "v1594571755",
-        "transformation": "qoq_sa_pct"
+        "raw_sha256": "52b2b392f90388c10cd46775970607f11a80d38cbfe6f4c30f8bb3f452b96379",
+        "release_date": null,
+        "source_series_id": "monthly_v65201210;quarterly_v1594571783",
+        "source_transformation": "mom_sa_pct_and_qoq_sa_pct",
+        "transformation": "qoq_sa_pct",
+        "value": 0.5,
+        "vintage": "latest_available:52b2b392f903"
+      },
+      {
+        "catalog_id": "CA.Consumer.income",
+        "checked_at": "2026-12-01T20:51:56Z",
+        "country": "CA",
+        "period": "2026-Q3",
+        "raw_sha256": "7723896f401c515c4c825fc81d1d2e1c2ae6251d72ec069ec26de2530c85bad1",
+        "release_date": null,
+        "source_series_id": "v62305981_derived_qq",
+        "transformation": "qoq_sa_pct",
+        "value": 0.3280831485729774,
+        "vintage": "latest_available:7723896f401c"
+      },
+      {
+        "catalog_id": "CA.Consumer.spending",
+        "checked_at": "2026-12-01T20:51:56Z",
+        "country": "CA",
+        "period": "2026-Q3",
+        "raw_sha256": "04ed0a0323a018019368db05ce5d5e5b73c995317d2c5d84d6b36327c1d2db08",
+        "release_date": null,
+        "source_series_id": "v1594571755",
+        "transformation": "qoq_sa_pct",
+        "value": 0.5,
+        "vintage": "latest_available:04ed0a0323a0"
+      },
+      {
+        "catalog_id": "EA.Inflation.headline",
+        "checked_at": "2026-12-01T20:51:56Z",
+        "country": "EA",
+        "period": "2026-11",
+        "raw_sha256": "aa2e284c7b72648ac920d230cc11800ddeb7c77c0e5574bf2c5fc8c1278970db",
+        "release_date": null,
+        "transformation": "yoy_pct",
+        "value": 3.7,
+        "vintage": "latest_available"
+      },
+      {
+        "catalog_id": "EA.Inflation.underlying",
+        "checked_at": "2026-12-01T20:51:56Z",
+        "country": "EA",
+        "period": "2026-11",
+        "raw_sha256": "2017f529b64a7e2ee89b4564ee327ecd40f5c889e0b666706d0e19b44b9cb2d7",
+        "release_date": null,
+        "transformation": "yoy_pct",
+        "value": 2.4,
+        "vintage": "latest_available"
       }
     ],
-    "score_state_sha256": null
+    "availability_warnings": [
+      {
+        "catalog_id": "AU.Activity.business_surveys",
+        "history_period": "2026-08",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-08",
+        "source_period": null
+      },
+      {
+        "catalog_id": "AU.Activity.gdp_domestic_demand",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "AU.Consumer.confidence",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": null
+      },
+      {
+        "catalog_id": "AU.Consumer.income",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "AU.Consumer.spending",
+        "history_period": "2026-08",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-08",
+        "source_period": "2026-08"
+      },
+      {
+        "catalog_id": "AU.Inflation.headline",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "AU.Inflation.underlying",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "AU.Labor.employment",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "AU.Labor.unemployment",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "AU.Labor.wages",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "CA.Activity.business_surveys",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "CA.Activity.gdp_domestic_demand",
+        "history_period": "2026-Q3",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q3",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "CA.Consumer.income",
+        "history_period": "2026-Q3",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q3",
+        "source_period": "2026-Q3"
+      },
+      {
+        "catalog_id": "CA.Consumer.retail",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "CA.Consumer.spending",
+        "history_period": "2026-Q3",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q3",
+        "source_period": "2026-Q3"
+      },
+      {
+        "catalog_id": "CA.Inflation.headline",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "CA.Inflation.underlying",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "CA.Labor.employment",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "CA.Labor.unemployment",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "CA.Labor.wages",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "EA.Activity.business_surveys",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "EA.Activity.gdp_domestic_demand",
+        "history_period": "2026-Q3",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q3",
+        "source_period": "2026-Q3"
+      },
+      {
+        "catalog_id": "EA.Consumer.confidence",
+        "history_period": "2026-11",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-11",
+        "source_period": "2026-11"
+      },
+      {
+        "catalog_id": "EA.Consumer.income",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "EA.Consumer.retail",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "EA.Consumer.spending",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "EA.Inflation.headline",
+        "history_period": "2026-11",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-11",
+        "source_period": "2026-11"
+      },
+      {
+        "catalog_id": "EA.Inflation.underlying",
+        "history_period": "2026-11",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-11",
+        "source_period": "2026-11"
+      },
+      {
+        "catalog_id": "EA.Labor.employment",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "EA.Labor.unemployment",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "EA.Labor.wages",
+        "history_period": "2026-Q3",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q3",
+        "source_period": "2026-Q3"
+      },
+      {
+        "catalog_id": "JP.Activity.business_surveys",
+        "history_period": "2026-08",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-08",
+        "source_period": null
+      },
+      {
+        "catalog_id": "JP.Activity.gdp_domestic_demand",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "JP.Consumer.confidence",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "JP.Consumer.income",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "JP.Consumer.retail",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "JP.Consumer.spending",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "JP.Inflation.headline",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "JP.Inflation.underlying",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "JP.Labor.employment",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "JP.Labor.unemployment",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "JP.Labor.wages",
+        "history_period": "2026-09",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-09",
+        "source_period": "2026-09"
+      },
+      {
+        "catalog_id": "NZ.Activity.business_surveys",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "NZ.Activity.gdp_domestic_demand",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "NZ.Consumer.income",
+        "history_period": "2026-Q1",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q1",
+        "source_period": null
+      },
+      {
+        "catalog_id": "NZ.Consumer.retail",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "NZ.Consumer.spending",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "NZ.Inflation.headline",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "NZ.Inflation.underlying",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "NZ.Labor.employment",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "NZ.Labor.unemployment",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "NZ.Labor.wages",
+        "history_period": "2026-Q2",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q2",
+        "source_period": "2026-Q2"
+      },
+      {
+        "catalog_id": "US.Activity.gdp_domestic_demand",
+        "history_period": "2026-Q3",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-Q3",
+        "source_period": "2026-Q3"
+      },
+      {
+        "catalog_id": "US.Activity.manufacturing_surveys",
+        "history_period": "2026-11",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-11",
+        "source_period": "2026-11"
+      },
+      {
+        "catalog_id": "US.Activity.services_surveys",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "US.Consumer.confidence",
+        "history_period": "2026-11",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-11",
+        "source_period": "2026-11"
+      },
+      {
+        "catalog_id": "US.Consumer.income",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "US.Consumer.retail",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "US.Consumer.spending",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "US.Inflation.core_pce",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "US.Labor.payrolls",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "US.Labor.unemployment",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      },
+      {
+        "catalog_id": "US.Labor.wages",
+        "history_period": "2026-10",
+        "reason": "source_not_in_store",
+        "scored_period": "2026-10",
+        "source_period": "2026-10"
+      }
+    ],
+    "checked_at": "2026-12-01T20:51:56Z",
+    "lineage_dir": "data/market_watch_launches/mwl-20261201T104631Z-2af4dd48/lineage",
+    "partial": false,
+    "partial_series": [],
+    "provenance_sha256": "26470d9e66559a88b8fbfb16fa478015e123f1d2248e085ce18d0c24b556c259",
+    "quarantines": [],
+    "rejections": [],
+    "score_state_sha256": "96c6ed2b8284b29ad4534b41b48dfbfa31189ab879306e83b4524afc49ef82ee"
   },
   "live_fetch": true,
   "mode": "live",
@@ -623,20 +1125,6 @@
     {
       "attempts": 1,
       "country": "US",
-      "due_period": "2026-10",
-      "error": null,
-      "observation_period": "2026-10",
-      "provenance": null,
-      "release_due": true,
-      "research_status": "current release",
-      "role": "context",
-      "series_id": "US.Labor.attr_labor_force_expansion",
-      "status": "checked_unchanged",
-      "weight": 0.0
-    },
-    {
-      "attempts": 1,
-      "country": "US",
       "due_period": "2026-11",
       "error": null,
       "observation_period": "2026-11",
@@ -672,7 +1160,7 @@
       "release_due": true,
       "research_status": "current release",
       "role": "context",
-      "series_id": "US.Labor.attr_weak_job_finding",
+      "series_id": "US.Labor.attr_labor_force_expansion",
       "status": "checked_unchanged",
       "weight": 0.0
     },
@@ -700,7 +1188,35 @@
       "release_due": true,
       "research_status": "current release",
       "role": "context",
+      "series_id": "US.Labor.attr_weak_job_finding",
+      "status": "checked_unchanged",
+      "weight": 0.0
+    },
+    {
+      "attempts": 1,
+      "country": "US",
+      "due_period": "2026-10",
+      "error": null,
+      "observation_period": "2026-10",
+      "provenance": null,
+      "release_due": true,
+      "research_status": "current release",
+      "role": "context",
       "series_id": "US.Labor.employment_population_ratio",
+      "status": "checked_unchanged",
+      "weight": 0.0
+    },
+    {
+      "attempts": 1,
+      "country": "US",
+      "due_period": "2026-10",
+      "error": null,
+      "observation_period": "2026-10",
+      "provenance": null,
+      "release_due": true,
+      "research_status": "current release",
+      "role": "context",
+      "series_id": "US.Labor.chicago_fed_error",
       "status": "checked_unchanged",
       "weight": 0.0
     },
@@ -728,35 +1244,7 @@
       "release_due": true,
       "research_status": "current release",
       "role": "context",
-      "series_id": "US.Labor.chicago_fed_error",
-      "status": "checked_unchanged",
-      "weight": 0.0
-    },
-    {
-      "attempts": 1,
-      "country": "US",
-      "due_period": "2026-10",
-      "error": null,
-      "observation_period": "2026-10",
-      "provenance": null,
-      "release_due": true,
-      "research_status": "current release",
-      "role": "context",
       "series_id": "US.Labor.flow_en",
-      "status": "checked_unchanged",
-      "weight": 0.0
-    },
-    {
-      "attempts": 1,
-      "country": "US",
-      "due_period": "2026-10",
-      "error": null,
-      "observation_period": "2026-10",
-      "provenance": null,
-      "release_due": true,
-      "research_status": "current release",
-      "role": "context",
-      "series_id": "US.Labor.delta_household_employment",
       "status": "checked_unchanged",
       "weight": 0.0
     },
@@ -784,7 +1272,7 @@
       "release_due": true,
       "research_status": "current release",
       "role": "context",
-      "series_id": "US.Labor.delta_labor_force",
+      "series_id": "US.Labor.delta_household_employment",
       "status": "checked_unchanged",
       "weight": 0.0
     },
@@ -799,6 +1287,20 @@
       "research_status": "current release",
       "role": "context",
       "series_id": "US.Labor.flow_ne",
+      "status": "checked_unchanged",
+      "weight": 0.0
+    },
+    {
+      "attempts": 1,
+      "country": "US",
+      "due_period": "2026-10",
+      "error": null,
+      "observation_period": "2026-10",
+      "provenance": null,
+      "release_due": true,
+      "research_status": "current release",
+      "role": "context",
+      "series_id": "US.Labor.delta_labor_force",
       "status": "checked_unchanged",
       "weight": 0.0
     },
@@ -840,7 +1342,7 @@
       "release_due": true,
       "research_status": "current release",
       "role": "context",
-      "series_id": "US.Labor.labor_force_absorption",
+      "series_id": "US.Labor.flow_ue",
       "status": "checked_unchanged",
       "weight": 0.0
     },
@@ -854,7 +1356,7 @@
       "release_due": true,
       "research_status": "current release",
       "role": "context",
-      "series_id": "US.Labor.flow_ue",
+      "series_id": "US.Labor.labor_force_absorption",
       "status": "checked_unchanged",
       "weight": 0.0
     },
@@ -938,7 +1440,7 @@
       "release_due": true,
       "research_status": "current release",
       "role": "context",
-      "series_id": "US.Labor.population_change",
+      "series_id": "US.Labor.labor_force_foreign_born",
       "status": "checked_unchanged",
       "weight": 0.0
     },
@@ -952,7 +1454,7 @@
       "release_due": true,
       "research_status": "current release",
       "role": "context",
-      "series_id": "US.Labor.labor_force_foreign_born",
+      "series_id": "US.Labor.population_change",
       "status": "checked_unchanged",
       "weight": 0.0
     },
@@ -1168,18 +1670,16 @@
     },
     {
       "attempts": 1,
-      "cadence_backstop_due": false,
-      "calendar": "unparsed",
       "country": "US",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-10",
+      "observation_period": "2026-11",
       "provenance": null,
       "release_due": false,
       "research_status": "current release",
       "role": "scored",
       "series_id": "US.Activity.manufacturing_surveys",
-      "status": "checked_unchanged",
+      "status": "new_observation",
       "weight": 0.12
     },
     {
@@ -1408,18 +1908,16 @@
     },
     {
       "attempts": 1,
-      "cadence_backstop_due": false,
-      "calendar": "unparsed",
       "country": "US",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-10",
+      "observation_period": "2026-11",
       "provenance": null,
       "release_due": false,
       "research_status": "current release",
       "role": "context",
       "series_id": "US.Labor.ism_manufacturing_employment",
-      "status": "checked_unchanged",
+      "status": "new_observation",
       "weight": 0.0
     },
     {
@@ -1556,7 +2054,7 @@
           "attempt_history": [
             {
               "calibration_as_of": "2026-09-21",
-              "checked_at": "2026-12-01T10:46:31Z",
+              "checked_at": "2026-12-01T20:51:56Z",
               "cutoff_class": "post_freeze",
               "error": "The read operation timed out",
               "observation_vintage": null,
@@ -1566,7 +2064,7 @@
           ],
           "attempts": 3,
           "calibration_as_of": "2026-09-21",
-          "checked_at": "2026-12-01T10:46:31Z",
+          "checked_at": "2026-12-01T20:51:56Z",
           "cutoff_class": "post_freeze",
           "error": "The read operation timed out",
           "kind": "retry",
@@ -1594,7 +2092,7 @@
           "attempt_history": [
             {
               "calibration_as_of": "2026-09-21",
-              "checked_at": "2026-12-01T10:46:31Z",
+              "checked_at": "2026-12-01T20:51:56Z",
               "cutoff_class": "post_freeze",
               "error": "The read operation timed out",
               "observation_vintage": null,
@@ -1604,7 +2102,7 @@
           ],
           "attempts": 3,
           "calibration_as_of": "2026-09-21",
-          "checked_at": "2026-12-01T10:46:31Z",
+          "checked_at": "2026-12-01T20:51:56Z",
           "cutoff_class": "post_freeze",
           "error": "The read operation timed out",
           "kind": "retry",
@@ -1664,7 +2162,7 @@
           "attempt_history": [
             {
               "calibration_as_of": "2026-09-21",
-              "checked_at": "2026-12-01T10:46:31Z",
+              "checked_at": "2026-12-01T20:51:56Z",
               "cutoff_class": "post_freeze",
               "error": "The read operation timed out",
               "observation_vintage": null,
@@ -1674,7 +2172,7 @@
           ],
           "attempts": 3,
           "calibration_as_of": "2026-09-21",
-          "checked_at": "2026-12-01T10:46:31Z",
+          "checked_at": "2026-12-01T20:51:56Z",
           "cutoff_class": "post_freeze",
           "error": "The read operation timed out",
           "kind": "retry",
@@ -1737,130 +2235,114 @@
     },
     {
       "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
       "country": "US",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-09",
+      "observation_period": "2026-10",
       "provenance": null,
       "release_due": false,
-      "research_status": "previous release retained",
+      "research_status": "current release",
       "role": "context",
       "series_id": "US.Labor.jolts_hires",
-      "status": "checked_unchanged",
+      "status": "revision_applied",
       "weight": 0.0
     },
     {
       "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
       "country": "US",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-09",
+      "observation_period": "2026-10",
       "provenance": null,
       "release_due": false,
-      "research_status": "previous release retained",
+      "research_status": "current release",
       "role": "context",
       "series_id": "US.Labor.jolts_hires_rate",
-      "status": "checked_unchanged",
+      "status": "new_observation",
       "weight": 0.0
     },
     {
       "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
       "country": "US",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-09",
+      "observation_period": "2026-10",
       "provenance": null,
       "release_due": false,
-      "research_status": "previous release retained",
+      "research_status": "current release",
       "role": "context",
       "series_id": "US.Labor.jolts_layoffs",
-      "status": "checked_unchanged",
+      "status": "revision_applied",
       "weight": 0.0
     },
     {
       "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
       "country": "US",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-09",
+      "observation_period": "2026-10",
       "provenance": null,
       "release_due": false,
-      "research_status": "previous release retained",
+      "research_status": "current release",
       "role": "context",
       "series_id": "US.Labor.jolts_layoffs_rate",
-      "status": "checked_unchanged",
+      "status": "new_observation",
       "weight": 0.0
     },
     {
       "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
       "country": "US",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-09",
+      "observation_period": "2026-10",
       "provenance": null,
       "release_due": false,
-      "research_status": "previous release retained",
+      "research_status": "current release",
       "role": "context",
       "series_id": "US.Labor.jolts_openings",
-      "status": "checked_unchanged",
+      "status": "new_observation",
       "weight": 0.0
     },
     {
       "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
       "country": "US",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-09",
+      "observation_period": "2026-10",
       "provenance": null,
       "release_due": false,
-      "research_status": "previous release retained",
+      "research_status": "current release",
       "role": "context",
       "series_id": "US.Labor.jolts_openings_rate",
-      "status": "checked_unchanged",
+      "status": "new_observation",
       "weight": 0.0
     },
     {
       "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
       "country": "US",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-09",
+      "observation_period": "2026-10",
       "provenance": null,
       "release_due": false,
-      "research_status": "previous release retained",
+      "research_status": "current release",
       "role": "context",
       "series_id": "US.Labor.jolts_quits",
-      "status": "checked_unchanged",
+      "status": "revision_applied",
       "weight": 0.0
     },
     {
       "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
       "country": "US",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-09",
+      "observation_period": "2026-10",
       "provenance": null,
       "release_due": false,
-      "research_status": "previous release retained",
+      "research_status": "current release",
       "role": "context",
       "series_id": "US.Labor.jolts_quits_rate",
-      "status": "checked_unchanged",
+      "status": "revision_applied",
       "weight": 0.0
     },
     {
@@ -1869,7 +2351,7 @@
           "attempt_history": [
             {
               "calibration_as_of": "2026-09-21",
-              "checked_at": "2026-12-01T10:46:31Z",
+              "checked_at": "2026-12-01T20:51:56Z",
               "cutoff_class": "post_freeze",
               "error": "The read operation timed out",
               "observation_vintage": null,
@@ -1879,7 +2361,7 @@
           ],
           "attempts": 3,
           "calibration_as_of": "2026-09-21",
-          "checked_at": "2026-12-01T10:46:31Z",
+          "checked_at": "2026-12-01T20:51:56Z",
           "cutoff_class": "post_freeze",
           "error": "The read operation timed out",
           "kind": "retry",
@@ -1907,7 +2389,7 @@
           "attempt_history": [
             {
               "calibration_as_of": "2026-09-21",
-              "checked_at": "2026-12-01T10:46:31Z",
+              "checked_at": "2026-12-01T20:51:56Z",
               "cutoff_class": "post_freeze",
               "error": "The read operation timed out",
               "observation_vintage": null,
@@ -1917,7 +2399,7 @@
           ],
           "attempts": 3,
           "calibration_as_of": "2026-09-21",
-          "checked_at": "2026-12-01T10:46:31Z",
+          "checked_at": "2026-12-01T20:51:56Z",
           "cutoff_class": "post_freeze",
           "error": "The read operation timed out",
           "kind": "retry",
@@ -1971,6 +2453,8 @@
     },
     {
       "attempts": 1,
+      "cadence_backstop_due": false,
+      "calendar": "unparsed",
       "country": "CA",
       "due_period": null,
       "error": null,
@@ -1980,11 +2464,13 @@
       "research_status": "current release",
       "role": "scored",
       "series_id": "CA.Activity.gdp_domestic_demand",
-      "status": "new_observation",
+      "status": "checked_unchanged",
       "weight": 0.6
     },
     {
       "attempts": 1,
+      "cadence_backstop_due": false,
+      "calendar": "unparsed",
       "country": "CA",
       "due_period": null,
       "error": null,
@@ -1994,8 +2480,24 @@
       "research_status": "current release",
       "role": "scored",
       "series_id": "CA.Consumer.income",
-      "status": "new_observation",
+      "status": "checked_unchanged",
       "weight": 0.25
+    },
+    {
+      "attempts": 1,
+      "cadence_backstop_due": false,
+      "calendar": "unparsed",
+      "country": "CA",
+      "due_period": null,
+      "error": null,
+      "observation_period": "2026-10",
+      "provenance": null,
+      "release_due": false,
+      "research_status": "current release",
+      "role": "scored",
+      "series_id": "CA.Activity.business_surveys",
+      "status": "checked_unchanged",
+      "weight": 0.4
     },
     {
       "attempts": 1,
@@ -2020,27 +2522,13 @@
       "country": "CA",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-10",
-      "provenance": null,
-      "release_due": false,
-      "research_status": "current release",
-      "role": "scored",
-      "series_id": "CA.Activity.business_surveys",
-      "status": "checked_unchanged",
-      "weight": 0.4
-    },
-    {
-      "attempts": 1,
-      "country": "CA",
-      "due_period": null,
-      "error": null,
       "observation_period": "2026-Q3",
       "provenance": null,
       "release_due": false,
       "research_status": "current release",
       "role": "scored",
       "series_id": "CA.Consumer.spending",
-      "status": "new_observation",
+      "status": "checked_unchanged",
       "weight": 0.25
     },
     {
@@ -2167,18 +2655,16 @@
     },
     {
       "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
       "country": "CA",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-09",
+      "observation_period": "2026-10",
       "provenance": null,
       "release_due": false,
-      "research_status": "previous release retained",
+      "research_status": "current release",
       "role": "context",
       "series_id": "CA.Energy.ab_condensate_production",
-      "status": "checked_unchanged",
+      "status": "revision_applied",
       "weight": 0.0
     },
     {
@@ -2213,18 +2699,16 @@
     },
     {
       "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
       "country": "CA",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-09",
+      "observation_period": "2026-10",
       "provenance": null,
       "release_due": false,
-      "research_status": "previous release retained",
+      "research_status": "current release",
       "role": "context",
       "series_id": "CA.Energy.ab_conventional_crude_production",
-      "status": "checked_unchanged",
+      "status": "new_observation",
       "weight": 0.0
     },
     {
@@ -2240,22 +2724,6 @@
       "research_status": "current release",
       "role": "context",
       "series_id": "CA.Inflation.ippi",
-      "status": "checked_unchanged",
-      "weight": 0.0
-    },
-    {
-      "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
-      "country": "CA",
-      "due_period": null,
-      "error": null,
-      "observation_period": "2026-09",
-      "provenance": null,
-      "release_due": false,
-      "research_status": "previous release retained",
-      "role": "context",
-      "series_id": "CA.Energy.ab_oil_sands_production",
       "status": "checked_unchanged",
       "weight": 0.0
     },
@@ -2293,18 +2761,16 @@
     },
     {
       "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
       "country": "CA",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-09",
+      "observation_period": "2026-10",
       "provenance": null,
       "release_due": false,
-      "research_status": "previous release retained",
+      "research_status": "current release",
       "role": "context",
-      "series_id": "CA.Energy.ab_oil_total_production",
-      "status": "checked_unchanged",
+      "series_id": "CA.Energy.ab_oil_sands_production",
+      "status": "revision_applied",
       "weight": 0.0
     },
     {
@@ -2321,6 +2787,20 @@
       "role": "context",
       "series_id": "CA.Activity.real_building_investment",
       "status": "checked_unchanged",
+      "weight": 0.0
+    },
+    {
+      "attempts": 1,
+      "country": "CA",
+      "due_period": null,
+      "error": null,
+      "observation_period": "2026-10",
+      "provenance": null,
+      "release_due": false,
+      "research_status": "current release",
+      "role": "context",
+      "series_id": "CA.Energy.ab_oil_total_production",
+      "status": "revision_applied",
       "weight": 0.0
     },
     {
@@ -2472,6 +2952,20 @@
       "weight": 0.0
     },
     {
+      "attempts": 1,
+      "country": "AU",
+      "due_period": "2026-09",
+      "error": null,
+      "observation_period": "2026-09",
+      "provenance": null,
+      "release_due": true,
+      "research_status": "current release",
+      "role": "context",
+      "series_id": "AU.Labor.anz_indeed_job_ads_sa",
+      "status": "checked_unchanged",
+      "weight": 0.0
+    },
+    {
       "attempts": 0,
       "country": "AU",
       "due_period": null,
@@ -2483,20 +2977,6 @@
       "role": "context",
       "series_id": "AU.Inflation.ppi",
       "status": "calendar_unparsed",
-      "weight": 0.0
-    },
-    {
-      "attempts": 1,
-      "country": "AU",
-      "due_period": "2026-08",
-      "error": "period or release date missing on https://au.seek.com/about/news/article/seek-employment-report-october-2026/",
-      "observation_period": null,
-      "provenance": null,
-      "release_due": true,
-      "research_status": "unavailable",
-      "role": "context",
-      "series_id": "AU.Labor.seek_job_ad_trend",
-      "status": "source_failed",
       "weight": 0.0
     },
     {
@@ -2516,15 +2996,15 @@
     {
       "attempts": 1,
       "country": "AU",
-      "due_period": "2026-09",
-      "error": null,
-      "observation_period": "2026-09",
+      "due_period": "2026-08",
+      "error": "period or release date missing on https://au.seek.com/about/news/article/seek-employment-report-october-2026/",
+      "observation_period": null,
       "provenance": null,
       "release_due": true,
-      "research_status": "current release",
+      "research_status": "unavailable",
       "role": "context",
-      "series_id": "AU.Labor.anz_indeed_job_ads_sa",
-      "status": "checked_unchanged",
+      "series_id": "AU.Labor.seek_job_ad_trend",
+      "status": "source_failed",
       "weight": 0.0
     },
     {
@@ -2600,6 +3080,20 @@
     {
       "attempts": 1,
       "country": "AU",
+      "due_period": "2026-09",
+      "error": null,
+      "observation_period": "2026-09",
+      "provenance": null,
+      "release_due": true,
+      "research_status": "unavailable",
+      "role": "context",
+      "series_id": "AU.Labor.nab_employment_subindex",
+      "status": "due_missing",
+      "weight": 0.0
+    },
+    {
+      "attempts": 1,
+      "country": "AU",
       "due_period": "2026-10",
       "error": null,
       "observation_period": "2026-10",
@@ -2637,20 +3131,6 @@
       "role": "context",
       "series_id": "AU.Labor.underemployed_persons",
       "status": "checked_unchanged",
-      "weight": 0.0
-    },
-    {
-      "attempts": 1,
-      "country": "AU",
-      "due_period": "2026-09",
-      "error": null,
-      "observation_period": "2026-09",
-      "provenance": null,
-      "release_due": true,
-      "research_status": "unavailable",
-      "role": "context",
-      "series_id": "AU.Labor.nab_employment_subindex",
-      "status": "due_missing",
       "weight": 0.0
     },
     {
@@ -2787,7 +3267,7 @@
           "attempt_history": [
             {
               "calibration_as_of": "2026-09-21",
-              "checked_at": "2026-12-01T10:46:31Z",
+              "checked_at": "2026-12-01T20:51:56Z",
               "cutoff_class": "post_freeze",
               "error": "transport_error:The read operation timed out",
               "observation_vintage": null,
@@ -2797,7 +3277,7 @@
           ],
           "attempts": 3,
           "calibration_as_of": "2026-09-21",
-          "checked_at": "2026-12-01T10:46:31Z",
+          "checked_at": "2026-12-01T20:51:56Z",
           "cutoff_class": "post_freeze",
           "error": "transport_error:The read operation timed out",
           "kind": "retry",
@@ -2881,7 +3361,7 @@
           "attempt_history": [
             {
               "calibration_as_of": "2026-09-21",
-              "checked_at": "2026-12-01T10:46:31Z",
+              "checked_at": "2026-12-01T20:51:56Z",
               "cutoff_class": "post_freeze",
               "error": "transport_error:The read operation timed out",
               "observation_vintage": null,
@@ -2891,7 +3371,7 @@
           ],
           "attempts": 3,
           "calibration_as_of": "2026-09-21",
-          "checked_at": "2026-12-01T10:46:31Z",
+          "checked_at": "2026-12-01T20:51:56Z",
           "cutoff_class": "post_freeze",
           "error": "transport_error:The read operation timed out",
           "kind": "retry",
@@ -2919,7 +3399,7 @@
           "attempt_history": [
             {
               "calibration_as_of": "2026-09-21",
-              "checked_at": "2026-12-01T10:46:31Z",
+              "checked_at": "2026-12-01T20:51:56Z",
               "cutoff_class": "post_freeze",
               "error": "transport_error:The read operation timed out",
               "observation_vintage": null,
@@ -2929,7 +3409,7 @@
           ],
           "attempts": 3,
           "calibration_as_of": "2026-09-21",
-          "checked_at": "2026-12-01T10:46:31Z",
+          "checked_at": "2026-12-01T20:51:56Z",
           "cutoff_class": "post_freeze",
           "error": "transport_error:The read operation timed out",
           "kind": "retry",
@@ -2957,7 +3437,7 @@
           "attempt_history": [
             {
               "calibration_as_of": "2026-09-21",
-              "checked_at": "2026-12-01T10:46:31Z",
+              "checked_at": "2026-12-01T20:51:56Z",
               "cutoff_class": "post_freeze",
               "error": "transport_error:The read operation timed out",
               "observation_vintage": null,
@@ -2967,7 +3447,7 @@
           ],
           "attempts": 3,
           "calibration_as_of": "2026-09-21",
-          "checked_at": "2026-12-01T10:46:31Z",
+          "checked_at": "2026-12-01T20:51:56Z",
           "cutoff_class": "post_freeze",
           "error": "transport_error:The read operation timed out",
           "kind": "retry",
@@ -3269,6 +3749,22 @@
       "country": "EA",
       "due_period": null,
       "error": null,
+      "observation_period": "2026-Q3",
+      "provenance": null,
+      "release_due": false,
+      "research_status": "current release",
+      "role": "scored",
+      "series_id": "EA.Labor.wages",
+      "status": "checked_unchanged",
+      "weight": 0.2
+    },
+    {
+      "attempts": 1,
+      "cadence_backstop_due": false,
+      "calendar": "unparsed",
+      "country": "EA",
+      "due_period": null,
+      "error": null,
       "observation_period": "2026-11",
       "provenance": null,
       "release_due": false,
@@ -3317,22 +3813,6 @@
       "country": "EA",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-Q2",
-      "provenance": null,
-      "release_due": false,
-      "research_status": "previous release retained",
-      "role": "scored",
-      "series_id": "EA.Consumer.spending",
-      "status": "checked_unchanged",
-      "weight": 0.25
-    },
-    {
-      "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
-      "country": "EA",
-      "due_period": null,
-      "error": null,
       "observation_period": "2026-09",
       "provenance": null,
       "release_due": false,
@@ -3344,6 +3824,24 @@
     },
     {
       "attempts": 1,
+      "cadence_backstop_due": true,
+      "calendar": "unparsed",
+      "country": "EA",
+      "due_period": null,
+      "error": null,
+      "observation_period": "2026-Q2",
+      "provenance": null,
+      "release_due": false,
+      "research_status": "previous release retained",
+      "role": "scored",
+      "series_id": "EA.Consumer.spending",
+      "status": "checked_unchanged",
+      "weight": 0.25
+    },
+    {
+      "attempts": 1,
+      "cadence_backstop_due": false,
+      "calendar": "unparsed",
       "country": "EA",
       "due_period": null,
       "error": null,
@@ -3353,7 +3851,7 @@
       "research_status": "current release",
       "role": "scored",
       "series_id": "EA.Inflation.headline",
-      "status": "new_observation",
+      "status": "checked_unchanged",
       "weight": 0.4
     },
     {
@@ -3363,27 +3861,13 @@
       "country": "EA",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-Q3",
-      "provenance": null,
-      "release_due": false,
-      "research_status": "current release",
-      "role": "scored",
-      "series_id": "EA.Labor.wages",
-      "status": "checked_unchanged",
-      "weight": 0.2
-    },
-    {
-      "attempts": 1,
-      "country": "EA",
-      "due_period": null,
-      "error": null,
       "observation_period": "2026-11",
       "provenance": null,
       "release_due": false,
       "research_status": "current release",
       "role": "scored",
       "series_id": "EA.Inflation.underlying",
-      "status": "new_observation",
+      "status": "checked_unchanged",
       "weight": 0.6
     },
     {
@@ -3478,6 +3962,8 @@
     },
     {
       "attempts": 1,
+      "cadence_backstop_due": false,
+      "calendar": "unparsed",
       "country": "EA",
       "due_period": null,
       "error": null,
@@ -3487,7 +3973,7 @@
       "research_status": "current release",
       "role": "context",
       "series_id": "EA.Inflation.hicp_de",
-      "status": "new_observation",
+      "status": "checked_unchanged",
       "weight": 0.0
     },
     {
@@ -3508,6 +3994,8 @@
     },
     {
       "attempts": 1,
+      "cadence_backstop_due": false,
+      "calendar": "unparsed",
       "country": "EA",
       "due_period": null,
       "error": null,
@@ -3517,7 +4005,7 @@
       "research_status": "current release",
       "role": "context",
       "series_id": "EA.Inflation.hicp_es",
-      "status": "revision_applied",
+      "status": "checked_unchanged",
       "weight": 0.0
     },
     {
@@ -3536,6 +4024,8 @@
     },
     {
       "attempts": 1,
+      "cadence_backstop_due": false,
+      "calendar": "unparsed",
       "country": "EA",
       "due_period": null,
       "error": null,
@@ -3545,7 +4035,7 @@
       "research_status": "current release",
       "role": "context",
       "series_id": "EA.Inflation.hicp_fr",
-      "status": "revision_applied",
+      "status": "checked_unchanged",
       "weight": 0.0
     },
     {
@@ -3576,12 +4066,14 @@
       "release_due": false,
       "research_status": "current release",
       "role": "context",
-      "series_id": "EA.Activity.zew_expectations_ea",
+      "series_id": "EA.Inflation.hicp_it",
       "status": "checked_unchanged",
       "weight": 0.0
     },
     {
       "attempts": 1,
+      "cadence_backstop_due": false,
+      "calendar": "unparsed",
       "country": "EA",
       "due_period": null,
       "error": null,
@@ -3590,12 +4082,14 @@
       "release_due": false,
       "research_status": "current release",
       "role": "context",
-      "series_id": "EA.Inflation.hicp_it",
-      "status": "revision_applied",
+      "series_id": "EA.Activity.zew_expectations_ea",
+      "status": "checked_unchanged",
       "weight": 0.0
     },
     {
       "attempts": 1,
+      "cadence_backstop_due": false,
+      "calendar": "unparsed",
       "country": "EA",
       "due_period": null,
       "error": null,
@@ -3605,7 +4099,7 @@
       "research_status": "current release",
       "role": "context",
       "series_id": "EA.Inflation.hicp_pt",
-      "status": "new_observation",
+      "status": "checked_unchanged",
       "weight": 0.0
     },
     {
@@ -3719,22 +4213,6 @@
       "country": "JP",
       "due_period": null,
       "error": null,
-      "observation_period": "2026-09",
-      "provenance": null,
-      "release_due": false,
-      "research_status": "previous release retained",
-      "role": "scored",
-      "series_id": "JP.Consumer.spending",
-      "status": "checked_unchanged",
-      "weight": 0.25
-    },
-    {
-      "attempts": 1,
-      "cadence_backstop_due": true,
-      "calendar": "unparsed",
-      "country": "JP",
-      "due_period": null,
-      "error": null,
       "observation_period": "2026-Q2",
       "provenance": null,
       "release_due": false,
@@ -3756,9 +4234,9 @@
       "release_due": false,
       "research_status": "previous release retained",
       "role": "scored",
-      "series_id": "JP.Inflation.headline",
+      "series_id": "JP.Consumer.confidence",
       "status": "checked_unchanged",
-      "weight": 0.4
+      "weight": 0.25
     },
     {
       "attempts": 1,
@@ -3772,9 +4250,25 @@
       "release_due": false,
       "research_status": "previous release retained",
       "role": "scored",
-      "series_id": "JP.Consumer.confidence",
+      "series_id": "JP.Consumer.spending",
       "status": "checked_unchanged",
       "weight": 0.25
+    },
+    {
+      "attempts": 1,
+      "cadence_backstop_due": true,
+      "calendar": "unparsed",
+      "country": "JP",
+      "due_period": null,
+      "error": null,
+      "observation_period": "2026-09",
+      "provenance": null,
+      "release_due": false,
+      "research_status": "previous release retained",
+      "role": "scored",
+      "series_id": "JP.Inflation.headline",
+      "status": "checked_unchanged",
+      "weight": 0.4
     },
     {
       "attempts": 1,
@@ -3844,20 +4338,6 @@
       "attempts": 1,
       "country": "JP",
       "due_period": null,
-      "error": "tankan_zip_unparsed",
-      "observation_period": null,
-      "provenance": null,
-      "release_due": false,
-      "research_status": "unavailable",
-      "role": "context",
-      "series_id": "JP.Activity.tankan_large_manufacturing",
-      "status": "source_failed",
-      "weight": 0.0
-    },
-    {
-      "attempts": 1,
-      "country": "JP",
-      "due_period": null,
       "error": "meti_iip_page_unparsed",
       "observation_period": null,
       "provenance": null,
@@ -3865,6 +4345,20 @@
       "research_status": "unavailable",
       "role": "context",
       "series_id": "JP.Activity.industrial_production",
+      "status": "source_failed",
+      "weight": 0.0
+    },
+    {
+      "attempts": 1,
+      "country": "JP",
+      "due_period": null,
+      "error": "tankan_zip_unparsed",
+      "observation_period": null,
+      "provenance": null,
+      "release_due": false,
+      "research_status": "unavailable",
+      "role": "context",
+      "series_id": "JP.Activity.tankan_large_manufacturing",
       "status": "source_failed",
       "weight": 0.0
     },
@@ -3900,20 +4394,6 @@
       "attempts": 1,
       "country": "JP",
       "due_period": null,
-      "error": "cgpi_index_level_only_in_official_pdf_no_pinned_csv",
-      "observation_period": null,
-      "provenance": null,
-      "release_due": false,
-      "research_status": "unavailable",
-      "role": "context",
-      "series_id": "JP.Inflation.import_price_index",
-      "status": "source_failed",
-      "weight": 0.0
-    },
-    {
-      "attempts": 1,
-      "country": "JP",
-      "due_period": null,
       "error": "participation_rate_not_in_lfs_1a1_major_items_table",
       "observation_period": null,
       "provenance": null,
@@ -3922,6 +4402,20 @@
       "role": "context",
       "series_id": "JP.Labor.participation",
       "status": "not_applicable",
+      "weight": 0.0
+    },
+    {
+      "attempts": 1,
+      "country": "JP",
+      "due_period": null,
+      "error": "cgpi_index_level_only_in_official_pdf_no_pinned_csv",
+      "observation_period": null,
+      "provenance": null,
+      "release_due": false,
+      "research_status": "unavailable",
+      "role": "context",
+      "series_id": "JP.Inflation.import_price_index",
+      "status": "source_failed",
       "weight": 0.0
     },
     {
@@ -3942,24 +4436,11 @@
     }
   ],
   "score_bridge": {
-    "ok": false,
-    "rejections": [
-      {
-        "id": "CA.Consumer.income",
-        "period": "2026-Q3",
-        "reason": "partial_series_mismatch",
-        "series_id": "v62305981_derived_qq",
-        "transformation": "qoq_sa_pct"
-      },
-      {
-        "id": "CA.Consumer.spending",
-        "period": "2026-Q3",
-        "reason": "partial_series_mismatch",
-        "series_id": "v1594571755",
-        "transformation": "qoq_sa_pct"
-      }
-    ],
-    "summary": "appended=0"
+    "ok": true,
+    "quarantines": [],
+    "rejections": [],
+    "state_sha256": "96c6ed2b8284b29ad4534b41b48dfbfa31189ab879306e83b4524afc49ef82ee",
+    "summary": "appended=6"
   },
   "series_contract_preflight": {
     "blocked_countries": [],
@@ -3967,7 +4448,7 @@
     "mismatch_count": 0,
     "ok": true
   },
-  "source_matrix_sha256": "2a86629fe34c86338ffcb13176d8355b4dafeffaf0e01cbdbadc31977b51b980",
+  "source_matrix_sha256": "9d1d38c7fc271af3217d860691f75aa2c08d7fb0c6758c5d2afabfd5cdba6e33",
   "stage": "01_ingest",
-  "status": "failed"
+  "status": "succeeded"
 }

@@ -135,7 +135,7 @@
       ]
     }
   ],
-  "as_of": "2026-11-30T05:13:17.926341-05:00",
+  "as_of": "2026-12-01T15:51:56.673142-05:00",
   "calibration": {
     "average_holding_seconds": 773741,
     "average_realized_pnl_usd": 55981.83,
@@ -179,12 +179,12 @@
     "competition_eligible": true,
     "competition_rank": 3,
     "competitive_rank": 3,
-    "drawdown_usd": 7706.7,
-    "giveback_usd": 7706.7,
+    "drawdown_usd": 15923.62,
+    "giveback_usd": 15923.62,
     "high_water_nav_usd": 100342034.64,
     "material_threshold_usd": 2000000.0,
-    "nav_usd": 100334327.94,
-    "net_pnl_usd": 334327.94,
+    "nav_usd": 100326111.02,
+    "net_pnl_usd": 326111.02,
     "pressure_flags": [],
     "prior_competition_rank": 3,
     "rank_change": 0,
@@ -193,7 +193,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 50000.0,
     "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": 8216.92,
+    "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
   "learning": {
@@ -204,7 +204,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "36ce0fe3ba4c7ea0072635a28522b2099c8582fafba9d3c4bc18f03aee5b7f66",
+  "memory_context_sha256": "17933d67f1c04c0c0c5eca49e3c25bfb8ac7841358ba32c9aff746ef7b54bfc0",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -215,15 +215,15 @@
         "asset_class": "spot_fx",
         "catalyst_by": null,
         "catalyst_logic": "A stall in December hike pricing after the overnight 6.6bp rise, or a bounce in euro off 1.0975 that shows the extreme is being sold rather than extended.",
-        "current_mark": 1.0975,
+        "current_mark": 1.0957,
         "current_notional_usd": 5000000.0,
         "entry_mark": 1.0975,
         "expected_mark_direction": null,
         "framing": "swing",
         "full_size_hold_requires_reunderwrite": false,
         "giveback_usd": null,
-        "holding_seconds": 252518,
-        "horizon_elapsed_fraction": 0.1461,
+        "holding_seconds": 377237,
+        "horizon_elapsed_fraction": 0.2183,
         "horizon_status": "within",
         "instrument": "EURUSD",
         "intended_horizon_days": 20,
@@ -244,9 +244,9 @@
         "review_triggers": [],
         "risk_context": "legacy_or_spot",
         "side": "long",
-        "total_pnl_usd": 0.0,
+        "total_pnl_usd": -8200.46,
         "trade_id": "trd-trader-positioning-cynic-pos-0f631a7750c2",
-        "unrealized_pnl_usd": 0.0
+        "unrealized_pnl_usd": -8200.46
       },
       "instrument": "EURUSD",
       "opened_at": "2026-11-27T07:04:39.364763-05:00",
