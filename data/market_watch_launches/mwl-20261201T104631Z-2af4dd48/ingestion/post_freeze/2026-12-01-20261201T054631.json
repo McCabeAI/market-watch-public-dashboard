@@ -1,0 +1,87 @@
+{
+  "session_date": "2026-12-01",
+  "observed_at": "2026-12-01T05:46:31.342826-05:00",
+  "freeze_cutoff": "01:50 America/New_York",
+  "run_id": "mwl-20261201T104631Z-2af4dd48",
+  "cutoff_class": "post_freeze",
+  "trusted_packet_statement": "These macro points were not in the trusted trader packet frozen at 01:50 America/New_York.",
+  "changed_series": [
+    {
+      "id": "CA.Activity.gdp_domestic_demand",
+      "period": "2026-09",
+      "value": -0.2833430124065117,
+      "transformation": "mom_sa_pct_and_qoq_sa_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "CA.Activity.gdp_domestic_demand",
+      "period": "2026-Q3",
+      "value": 0.5,
+      "transformation": "mom_sa_pct_and_qoq_sa_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "CA.Consumer.income",
+      "period": "2026-Q3",
+      "value": 0.3280831485729774,
+      "transformation": "qoq_sa_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "CA.Consumer.spending",
+      "period": "2026-Q3",
+      "value": 0.5,
+      "transformation": "qoq_sa_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "EA.Inflation.headline",
+      "period": "2026-11",
+      "value": 3.7,
+      "transformation": "yoy_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "EA.Inflation.underlying",
+      "period": "2026-11",
+      "value": 2.4,
+      "transformation": "yoy_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "EA.Inflation.hicp_de",
+      "period": "2026-11",
+      "value": 2.7,
+      "transformation": "yoy_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "EA.Inflation.hicp_es",
+      "period": "2026-11",
+      "value": 4.1,
+      "transformation": "yoy_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "EA.Inflation.hicp_fr",
+      "period": "2026-11",
+      "value": 3.2,
+      "transformation": "yoy_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "EA.Inflation.hicp_it",
+      "period": "2026-11",
+      "value": 5.6,
+      "transformation": "yoy_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "EA.Inflation.hicp_pt",
+      "period": "2026-11",
+      "value": 3.4,
+      "transformation": "yoy_pct",
+      "revision_status": "final"
+    }
+  ]
+}
