@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-30T05:13:17.926341-05:00",
+  "as_of": "2026-12-01T15:51:56.673142-05:00",
   "central_bank_research": [
     {
       "headline": "Fed Chairman Kevin Warsh stresses importance of AI to the economy, but says it could disappoint",
@@ -14,117 +14,13 @@
   ],
   "news": [
     {
-      "headline": "Fake Iran Tanker Highlights Uncertainty Around Hormuz Traffic",
+      "headline": "US 10-Year Yield Tops 5% as Wagers on Fed Rate Hikes Mount",
       "market_salience": {
         "components": {
           "asset_named": 3,
           "channel_china_spillover": 0,
           "channel_credit_funding": 0,
-          "channel_g10_policy": 0,
-          "channel_geopolitics": 4,
-          "channel_global_risk": 0,
-          "channel_oil_energy": 5,
-          "channel_usd_rates": 0,
-          "distribution_weight": 0,
-          "novelty": 0,
-          "recency": 0,
-          "shock": 3,
-          "subject_penalty": 0
-        },
-        "distribution": "standard",
-        "score": 15
-      },
-      "published_at": "2026-11-22T19:09:00-05:00",
-      "summary": "An Iranian oil tanker with no track record signaled earlier on Monday that it had sailed past a US blockade outside the Strait of Hormuz \u2014 an unlikely trajectory that is raising fresh questions about ...",
-      "transmission": {
-        "affected_assets": [
-          "Brent",
-          "USD",
-          "WTI",
-          "CAD",
-          "UST"
-        ],
-        "channel": "oil_energy_tot",
-        "channels": [
-          "oil_energy_tot",
-          "geopolitics_haven"
-        ],
-        "components": {
-          "asset_named": 3,
-          "channel_china_spillover": 0,
-          "channel_credit_funding": 0,
-          "channel_g10_policy": 0,
-          "channel_geopolitics": 4,
-          "channel_global_risk": 0,
-          "channel_oil_energy": 5,
-          "channel_usd_rates": 0,
-          "shock": 3,
-          "subject_penalty": 0
-        },
-        "disposition": "show",
-        "reason_code": "oil_supply_shock",
-        "score": 15
-      },
-      "url": null
-    },
-    {
-      "headline": "UAE Agrees to Help Japan Replenish Its Depleted Crude Stockpiles",
-      "market_salience": {
-        "components": {
-          "asset_named": 2,
-          "channel_china_spillover": 0,
-          "channel_credit_funding": 0,
-          "channel_g10_policy": 0,
-          "channel_geopolitics": 0,
-          "channel_global_risk": 0,
-          "channel_oil_energy": 5,
-          "channel_usd_rates": 0,
-          "distribution_weight": 0,
-          "novelty": 0,
-          "recency": 0,
-          "shock": 0,
-          "subject_penalty": 0
-        },
-        "distribution": "standard",
-        "score": 7
-      },
-      "published_at": "2026-11-29T21:14:00-05:00",
-      "summary": "The United Arab Emirates agreed to help Japan replenish depleted crude stockpiles and expand its own oil storage capacity in the country, following a similar deal between the Asian nation and Saudi ...",
-      "transmission": {
-        "affected_assets": [
-          "Brent",
-          "WTI"
-        ],
-        "channel": "oil_energy_tot",
-        "channels": [
-          "oil_energy_tot"
-        ],
-        "components": {
-          "asset_named": 2,
-          "channel_china_spillover": 0,
-          "channel_credit_funding": 0,
-          "channel_g10_policy": 0,
-          "channel_geopolitics": 0,
-          "channel_global_risk": 0,
-          "channel_oil_energy": 5,
-          "channel_usd_rates": 0,
-          "shock": 0,
-          "subject_penalty": 0
-        },
-        "disposition": "assess",
-        "reason_code": "oil_supply_shock",
-        "score": 7
-      },
-      "url": "https://www.bloomberg.com/news/articles/2026-11-30/uae-agrees-to-help-japan-replenish-its-depleted-crude-stockpiles"
-    },
-    {
-      "headline": "Polish Inflation Slows on Price Cap, Easing Rate Hike Chance",
-      "market_salience": {
-        "components": {
-          "asset_named": 2,
-          "channel_china_spillover": 0,
-          "channel_credit_funding": 0,
-          "channel_g10_policy": 0,
+          "channel_g10_policy": 5,
           "channel_geopolitics": 0,
           "channel_global_risk": 0,
           "channel_oil_energy": 0,
@@ -135,25 +31,27 @@
           "shock": 2,
           "subject_penalty": 0
         },
-        "distribution": "standard",
-        "score": 9
+        "distribution": "high",
+        "score": 15
       },
-      "published_at": "2026-11-29T19:36:00-05:00",
-      "summary": "Poland\u2019s inflation eased for the second straight month as the government capped gasoline prices, likely easing the pressure on the central bank to raise interest rates.",
+      "published_at": "2026-12-01T03:13:00-05:00",
+      "source_name": "Bloomberg",
+      "summary": "Treasuries fell, pushing the yield on the 10-year note above 5%, as investors continued to migrate back into stocks and oil prices rose.",
       "transmission": {
         "affected_assets": [
           "USD",
           "UST"
         ],
-        "channel": "usd_rates",
+        "channel": "g10_policy",
         "channels": [
+          "g10_policy",
           "usd_rates"
         ],
         "components": {
-          "asset_named": 2,
+          "asset_named": 3,
           "channel_china_spillover": 0,
           "channel_credit_funding": 0,
-          "channel_g10_policy": 0,
+          "channel_g10_policy": 5,
           "channel_geopolitics": 0,
           "channel_global_risk": 0,
           "channel_oil_energy": 0,
@@ -161,11 +59,157 @@
           "shock": 2,
           "subject_penalty": 0
         },
-        "disposition": "assess",
-        "reason_code": "usd_rates_repricing",
+        "disposition": "show",
+        "reason_code": "g10_policy_path",
+        "score": 15
+      }
+    },
+    {
+      "headline": "Bob Michele Sees \u2018Good-as-It-Gets\u2019 Bond Market Before Fed Hike",
+      "market_salience": {
+        "components": {
+          "asset_named": 3,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 5,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 5,
+          "distribution_weight": 0,
+          "novelty": 0,
+          "recency": 0,
+          "shock": 2,
+          "subject_penalty": 0
+        },
+        "distribution": "high",
+        "score": 15
+      },
+      "published_at": "2026-12-01T01:51:00-05:00",
+      "source_name": "Bloomberg",
+      "summary": "JPMorgan Asset Management\u2019s Bob Michele said the US bond market is \u201cabout perfect right now,\u201d with 5% yields on 10-year Treasuries and a wave of high-grade corporate issuance likely cushioning ...",
+      "transmission": {
+        "affected_assets": [
+          "USD",
+          "UST"
+        ],
+        "channel": "g10_policy",
+        "channels": [
+          "g10_policy",
+          "usd_rates"
+        ],
+        "components": {
+          "asset_named": 3,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 5,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 5,
+          "shock": 2,
+          "subject_penalty": 0
+        },
+        "disposition": "show",
+        "reason_code": "g10_policy_path",
+        "score": 15
+      }
+    },
+    {
+      "headline": "Yen at Weakest Since July Puts Traders on Intervention Watch",
+      "market_salience": {
+        "components": {
+          "asset_named": 2,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 5,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 0,
+          "distribution_weight": 0,
+          "novelty": 0,
+          "recency": 0,
+          "shock": 2,
+          "subject_penalty": 0
+        },
+        "distribution": "high",
         "score": 9
       },
-      "url": "https://www.bloomberg.com/news/articles/2026-11-30/polish-inflation-slows-on-price-cap-easing-rate-hike-chance"
+      "published_at": "2026-12-01T03:55:00-05:00",
+      "source_name": "Bloomberg",
+      "summary": "The yen weakened past the closely watched level of 160 per US dollar, putting traders on alert for potential steps from Japanese authorities to support the currency.",
+      "transmission": {
+        "affected_assets": [],
+        "channel": "g10_policy",
+        "channels": [
+          "g10_policy"
+        ],
+        "components": {
+          "asset_named": 2,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 5,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 0,
+          "shock": 2,
+          "subject_penalty": 0
+        },
+        "disposition": "assess",
+        "reason_code": "g10_policy_path",
+        "score": 9
+      }
+    },
+    {
+      "headline": "Apollo\u2019s Slok Says Fed Risks \u2018Big Mistake\u2019 With a December Hike",
+      "market_salience": {
+        "components": {
+          "asset_named": 2,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 5,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 0,
+          "distribution_weight": 0,
+          "novelty": 0,
+          "recency": 0,
+          "shock": 2,
+          "subject_penalty": 0
+        },
+        "distribution": "high",
+        "score": 9
+      },
+      "published_at": "2026-12-01T02:31:00-05:00",
+      "source_name": "Bloomberg",
+      "summary": "The Federal Reserve should keep interest rates steady at its meeting next week to avoid a \u201cbig mistake\u201d that could dent economic growth, according to Apollo Global Management Inc. Chief Economist ...",
+      "transmission": {
+        "affected_assets": [
+          "USD"
+        ],
+        "channel": "g10_policy",
+        "channels": [
+          "g10_policy"
+        ],
+        "components": {
+          "asset_named": 2,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 5,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 0,
+          "shock": 2,
+          "subject_penalty": 0
+        },
+        "disposition": "assess",
+        "reason_code": "g10_policy_path",
+        "score": 9
+      }
     },
     {
       "headline": "BlackRock Japan Upbeat on JGBs as Global Buyers Eye Lofty Yields",
@@ -189,6 +233,7 @@
         "score": 9
       },
       "published_at": "2026-11-29T08:00:00-05:00",
+      "source_name": null,
       "summary": "BlackRock Inc.\u2019s Japan team sees higher Japanese government bond yields drawing greater global investor interest in one of the world\u2019s largest sovereign debt markets.",
       "transmission": {
         "affected_assets": [
@@ -214,13 +259,12 @@
         "disposition": "assess",
         "reason_code": "usd_rates_repricing",
         "score": 9
-      },
-      "url": "https://www.bloomberg.com/news/articles/2026-11-29/blackrock-japan-upbeat-on-jgbs-as-global-buyers-eye-lofty-yields"
+      }
     }
   ],
-  "overnight_run_id": "overnight-20261130",
+  "overnight_run_id": "overnight-20261201",
   "schema_version": 1,
   "source": "overnight-assemble-overlay",
-  "summary": "Overnight tone was cautious rather than capitulative: gold held near 3,640, VIX was still elevated around 27, and oil marks were firm with WTI near 83 and Brent near 95\u2014levels that sit well above any distressed-crude narrative. U.S. equities remained stretched on the latest marks (Dow near 50,775, Nasdaq near 24,130), while FX showed a soft dollar versus the euro near 1.096 and dollar-yen near 159.5; the U.S. 10-year near 4.94% continued to drift lower on the week. The macro through-line is persistent U.S. inflation and the pressure it puts on Fed credibility ahead of a crowded data and policy window. Secondary threads include UAE support for replenishing Japan\u2019s crude stocks, easing Polish inflation after gasoline price caps, and growing global appetite for elevated Japanese government bond yields. Macro research coverage is uneven across several economies; that is a research caveat, not a reason to avoid a markable currency.",
+  "summary": "Overnight focus: US 10-Year Yield Tops 5% as Wagers on Fed Rate Hikes Mount; Bob Michele Sees \u2018Good-as-It-Gets\u2019 Bond Market Before Fed Hike; Yen at Weakest Since July Puts Traders on Intervention Watch.",
   "type": "OVERNIGHT_ACCEPTED_PUBLIC_NEWS"
 }

@@ -436,11 +436,11 @@
         },
         {
           "period": "2026-11",
-          "level": 59.47,
-          "impulse": 12.61,
+          "level": 59.5,
+          "impulse": 12.48,
           "direction": "warming",
           "coverage": 1.0,
-          "source_period": "2026-10",
+          "source_period": "2026-11",
           "provenance": "reconstructed"
         }
       ],
@@ -968,27 +968,27 @@
         },
         {
           "period": "2026-09",
-          "level": 49.61,
-          "impulse": 17.39,
-          "direction": "warming",
+          "level": 54.45,
+          "impulse": -6.98,
+          "direction": "cooling",
           "coverage": 1.0,
-          "source_period": "2026-09",
+          "source_period": "2026-Q3",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-10",
-          "level": 49.4,
-          "impulse": 16.79,
-          "direction": "warming",
+          "level": 54.24,
+          "impulse": -7.58,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-11",
-          "level": 49.4,
-          "impulse": 16.79,
-          "direction": "warming",
+          "level": 54.24,
+          "impulse": -7.58,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
           "provenance": "reconstructed"
@@ -1105,27 +1105,27 @@
         },
         {
           "period": "2026-09",
-          "level": 57.91,
-          "impulse": 6.88,
-          "direction": "warming",
+          "level": 47.45,
+          "impulse": -9.58,
+          "direction": "cooling",
           "coverage": 0.75,
           "source_period": "2026-09",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-10",
-          "level": 57.91,
-          "impulse": 6.88,
-          "direction": "warming",
+          "level": 47.45,
+          "impulse": -9.58,
+          "direction": "cooling",
           "coverage": 0.75,
           "source_period": "2026-09",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-11",
-          "level": 57.91,
-          "impulse": 6.88,
-          "direction": "warming",
+          "level": 47.45,
+          "impulse": -9.58,
+          "direction": "cooling",
           "coverage": 0.75,
           "source_period": "2026-09",
           "provenance": "reconstructed"
@@ -2362,11 +2362,11 @@
         },
         {
           "period": "2026-11",
-          "level": 64.5,
-          "impulse": 1.75,
-          "direction": "warming",
+          "level": 61.5,
+          "impulse": -3.0,
+          "direction": "cooling",
           "coverage": 1.0,
-          "source_period": "2026-10",
+          "source_period": "2026-11",
           "provenance": "reconstructed"
         }
       ],
@@ -4489,6 +4489,125 @@
           "Inflation": {
             "level": 64.5,
             "as_of": "2026-10"
+          },
+          "Labor": {
+            "level": 49.26,
+            "as_of": "2026-09"
+          },
+          "Activity": {
+            "level": 54.57,
+            "as_of": "2026-Q3"
+          },
+          "Consumer": {
+            "level": 41.17,
+            "as_of": "2026-11"
+          }
+        },
+        "JP": {
+          "Inflation": {
+            "level": 52.5,
+            "as_of": "2026-09"
+          },
+          "Labor": {
+            "level": 54.78,
+            "as_of": "2026-09"
+          },
+          "Activity": {
+            "level": 57.46,
+            "as_of": "2026-08"
+          },
+          "Consumer": {
+            "level": 33.22,
+            "as_of": "2026-10"
+          }
+        }
+      },
+      "note": "Observed published score state. Not a reconstructed monthly path and not a historical real-time vintage of earlier months."
+    },
+    {
+      "kind": "published",
+      "source": "data/temperature_scores.json",
+      "observed_from": "current_published_state",
+      "scoring_cutoff": "2026-11",
+      "score_inputs_latest_reference_period": "2026-11",
+      "last_refresh_date": "2026-12-01",
+      "countries": {
+        "US": {
+          "Inflation": {
+            "level": 70.32,
+            "as_of": "2026-10"
+          },
+          "Labor": {
+            "level": 53.81,
+            "as_of": "2026-10"
+          },
+          "Activity": {
+            "level": 59.5,
+            "as_of": "2026-11"
+          },
+          "Consumer": {
+            "level": 50.25,
+            "as_of": "2026-11"
+          }
+        },
+        "CA": {
+          "Inflation": {
+            "level": 54.68,
+            "as_of": "2026-10"
+          },
+          "Labor": {
+            "level": 37.41,
+            "as_of": "2026-10"
+          },
+          "Activity": {
+            "level": 54.24,
+            "as_of": "2026-10"
+          },
+          "Consumer": {
+            "level": 47.45,
+            "as_of": "2026-09"
+          }
+        },
+        "AU": {
+          "Inflation": {
+            "level": 67.25,
+            "as_of": "2026-09"
+          },
+          "Labor": {
+            "level": 43.5,
+            "as_of": "2026-10"
+          },
+          "Activity": {
+            "level": 45.79,
+            "as_of": "2026-08"
+          },
+          "Consumer": {
+            "level": 49.1,
+            "as_of": "2026-09"
+          }
+        },
+        "NZ": {
+          "Inflation": {
+            "level": 64.25,
+            "as_of": "2026-Q2"
+          },
+          "Labor": {
+            "level": 36.51,
+            "as_of": "2026-Q2"
+          },
+          "Activity": {
+            "level": 52.23,
+            "as_of": "2026-10"
+          },
+          "Consumer": {
+            "level": 48.26,
+            "as_of": "2026-08"
+          }
+        },
+        "EA": {
+          "Inflation": {
+            "level": 61.5,
+            "as_of": "2026-11"
           },
           "Labor": {
             "level": 49.26,

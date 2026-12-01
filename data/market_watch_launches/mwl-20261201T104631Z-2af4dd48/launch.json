@@ -4957,7 +4957,9 @@
         "handoff_status": "request_ready",
         "handoff_url": null,
         "live_model_calls": 0,
-        "live_provider_dispatched": false,
+        "live_provider_dispatched": true,
+        "provider_output_accepted": true,
+        "provider_run_url": null,
         "receipt_matches": false,
         "receipt_present": false,
         "remote_freeze_verified": true,
@@ -4974,36 +4976,63 @@
       },
       "finished_at": null,
       "input_sha256": "999fe38b9b8776a2de99746088be1937a999be21329717dc33cff0ea63612f8f",
-      "output_sha256": "528000d44f323896edd75c1aa41dc6ffea0ba1dd952be1a199f1da1e1efbc570",
-      "reason": "awaiting_acp_one_shot_authority",
+      "output_sha256": "999fe38b9b8776a2de99746088be1937a999be21329717dc33cff0ea63612f8f",
+      "reason": "provider_output_accepted",
       "source_run_url": null,
       "stage": "05_acp_handoff",
       "started_at": null,
-      "status": "blocked"
+      "status": "succeeded"
     },
     "06_acceptance": {
       "artifact": null,
-      "details": {},
+      "details": {
+        "already_applied": true,
+        "applied": true,
+        "launch_id": "mwl-20261201T104631Z-2af4dd48",
+        "live_model_calls": 0,
+        "packet_sha256": "999fe38b9b8776a2de99746088be1937a999be21329717dc33cff0ea63612f8f",
+        "pm_count": 3,
+        "review_id": "review-001",
+        "trader_seats": 14
+      },
       "finished_at": null,
-      "input_sha256": null,
-      "output_sha256": null,
+      "input_sha256": "999fe38b9b8776a2de99746088be1937a999be21329717dc33cff0ea63612f8f",
+      "output_sha256": "999fe38b9b8776a2de99746088be1937a999be21329717dc33cff0ea63612f8f",
       "reason": null,
       "source_run_url": null,
       "stage": "06_acceptance",
       "started_at": null,
-      "status": "pending"
+      "status": "succeeded"
     },
     "07_finalize": {
       "artifact": null,
-      "details": {},
+      "details": {
+        "coverage": "PARTIAL",
+        "launch_id": "mwl-20261201T104631Z-2af4dd48",
+        "packet_sha256": "999fe38b9b8776a2de99746088be1937a999be21329717dc33cff0ea63612f8f",
+        "partial": true,
+        "publication": {
+          "core_status": "ok",
+          "may_publish": true,
+          "reason": "core inputs are structurally valid"
+        },
+        "review_id": "review-001",
+        "score_promotion": {
+          "ok": true,
+          "promoted": true,
+          "score_state_sha256": "96c6ed2b8284b29ad4534b41b48dfbfa31189ab879306e83b4524afc49ef82ee",
+          "scores_path": "/home/runner/work/market-watch-public-dashboard/market-watch-public-dashboard/data/temperature_scores.json"
+        },
+        "session_date": "2026-12-01"
+      },
       "finished_at": null,
-      "input_sha256": null,
-      "output_sha256": null,
+      "input_sha256": "999fe38b9b8776a2de99746088be1937a999be21329717dc33cff0ea63612f8f",
+      "output_sha256": "999fe38b9b8776a2de99746088be1937a999be21329717dc33cff0ea63612f8f",
       "reason": null,
       "source_run_url": null,
       "stage": "07_finalize",
       "started_at": null,
-      "status": "pending"
+      "status": "succeeded"
     },
     "08_pages": {
       "artifact": null,
@@ -5020,7 +5049,7 @@
   },
   "starting_pm_books_sha256": "5b5ec3235dc0cf91f611d4d5f7cf65c7646ae3d0551c09d65e09dcb24f70519e",
   "starting_trader_books_sha256": "d84fd5a4c47bc6813e11cce95541842541a3394cad0158525bad605abde20e59",
-  "status": "blocked",
+  "status": "running",
   "timezone": "America/New_York",
   "type": "MARKET_WATCH_LAUNCH"
 }

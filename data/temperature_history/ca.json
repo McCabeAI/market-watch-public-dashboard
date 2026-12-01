@@ -4,7 +4,7 @@
     "start": "2025-09-21",
     "end": "2026-09-21"
   },
-  "retrieved_at": "2026-11-23T12:00:05Z",
+  "retrieved_at": "2026-12-01T20:51:56Z",
   "notes": "Canada G0 temperature source backfill via StatCan WDS vectors; headline CPI y/y and wage y/y derived from official levels; retail via table 20-10-0056.",
   "live_ledger_cross_check": {
     "source": "data/temperature_scores.json",
@@ -1487,6 +1487,20 @@
           "release_date": "2026-08-28",
           "series_id": "GDP_real_market_prices_qq_v1594571783",
           "notes": "Official real GDP q/q SAAR."
+        },
+        {
+          "reference_period": "2026-Q3",
+          "value": 0.5,
+          "units": "percent",
+          "transformation": "qoq_sa_pct",
+          "publisher": "Statistics Canada",
+          "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610043401",
+          "vintage": "latest_available:52b2b392f903",
+          "retrieved_at": "2026-12-01T20:51:56Z",
+          "series_id": "GDP_real_market_prices_qq_v1594571783",
+          "revision_status": "final",
+          "source_series_id": "monthly_v65201210;quarterly_v1594571783",
+          "source_transformation": "mom_sa_pct_and_qoq_sa_pct"
         }
       ],
       "gaps": [
@@ -2221,6 +2235,19 @@
           "series_id": "household_disposable_income_v62305981",
           "raw_level": 1860216.0,
           "notes": "q/q household disposable income SAAR."
+        },
+        {
+          "reference_period": "2026-Q3",
+          "value": 0.3280831485729774,
+          "units": "percent",
+          "transformation": "qoq_sa_pct",
+          "publisher": "Statistics Canada",
+          "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610011201",
+          "vintage": "latest_available:7723896f401c",
+          "retrieved_at": "2026-12-01T20:51:56Z",
+          "series_id": "household_disposable_income_v62305981",
+          "revision_status": "final",
+          "source_series_id": "v62305981_derived_qq"
         }
       ],
       "gaps": [],
@@ -2302,6 +2329,19 @@
           "release_date": "2026-08-28",
           "series_id": "household_final_consumption_qq_v1594571755",
           "notes": "Official HH consumption q/q."
+        },
+        {
+          "reference_period": "2026-Q3",
+          "value": 0.5,
+          "units": "percent",
+          "transformation": "qoq_sa_pct",
+          "publisher": "Statistics Canada",
+          "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610010401",
+          "vintage": "latest_available:04ed0a0323a0",
+          "retrieved_at": "2026-12-01T20:51:56Z",
+          "series_id": "household_final_consumption_qq_v1594571755",
+          "revision_status": "final",
+          "source_series_id": "v1594571755"
         }
       ],
       "gaps": [],
