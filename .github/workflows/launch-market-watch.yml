@@ -599,6 +599,8 @@ jobs:
             tests.test_mw_pages_in_run_reconcile \
             tests.test_mw_research_parity \
             tests.test_pages_artifact_visibility \
+            tests.test_dec1_consumer_lineage_replay \
+            tests.test_observation_quarantine \
             -v
 
       - name: Run Pages artifact visibility action tests

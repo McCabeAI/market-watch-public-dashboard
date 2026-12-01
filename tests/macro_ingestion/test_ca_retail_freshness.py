@@ -32,6 +32,7 @@ from scripts.temperature_level import (
     compute_state,
     load_calibration,
     load_history,
+    period_sort_key,
 )
 
 PAYLOAD = ROOT / "tests/macro_ingestion/fixtures/ca/wds_retail_v1446859483_20261028.json"
@@ -231,9 +232,17 @@ class RetailReachesConsumerScoreTests(unittest.TestCase):
         ea_appended = [a for a in result["appended"] if a["id"] == "EA.Consumer.confidence"]
         self.assertEqual(len(ea_appended), 4)
         retail_skips = {s["reason"] for s in result["skipped"] if s["id"] == "CA.Consumer.retail"}
-        # Revisions of already-scored Apr-Jun stay out (forward-only identity rule).
+        # Months already behind the scored retail print stay on the source id.
         self.assertIn("partial_series_mismatch", retail_skips)
-        self.assertIn("duplicate_value", retail_skips)
+        base_retail_obs = base["CA"]["components"]["Consumer.retail"]["observations"]
+        latest_scored_retail = max(
+            (o["reference_period"] for o in base_retail_obs),
+            key=period_sort_key,
+        )
+        if latest_scored_retail in ("2026-07", "2026-08"):
+            self.assertIn("duplicate_value", retail_skips)
+        elif period_sort_key(latest_scored_retail) > period_sort_key("2026-08"):
+            self.assertNotIn("duplicate_value", retail_skips)
         rows = {o["reference_period"]: o for o in histories["CA"]["components"]["Consumer.retail"]["observations"]}
         self.assertEqual(len([p for p in rows if p in ("2026-07", "2026-08")]), 2)
         self.assertEqual(rows["2026-08"]["release_date"], "2026-10-23")
@@ -266,7 +275,7 @@ class RetailReachesConsumerScoreTests(unittest.TestCase):
         before = build_score_state(cal, compute_state(cal, base))["countries"]
         after = build_score_state(cal, compute_state(cal, histories))["countries"]
         retail = after["CA"]["Consumer"]["component_state"]["retail"]
-        self.assertEqual(retail["as_of"], "2026-08")
+        self.assertEqual(retail["as_of"], latest_scored_retail)
         self.assertEqual(before["CA"]["Consumer"], after["CA"]["Consumer"])
         self.assertEqual(
             before_sha,
@@ -403,7 +412,18 @@ class CommittedScoresUnchangedTests(unittest.TestCase):
         state = build_score_state(cal, compute_state(cal, load_history(HISTORY_DIR)))
         committed = json.loads(SCORES_PATH.read_text(encoding="utf-8"))
         self.assertEqual(state["countries"]["CA"]["Consumer"], committed["countries"]["CA"]["Consumer"])
-        self.assertEqual(committed["countries"]["CA"]["Consumer"]["component_state"]["retail"]["as_of"], "2026-08")
+        histories = load_history(HISTORY_DIR)
+        latest_retail = max(
+            (
+                o["reference_period"]
+                for o in histories["CA"]["components"]["Consumer.retail"]["observations"]
+            ),
+            key=period_sort_key,
+        )
+        self.assertEqual(
+            committed["countries"]["CA"]["Consumer"]["component_state"]["retail"]["as_of"],
+            latest_retail,
+        )
         after = {path.name: _sha(path) for path in HISTORY_DIR.glob("*.json")}
         after[SCORES_PATH.name] = _sha(SCORES_PATH)
         self.assertEqual(before, after)

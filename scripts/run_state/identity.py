@@ -147,6 +147,10 @@ APPROVED_PROJECTIONS: dict[str, SourceProjection] = {
         # under the score id; publisher revisions of scored months stay out.
         rewrite_forward_only=True,
     ),
+    # Recognized source/score labels. rewrite stays false: history already
+    # stores the score id, and a blanket alias would revise Q2 2026 income
+    # (history 2.12 vs derived ratio 2.12258). Forward-only rewrite appends
+    # later quarters under the score id without touching accepted prints.
     "CA.Consumer.income": SourceProjection(
         concept_id="CA.Consumer.income",
         source_series_id="v62305981_derived_qq",
@@ -158,6 +162,7 @@ APPROVED_PROJECTIONS: dict[str, SourceProjection] = {
         seasonal_adjustment=True,
         kind="label",
         rewrite=False,
+        rewrite_forward_only=True,
     ),
     "CA.Consumer.spending": SourceProjection(
         concept_id="CA.Consumer.spending",
@@ -170,6 +175,7 @@ APPROVED_PROJECTIONS: dict[str, SourceProjection] = {
         seasonal_adjustment=True,
         kind="label",
         rewrite=False,
+        rewrite_forward_only=True,
     ),
     "CA.Activity.gdp_domestic_demand": SourceProjection(
         concept_id="CA.Activity.gdp_domestic_demand",

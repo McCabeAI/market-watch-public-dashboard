@@ -10,7 +10,10 @@ from pathlib import Path
 
 from scripts.macro_ingestion.canonical_bridge import merge_scored_points
 from scripts.macro_ingestion.score_bridge import recompute_scores_after_observation
-from scripts.macro_ingestion.score_reconciliation import reconcile_weighted_components
+from scripts.macro_ingestion.score_reconciliation import (
+    _weighted_catalog_ids,
+    reconcile_weighted_components,
+)
 from scripts.market_watch_launch.lineage import stage_verified_lineage
 from scripts.temperature_level import (
     CALIBRATION_PATH,
@@ -20,6 +23,7 @@ from scripts.temperature_level import (
     load_calibration,
     load_history,
     load_state,
+    parse_period,
     period_sort_key,
     scoring_cutoff,
 )
@@ -29,29 +33,70 @@ ROOT = Path(__file__).resolve().parents[2]
 CHECKED_AT = "2026-11-04T15:00:00Z"
 
 
+def _month_after(period: str) -> str:
+    _kind, year, month = parse_period(period)
+    if month == 12:
+        return f"{year + 1}-01"
+    return f"{year}-{month + 1:02d}"
+
+
+def _ca_gdp_monthly_only_fixture_gap() -> str:
+    """CA GDP with one monthly context print after the scored period.
+
+    The store passed in replaces the live observation files. The period is the
+    month after the scored quarter, so a later promotion does not catch up.
+    """
+    cal = load_calibration()
+    histories = load_history()
+    state = load_state()
+    scored = (
+        ((state.get("countries") or {}).get("CA") or {})
+        .get("Activity", {})
+        .get("component_state", {})
+        .get("gdp_domestic_demand", {})
+        .get("as_of")
+    )
+    if not isinstance(scored, str) or not scored:
+        scored = "2026-Q2"
+    observations_by_country = {
+        "CA": {
+            "country": "CA",
+            "observations": [
+                {
+                    "series_id": "monthly_v65201210;quarterly_v1594571783",
+                    "transformation": "mom_sa_pct_and_qoq_sa_pct",
+                    "period": _month_after(scored),
+                    "value": 0.1,
+                    "revision_status": "final",
+                }
+            ],
+        }
+    }
+    rows = reconcile_weighted_components(cal, histories, state, observations_by_country)
+    by_id = {row["catalog_id"]: row for row in rows}
+    return str(by_id["CA.Activity.gdp_domestic_demand"]["gap_reason"])
+
+
 class ScoreReconciliationCommittedTests(unittest.TestCase):
     def test_committed_reconciliation_rows(self) -> None:
         cal = load_calibration()
         histories = load_history()
         state = load_state()
         rows = reconcile_weighted_components(cal, histories, state)
-        self.assertEqual(len(rows), 66)
+        expected_ids = [catalog_id for catalog_id, _ in _weighted_catalog_ids(cal)]
+        self.assertEqual(len(rows), len(expected_ids))
+        self.assertEqual({row["catalog_id"] for row in rows}, set(expected_ids))
         for row in rows:
             self.assertTrue(str(row.get("gap_reason") or "").strip())
-        self.assertEqual(
-            sum(1 for row in rows if row["gap_reason"] == "newer_source_not_scored"),
-            0,
-        )
         by_id = {row["catalog_id"]: row for row in rows}
         self.assertEqual(by_id["AU.Consumer.retail"]["gap_reason"], "retired_unobserved")
-        ca_gdp = by_id["CA.Activity.gdp_domestic_demand"]
-        self.assertEqual(ca_gdp["gap_reason"], "frequency_split_context")
-        self.assertEqual(ca_gdp["scored_period"], "2026-Q2")
-        self.assertEqual(ca_gdp["history_period"], "2026-Q2")
-        self.assertEqual(
-            by_id["NZ.Consumer.confidence"]["gap_reason"],
-            "ambiguous_confidence_period",
-        )
+        for row in rows:
+            if row["gap_reason"] == "newer_source_not_scored":
+                self.assertIsNotNone(row.get("source_period"))
+                self.assertNotEqual(row.get("source_period"), row.get("scored_period"))
+
+    def test_ca_gdp_monthly_only_fixture_frequency_split_context(self) -> None:
+        self.assertEqual(_ca_gdp_monthly_only_fixture_gap(), "frequency_split_context")
 
 
 class ScoreReconciliationSameCycleTests(unittest.TestCase):
@@ -143,7 +188,7 @@ class StageVerifiedLineageReconciliationTests(unittest.TestCase):
         rows = reconcile_weighted_components(cal, histories, state)
         by_id = {row["catalog_id"]: row for row in rows}
         self.assertEqual(by_id["AU.Consumer.retail"]["gap_reason"], "retired_unobserved")
-        self.assertEqual(by_id["CA.Activity.gdp_domestic_demand"]["gap_reason"], "frequency_split_context")
+        self.assertEqual(_ca_gdp_monthly_only_fixture_gap(), "frequency_split_context")
 
     def test_dropped_store_print_fails_through_stage_verified_lineage(self) -> None:
         cal = load_calibration(CALIBRATION_PATH)

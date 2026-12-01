@@ -152,11 +152,15 @@ def _enrich_row(
 
 def _score_bridge_payload(lineage: dict[str, Any]) -> dict[str, Any]:
     appended = lineage.get("appended_points") or []
+    quarantines = lineage.get("quarantines") or []
     summary = f"appended={len(appended)}"
+    if quarantines:
+        summary = f"{summary} quarantined={len(quarantines)}"
     payload: dict[str, Any] = {
         "ok": bool(lineage.get("ok")),
         "summary": summary,
         "rejections": list(lineage.get("rejections") or []),
+        "quarantines": list(quarantines),
     }
     if lineage.get("score_state_sha256"):
         payload["state_sha256"] = lineage["score_state_sha256"]
@@ -188,6 +192,10 @@ def _lineage_details(lineage: dict[str, Any]) -> dict[str, Any]:
         "appended_points": lineage.get("appended_points") or [],
         "rejections": list(lineage.get("rejections") or []),
         "lineage_dir": lineage.get("lineage_dir"),
+        "quarantines": list(lineage.get("quarantines") or []),
+        "partial": bool(lineage.get("partial")),
+        "partial_series": list(lineage.get("partial_series") or []),
+        "availability_warnings": list(lineage.get("availability_warnings") or []),
     }
 
 
