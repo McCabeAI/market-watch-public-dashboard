@@ -406,6 +406,8 @@ class FinalWorkflowWiringTests(unittest.TestCase):
             "tests.test_mw_pages_in_run_reconcile",
             "tests.test_mw_research_parity",
             "tests.test_pages_artifact_visibility",
+            "tests.test_dec1_consumer_lineage_replay",
+            "tests.test_observation_quarantine",
         ):
             self.assertIn(module, LAUNCH_WF)
         unit = job_block(LAUNCH_WF, "unit-tests")

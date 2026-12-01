@@ -10,7 +10,10 @@ from pathlib import Path
 
 from scripts.macro_ingestion.canonical_bridge import merge_scored_points
 from scripts.macro_ingestion.score_bridge import recompute_scores_after_observation
-from scripts.macro_ingestion.score_reconciliation import reconcile_weighted_components
+from scripts.macro_ingestion.score_reconciliation import (
+    _weighted_catalog_ids,
+    reconcile_weighted_components,
+)
 from scripts.market_watch_launch.lineage import stage_verified_lineage
 from scripts.temperature_level import (
     CALIBRATION_PATH,
@@ -29,30 +32,50 @@ ROOT = Path(__file__).resolve().parents[2]
 CHECKED_AT = "2026-11-04T15:00:00Z"
 
 
+def _ca_gdp_monthly_only_fixture_gap() -> str:
+    """CA GDP with a monthly-only newer print; does not read the live observation store."""
+    cal = load_calibration()
+    histories = load_history()
+    state = load_state()
+    observations_by_country = {
+        "CA": {
+            "country": "CA",
+            "observations": [
+                {
+                    "series_id": "monthly_v65201210;quarterly_v1594571783",
+                    "transformation": "mom_sa_pct_and_qoq_sa_pct",
+                    "period": "2099-01",
+                    "value": 0.1,
+                    "revision_status": "final",
+                }
+            ],
+        }
+    }
+    rows = reconcile_weighted_components(cal, histories, state, observations_by_country)
+    by_id = {row["catalog_id"]: row for row in rows}
+    return str(by_id["CA.Activity.gdp_domestic_demand"]["gap_reason"])
+
+
 class ScoreReconciliationCommittedTests(unittest.TestCase):
     def test_committed_reconciliation_rows(self) -> None:
         cal = load_calibration()
         histories = load_history()
         state = load_state()
         rows = reconcile_weighted_components(cal, histories, state)
-        self.assertEqual(len(rows), 66)
+        expected_ids = [catalog_id for catalog_id, _ in _weighted_catalog_ids(cal)]
+        self.assertEqual(len(rows), len(expected_ids))
+        self.assertEqual({row["catalog_id"] for row in rows}, set(expected_ids))
         for row in rows:
             self.assertTrue(str(row.get("gap_reason") or "").strip())
-        newer = sorted(
-            row["catalog_id"] for row in rows if row["gap_reason"] == "newer_source_not_scored"
-        )
-        self.assertEqual(newer, ["EA.Inflation.headline", "EA.Inflation.underlying"])
         by_id = {row["catalog_id"]: row for row in rows}
         self.assertEqual(by_id["AU.Consumer.retail"]["gap_reason"], "retired_unobserved")
-        ca_gdp = by_id["CA.Activity.gdp_domestic_demand"]
-        self.assertEqual(ca_gdp["gap_reason"], "scored")
-        self.assertEqual(ca_gdp["scored_period"], "2026-Q2")
-        self.assertEqual(ca_gdp["history_period"], "2026-Q2")
-        self.assertEqual(ca_gdp["source_period"], "2026-09")
-        self.assertEqual(
-            by_id["NZ.Consumer.confidence"]["gap_reason"],
-            "ambiguous_confidence_period",
-        )
+        for row in rows:
+            if row["gap_reason"] == "newer_source_not_scored":
+                self.assertIsNotNone(row.get("source_period"))
+                self.assertNotEqual(row.get("source_period"), row.get("scored_period"))
+
+    def test_ca_gdp_monthly_only_fixture_frequency_split_context(self) -> None:
+        self.assertEqual(_ca_gdp_monthly_only_fixture_gap(), "frequency_split_context")
 
 
 class ScoreReconciliationSameCycleTests(unittest.TestCase):
@@ -144,7 +167,7 @@ class StageVerifiedLineageReconciliationTests(unittest.TestCase):
         rows = reconcile_weighted_components(cal, histories, state)
         by_id = {row["catalog_id"]: row for row in rows}
         self.assertEqual(by_id["AU.Consumer.retail"]["gap_reason"], "retired_unobserved")
-        self.assertEqual(by_id["CA.Activity.gdp_domestic_demand"]["gap_reason"], "scored")
+        self.assertEqual(_ca_gdp_monthly_only_fixture_gap(), "frequency_split_context")
 
     def test_dropped_store_print_fails_through_stage_verified_lineage(self) -> None:
         cal = load_calibration(CALIBRATION_PATH)

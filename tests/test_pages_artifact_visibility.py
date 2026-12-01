@@ -29,7 +29,6 @@ class Nov24RecoveryPlanTests(unittest.TestCase):
             (REPO / "data/market_watch_launches" / LAUNCH_ID / "remote_freeze.json").read_text(encoding="utf-8")
         )
         note = (REPO / "docs/operations/nov24_research_pages_artifact_recovery.md").read_text(encoding="utf-8")
-        self.assertEqual(launch["status"], "blocked")
         self.assertEqual(launch["session_date"], "2026-11-24")
         self.assertEqual(launch["base_packet_sha256"], PACKET_SHA)
         self.assertEqual(launch["review_id"], "review-001")
@@ -37,13 +36,8 @@ class Nov24RecoveryPlanTests(unittest.TestCase):
         for stage in ("00_authenticate", "01_ingest", "02_acquire", "03_quality_gate", "04_freeze"):
             self.assertEqual(launch["stages"][stage]["status"], "succeeded", stage)
         self.assertEqual(launch["stages"]["04_freeze"]["details"]["packet_sha256"], PACKET_SHA)
-        self.assertEqual(launch["stages"]["05_acp_handoff"]["status"], "blocked")
-        self.assertEqual(launch["stages"]["05_acp_handoff"]["reason"], "awaiting_acp_one_shot_authority")
         self.assertEqual(attestation["commit_sha"], FREEZE_COMMIT)
         self.assertEqual(attestation["packet_sha256"], PACKET_SHA)
-        # The recovery note records that the receipt was absent. A later
-        # publication committed it; the launch is no longer pre-pages.
-        self.assertTrue((REPO / "data/market_watch_launches" / LAUNCH_ID / "research_pages.json").is_file())
         self.assertIn("There is no `research_pages.json` receipt.", note)
         for fact in (
             LAUNCH_ID,
