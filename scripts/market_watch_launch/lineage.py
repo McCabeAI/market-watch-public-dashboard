@@ -43,7 +43,8 @@ LINEAGE_SUBDIR = "lineage"
 HISTORY_SUBDIR = "history"
 STAGED_SCORES_NAME = "temperature_scores.json"
 
-_BLOCKING_SKIP_REASONS = frozenset({"partial_transform_mismatch", "partial_series_mismatch"})
+_QUARANTINE_SKIP_REASONS = frozenset({"partial_transform_mismatch", "partial_series_mismatch"})
+_BLOCKING_SKIP_REASONS = _QUARANTINE_SKIP_REASONS
 _NON_BLOCKING_SKIP_REASONS = frozenset(
     {
         "duplicate_value",
@@ -164,16 +165,130 @@ def _point_merge_outcome(
     return "unknown", None, append_index, skip_index
 
 
+def _preserved_history_observation(
+    histories: dict[str, dict[str, Any]],
+    calibration: dict[str, Any],
+    catalog_id: str,
+    *,
+    before_period: str,
+) -> dict[str, Any] | None:
+    """Latest calibrated observation strictly before ``before_period``."""
+    spec = calibration.get("components", {}).get(catalog_id)
+    if not isinstance(spec, dict):
+        return None
+    country = catalog_id.split(".", 1)[0]
+    history = histories.get(country)
+    if not isinstance(history, dict):
+        return None
+    history_key = spec.get("history_key")
+    comp = (history.get("components") or {}).get(history_key)
+    if not isinstance(comp, dict):
+        return None
+    try:
+        before_key = period_sort_key(before_period)
+    except ValueError:
+        return None
+    src_tf = str(spec.get("source_transformation") or "")
+    series_id = str(spec.get("series_id") or "")
+    best: dict[str, Any] | None = None
+    best_key: tuple[int, int] | None = None
+    for obs in comp.get("observations") or []:
+        if not isinstance(obs, dict):
+            continue
+        if str(obs.get("transformation") or "") != src_tf:
+            continue
+        if series_id and obs.get("series_id") and str(obs.get("series_id")) != series_id:
+            continue
+        period = obs.get("reference_period") or obs.get("period")
+        if not isinstance(period, str):
+            continue
+        try:
+            pk = period_sort_key(period)
+        except ValueError:
+            continue
+        if pk >= before_key:
+            continue
+        if best_key is None or pk > best_key:
+            best = obs
+            best_key = pk
+    if best is None:
+        return None
+    period = str(best.get("reference_period") or best.get("period") or "")
+    value = _finite_value(best.get("value"))
+    return {
+        "period": period,
+        "value": value,
+        "series_id": str(best.get("series_id") or "") or None,
+    }
+
+
+def _enrich_quarantine(
+    row: dict[str, Any],
+    *,
+    histories_before_merge: dict[str, dict[str, Any]],
+    calibration: dict[str, Any],
+) -> dict[str, Any]:
+    preserved = _preserved_history_observation(
+        histories_before_merge,
+        calibration,
+        str(row.get("id") or ""),
+        before_period=str(row.get("period") or ""),
+    )
+    out = dict(row)
+    out["disposition"] = "quarantined"
+    out["stale"] = True
+    if preserved:
+        out["preserved_period"] = preserved.get("period")
+        out["preserved_value"] = preserved.get("value")
+        out["preserved_series_id"] = preserved.get("series_id")
+    else:
+        out["preserved_period"] = None
+        out["preserved_value"] = None
+        out["preserved_series_id"] = None
+    return out
+
+
+def _quarantine_availability_warning(quarantine: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "catalog_id": quarantine.get("id"),
+        "reason": "quarantined_observation",
+        "rejection_reason": quarantine.get("reason"),
+        "period": quarantine.get("period"),
+        "preserved_period": quarantine.get("preserved_period"),
+        "stale": True,
+    }
+
+
+def _dedupe_rejection_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    seen: set[tuple[str, str, str, str, str]] = set()
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        key = (
+            str(row.get("id") or ""),
+            str(row.get("period") or ""),
+            str(row.get("reason") or ""),
+            str(row.get("series_id") or ""),
+            str(row.get("transformation") or ""),
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(row)
+    return out
+
+
 def _scored_lineage_rejections(
     *,
     points: list[dict[str, Any]],
     merge: dict[str, Any],
     histories_before_merge: dict[str, dict[str, Any]],
     calibration: dict[str, Any],
-) -> list[dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Split newer scored merge failures into systemic rejections vs quarantines."""
     appended = list(merge.get("appended") or [])
     skipped = list(merge.get("skipped") or [])
-    rejections: list[dict[str, Any]] = []
+    systemic: list[dict[str, Any]] = []
+    quarantines: list[dict[str, Any]] = []
     ai = 0
     si = 0
 
@@ -209,17 +324,19 @@ def _scored_lineage_rejections(
         if not blocking:
             continue
 
-        rejections.append(
-            {
-                "id": catalog_id,
-                "reason": skip_reason,
-                "series_id": series_id,
-                "transformation": transformation,
-                "period": period,
-            }
-        )
+        row = {
+            "id": catalog_id,
+            "reason": skip_reason,
+            "series_id": series_id,
+            "transformation": transformation,
+            "period": period,
+        }
+        if skip_reason in _QUARANTINE_SKIP_REASONS:
+            quarantines.append(row)
+        else:
+            systemic.append(row)
 
-    return rejections
+    return systemic, quarantines
 
 
 def _point_is_eligible_for_reconciliation(
@@ -725,12 +842,13 @@ def stage_verified_lineage(
 
     merge = bridge.merge or {}
     merge_appended = list(merge.get("appended") or [])
-    rejections = _scored_lineage_rejections(
+    systemic_merge, quarantine_merge = _scored_lineage_rejections(
         points=verified_points,
         merge=merge,
         histories_before_merge=histories_before_merge,
         calibration=calibration,
     )
+    rejections: list[dict[str, Any]] = list(systemic_merge)
     availability_warnings: list[dict[str, Any]] = []
     if not rejections and bridge.state is not None:
         recon_rejections, availability_warnings = _weighted_reconciliation_issues(
@@ -741,6 +859,8 @@ def stage_verified_lineage(
             points=verified_points,
             merge=merge,
         )
+        # A catalog id that also has an identity quarantine does not hide a
+        # dropped eligible print or a stale scored as_of. Those stay systemic.
         if recon_rejections:
             rejections = recon_rejections
     if not rejections and bridge.state is not None:
@@ -755,6 +875,9 @@ def stage_verified_lineage(
         _copy_canonical_histories(canonical_history_dir, staging_history)
         if scores_path.is_file():
             scores_path.unlink()
+        fail_rejections = _dedupe_rejection_rows(
+            rejections + systemic_merge + quarantine_merge
+        )
         return {
             "ok": False,
             "checked_at": checked_at,
@@ -762,13 +885,32 @@ def stage_verified_lineage(
             "provenance_sha256": _provenance_sha256([]),
             "appended_points": [],
             "appended_count": 0,
-            "rejections": rejections,
+            "rejections": fail_rejections,
             "availability_warnings": availability_warnings,
             "component_deltas": [],
             "lineage_dir": str(lineage_root),
             "mode": mode,
             "error": "score_lineage_rejected",
         }
+
+    quarantines: list[dict[str, Any]] = []
+    partial = False
+    partial_series: list[str] = []
+    if quarantine_merge:
+        partial = True
+        seen_ids: set[str] = set()
+        for row in quarantine_merge:
+            enriched = _enrich_quarantine(
+                row,
+                histories_before_merge=histories_before_merge,
+                calibration=calibration,
+            )
+            quarantines.append(enriched)
+            catalog_id = str(enriched.get("id") or "")
+            if catalog_id and catalog_id not in seen_ids:
+                seen_ids.add(catalog_id)
+                partial_series.append(catalog_id)
+            availability_warnings.append(_quarantine_availability_warning(enriched))
 
     if not scores_path.is_file():
         _write_json_atomic(scores_path, bridge.state)
@@ -846,6 +988,9 @@ def stage_verified_lineage(
         "component_deltas": component_deltas,
         "lineage_dir": str(lineage_root),
         "mode": mode,
+        "partial": partial,
+        "quarantines": quarantines,
+        "partial_series": partial_series,
     }
 
 
@@ -863,11 +1008,18 @@ def apply_lineage_to_macro_hard(
     macro = dict(out.get("macro_hard") or {})
     extra = dict(macro.get("extra") or {})
     extra["temperature_scores"] = scores
-    extra["score_lineage"] = {
+    score_lineage: dict[str, Any] = {
         "provenance_sha256": summary.get("provenance_sha256"),
         "checked_at": summary.get("checked_at"),
         "appended": summary.get("appended_points") or [],
     }
+    if summary.get("quarantines") is not None:
+        score_lineage["quarantines"] = summary.get("quarantines") or []
+    if summary.get("partial_series") is not None:
+        score_lineage["partial_series"] = summary.get("partial_series") or []
+    if summary.get("partial") is not None:
+        score_lineage["partial"] = bool(summary.get("partial"))
+    extra["score_lineage"] = score_lineage
     macro["extra"] = extra
     digest = summary.get("score_state_sha256")
     if isinstance(digest, str) and digest:

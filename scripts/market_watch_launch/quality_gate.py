@@ -1069,6 +1069,28 @@ def _load_open_positions(ctx: dict) -> list[dict[str, Any]] | None:
     return positions
 
 
+def fold_observation_quarantines(result: dict[str, Any], lineage: dict[str, Any] | None) -> dict[str, Any]:
+    """Union lineage observation quarantines into gate coverage without blocking."""
+    if not isinstance(lineage, dict):
+        return result
+    quarantine_series = lineage.get("partial_series") or []
+    if not quarantine_series:
+        return result
+    out = dict(result)
+    merged_partial: list[str] = []
+    seen: set[str] = set()
+    for item in list(out.get("partial_series") or []) + list(quarantine_series):
+        key = str(item)
+        if key in seen:
+            continue
+        seen.add(key)
+        merged_partial.append(key)
+    out["partial_series"] = merged_partial
+    out["coverage"] = "PARTIAL"
+    out["observation_quarantines"] = list(lineage.get("quarantines") or [])
+    return out
+
+
 def run(launch: dict, ctx: dict) -> dict:
     ingest_stage = (launch.get("stages") or {}).get("01_ingest") or {}
     acquire_stage = (launch.get("stages") or {}).get("02_acquire") or {}
@@ -1098,6 +1120,9 @@ def run(launch: dict, ctx: dict) -> dict:
 
     rows = _annotate_source_health(rows, ctx)
     result = evaluate_gate(rows=rows, families=families, positions=_load_open_positions(ctx))
+    lineage_details = ingest_details.get("lineage")
+    if isinstance(lineage_details, dict):
+        result = fold_observation_quarantines(result, lineage_details)
     series_run_states = ingest_details.get("series_run_states")
     if isinstance(series_run_states, list) and series_run_states:
         policy = evaluate_policy(series_run_states)
