@@ -2644,6 +2644,64 @@
       "run_id": "overnight-20261130",
       "schema_version": 1,
       "thesis": "The book stays flat, with no defensive expression cleaner than doing nothing. Cash SOFR at 3.95 still sits below the US two-year at 4.69, so a front-end receive would fade hikes that strip still prices, while Brent at 95.44 and inflation pressure on the Fed leave a receive of the US ten-year at 4.94 leaning against the inflation impulse into the December 9 FOMC and December 10 CPI. AUDUSD at 0.6668 is already down 5.08 percent over one month, and long yen at USDJPY 159.54 leans against carry versus the Japan two-year at 1.761, with VIX already at 26.8."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 2500000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-12-01T15:51:56.673142-05:00",
+      "conviction": 56,
+      "decision_fingerprint": "36c3d2623650070352066b1f8d9f989f558ab43a96f3d7c54d385ed60aa1c395",
+      "event_id": "jde-0cf73d358e6643a3",
+      "funding_view": null,
+      "invalidation": "The view changes if euro-dollar retraces its five-day decline, or if December hike chatter fades while Brent falls away from 95.7 and removes the energy tax on the euro area.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-c6463dda918b"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-perma-bear-pos-c6463dda918b"
+      ],
+      "memory_context_sha256": "560d4e466569230b2809ae3143a2c0046eb5c23a1d9f9249768fd98d5c62f717",
+      "outcome_links": [],
+      "owner_id": "perma-bear",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "685da2d73221a1c047c7963d30e268358a61359163fc73ef53b52729747d6d2e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-01T15:51:56.673142-05:00",
+        "evidence_hash": "a8c597cb4b3d3cd6c0af4f4e156a03b83bb02283520f8adf6cf9a5779d7a5d52",
+        "overnight_run_id": "overnight-20261201",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Short euro-dollar in 2.5 million dollars of notional, a tactical defensive short against late-cycle dollar strength. Brent near 95.7 taxes the euro area while hike chatter into the December meeting keeps the dollar bid, and euro-dollar at 1.0907 is already a one-year extreme. Half the usual spot size reflects that much of the decline is already in the price.",
+      "run_id": "overnight-20261201",
+      "schema_version": 1,
+      "thesis": "Short euro-dollar in 2.5 million dollars of notional, a tactical defensive short against late-cycle dollar strength. Brent near 95.7 taxes the euro area while hike chatter into the December meeting keeps the dollar bid, and euro-dollar at 1.0907 is already a one-year extreme. Half the usual spot size reflects that much of the decline is already in the price."
     }
   ],
   "schema_version": 1,

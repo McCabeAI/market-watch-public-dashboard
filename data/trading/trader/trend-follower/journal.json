@@ -2698,6 +2698,64 @@
       "run_id": "overnight-20261130",
       "schema_version": 1,
       "thesis": "Hold with no new size. Five-session moves are too small to ride: euro-dollar is down 0.30 percent over five sessions after a 1.55 percent one-month decline, dollar-yen is up 0.57 percent over five sessions and 0.94 percent over one month at 159.54, and the ten-year near 4.94 is only about 10 basis points lower over five sessions. The one-month Australian dollar decline of 5.08 percent to 0.6668 and the one-month dollar-krone rise of 5.05 percent to 9.7518 are the persistent prints, but this week does not confirm they are still running."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDCHF",
+          "notional_usd": 5000000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-12-01T15:51:56.673142-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "634c773ad3a49c14655a49168f3432a8b93639696804c8e7f900cd1a6e9d8b90",
+      "event_id": "jde-63c89a7439874043",
+      "funding_view": null,
+      "invalidation": "Dollar-franc gives back its five-day advance, or the dollar stops making highs against the euro and sterling as December hike chatter fades.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-c4d9560662ec"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-trend-follower-pos-c4d9560662ec"
+      ],
+      "memory_context_sha256": "bb51c554b7840e77ac889cc8d4f77762c5bedd55ee82e9b90d03f19a675a8bc3",
+      "outcome_links": [],
+      "owner_id": "trend-follower",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "9ad19a16bb2c39c89469d5fdcbc4bcb99339cf6bf3ba6edf6eb0a1e701068787"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-01T15:51:56.673142-05:00",
+        "evidence_hash": "a8c597cb4b3d3cd6c0af4f4e156a03b83bb02283520f8adf6cf9a5779d7a5d52",
+        "overnight_run_id": "overnight-20261201",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Buy 5 million dollars of dollar-franc at 0.843. It is the persistent leader, up about 0.62 percent over five sessions and about 2.1 one-year standard deviations above its mean, while the euro, sterling, and the kiwi are still falling against the dollar. There is no reversal close. Paying Canada's two-year is the best rates trend, but that mark is a session behind and dollar-Canada fell over the same window.",
+      "run_id": "overnight-20261201",
+      "schema_version": 1,
+      "thesis": "Buy 5 million dollars of dollar-franc at 0.843. It is the persistent leader, up about 0.62 percent over five sessions and about 2.1 one-year standard deviations above its mean, while the euro, sterling, and the kiwi are still falling against the dollar. There is no reversal close. Paying Canada's two-year is the best rates trend, but that mark is a session behind and dollar-Canada fell over the same window."
     }
   ],
   "schema_version": 1,

@@ -147,14 +147,14 @@
     "nav_usd": 99911572.88,
     "net_pnl_usd": -88427.12,
     "pressure_flags": [],
-    "prior_competition_rank": 14,
-    "rank_change": 0,
+    "prior_competition_rank": 13,
+    "rank_change": 1,
     "raw_pnl_rank": 14,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 50000.0,
     "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": 0.0,
+    "session_pnl_change_usd": -10245.11,
     "status": "ok"
   },
   "learning": {
@@ -165,7 +165,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "45bd3873a82e11d7b51645347b7582ba020f9df108834f3482a5302af64b5249",
+  "memory_context_sha256": "597258237dd58d2c00cfc3dbef44ec4627764b8bab08bc2d3edf98d102af3114",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -234,7 +234,7 @@
     "axes": {
       "chase_pressure": {
         "band": "calm",
-        "trend": "down",
+        "trend": "flat",
         "value": 0.13
       },
       "complacency": {
@@ -250,12 +250,12 @@
       "external_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.17
+        "value": 0.16
       },
       "frustration": {
         "band": "calm",
         "trend": "down",
-        "value": 0.13
+        "value": 0.12
       },
       "revenge_pressure": {
         "band": "calm",
@@ -283,11 +283,6 @@
     "profile_version": 1,
     "recent_events": [
       {
-        "kind": "session_loss",
-        "magnitude": 0.16592856,
-        "run_id": "overnight-20261123"
-      },
-      {
         "kind": "rank_drop_minor",
         "magnitude": 1.0,
         "run_id": "overnight-20261123"
@@ -295,7 +290,7 @@
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "87b97d56667f7788dd994cd99834ba632d4174d9f76001a3fa00c17a28654793",
+    "state_sha256": "dde1bc2af4ffcd37344324953d113eb16443cebd6f7bc6a87e051fcd2828cc4c",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 1,

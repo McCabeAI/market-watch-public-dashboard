@@ -137,8 +137,8 @@
   ],
   "as_of": "2026-12-01T15:51:56.673142-05:00",
   "calibration": {
-    "average_holding_seconds": 773741,
-    "average_realized_pnl_usd": 55981.83,
+    "average_holding_seconds": 717098,
+    "average_realized_pnl_usd": 43558.78,
     "breakeven": 1,
     "by_asset_class": {
       "rates": {
@@ -146,11 +146,11 @@
         "total_realized_pnl_usd": -27250.0
       },
       "spot_fx": {
-        "count": 3,
-        "total_realized_pnl_usd": 363140.96
+        "count": 4,
+        "total_realized_pnl_usd": 332161.46
       }
     },
-    "closed_trade_count": 6,
+    "closed_trade_count": 7,
     "conviction_buckets": {
       "high": {
         "average_pnl_usd": null,
@@ -163,14 +163,14 @@
         "hit_rate": null
       },
       "medium": {
-        "average_pnl_usd": 64940.44,
-        "count": 5,
-        "hit_rate": 0.75
+        "average_pnl_usd": 48953.78,
+        "count": 6,
+        "hit_rate": 0.6
       }
     },
-    "losses": 1,
+    "losses": 2,
     "sample_note": "Calibration is descriptive only. No competence label is inferred from small samples.",
-    "total_realized_pnl_usd": 335890.96,
+    "total_realized_pnl_usd": 304911.46,
     "wins": 4
   },
   "capital_owner": null,
@@ -193,7 +193,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 50000.0,
     "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": 0.0,
+    "session_pnl_change_usd": 22784.64,
     "status": "ok"
   },
   "learning": {
@@ -204,58 +204,8 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "17933d67f1c04c0c0c5eca49e3c25bfb8ac7841358ba32c9aff746ef7b54bfc0",
-  "open_positions": [
-    {
-      "asset_class": "spot_fx",
-      "conviction": 58,
-      "current_notional_usd": 5000000.0,
-      "entry_mark": 1.1,
-      "harvest": {
-        "asset_class": "spot_fx",
-        "catalyst_by": null,
-        "catalyst_logic": "A stall in December hike pricing after the overnight 6.6bp rise, or a bounce in euro off 1.0975 that shows the extreme is being sold rather than extended.",
-        "current_mark": 1.0957,
-        "current_notional_usd": 5000000.0,
-        "entry_mark": 1.0975,
-        "expected_mark_direction": null,
-        "framing": "swing",
-        "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": null,
-        "holding_seconds": 377237,
-        "horizon_elapsed_fraction": 0.2183,
-        "horizon_status": "within",
-        "instrument": "EURUSD",
-        "intended_horizon_days": 20,
-        "mae_usd": -8200.46,
-        "mechanical_order": false,
-        "mfe_usd": 0.0,
-        "move_versus_entry_intent": "unknown",
-        "order_policy": "review_only",
-        "position_id": "pos-0f631a7750c2",
-        "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-        "realization_logic": "Euro lifts off the one-year extreme once December hike pricing stops being marked higher and dollar longs have no fresh information to buy.",
-        "realized_pnl_usd": 0.0,
-        "recorded_mfe_usd": 0.0,
-        "retained_mfe_fraction": null,
-        "review_move_bp": null,
-        "review_required": false,
-        "review_threshold_usd": 100000.0,
-        "review_triggers": [],
-        "risk_context": "legacy_or_spot",
-        "side": "long",
-        "total_pnl_usd": -8200.46,
-        "trade_id": "trd-trader-positioning-cynic-pos-0f631a7750c2",
-        "unrealized_pnl_usd": -8200.46
-      },
-      "instrument": "EURUSD",
-      "opened_at": "2026-11-27T07:04:39.364763-05:00",
-      "position_id": "pos-0f631a7750c2",
-      "risk_capital_usd": 50000.0,
-      "side": "long",
-      "trade_id": "trd-trader-positioning-cynic-pos-0f631a7750c2"
-    }
-  ],
+  "memory_context_sha256": "0e2926d09c9e4ccc22db76372b5f4293f61baa7633c6a7576374f631f666bb92",
+  "open_positions": [],
   "owner_id": "positioning-cynic",
   "owner_type": "trader",
   "postmortems_due": [],
@@ -329,7 +279,7 @@
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "54bc5f329a3fe034d69dd63b0749db1d73063daa5445fff2ee1727a330e8680c",
+    "state_sha256": "099aed09016c0f2d3168928dbe5271f7cd70275d9850950abfbd4c1e56149ccb",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 0,
@@ -337,6 +287,17 @@
     }
   },
   "recent_closed_trades": [
+    {
+      "asset_class": "spot_fx",
+      "closed_at": "2026-12-01T15:51:56.673142-05:00",
+      "conviction": 58,
+      "holding_duration_seconds": 377237,
+      "instrument": "EURUSD",
+      "opened_at": "2026-11-27T07:04:39.364763-05:00",
+      "realized_pnl_usd": -30979.5,
+      "side": "long",
+      "trade_id": "trd-trader-positioning-cynic-pos-0f631a7750c2"
+    },
     {
       "asset_class": "spot_fx",
       "closed_at": "2026-11-19T05:32:19.294844-05:00",

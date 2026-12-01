@@ -4,9 +4,9 @@
     "chase_pressure": {
       "band": "calm",
       "baseline": 0.1,
-      "delta_last_cycle": -0.005,
+      "delta_last_cycle": 0.0004,
       "half_life_cycles": 4.0,
-      "value": 0.1267
+      "value": 0.1271
     },
     "complacency": {
       "band": "calm",
@@ -25,16 +25,16 @@
     "external_pressure": {
       "band": "calm",
       "baseline": 0.1,
-      "delta_last_cycle": -0.0044,
+      "delta_last_cycle": -0.0013,
       "half_life_cycles": 6.0,
-      "value": 0.1362
+      "value": 0.1349
     },
     "frustration": {
       "band": "calm",
       "baseline": 0.1,
-      "delta_last_cycle": -0.0051,
+      "delta_last_cycle": 0.0004,
       "half_life_cycles": 3.0,
-      "value": 0.1195
+      "value": 0.1199
     },
     "revenge_pressure": {
       "band": "calm",
@@ -58,21 +58,21 @@
       "value": 0.25
     }
   },
-  "cycle_count": 41,
+  "cycle_count": 42,
   "engine_version": 1,
   "flags": [],
   "flat_cycles_pending": 0,
   "last_capital_owner_standing": null,
-  "last_event_seq": 80,
+  "last_event_seq": 82,
   "last_learning_status": "compliant",
   "last_repeated_error_counts": {},
   "last_review_id": "review-001",
-  "last_run_id": "overnight-20261130",
+  "last_run_id": "overnight-20261201",
   "metrics": {
     "conviction_volatility": 0.0,
     "distortion_verdicts": 0,
     "inconclusive_verdicts": 0,
-    "self_report_clean_cycles": 41,
+    "self_report_clean_cycles": 42,
     "self_report_mismatches": 0,
     "sharpened_verdicts": 0
   },
@@ -81,9 +81,9 @@
   "profile_version": 1,
   "provenance": "seeded_baseline_v1",
   "schema_version": 1,
-  "state_sha256": "07a6a55563278b999c4e32e0219dc103c9fa18b5f4485581e52aa280d7d4f8d4",
+  "state_sha256": "ef785f1c8dd033ebefe376056e7500c9450c14c6dd392536179dcb131c1addbf",
   "streaks": {
-    "flat_cycles": 41,
+    "flat_cycles": 42,
     "session_loss": 0,
     "session_win": 0,
     "trade_loss": 0,

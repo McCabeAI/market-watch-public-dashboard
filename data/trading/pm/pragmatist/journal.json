@@ -2969,6 +2969,60 @@
       "run_id": "overnight-20261130",
       "schema_version": 1,
       "thesis": "Euro at 1.0957 carries a one-year z-score of -2.60 and the Australian dollar at 0.6668 has already fallen 5.08 percent over one month, while dollar-yen sits at 159.54, VIX at 26.8, and Brent at 95.44. The US two-year at 4.69 stands well above SOFR at 3.95, with Canada GDP today, the FOMC on December 9, and CPI on December 10. That combination is a stressed tape with the event still ahead, so the book stays flat."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-01T17:37:56.814802-05:00",
+      "conviction": 55,
+      "decision_fingerprint": "e16fb8950300bad93820e1adabbb2393af95a67766d9d93c1aba9f7eb8f84780",
+      "event_id": "jde-64fb367e99f64a5b",
+      "funding_view": null,
+      "invalidation": "Reopen a single if dollar-yen trades back under about 158.5 with intervention deferred, or if the December meeting kills the hike bid and a major leaves its extreme with a fresh markable curve.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "a12bc6edffa6df743063027b72c589cbe07e5736dadd846fac603422b197b9c1",
+      "outcome_links": [],
+      "owner_id": "pragmatist",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "fdfb71f6017d1564678e14862da45a91b0a9a329eca697de56a563c808db7035"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-01T15:51:56.673142-05:00",
+        "evidence_hash": "773f73d822788d7d55508e3571089aad5ca4354e284df2288d6785b6040fd898",
+        "overnight_run_id": "overnight-20261201",
+        "review_id": "review-001",
+        "review_packet_id": "prp-pragmatist-overnight-20261201-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays in cash. Dollar-yen at 159.87 is the least stretched major, but it sits only a few pips under the 160 intervention watch, so a long has no stop that survives the gap already in the headlines. Euro-dollar, sterling, the kiwi, and dollar-franc are one-year extremes, and buying the Australian dollar bounce would short the dollar before the December meeting settles the hike chatter. Official SOFR at 4.03 percent is the holding until that meeting opens a path that is not already in the price.",
+      "run_id": "overnight-20261201",
+      "schema_version": 1,
+      "thesis": "The book stays in cash. Dollar-yen at 159.87 is the least stretched major, but it sits only a few pips under the 160 intervention watch, so a long has no stop that survives the gap already in the headlines. Euro-dollar, sterling, the kiwi, and dollar-franc are one-year extremes, and buying the Australian dollar bounce would short the dollar before the December meeting settles the hike chatter. Official SOFR at 4.03 percent is the holding until that meeting opens a path that is not already in the price."
     }
   ],
   "schema_version": 1,

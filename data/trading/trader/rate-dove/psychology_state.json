@@ -4,37 +4,37 @@
     "chase_pressure": {
       "band": "calm",
       "baseline": 0.1,
-      "delta_last_cycle": -0.0011,
+      "delta_last_cycle": -0.0009,
       "half_life_cycles": 4.0,
-      "value": 0.1055
+      "value": 0.1046
     },
     "complacency": {
       "band": "calm",
       "baseline": 0.1,
-      "delta_last_cycle": -0.001,
+      "delta_last_cycle": -0.0009,
       "half_life_cycles": 5.0,
-      "value": 0.1067
+      "value": 0.1058
     },
     "defensiveness": {
       "band": "calm",
       "baseline": 0.2,
       "delta_last_cycle": -0.0002,
       "half_life_cycles": 6.0,
-      "value": 0.2019
+      "value": 0.2017
     },
     "external_pressure": {
       "band": "calm",
       "baseline": 0.1,
-      "delta_last_cycle": -0.0026,
+      "delta_last_cycle": -0.0023,
       "half_life_cycles": 6.0,
-      "value": 0.121
+      "value": 0.1187
     },
     "frustration": {
       "band": "calm",
       "baseline": 0.1,
-      "delta_last_cycle": -0.0008,
+      "delta_last_cycle": -0.0006,
       "half_life_cycles": 3.0,
-      "value": 0.1029
+      "value": 0.1023
     },
     "revenge_pressure": {
       "band": "calm",
@@ -48,7 +48,7 @@
       "baseline": 0.5,
       "delta_last_cycle": -0.0003,
       "half_life_cycles": 12.0,
-      "value": 0.5053
+      "value": 0.505
     },
     "thesis_attachment": {
       "band": "calm",
@@ -58,21 +58,21 @@
       "value": 0.3497
     }
   },
-  "cycle_count": 41,
+  "cycle_count": 42,
   "engine_version": 1,
   "flags": [],
   "flat_cycles_pending": 0,
   "last_capital_owner_standing": null,
-  "last_event_seq": 48,
+  "last_event_seq": 49,
   "last_learning_status": "compliant",
   "last_repeated_error_counts": {},
   "last_review_id": "review-001",
-  "last_run_id": "overnight-20261130",
+  "last_run_id": "overnight-20261201",
   "metrics": {
     "conviction_volatility": 0.0,
     "distortion_verdicts": 0,
     "inconclusive_verdicts": 0,
-    "self_report_clean_cycles": 41,
+    "self_report_clean_cycles": 42,
     "self_report_mismatches": 0,
     "sharpened_verdicts": 0
   },
@@ -81,9 +81,9 @@
   "profile_version": 1,
   "provenance": "seeded_baseline_v1",
   "schema_version": 1,
-  "state_sha256": "318d05d51d8f9aebb94ccbfdc3f8ccaefe42a881e9735a3081b2e4e7c41e8eac",
+  "state_sha256": "5f7cc70bff1face23c9b6675f441b1da878c30886285058456106b8912c6d2b5",
   "streaks": {
-    "flat_cycles": 2,
+    "flat_cycles": 0,
     "session_loss": 2,
     "session_win": 0,
     "trade_loss": 0,
@@ -94,7 +94,8 @@
     "revenge": []
   },
   "trailing_open_risk_capital_usd": [
-    37500.0
+    37500.0,
+    50000.0
   ],
   "type": "TRADER_PSYCHOLOGY_STATE"
 }

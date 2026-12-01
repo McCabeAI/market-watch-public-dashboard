@@ -2715,6 +2715,62 @@
       "run_id": "overnight-20261130",
       "schema_version": 1,
       "thesis": "The short euro stays on because the front end still pays the dollar: the US two-year at 4.69 versus the euro-area two-year at 3.07 is about 162 basis points, and EURUSD at 1.0957 is down 1.55 percent over the month and still lower over five days. VIX at 26.8, Brent near 95, and the Australian dollar down about 5 percent in a month describe a dollar bid while Europe wears the energy bill. A one-year z-score of -2.60 and the December 9 FOMC plus December 10 CPI are a real squeeze risk, but the tape has not reversed the rate or risk impulse."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 150000000,
+          "position_id": "pm-swinger-cca5e82a9a1e",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-12-01T17:37:56.536228-05:00",
+      "conviction": 76,
+      "decision_fingerprint": "9d00210adcf43b8ab5dc75864e8f9094c2c26e5010c59cb2b8781fee54c2ee8a",
+      "event_id": "jde-feba8b2f43434d2e",
+      "funding_view": null,
+      "invalidation": "Cover the euro short if spot rebounds through 1.1120 or if policy reverses before December 4.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-swinger-cca5e82a9a1e"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "c8a0f01ff73ac035b003472ed121274eb656022ae8a6547fc791d96e91779ef7",
+      "outcome_links": [],
+      "owner_id": "swinger",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "950aeef027f00ea2b2966f5a5dd23aa1bf4526eb58d6964bc8dd90f0d5aada0a"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-01T15:51:56.673142-05:00",
+        "evidence_hash": "a5aa5dae98b827e5bf7652d74d9fc0e3738367a5f4dd3612532425d8a0157e44",
+        "overnight_run_id": "overnight-20261201",
+        "review_id": "review-001",
+        "review_packet_id": "prp-swinger-overnight-20261201-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Euro-dollar at 1.0907 is still falling, about half a percent lower over five sessions and a deep one-year extreme, while Brent near 95.7 taxes the euro area and December hike chatter is still the public story. The 150 million short from 1.0968 is ahead, and neither a rebound through 1.1120 nor a policy reversal before December 4 has printed. Adding here would pile into an extreme that is already the book. Hold the short.",
+      "run_id": "overnight-20261201",
+      "schema_version": 1,
+      "thesis": "Euro-dollar at 1.0907 is still falling, about half a percent lower over five sessions and a deep one-year extreme, while Brent near 95.7 taxes the euro area and December hike chatter is still the public story. The 150 million short from 1.0968 is ahead, and neither a rebound through 1.1120 nor a policy reversal before December 4 has printed. Adding here would pile into an extreme that is already the book. Hold the short."
     }
   ],
   "schema_version": 1,

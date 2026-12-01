@@ -1833,6 +1833,52 @@
       "run_id": "overnight-20261130",
       "seq": 80,
       "skipped_reason": null
+    },
+    {
+      "annotations": {
+        "flat_cycles": 42,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-12-01T15:51:56.673142-05:00",
+      "event_id": "pse-000081",
+      "flat_cycles": 42,
+      "kind": "decay_tick",
+      "owner_id": "vol-convexity",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261201",
+      "seq": 81,
+      "skipped_reason": null
+    },
+    {
+      "at": "2026-12-01T15:51:56.673142-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "chase_pressure": 0.0219,
+        "external_pressure": 0.0082,
+        "frustration": 0.0104
+      },
+      "event_id": "pse-000082",
+      "kind": "flat_with_market",
+      "magnitude": 1.0,
+      "mismatch": false,
+      "owner_id": "vol-convexity",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261201",
+      "scale": 1.0,
+      "seq": 82,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "flat_cycles": 42
+      }
     }
   ],
   "owner_id": "vol-convexity",

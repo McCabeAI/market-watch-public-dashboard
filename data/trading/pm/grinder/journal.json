@@ -2674,6 +2674,62 @@
       "run_id": "overnight-20261130",
       "schema_version": 1,
       "thesis": "Official NY Fed SOFR at 3.95 percent, effective 2026-11-25, is the zero-alpha hurdle, and no new risk is added. Buying EURUSD at 1.0957 does not clear that hurdle into the December 9 FOMC: the spot pays no coupon, the US two-year at 4.69 leaves dollar funding expensive, and VIX at 26.8 prices an adverse move larger than the accrual. Selling AUDUSD at 0.6668 fails the same test, with Brent at 95.44 still a bid for the commodity currency. Traders are on hold, so the book stays flat until a markable expression beats SOFR on its own economics."
+    },
+    {
+      "actions": [
+        {
+          "action": "NO_TRADE",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-01T17:37:57.079698-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "bfa5fda523c3d036e8a11c865a67559bf867d1a3a072bab7bd6ea324aaf664f9",
+      "event_id": "jde-9fa637c8681b40d8",
+      "funding_view": null,
+      "invalidation": "A fresh line would require euro-dollar to reverse before the December meeting as hike chatter fades, or dollar-yen to reject 160 with intervention risk out of the path while the Japan carry is still intact.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "34a02b779a12daa29004de56ff4ddcd84c867086c0dce4b1b0a89cbc0bf9795c",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "c45f0fca3470c1e63846dd1e3c74bf7294e6fe6bd820371da4ccfff3c7c47f13"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-01T15:51:56.673142-05:00",
+        "evidence_hash": "6dd70df5e7291077f31a6c174809cdcff8b41328367d403dba001666e25b015b",
+        "overnight_run_id": "overnight-20261201",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261201-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book is flat and stays flat. Euro-dollar at 1.0907 is already a one-year extreme after another half-percent slide, so a new short and a new long are both betting on a path the market has already printed. Dollar-yen at 159.87 still carries the gap between SOFR at 4.03 percent and Japan's two-year at 1.804 percent, and the pair sits just under the 160 intervention watch, where one gap can give back months of that carry. The euro two-year at 3.08 percent sits below the funding rate while December hike chatter is still the live story.",
+      "run_id": "overnight-20261201",
+      "schema_version": 1,
+      "thesis": "The book is flat and stays flat. Euro-dollar at 1.0907 is already a one-year extreme after another half-percent slide, so a new short and a new long are both betting on a path the market has already printed. Dollar-yen at 159.87 still carries the gap between SOFR at 4.03 percent and Japan's two-year at 1.804 percent, and the pair sits just under the 160 intervention watch, where one gap can give back months of that carry. The euro two-year at 3.08 percent sits below the funding rate while December hike chatter is still the live story."
     }
   ],
   "schema_version": 1,

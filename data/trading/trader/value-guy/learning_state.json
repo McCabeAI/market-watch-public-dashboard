@@ -4,7 +4,20 @@
   "learning_default_count": 2,
   "learning_status": "compliant",
   "repeated_error_escalations": [],
-  "retrieved_lessons": [],
+  "retrieved_lessons": [
+    {
+      "at": "2026-12-01T15:51:56.673142-05:00",
+      "disposition": "DOES_NOT_APPLY",
+      "instruments": [
+        "AUDUSD"
+      ],
+      "lesson_id": "les-6e2681e3bbf4",
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "rationale": "This open is a new Australian dollar long at 0.6649 against a one-year z-score near -2, not a reopen of the closed dollar-Canada short that round-tripped near 1.43 before its horizon. The later 1.423 print stays a separate question and is not the expression being booked.",
+      "run_id": "overnight-20261201"
+    }
+  ],
   "schema_version": 1,
   "type": "LEARNING_COMPLIANCE"
 }

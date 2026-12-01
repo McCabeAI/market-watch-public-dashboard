@@ -2757,6 +2757,64 @@
       "run_id": "overnight-20261130",
       "schema_version": 1,
       "thesis": "Hold the EURUSD long, notional 5 million, through the December 9 FOMC and December 10 CPI. Dollar strength is the crowded consensus, marked by a euro one-year z-score of -2.60 and USDJPY at 159.54, so this long is the side with the better ownership asymmetry. The story is extended and still paid: the one-month return is -1.55, the US two-year at 4.69 versus the euro-area two-year at 3.07 is a wide gap, VIX is 26.8, and Brent is 95.44. That extension is a reason to keep the washed-out euro."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 5000000,
+          "position_id": "pos-0f631a7750c2",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-01T15:51:56.673142-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "941a3b3fe255d668a8c78d7d087345064d438748723200e3b69d5b403d54e343",
+      "event_id": "jde-321dd26388a84abd",
+      "funding_view": null,
+      "invalidation": "The exit is the wrong ownership call if euro-dollar trades back above 1.0975 and December hike pricing stops extending, because that would mean the crowded euro short was being squeezed.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-0f631a7750c2"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-positioning-cynic-pos-0f631a7750c2"
+      ],
+      "memory_context_sha256": "17933d67f1c04c0c0c5eca49e3c25bfb8ac7841358ba32c9aff746ef7b54bfc0",
+      "outcome_links": [],
+      "owner_id": "positioning-cynic",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "54bc5f329a3fe034d69dd63b0749db1d73063daa5445fff2ee1727a330e8680c"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-01T15:51:56.673142-05:00",
+        "evidence_hash": "a8c597cb4b3d3cd6c0af4f4e156a03b83bb02283520f8adf6cf9a5779d7a5d52",
+        "overnight_run_id": "overnight-20261201",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the 5 million euro-dollar long. Spot is 1.0907, through the 1.0975 level on this long, and the large euro short is being paid at a one-year extreme after another five-session decline. December hike chatter is still the public story, so this long is a failed fade of a crowd that is being paid. Closing it removes that fade without joining the crowded short.",
+      "run_id": "overnight-20261201",
+      "schema_version": 1,
+      "thesis": "Close the 5 million euro-dollar long. Spot is 1.0907, through the 1.0975 level on this long, and the large euro short is being paid at a one-year extreme after another five-session decline. December hike chatter is still the public story, so this long is a failed fade of a crowd that is being paid. Closing it removes that fade without joining the crowded short."
     }
   ],
   "schema_version": 1,

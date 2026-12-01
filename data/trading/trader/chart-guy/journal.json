@@ -777,6 +777,60 @@
       "run_id": "overnight-20261130",
       "schema_version": 1,
       "thesis": "Stay flat. USDNOK spot at 9.7518 is back on the old range break near 9.753, with a five-session change of about zero against a one-month change of 5.05 percent, so the break is no longer a live continuation. Other G10 five-session changes are small, with USDJPY at 0.57 percent the largest, and none are large enough to book."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-01T15:51:56.673142-05:00",
+      "conviction": 58,
+      "decision_fingerprint": "6f743667d8d8579e7cdaf32a7dd9292f2626072cff4bc6b0d17654b212ad328b",
+      "event_id": "jde-b5ec4fc8337b4774",
+      "funding_view": null,
+      "invalidation": "The flat call changes on a later daily close that carries dollar-yen, or another major whose one-year z-score is still inside about 2, further in the same direction as its five-day return by at least the size of that five-day move.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "1849f7e73f0695cd3604e1ee6185a19609d42a44c2520f9a89d999a853ce80bb",
+      "outcome_links": [],
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "a70ce834674c250f088a9af3f7fb21fff565e8f3862961e67de6b61c9b232a11"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-01T15:51:56.673142-05:00",
+        "evidence_hash": "a8c597cb4b3d3cd6c0af4f4e156a03b83bb02283520f8adf6cf9a5779d7a5d52",
+        "overnight_run_id": "overnight-20261201",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "No trade. Five-day closes and one-year z-scores split the dollar: euro-dollar, sterling, and the New Zealand dollar are extended lows still falling, while dollar-franc is an extended high, so those four are stretched closes rather than fresh entries. Dollar-yen at 159.87 is the moderate reading, up about half a percent over five sessions with a one-year z-score near 0.67, but no printed close-range bound gives an adverse close and a farther target.",
+      "run_id": "overnight-20261201",
+      "schema_version": 1,
+      "thesis": "No trade. Five-day closes and one-year z-scores split the dollar: euro-dollar, sterling, and the New Zealand dollar are extended lows still falling, while dollar-franc is an extended high, so those four are stretched closes rather than fresh entries. Dollar-yen at 159.87 is the moderate reading, up about half a percent over five sessions with a one-year z-score near 0.67, but no printed close-range bound gives an adverse close and a farther target."
     }
   ],
   "schema_version": 1,

@@ -3772,6 +3772,64 @@
       "run_id": "overnight-20261130",
       "schema_version": 1,
       "thesis": "Stay flat. The US two-year at 4.69 is up 8 basis points on the last session and down about 7 basis points over five sessions, with the ten-year at 4.94 and cash SOFR at 3.95, so the hike is already in the front end. The next clean test is the December 9 decision and the December 10 inflation print. Australia's two-year at 4.586 is a completed hiking strip relative to that cash backdrop, and euro-dollar at 1.0957 is already a deep one-year stretch, a weaker hawkish expression than waiting."
+    },
+    {
+      "actions": [
+        {
+          "action": "OPEN",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": 2500000,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-12-01T15:51:56.673142-05:00",
+      "conviction": 57,
+      "decision_fingerprint": "bca7916c3b1e976c3fbbf256d85ace17c06b8cb3d75272d5fddc6ed2fc78dce4",
+      "event_id": "jde-70b10f8d10574019",
+      "funding_view": null,
+      "invalidation": "The long fails if the December meeting drops the hike debate and dollar-yen gives back the five-day rise, if authorities act on the 160 watch, or if the Japanese ten-year rally reverses and local yields close the gap with US policy.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-99856e5eb30a"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-rate-hawk-pos-99856e5eb30a"
+      ],
+      "memory_context_sha256": "9246605cf24246b8201c23b3c4a8fd847df3e31f3c571d6de1bd62771a948d97",
+      "outcome_links": [],
+      "owner_id": "rate-hawk",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "8c2f283f336dd9d3d1d8b9ad9d7ccd3f034536923214d209b42c30f87d518da9"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-01T15:51:56.673142-05:00",
+        "evidence_hash": "a8c597cb4b3d3cd6c0af4f4e156a03b83bb02283520f8adf6cf9a5779d7a5d52",
+        "overnight_run_id": "overnight-20261201",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Open a 2.5 million long dollar-yen. US restraint is the live hawkish impulse, with SOFR at 4.03 and hike headlines in the tape, while Japan's 10-year yield fell 12.8 basis points to 2.71 and dollar-yen at 159.87 still has only a 0.67 one-year z-score. Euro, sterling, and the franc have already banked that dollar impulse at one-year extremes, so size stays capped by the 160 watch.",
+      "run_id": "overnight-20261201",
+      "schema_version": 1,
+      "thesis": "Open a 2.5 million long dollar-yen. US restraint is the live hawkish impulse, with SOFR at 4.03 and hike headlines in the tape, while Japan's 10-year yield fell 12.8 basis points to 2.71 and dollar-yen at 159.87 still has only a 0.67 one-year z-score. Euro, sterling, and the franc have already banked that dollar impulse at one-year extremes, so size stays capped by the 160 watch."
     }
   ],
   "schema_version": 1,

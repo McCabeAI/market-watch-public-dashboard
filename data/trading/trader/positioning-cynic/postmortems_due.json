@@ -147,6 +147,32 @@
       "postmortem_id": "pmd-f93cef64feda",
       "status": "submitted",
       "trade_id": "trd-trader-positioning-cynic-pos-42a60282429f"
+    },
+    {
+      "created_at": "2026-12-01T15:51:56.673142-05:00",
+      "created_run_id": "overnight-20261201",
+      "facts": {
+        "asset_class": "spot_fx",
+        "closed_at": "2026-12-01T15:51:56.673142-05:00",
+        "conviction": 58,
+        "entry_mark": 1.1,
+        "exit_mark": 1.09,
+        "exit_reason_category": null,
+        "expression": null,
+        "holding_duration_seconds": 377237,
+        "instrument": "EURUSD",
+        "invalidation": "The long ends on a new euro low below 1.0975 together with December hike pricing rising by more than the 6.6bp added overnight. Fresh hawkish information would still be entering the price.",
+        "opened_at": "2026-11-27T07:04:39.364763-05:00",
+        "rationale_status": "present",
+        "realized_pnl_usd": -30979.5,
+        "side": "long",
+        "thesis": null
+      },
+      "owner_id": "positioning-cynic",
+      "owner_type": "trader",
+      "postmortem_id": "pmd-130390adbed4",
+      "status": "due",
+      "trade_id": "trd-trader-positioning-cynic-pos-0f631a7750c2"
     }
   ],
   "schema_version": 1,

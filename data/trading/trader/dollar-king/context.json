@@ -222,8 +222,58 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "64d2b7ab53b9ae8ba66566668a218372376810ad779d38e2afd0e8e77193605d",
-  "open_positions": [],
+  "memory_context_sha256": "b7cc4a5e23b6b71e6f98359573ea8443905a12acc5505f9628304b491faa2122",
+  "open_positions": [
+    {
+      "asset_class": "spot_fx",
+      "conviction": 62,
+      "current_notional_usd": 5000000.0,
+      "entry_mark": 159.87,
+      "harvest": {
+        "asset_class": "spot_fx",
+        "catalyst_by": null,
+        "catalyst_logic": "The December meeting confirms or kills hike chatter, and a test of 160 either extends the move or invites intervention.",
+        "current_mark": 159.86980837993949,
+        "current_notional_usd": 5000000.0,
+        "entry_mark": 159.87,
+        "expected_mark_direction": null,
+        "framing": "tactical",
+        "full_size_hold_requires_reunderwrite": false,
+        "giveback_usd": null,
+        "holding_seconds": 0,
+        "horizon_elapsed_fraction": 0.0,
+        "horizon_status": "within",
+        "instrument": "USDJPY",
+        "intended_horizon_days": 15,
+        "mae_usd": 0.0,
+        "mechanical_order": false,
+        "mfe_usd": 0.0,
+        "move_versus_entry_intent": "unknown",
+        "order_policy": "review_only",
+        "position_id": "pos-c98c8a7a0527",
+        "question": "If flat today, would you initiate this exact trade at this exact size and level?",
+        "realization_logic": "Dollar-yen pays if the rate gap and hike wagers carry spot through 160 while Japanese yields stay soft.",
+        "realized_pnl_usd": 0.0,
+        "recorded_mfe_usd": 0.0,
+        "retained_mfe_fraction": null,
+        "review_move_bp": null,
+        "review_required": false,
+        "review_threshold_usd": 100000.0,
+        "review_triggers": [],
+        "risk_context": "legacy_or_spot",
+        "side": "long",
+        "total_pnl_usd": 0.0,
+        "trade_id": "trd-trader-dollar-king-pos-c98c8a7a0527",
+        "unrealized_pnl_usd": 0.0
+      },
+      "instrument": "USDJPY",
+      "opened_at": "2026-12-01T15:51:56.673142-05:00",
+      "position_id": "pos-c98c8a7a0527",
+      "risk_capital_usd": 50000.0,
+      "side": "long",
+      "trade_id": "trd-trader-dollar-king-pos-c98c8a7a0527"
+    }
+  ],
   "owner_id": "dollar-king",
   "owner_type": "trader",
   "postmortems_due": [],
@@ -252,17 +302,17 @@
       "defensiveness": {
         "band": "calm",
         "trend": "down",
-        "value": 0.26
+        "value": 0.25
       },
       "external_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.16
+        "value": 0.15
       },
       "frustration": {
         "band": "calm",
         "trend": "down",
-        "value": 0.15
+        "value": 0.14
       },
       "revenge_pressure": {
         "band": "calm",
@@ -302,9 +352,9 @@
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "ec72d9c618f530dc974b9752825998b8c1df3426084849c6f8a0f53b50bcbf67",
+    "state_sha256": "821b6b318a812877b255b2c6299d34452f0ec7900a107788011ce48e6873ea55",
     "streaks": {
-      "flat_cycles": 1,
+      "flat_cycles": 0,
       "session_loss": 0,
       "session_win": 4
     }

@@ -2526,6 +2526,60 @@
       "run_id": "overnight-20261130",
       "schema_version": 1,
       "thesis": "Hold, with no new structure. No listed currency or rates option, strike, or premium is in the freeze, so convexity into the December 9 FOMC and December 10 CPI cannot be bought. Equity volatility at 26.8 as of November 26 is already elevated and is not a currency-option premium, which leaves dollar-yen at 159.54 the spot risk not to chase, alongside euro at 1.0957 and gold at 3639.60."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-01T15:51:56.673142-05:00",
+      "conviction": 62,
+      "decision_fingerprint": "6f799f0c17744d52d138bb009ad86f5cc866db74e4159099c4295e92b59ec320",
+      "event_id": "jde-0d787f5cb7864d58",
+      "funding_view": null,
+      "invalidation": "The stand-aside is invalidated if dollar-yen trades through 160 and holds without an intervention-driven reversal while euro-dollar extends lower from 1.0907, which would mark a dollar trend rather than a two-sided gap.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "7c1094bdd1ea188af576a88f335566694a6780e6e0877f39816e3cd442e3de26",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "f2350e87dc7347455307f64dee0996156e47b7bc8c00a1a3ab9d1122ed893839"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-01T15:51:56.673142-05:00",
+        "evidence_hash": "a8c597cb4b3d3cd6c0af4f4e156a03b83bb02283520f8adf6cf9a5779d7a5d52",
+        "overnight_run_id": "overnight-20261201",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stand aside with zero new notional. Dollar-yen at 159.87 sits under the 160 intervention watch, and a spot short does not bound a gap that can run through the figure or snap back. Euro-dollar at 1.0907 is a deep one-year extreme, but dollar-franc at 0.843 is also extended, so a spot euro bounce fights a broad dollar bid. The structures that fit are options, and this packet has no premium, strike, or implied vol.",
+      "run_id": "overnight-20261201",
+      "schema_version": 1,
+      "thesis": "Stand aside with zero new notional. Dollar-yen at 159.87 sits under the 160 intervention watch, and a spot short does not bound a gap that can run through the figure or snap back. Euro-dollar at 1.0907 is a deep one-year extreme, but dollar-franc at 0.843 is also extended, so a spot euro bounce fights a broad dollar bid. The structures that fit are options, and this packet has no premium, strike, or implied vol."
     }
   ],
   "schema_version": 1,
