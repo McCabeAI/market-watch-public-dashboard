@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-01T15:51:56.673142-05:00",
+  "as_of": "2026-12-02T04:46:49.477127-05:00",
   "central_bank_research": [
     {
       "headline": "Fed Chairman Kevin Warsh stresses importance of AI to the economy, but says it could disappoint",
@@ -13,6 +13,58 @@
     }
   ],
   "news": [
+    {
+      "headline": "Japanese Bonds Drop as Fed Rate-Hike Bets Drive Treasury Selloff",
+      "market_salience": {
+        "components": {
+          "asset_named": 3,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 5,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 5,
+          "distribution_weight": 0,
+          "novelty": 0,
+          "recency": 0,
+          "shock": 2,
+          "subject_penalty": 0
+        },
+        "distribution": "high",
+        "score": 15
+      },
+      "published_at": "2026-12-01T11:00:00-05:00",
+      "source_name": "Bloomberg",
+      "summary": "Japanese government bonds fell broadly on Wednesday, tracking a sharp selloff in US Treasuries overnight as expectations for further Federal Reserve interest-rate hikes mounted.",
+      "transmission": {
+        "affected_assets": [
+          "USD",
+          "UST"
+        ],
+        "channel": "g10_policy",
+        "channels": [
+          "g10_policy",
+          "usd_rates"
+        ],
+        "components": {
+          "asset_named": 3,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 5,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 5,
+          "shock": 2,
+          "subject_penalty": 0
+        },
+        "disposition": "show",
+        "reason_code": "g10_policy_path",
+        "score": 15
+      },
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/japanese-bonds-drop-as-fed-rate-hike-bets-drive-treasury-selloff"
+    },
     {
       "headline": "US 10-Year Yield Tops 5% as Wagers on Fed Rate Hikes Mount",
       "market_salience": {
@@ -116,6 +168,208 @@
       }
     },
     {
+      "headline": "AI debt selloff exposes growing divide in financing its growth",
+      "market_salience": {
+        "components": {
+          "asset_named": 3,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 5,
+          "channel_g10_policy": 0,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 0,
+          "distribution_weight": 0,
+          "novelty": 0,
+          "recency": 0,
+          "shock": 3,
+          "subject_penalty": 0
+        },
+        "distribution": "standard",
+        "score": 11
+      },
+      "published_at": "2026-12-01T16:03:00-05:00",
+      "source_name": "Reuters",
+      "summary": "A selloff in AI-related debt is splitting the sector between companies funded by established earnings and borrowers relying on future revenue, and \u200cbetween capital-heavy infrastructure builders and ...",
+      "transmission": {
+        "affected_assets": [
+          "credit_spreads",
+          "UST"
+        ],
+        "channel": "credit_funding",
+        "channels": [
+          "credit_funding"
+        ],
+        "components": {
+          "asset_named": 3,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 5,
+          "channel_g10_policy": 0,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 0,
+          "shock": 3,
+          "subject_penalty": 0
+        },
+        "disposition": "show",
+        "reason_code": "ai_capex_credit",
+        "score": 11
+      },
+      "url": "https://www.reuters.com/legal/transactional/ai-debt-selloff-exposes-growing-divide-financing-its-growth-2026-12-02/"
+    },
+    {
+      "headline": "SpaceX, CoreWeave tap structured deals as AI financing shifts beyond bonds",
+      "market_salience": {
+        "components": {
+          "asset_named": 3,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 5,
+          "channel_g10_policy": 0,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 0,
+          "distribution_weight": 0,
+          "novelty": 0,
+          "recency": 0,
+          "shock": 3,
+          "subject_penalty": 0
+        },
+        "distribution": "standard",
+        "score": 11
+      },
+      "published_at": "2026-12-01T13:37:32-05:00",
+      "source_name": "CNBC",
+      "summary": "Headline-only public metadata; article body was not retrieved.",
+      "transmission": {
+        "affected_assets": [
+          "credit_spreads",
+          "UST"
+        ],
+        "channel": "credit_funding",
+        "channels": [
+          "credit_funding"
+        ],
+        "components": {
+          "asset_named": 3,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 5,
+          "channel_g10_policy": 0,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 0,
+          "shock": 3,
+          "subject_penalty": 0
+        },
+        "disposition": "show",
+        "reason_code": "ai_capex_credit",
+        "score": 11
+      },
+      "url": "https://www.cnbc.com/2026/12/01/spacex-coreweave-ai-financing.html"
+    },
+    {
+      "headline": "Yen\u2019s Slide Past 160 Tests Tokyo as Traders Eye Fed Decision",
+      "market_salience": {
+        "components": {
+          "asset_named": 2,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 5,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 0,
+          "distribution_weight": 0,
+          "novelty": 0,
+          "recency": 0,
+          "shock": 2,
+          "subject_penalty": 0
+        },
+        "distribution": "high",
+        "score": 9
+      },
+      "published_at": "2026-12-01T13:45:00-05:00",
+      "source_name": "Bloomberg",
+      "summary": "The yen\u2019s slide past 160 per dollar is testing Japanese authorities\u2019 tolerance for further weakness, with traders betting Tokyo may hold off on intervention until after next week\u2019s Federal Reserve ...",
+      "transmission": {
+        "affected_assets": [
+          "USD"
+        ],
+        "channel": "g10_policy",
+        "channels": [
+          "g10_policy"
+        ],
+        "components": {
+          "asset_named": 2,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 5,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 0,
+          "shock": 2,
+          "subject_penalty": 0
+        },
+        "disposition": "assess",
+        "reason_code": "g10_policy_path",
+        "score": 9
+      },
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/yen-s-slide-past-160-tests-tokyo-as-traders-eye-fed-decision"
+    },
+    {
+      "headline": "Bank of Canada announces finalists for the twelfth annual Governor\u2019s Challenge",
+      "market_salience": {
+        "components": {
+          "asset_named": 2,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 5,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 0,
+          "distribution_weight": 0,
+          "novelty": 0,
+          "recency": 0,
+          "shock": 2,
+          "subject_penalty": 0
+        },
+        "distribution": "standard",
+        "score": 9
+      },
+      "published_at": "2026-12-01T05:00:54-05:00",
+      "source_name": "Bank of Canada",
+      "summary": "The Bank of Canada has announced the five finalist teams in the 2026-27 edition of The Governor\u2019s Challenge, a competition where university students simulate the role of advisor to the Bank\u2019s Governing Council.",
+      "transmission": {
+        "affected_assets": [
+          "CAD"
+        ],
+        "channel": "g10_policy",
+        "channels": [
+          "g10_policy"
+        ],
+        "components": {
+          "asset_named": 2,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 5,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 0,
+          "channel_usd_rates": 0,
+          "shock": 2,
+          "subject_penalty": 0
+        },
+        "disposition": "assess",
+        "reason_code": "g10_policy_path",
+        "score": 9
+      },
+      "url": "https://www.bankofcanada.ca/2026/12/bank-canada-announces-finalists-twelfth-annual-governors-challenge/"
+    },
+    {
       "headline": "Yen at Weakest Since July Puts Traders on Intervention Watch",
       "market_salience": {
         "components": {
@@ -212,6 +466,57 @@
       }
     },
     {
+      "headline": "Mideast Looks to Oil Storage Near Consumers, Energy Aspects Says",
+      "market_salience": {
+        "components": {
+          "asset_named": 2,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 0,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 5,
+          "channel_usd_rates": 0,
+          "distribution_weight": 0,
+          "novelty": 0,
+          "recency": 0,
+          "shock": 0,
+          "subject_penalty": 0
+        },
+        "distribution": "high",
+        "score": 7
+      },
+      "published_at": "2026-12-01T17:15:00-05:00",
+      "source_name": "Bloomberg",
+      "summary": "State-run energy giants in the Persian Gulf region are likely to store more oil closer to their consumers as a safeguard against future supply disruptions, according to the founder of consultancy ...",
+      "transmission": {
+        "affected_assets": [
+          "Brent",
+          "WTI"
+        ],
+        "channel": "oil_energy_tot",
+        "channels": [
+          "oil_energy_tot"
+        ],
+        "components": {
+          "asset_named": 2,
+          "channel_china_spillover": 0,
+          "channel_credit_funding": 0,
+          "channel_g10_policy": 0,
+          "channel_geopolitics": 0,
+          "channel_global_risk": 0,
+          "channel_oil_energy": 5,
+          "channel_usd_rates": 0,
+          "shock": 0,
+          "subject_penalty": 0
+        },
+        "disposition": "assess",
+        "reason_code": "oil_supply_shock",
+        "score": 7
+      },
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/mideast-looks-to-oil-storage-near-consumers-energy-aspects-says"
+    },
+    {
       "headline": "BlackRock Japan Upbeat on JGBs as Global Buyers Eye Lofty Yields",
       "market_salience": {
         "components": {
@@ -233,7 +538,6 @@
         "score": 9
       },
       "published_at": "2026-11-29T08:00:00-05:00",
-      "source_name": null,
       "summary": "BlackRock Inc.\u2019s Japan team sees higher Japanese government bond yields drawing greater global investor interest in one of the world\u2019s largest sovereign debt markets.",
       "transmission": {
         "affected_assets": [
@@ -262,9 +566,9 @@
       }
     }
   ],
-  "overnight_run_id": "overnight-20261201",
+  "overnight_run_id": "overnight-20261202",
   "schema_version": 1,
   "source": "overnight-assemble-overlay",
-  "summary": "Overnight focus: US 10-Year Yield Tops 5% as Wagers on Fed Rate Hikes Mount; Bob Michele Sees \u2018Good-as-It-Gets\u2019 Bond Market Before Fed Hike; Yen at Weakest Since July Puts Traders on Intervention Watch.",
+  "summary": "Overnight markets carried a cautious tone: Treasuries and Japanese government bonds sold off on revived talk that the Federal Reserve could hike again, with yesterday\u2019s coverage putting the US 10-year through 5 percent even though today\u2019s US cash curve did not print. The dollar stayed firm\u2014the euro near 1.09 at the bottom of its one-year range and dollar-yen at 159.87, still shy of 160 but with traders watching Tokyo after intraday moves through that level. Oil held at elevated marks\u2014WTI 86.41 and Brent 94.79\u2014and gold at 3628; AI-linked credit weakened, separating issuers with earnings from those leaning on future revenue. US equities closed with the Nasdaq at 24800 on December 1. Watch ISM services on December 3, US and Canada labour data on December 4, then the FOMC on December 9, US CPI on December 10, and the ECB on December 17.",
   "type": "OVERNIGHT_ACCEPTED_PUBLIC_NEWS"
 }

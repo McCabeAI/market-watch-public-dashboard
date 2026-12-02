@@ -1,15 +1,15 @@
 {
-  "as_of": "2026-12-01T17:40:24.544875-05:00",
-  "assembled_dataset": "data/overnight/runs/overnight-20261201/assembled_dataset.json",
+  "as_of": "2026-12-02T06:44:35.060278-05:00",
+  "assembled_dataset": "data/overnight/runs/overnight-20261202/assembled_dataset.json",
   "books_path": "data/overnight/books/latest.json",
   "dry_run": false,
-  "overnight_run_id": "overnight-20261201",
+  "overnight_run_id": "overnight-20261202",
   "publication": {
     "catastrophic_families": [],
     "core_status": "ok",
     "families": {
       "central_bank_research": {
-        "as_of": "2026-12-01T15:51:56.673142-05:00",
+        "as_of": "2026-12-02T04:46:49.477127-05:00",
         "blocking": false,
         "catastrophic": false,
         "digest": "05a92f03969ae7bf003ae6df2f584365d3f14971f4112a4fae9e54198fe24767",
@@ -31,10 +31,10 @@
         "status": "fresh"
       },
       "market_state": {
-        "as_of": "2026-12-01T22:40:23Z",
+        "as_of": "2026-12-02T11:44:34Z",
         "blocking": false,
         "catastrophic": false,
-        "digest": "2a23d9698b30f0a43b2f10b0826ca30707a691bed0bf8514ed3ecc8f4dd2ccfa",
+        "digest": "4699cd4e95f80b718e6546033f08d8b57f91aa514ea61751c0f8a1953b51f7d6",
         "notes": [
           "non-preflight source staleness stays visible and does not block the market_state family: NZ_rates",
           "source-isolated unavailable feeds: CME_positioning, NZ_rates, US_rates"
@@ -42,18 +42,18 @@
         "status": "fresh"
       },
       "news": {
-        "as_of": "2026-12-01T15:51:56.673142-05:00",
+        "as_of": "2026-12-02T04:46:49.477127-05:00",
         "blocking": false,
         "catastrophic": false,
-        "digest": "0d34a8e6f476a0ec9392cef3ebc290c24422377a32d0efbf820efa6081eed461",
+        "digest": "4a94b8fc1ba75a5e1cb67144bfcdc86d26903f6af10b468b16aca84f180ab13f",
         "notes": [
           "accepted current-cycle ACP research supplement"
         ],
         "status": "fresh"
       }
     },
-    "last_successful_pm_run_id": "overnight-20261201",
-    "last_successful_review_run_id": "overnight-20261201",
+    "last_successful_pm_run_id": "overnight-20261202",
+    "last_successful_review_run_id": "overnight-20261202",
     "may_publish": true,
     "pm_books_status": "fresh",
     "reason": "core inputs are structurally valid",
