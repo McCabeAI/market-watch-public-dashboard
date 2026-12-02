@@ -1,0 +1,272 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-02T10:04:27+00:00",
+      "release_sha256": "8a4ff11f78d01ee7c7e2b4541e61f05ef15f7fc56b822238650d3ed9120b9a2b",
+      "run_attempt": "1",
+      "run_id": "46854225379",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/46854225379",
+      "site_sha256": "989f3151f0a0e141e9fefdc08d9c43bebc2d3ca1ee26824850c3d2f9e18380b3"
+    }
+  ],
+  "launch_id": "mwl-20261202T094649Z-37b73510",
+  "launch_terminal": false,
+  "packet_sha256": "efe43055d545697b699ed12553185ddd7eedba79fac62ae4b8ecdf66a1047947",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-01T17:40:24.544875-05:00",
+      "as_of": "2026-12-01T15:51:56.673142-05:00",
+      "books_run_id": "overnight-20261201",
+      "overnight_run_id": "overnight-20261201",
+      "packet_sha256": "999fe38b9b8776a2de99746088be1937a999be21329717dc33cff0ea63612f8f"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-02T04:46:49.477127-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 15,
+        "partial": true
+      },
+      "as_of": "2026-12-02T04:46:49.477127-05:00",
+      "counts": {
+        "considered": 12,
+        "eligible": 3,
+        "rejected": {
+          "out_of_window": 4,
+          "unattributed": 5
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "credit_spreads",
+            "UST"
+          ],
+          "channel": "credit_funding",
+          "currency": "current",
+          "discovery_source": "reuters_credit",
+          "headline": "AI debt selloff exposes growing divide in financing its growth",
+          "id": "news:3fa2bf962cd8ea66",
+          "published_at": "2026-12-01T16:03:00-05:00",
+          "source_name": "Reuters",
+          "url": "https://www.reuters.com/legal/transactional/ai-debt-selloff-exposes-growing-divide-financing-its-growth-2026-12-02/",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "EUR"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "ecb_press",
+          "headline": "ECB publishes new digital euro progress report",
+          "id": "news:ce3422f114bcc40b",
+          "published_at": "2026-12-02T04:00:00-05:00",
+          "source_name": "European Central Bank",
+          "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
+          "verification_status": "official"
+        },
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Mideast Looks to Oil Storage Near Consumers, Energy Aspects Says",
+          "id": "news:1c6e166d9fa21a95",
+          "published_at": "2026-12-01T17:15:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-02/mideast-looks-to-oil-storage-near-consumers-energy-aspects-says",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-12-02T04:46:49.477127-05:00",
+      "news_family_digest": "778cee8ac0e401d8bfac5278969ea7a5c36413f857c1c57e89099b3c2d16ef5f",
+      "packet_sha256": "efe43055d545697b699ed12553185ddd7eedba79fac62ae4b8ecdf66a1047947",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-02T04:46:49.477127-05:00",
+        "start": "2026-12-01T15:51:56.673142-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/freeze_binding.json",
+        "sha256": "a6ad84789562814eaeb95bd7dbd30d2caf35269f094102e5bb75d0e605c1c1ac"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/remote_freeze.json",
+        "sha256": "f85397364d6831194b503a6ab56344d96ed9db1d3c1569a5a51ad09ad844f9ef"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/artifacts/00_authenticate.json",
+        "sha256": "79c94416b8228ff824a970e69271714193557b9d23e34456cd747e2ee61614c0"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/artifacts/01_ingest.json",
+        "sha256": "2f51f7a43bdbaa8a44d84fb165d220a869929abd872bda5602da194ae7f3d761"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/artifacts/02_acquire.json",
+        "sha256": "eea8c119ff783585c829d5636df16ffa759cee435dfaa0d4cd96a27bf5a9f4f4"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/artifacts/03_quality_gate.json",
+        "sha256": "bc5974f85f01f8978ff602829ce7e28520e69ffe102383d0824d34207ca00759"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/artifacts/04_freeze.json",
+        "sha256": "dacebc367c9064313a880ea77391bd98c66761731c0e7b671a82f35ac432fea0"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/lineage/temperature_scores.json",
+        "sha256": "96c6ed2b8284b29ad4534b41b48dfbfa31189ab879306e83b4524afc49ef82ee"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/lineage/history/au.json",
+        "sha256": "92170c6604c1e733cad64f384109dde27744ec16dd4fe6121a572f8ecbc486f6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/lineage/history/ca.json",
+        "sha256": "567554f0b341f5b093811bc39cc28dacba58cbcaa433d3968a42cd27046feb72"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/lineage/history/ea.json",
+        "sha256": "145a7ecf9095bfb331c8065fa6425f8f8c86c26f33db16c211552399db74bbf1"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/lineage/history/jp.json",
+        "sha256": "bb1544ca08afd1e49a5fd9ea59245a6401a455cfd58dc7b29723357083cd1e5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261202T094649Z-37b73510/lineage/history/us.json",
+        "sha256": "6481ab1d2aa3870e2ba697978c0c2a5b1d15242f759af883f35af29a332b6370"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261202/reviews/review-001/evidence_snapshot.json",
+        "sha256": "60e9419822983a85e045886352c38e6a458b673861eb938b4da37321f055c120"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "a99fc9100fc2127568ab2089152c66450da54b9818745ae69298ea1bb554405b"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261201/assembled_dataset.json",
+        "sha256": "fb1a7d37574af6892314a1982d5ceb87b3b31e88ded66c512442c43e7da30c0b"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "9c3ae5922a1335826faa24e1cac4708bbfb5a1dd5248ea1197cca75c18baa29c"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "f6f4c2511e045395643760947421202e111c21aed53ba0bcdcbd5873179436b7"
+      }
+    ],
+    "launch_id": "mwl-20261202T094649Z-37b73510",
+    "market_state": {
+      "as_of": "2026-12-02T10:02:50Z",
+      "digest": "0ba5ef27e54d1637c7e6d1fc811a87863ddc8bec59903d595af2856ef732ba37",
+      "generated_at": "2026-12-02T10:02:50Z"
+    },
+    "news": {
+      "age_label": "12 h before this freeze",
+      "as_of": "2026-12-01T15:51:56.673142-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261201",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261202",
+    "packet_sha256": "efe43055d545697b699ed12553185ddd7eedba79fac62ae4b8ecdf66a1047947",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Consumer.retail",
+        "AU.Consumer.retail",
+        "EA.Activity.business_surveys",
+        "EA.Consumer.income",
+        "EA.Consumer.retail",
+        "EA.Consumer.spending",
+        "EA.Labor.employment",
+        "EA.Labor.unemployment",
+        "JP.Consumer.income",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.confidence",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "5fd4b38ede6f0091331bf88da5f310aff90f5769",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 0,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-02T09:46:49Z",
+      "inputs_last_ingested_at": "2026-12-01T20:51:56Z",
+      "score_state_sha256": "96c6ed2b8284b29ad4534b41b48dfbfa31189ab879306e83b4524afc49ef82ee"
+    },
+    "session_date": "2026-12-02",
+    "site_sha256": "989f3151f0a0e141e9fefdc08d9c43bebc2d3ca1ee26824850c3d2f9e18380b3",
+    "source_commit": "05b8ed76f57ea8c6f5c78ff9c045ec733ba6631e",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261202",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "8a4ff11f78d01ee7c7e2b4541e61f05ef15f7fc56b822238650d3ed9120b9a2b",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-02",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
