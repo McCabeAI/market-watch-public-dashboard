@@ -40,7 +40,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-01T15:51:56.673142-05:00",
+  "as_of": "2026-12-02T04:46:49.477127-05:00",
   "calibration": {
     "average_holding_seconds": 1736000,
     "average_realized_pnl_usd": 27739.58,
@@ -92,8 +92,8 @@
     "raw_pnl_rank": 8,
     "recent_pattern": "flat",
     "risk_capital_limit_usd": 10000000.0,
-    "risk_capital_usd": 0.0,
-    "risk_capital_utilization": 0.0,
+    "risk_capital_usd": 25000.0,
+    "risk_capital_utilization": 0.0025,
     "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
@@ -105,7 +105,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "8893ae928b68b8813c3e379ee7fbe7af6789937f7690b55b3fcae8cda44bc901",
+  "memory_context_sha256": "780109f3e091443580020405a2db85bd3e2b25fd59294225af79477def0f8188",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -118,13 +118,13 @@
         "catalyst_logic": "December hike chatter that survives the meeting extends the dollar bid; a fade in that chatter or a full retrace of the five-day euro decline exhausts the edge.",
         "current_mark": 1.0907,
         "current_notional_usd": 2500000.0,
-        "entry_mark": 1.09,
+        "entry_mark": 1.0907,
         "expected_mark_direction": null,
         "framing": "tactical",
         "full_size_hold_requires_reunderwrite": false,
         "giveback_usd": null,
-        "holding_seconds": 0,
-        "horizon_elapsed_fraction": 0.0,
+        "holding_seconds": 46492,
+        "horizon_elapsed_fraction": 0.0359,
         "horizon_status": "within",
         "instrument": "EURUSD",
         "intended_horizon_days": 15,

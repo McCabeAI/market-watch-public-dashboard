@@ -151,7 +151,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-01T15:51:56.673142-05:00",
+  "as_of": "2026-12-02T04:46:49.477127-05:00",
   "calibration": {
     "average_holding_seconds": 2468612,
     "average_realized_pnl_usd": -9722.91,
@@ -203,8 +203,8 @@
     "raw_pnl_rank": 12,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
-    "risk_capital_usd": 0.0,
-    "risk_capital_utilization": 0.0,
+    "risk_capital_usd": 25000.0,
+    "risk_capital_utilization": 0.0025,
     "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
@@ -216,7 +216,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "9552d0a459dfa5d1ac1ef437690900cd98cc7ac1098d228b0877b4db6cc24bf6",
+  "memory_context_sha256": "be13ae8d7cf86ff06c684189523ba2d827ec4b8e83cf6bbfa414abf80bf2f24a",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -229,13 +229,13 @@
         "catalyst_logic": "The December meeting either keeps the hike debate alive or ends it, and the 160 watch is the point that exhausts the long.",
         "current_mark": 159.86980837993949,
         "current_notional_usd": 2500000.0,
-        "entry_mark": 159.87,
+        "entry_mark": 159.86980837993949,
         "expected_mark_direction": null,
         "framing": "tactical",
         "full_size_hold_requires_reunderwrite": false,
         "giveback_usd": null,
-        "holding_seconds": 0,
-        "horizon_elapsed_fraction": 0.0,
+        "holding_seconds": 46492,
+        "horizon_elapsed_fraction": 0.0269,
         "horizon_status": "within",
         "instrument": "USDJPY",
         "intended_horizon_days": 20,

@@ -127,7 +127,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-01T15:51:56.673142-05:00",
+  "as_of": "2026-12-02T04:46:49.477127-05:00",
   "calibration": {
     "average_holding_seconds": 964622,
     "average_realized_pnl_usd": -43416.76,
@@ -183,8 +183,8 @@
     "raw_pnl_rank": 15,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
-    "risk_capital_usd": 0.0,
-    "risk_capital_utilization": 0.0,
+    "risk_capital_usd": 50000.0,
+    "risk_capital_utilization": 0.005,
     "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
@@ -196,7 +196,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "42b8fc56d88ec0a4f0394c492ebe1669fd7b45c78943f313b9423159704bebe9",
+  "memory_context_sha256": "26e652152beea042e90690cb2ca08d58231854ec0b222d845865e86523f44884",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -209,13 +209,13 @@
         "catalyst_logic": "The December meeting either keeps the hike path alive and extends the dollar, or kills the chatter and ends the trend.",
         "current_mark": 0.8428532135325938,
         "current_notional_usd": 5000000.0,
-        "entry_mark": 0.84,
+        "entry_mark": 0.8428532135325938,
         "expected_mark_direction": null,
         "framing": "tactical",
         "full_size_hold_requires_reunderwrite": false,
         "giveback_usd": null,
-        "holding_seconds": 0,
-        "horizon_elapsed_fraction": 0.0,
+        "holding_seconds": 46492,
+        "horizon_elapsed_fraction": 0.0359,
         "horizon_status": "within",
         "instrument": "USDCHF",
         "intended_horizon_days": 15,

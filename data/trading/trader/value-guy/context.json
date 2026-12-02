@@ -128,7 +128,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-01T15:51:56.673142-05:00",
+  "as_of": "2026-12-02T04:46:49.477127-05:00",
   "calibration": {
     "average_holding_seconds": 488392,
     "average_realized_pnl_usd": 42836.8,
@@ -184,8 +184,8 @@
     "raw_pnl_rank": 4,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
-    "risk_capital_usd": 0.0,
-    "risk_capital_utilization": 0.0,
+    "risk_capital_usd": 50000.0,
+    "risk_capital_utilization": 0.005,
     "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
@@ -197,7 +197,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "fbbfd81585181fa6c6f4477e380acde79a125f117ba3519c520833d8d61c79ce",
+  "memory_context_sha256": "dceab52f06af13f4dffe81583d27b6764a8ca850987cbd97ad6b326d1b38c282",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -210,13 +210,13 @@
         "catalyst_logic": "Follow-through of this week's bounce realizes the gap; a break in oil or copper exhausts it.",
         "current_mark": 0.6649393403645675,
         "current_notional_usd": 5000000.0,
-        "entry_mark": 0.66,
+        "entry_mark": 0.6649393403645675,
         "expected_mark_direction": null,
         "framing": "swing",
         "full_size_hold_requires_reunderwrite": false,
         "giveback_usd": null,
-        "holding_seconds": 0,
-        "horizon_elapsed_fraction": 0.0,
+        "holding_seconds": 46492,
+        "horizon_elapsed_fraction": 0.0179,
         "horizon_status": "within",
         "instrument": "AUDUSD",
         "intended_horizon_days": 30,

@@ -100,7 +100,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-01T15:51:56.673142-05:00",
+  "as_of": "2026-12-02T04:46:49.477127-05:00",
   "calibration": {
     "average_holding_seconds": 1623880,
     "average_realized_pnl_usd": -7734.38,
@@ -138,23 +138,23 @@
   "consequence": {
     "competition_cohort_size": 15,
     "competition_eligible": true,
-    "competition_rank": 14,
-    "competitive_rank": 14,
-    "drawdown_usd": 162409.41,
-    "giveback_usd": 162409.41,
+    "competition_rank": 13,
+    "competitive_rank": 13,
+    "drawdown_usd": 152164.3,
+    "giveback_usd": 152164.3,
     "high_water_nav_usd": 100073982.29,
     "material_threshold_usd": 2000000.0,
-    "nav_usd": 99911572.88,
-    "net_pnl_usd": -88427.12,
+    "nav_usd": 99921817.99,
+    "net_pnl_usd": -78182.01,
     "pressure_flags": [],
     "prior_competition_rank": 13,
-    "rank_change": 1,
-    "raw_pnl_rank": 14,
+    "rank_change": 0,
+    "raw_pnl_rank": 13,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 50000.0,
     "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": -10245.11,
+    "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
   "learning": {
@@ -165,7 +165,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "597258237dd58d2c00cfc3dbef44ec4627764b8bab08bc2d3edf98d102af3114",
+  "memory_context_sha256": "f31e3a23492ed9182b2bbd1b3869585cb912a8150a303caf09066f6dca92ecf2",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -176,15 +176,15 @@
         "asset_class": "spot_fx",
         "catalyst_by": null,
         "catalyst_logic": "Hawkish Fed communication supports the long-dollar leg and is aligned with the carry. The haven bid that dropped cash yields is the risk to the short-yen leg.",
-        "current_mark": 159.54184539563752,
+        "current_mark": 159.86980837993949,
         "current_notional_usd": 5000000.0,
         "entry_mark": 159.97088791848617,
         "expected_mark_direction": "higher",
         "framing": "swing",
         "full_size_hold_requires_reunderwrite": false,
         "giveback_usd": null,
-        "holding_seconds": 987098,
-        "horizon_elapsed_fraction": 0.1904,
+        "holding_seconds": 1033591,
+        "horizon_elapsed_fraction": 0.1994,
         "horizon_status": "within",
         "instrument": "USDJPY",
         "intended_horizon_days": 60,
@@ -205,9 +205,9 @@
         "review_triggers": [],
         "risk_context": "legacy_or_spot",
         "side": "long",
-        "total_pnl_usd": -54875.87,
+        "total_pnl_usd": -44625.16,
         "trade_id": "trd-trader-carry-is-king-pos-f9d4174687a1",
-        "unrealized_pnl_usd": -13410.02
+        "unrealized_pnl_usd": -3159.31
       },
       "instrument": "USDJPY",
       "opened_at": "2026-11-20T05:40:17.809566-05:00",

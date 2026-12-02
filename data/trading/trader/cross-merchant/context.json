@@ -131,7 +131,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-01T15:51:56.673142-05:00",
+  "as_of": "2026-12-02T04:46:49.477127-05:00",
   "calibration": {
     "average_holding_seconds": 681615,
     "average_realized_pnl_usd": 71836.24,
@@ -171,12 +171,12 @@
     "competition_eligible": true,
     "competition_rank": 2,
     "competitive_rank": 2,
-    "drawdown_usd": 19.75,
-    "giveback_usd": 19.75,
+    "drawdown_usd": 15130.31,
+    "giveback_usd": 15130.31,
     "high_water_nav_usd": 100430842.73,
     "material_threshold_usd": 2000000.0,
-    "nav_usd": 100430822.98,
-    "net_pnl_usd": 430822.98,
+    "nav_usd": 100415712.42,
+    "net_pnl_usd": 415712.42,
     "pressure_flags": [],
     "prior_competition_rank": 2,
     "rank_change": 0,
@@ -185,7 +185,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 60000.0,
     "risk_capital_utilization": 0.006,
-    "session_pnl_change_usd": 15110.56,
+    "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
   "learning": {
@@ -196,7 +196,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "a8f2c1dfd66807d27018317ed2f794b4cd495630a501aa57b464b9398d8abe8e",
+  "memory_context_sha256": "47b6b84fd7f0f04291b91d6fb1d7beb5db21b31a6bd69cee6ff2ef8874d2ebf6",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -207,15 +207,15 @@
         "asset_class": "spot_fx",
         "catalyst_by": null,
         "catalyst_logic": "The edge is exhausted if the ECB walks back that stance or if Japan's ten-year retraces the 21bp five-day decline before the cross revalues.",
-        "current_mark": 174.81,
+        "current_mark": 174.37,
         "current_notional_usd": 6000000.0,
         "entry_mark": 174.79,
         "expected_mark_direction": null,
         "framing": "swing",
         "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": 0.0,
-        "holding_seconds": 377237,
-        "horizon_elapsed_fraction": 0.2183,
+        "giveback_usd": 15103.84,
+        "holding_seconds": 423730,
+        "horizon_elapsed_fraction": 0.2452,
         "horizon_status": "within",
         "instrument": "EURJPY",
         "intended_horizon_days": 20,
@@ -229,16 +229,16 @@
         "realization_logic": "The long pays if EURJPY lifts off the one-year z-score of -2.38 while the ECB holds its line and Japan's ten-year stays down after the 21bp decline.",
         "realized_pnl_usd": 0.0,
         "recorded_mfe_usd": 686.54,
-        "retained_mfe_fraction": 1.0,
+        "retained_mfe_fraction": -20.9999,
         "review_move_bp": null,
         "review_required": false,
         "review_threshold_usd": 100000.0,
         "review_triggers": [],
         "risk_context": "legacy_or_spot",
         "side": "long",
-        "total_pnl_usd": 686.54,
+        "total_pnl_usd": -14417.3,
         "trade_id": "trd-trader-cross-merchant-pos-070a1e04a209",
-        "unrealized_pnl_usd": 686.54
+        "unrealized_pnl_usd": -14417.3
       },
       "instrument": "EURJPY",
       "opened_at": "2026-11-27T07:04:39.364763-05:00",

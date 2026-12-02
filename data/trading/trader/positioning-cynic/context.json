@@ -135,7 +135,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-01T15:51:56.673142-05:00",
+  "as_of": "2026-12-02T04:46:49.477127-05:00",
   "calibration": {
     "average_holding_seconds": 717098,
     "average_realized_pnl_usd": 43558.78,
@@ -179,21 +179,21 @@
     "competition_eligible": true,
     "competition_rank": 3,
     "competitive_rank": 3,
-    "drawdown_usd": 15923.62,
-    "giveback_usd": 15923.62,
+    "drawdown_usd": 38708.26,
+    "giveback_usd": 38708.26,
     "high_water_nav_usd": 100342034.64,
     "material_threshold_usd": 2000000.0,
-    "nav_usd": 100326111.02,
-    "net_pnl_usd": 326111.02,
+    "nav_usd": 100303326.38,
+    "net_pnl_usd": 303326.38,
     "pressure_flags": [],
     "prior_competition_rank": 3,
     "rank_change": 0,
     "raw_pnl_rank": 3,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
-    "risk_capital_usd": 50000.0,
-    "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": 22784.64,
+    "risk_capital_usd": 0.0,
+    "risk_capital_utilization": 0.0,
+    "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
   "learning": {
@@ -203,12 +203,45 @@
     "learning_status": "compliant",
     "repeated_error_escalations": []
   },
-  "learning_obligations": [],
-  "memory_context_sha256": "0e2926d09c9e4ccc22db76372b5f4293f61baa7633c6a7576374f631f666bb92",
+  "learning_obligations": [
+    {
+      "kind": "postmortem",
+      "obligation_id": "pmd-130390adbed4",
+      "owner_id": "positioning-cynic",
+      "owner_type": "trader",
+      "reference": "trd-trader-positioning-cynic-pos-0f631a7750c2",
+      "source_run_id": "overnight-20261201"
+    }
+  ],
+  "memory_context_sha256": "8a5ad62a66085d11bf4f28c1500556b939b54a6735fb7f54d910be37401aeeb5",
   "open_positions": [],
   "owner_id": "positioning-cynic",
   "owner_type": "trader",
-  "postmortems_due": [],
+  "postmortems_due": [
+    {
+      "created_at": "2026-12-01T15:51:56.673142-05:00",
+      "created_run_id": "overnight-20261201",
+      "facts": {
+        "asset_class": "spot_fx",
+        "closed_at": "2026-12-01T15:51:56.673142-05:00",
+        "conviction": 58,
+        "entry_mark": 1.1,
+        "exit_mark": 1.09,
+        "exit_reason_category": null,
+        "expression": null,
+        "holding_duration_seconds": 377237,
+        "instrument": "EURUSD",
+        "invalidation": "The long ends on a new euro low below 1.0975 together with December hike pricing rising by more than the 6.6bp added overnight. Fresh hawkish information would still be entering the price.",
+        "opened_at": "2026-11-27T07:04:39.364763-05:00",
+        "rationale_status": "present",
+        "realized_pnl_usd": -30979.5,
+        "side": "long",
+        "thesis": null
+      },
+      "postmortem_id": "pmd-130390adbed4",
+      "trade_id": "trd-trader-positioning-cynic-pos-0f631a7750c2"
+    }
+  ],
   "profit_harvest": {
     "mechanical_orders": false,
     "note": "Thresholds trigger a harvest review. They are not take-profit or stop orders. An intact thesis does not by itself justify holding full size.",

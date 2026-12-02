@@ -1,0 +1,37 @@
+{
+  "identities": "standing_traders_and_automated_pms",
+  "manifest_sha256": "9081022b36b3846af07ec0aa3359da5ccee9cf0076f0423fa6d6bb5e58c1096c",
+  "obligations": [
+    {
+      "kind": "postmortem",
+      "memory_context_sha256": "6034dc872864a9335ca1c55c6fe254f77b0e0547580986279cca4ece422f30fb",
+      "obligation_id": "pmd-792fc0fb7c9b",
+      "owner_id": "chatgpt",
+      "owner_type": "pm",
+      "reference": "trd-pm-chatgpt-pm-chatgpt-595561a1b90f",
+      "source_run_id": "overnight-20261109"
+    },
+    {
+      "kind": "postmortem",
+      "memory_context_sha256": "6034dc872864a9335ca1c55c6fe254f77b0e0547580986279cca4ece422f30fb",
+      "obligation_id": "pmd-b6d58713e98c",
+      "owner_id": "chatgpt",
+      "owner_type": "pm",
+      "reference": "trd-pm-chatgpt-pm-chatgpt-aef5bacd43d3",
+      "source_run_id": "overnight-20261109"
+    },
+    {
+      "kind": "postmortem",
+      "memory_context_sha256": "8a5ad62a66085d11bf4f28c1500556b939b54a6735fb7f54d910be37401aeeb5",
+      "obligation_id": "pmd-130390adbed4",
+      "owner_id": "positioning-cynic",
+      "owner_type": "trader",
+      "reference": "trd-trader-positioning-cynic-pos-0f631a7750c2",
+      "source_run_id": "overnight-20261201"
+    }
+  ],
+  "overnight_run_id": "overnight-20261202",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "type": "LEARNING_OBLIGATION_MANIFEST"
+}
