@@ -5012,19 +5012,8 @@
     "08_pages": {
       "artifact": null,
       "details": {
-        "dispatch_confirmed": true,
-        "dispatch_receipt": {
-          "event": "workflow_dispatch",
-          "head_sha": "0cd2b7819c1d761c1d788d3da24f19d10fb894be",
-          "launch_id": "mwl-20261202T094649Z-37b73510",
-          "ref": "main",
-          "run_id": "46874245956",
-          "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/46874245956",
-          "workflow": "deploy-pages.yml"
-        },
-        "dispatched": true,
         "dry_run": false,
-        "executed": false,
+        "executed": true,
         "plan": {
           "event": "workflow_dispatch",
           "launch_id": "mwl-20261202T094649Z-37b73510",
@@ -5032,22 +5021,33 @@
           "review_id": "review-001",
           "workflow": "deploy-pages.yml"
         },
-        "production_published": false,
-        "publication_state": "dispatch_confirmed"
+        "production_published": true,
+        "publication_evidence": {
+          "conclusion": "success",
+          "event": "workflow_dispatch",
+          "evidence_source": "in_run_deploy_job",
+          "head_sha": "0cd2b7819c1d761c1d788d3da24f19d10fb894be",
+          "launch_id": "mwl-20261202T094649Z-37b73510",
+          "ref": "main",
+          "run_id": "46874245956",
+          "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/46874245956",
+          "workflow": "deploy-pages.yml"
+        },
+        "reconciled": true
       },
       "finished_at": null,
       "input_sha256": "efe43055d545697b699ed12553185ddd7eedba79fac62ae4b8ecdf66a1047947",
-      "output_sha256": null,
-      "reason": "pages_dispatch_requested",
+      "output_sha256": "e2772fe335262797dfbc057bc1513c61fee67d03173b469499bcce30a7e82ac2",
+      "reason": "pages_publication_reconciled",
       "source_run_url": null,
       "stage": "08_pages",
       "started_at": null,
-      "status": "pending"
+      "status": "succeeded"
     }
   },
   "starting_pm_books_sha256": "8c194293ec2cf5d76093aa96dcb28c00d3d43d9aef5a2ab8d7b760814e71d6f6",
   "starting_trader_books_sha256": "f6f4c2511e045395643760947421202e111c21aed53ba0bcdcbd5873179436b7",
-  "status": "running",
+  "status": "succeeded",
   "timezone": "America/New_York",
   "type": "MARKET_WATCH_LAUNCH"
 }
