@@ -3463,6 +3463,62 @@
       "run_id": "overnight-20261201",
       "schema_version": 1,
       "thesis": "Hold the 5 million long Australian dollar at 0.6649. It is still nearly two standard deviations cheap on a one-year basis, with copper at 5.46 and oil still the cyclical anchor, and the booked invalidation is unchanged. The dollar is firm and euro-dollar is 1.0907, so this stays a hold about 8 pips above the 0.6641 entry rather than an add."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDUSD",
+          "notional_usd": null,
+          "position_id": "pos-be3bd26f6984",
+          "rationale": "Hold the 5 million Australian dollar long. Spot is 0.6649, entry near 0.6641, and the five-day change is only about a tenth of a percent, with the trend still down. The one-year score is about -1.99, so it is cheap. Copper at 5.50 is above the old 5.36 level, and Nasdaq at 24800 and the Dow at 50935 are not a growth crash. December 4 labor and the December 9 meeting are why size is not increased.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-12-02T04:46:49.477127-05:00",
+      "conviction": null,
+      "decision_fingerprint": "105f918b54b0e658665f0d257db0d89e751f5fb77a6cd880ffd81519d3b8ae77",
+      "event_id": "jde-ed18563275494272",
+      "funding_view": null,
+      "invalidation": "Flatten the Australian dollar long if the selloff extends and pulls copper through 5.36. The US cash two-year did not print, so it is not a live yield and it is not the stop.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-be3bd26f6984"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "b3b65c2720859f09f1d4d101bb6191099a50df3592a38aff9f86feefcdafe960",
+      "outcome_links": [],
+      "owner_id": "perma-bull",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "9437d7843c3f77ac9626bec88e38b8e27224d705b76412f0892da89cf0466afa"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-02T04:46:49.477127-05:00",
+        "evidence_hash": "595f339caeff1fa491d60ad50352248423776c3897adfa4615829713a055c89a",
+        "overnight_run_id": "overnight-20261202",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 5 million Australian dollar long. Spot is 0.6649, entry near 0.6641, and the five-day change is only about a tenth of a percent, with the trend still down. The one-year score is about -1.99, so it is cheap. Copper at 5.50 is above the old 5.36 level, and Nasdaq at 24800 and the Dow at 50935 are not a growth crash. December 4 labor and the December 9 meeting are why size is not increased.",
+      "run_id": "overnight-20261202",
+      "schema_version": 1,
+      "thesis": "Hold the 5 million Australian dollar long. Spot is 0.6649, entry near 0.6641, and the five-day change is only about a tenth of a percent, with the trend still down. The one-year score is about -1.99, so it is cheap. Copper at 5.50 is above the old 5.36 level, and Nasdaq at 24800 and the Dow at 50935 are not a growth crash. December 4 labor and the December 9 meeting are why size is not increased."
     }
   ],
   "schema_version": 1,

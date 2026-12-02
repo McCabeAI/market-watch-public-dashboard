@@ -2580,6 +2580,60 @@
       "run_id": "overnight-20261201",
       "schema_version": 1,
       "thesis": "Stand aside with zero new notional. Dollar-yen at 159.87 sits under the 160 intervention watch, and a spot short does not bound a gap that can run through the figure or snap back. Euro-dollar at 1.0907 is a deep one-year extreme, but dollar-franc at 0.843 is also extended, so a spot euro bounce fights a broad dollar bid. The structures that fit are options, and this packet has no premium, strike, or implied vol."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Hold flat. Euro at 1.0907, dollar-franc at 0.8429, and dollar-yen at 159.87 into the December 9 meeting are already extended. That path belongs in listed convexity. No premium, strike, or implied volatility is quoted, so nothing is bought and a spot chase is not a substitute.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-02T04:46:49.477127-05:00",
+      "conviction": null,
+      "decision_fingerprint": "639ef0eac33aef0f3e8cfb11c4f7bc4098d4137eea9a2d3b16773c6ffa60b0c7",
+      "event_id": "jde-5153308a42e44744",
+      "funding_view": null,
+      "invalidation": "A verified option mark, with premium, strike, and implied volatility, appearing before the December 9 meeting would reopen a bounded options expression. Today's marks do not provide one.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "11d8808624691749c1ec987f1cdb5f65bf49735bcb1cf6cc226c93c0841f39b8",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "0651e5a384c3ce542092517689f62ef0918b18690846036882370148a669f2c5"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-02T04:46:49.477127-05:00",
+        "evidence_hash": "595f339caeff1fa491d60ad50352248423776c3897adfa4615829713a055c89a",
+        "overnight_run_id": "overnight-20261202",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold flat. Euro at 1.0907, dollar-franc at 0.8429, and dollar-yen at 159.87 into the December 9 meeting are already extended. That path belongs in listed convexity. No premium, strike, or implied volatility is quoted, so nothing is bought and a spot chase is not a substitute.",
+      "run_id": "overnight-20261202",
+      "schema_version": 1,
+      "thesis": "Hold flat. Euro at 1.0907, dollar-franc at 0.8429, and dollar-yen at 159.87 into the December 9 meeting are already extended. That path belongs in listed convexity. No premium, strike, or implied volatility is quoted, so nothing is bought and a spot chase is not a substitute."
     }
   ],
   "schema_version": 1,

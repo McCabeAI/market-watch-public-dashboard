@@ -2730,6 +2730,62 @@
       "run_id": "overnight-20261201",
       "schema_version": 1,
       "thesis": "The book is flat and stays flat. Euro-dollar at 1.0907 is already a one-year extreme after another half-percent slide, so a new short and a new long are both betting on a path the market has already printed. Dollar-yen at 159.87 still carries the gap between SOFR at 4.03 percent and Japan's two-year at 1.804 percent, and the pair sits just under the 160 intervention watch, where one gap can give back months of that carry. The euro two-year at 3.08 percent sits below the funding rate while December hike chatter is still the live story."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-02T06:42:15.425370-05:00",
+      "conviction": null,
+      "decision_fingerprint": "b39501a3cc36e45dd7d8282f8931d984bf252522d1cd858dc0dd98d4235dc2bb",
+      "event_id": "jde-7eaad2bde4834925",
+      "funding_view": null,
+      "invalidation": "Open only a single unusually clean expression, sized at or below 2.5 million, whose path still clears SOFR at 4.03 percent after the room's existing dollar and euro risk. A December mark that still disagrees with the hike headlines does not qualify.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "497bbe043782313f9675d210dfb656b89cb76d139495e2dc887290bac52c7ae3",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "3d2856879a9ba31436e2cae3c2788867527689f30340a5dd578bc9ea3820d2ae"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-02T04:46:49.477127-05:00",
+        "evidence_hash": "19392fc37078e06126370e2be702d641840d4c6a7511e59da805ce0d95fbc33d",
+        "overnight_run_id": "overnight-20261202",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261202-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book is flat and stays flat. Dollar-yen, euro, dollar-franc, and the Australian dollar are already crowded in the room, and the December 9 meeting mark disagrees with the hike headlines. Official SOFR at 4.03 percent is the zero benchmark. No single expression is clean enough to open.",
+      "run_id": "overnight-20261202",
+      "schema_version": 1,
+      "thesis": "The book is flat and stays flat. Dollar-yen, euro, dollar-franc, and the Australian dollar are already crowded in the room, and the December 9 meeting mark disagrees with the hike headlines. Official SOFR at 4.03 percent is the zero benchmark. No single expression is clean enough to open."
     }
   ],
   "schema_version": 1,

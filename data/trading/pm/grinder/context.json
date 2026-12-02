@@ -31,7 +31,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-02T04:46:49.477127-05:00",
+  "as_of": "2026-12-02T06:42:15.970386-05:00",
   "calibration": {
     "average_holding_seconds": 684212,
     "average_realized_pnl_usd": 152195.05,
@@ -66,8 +66,8 @@
     "wins": 1
   },
   "capital_owner": {
-    "allocator_pressure": 35,
-    "credible_opportunities": "unknown",
+    "allocator_pressure": 36,
+    "credible_opportunities": "none",
     "force_deployment": false,
     "hurdle": "SOFR",
     "mandate": "grinder",
@@ -82,7 +82,7 @@
     "zero_alpha": true
   },
   "consequence": {
-    "best_trader_net_pnl_usd": 443927.7,
+    "best_trader_net_pnl_usd": 443922.1,
     "best_trader_outearn_streak": 0,
     "best_trader_seat": "dollar-king",
     "capital_normalized": false,
@@ -91,7 +91,7 @@
     "competition_rank": 4,
     "competitive_rank": 4,
     "drawdown_usd": 10.78,
-    "gap_to_best_trader_usd": -291819.85,
+    "gap_to_best_trader_usd": -291814.25,
     "high_water_nav_usd": 1000152118.63,
     "max_drawdown_usd": 50000000.0,
     "net_after_funding_pnl_usd": 152107.85,
@@ -113,7 +113,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "497bbe043782313f9675d210dfb656b89cb76d139495e2dc887290bac52c7ae3",
+  "memory_context_sha256": "ceca22990ff5b14ded3b4971668cf81f83da471ef28391b9539ffe75ddf8a802",
   "open_positions": [],
   "owner_id": "grinder",
   "owner_type": "pm",
@@ -196,17 +196,17 @@
       {
         "kind": "competitive_flag_active",
         "magnitude": 1.0,
-        "run_id": "overnight-20261127"
-      },
-      {
-        "kind": "competitive_flag_active",
-        "magnitude": 1.0,
         "run_id": "overnight-20261130"
       },
       {
         "kind": "competitive_flag_active",
         "magnitude": 1.0,
         "run_id": "overnight-20261201"
+      },
+      {
+        "kind": "competitive_flag_active",
+        "magnitude": 1.0,
+        "run_id": "overnight-20261202"
       }
     ],
     "required_checks": {
@@ -216,9 +216,9 @@
       ]
     },
     "schema_version": 1,
-    "state_sha256": "3d2856879a9ba31436e2cae3c2788867527689f30340a5dd578bc9ea3820d2ae",
+    "state_sha256": "98968922cc202dd008d01770e375256ce7e57081e880f3efcba6a4ce17701d01",
     "streaks": {
-      "flat_cycles": 12,
+      "flat_cycles": 13,
       "session_loss": 0,
       "session_win": 0
     }

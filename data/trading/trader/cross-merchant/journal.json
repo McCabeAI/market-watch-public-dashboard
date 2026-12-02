@@ -2712,6 +2712,62 @@
       "run_id": "overnight-20261201",
       "schema_version": 1,
       "thesis": "The euro-yen long of 6 million stays on from the 27 November open. Spot is 174.37 versus the 174.79 entry, the five-day change is near zero, and the one-year z-score is about -2.39. The euro-area two-year at 3.08 still carries about 127 basis points over Japan's 1.804, and Japan's ten-year at 2.71 is only slightly above the 2.704 reference after a sharp five-day decline. AUDCAD mixes a stale Australian rally with a firmer Canada two-year and Brent at 95.7, so it is the weaker cross."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURJPY",
+          "notional_usd": null,
+          "position_id": "pos-070a1e04a209",
+          "rationale": "Hold the 6 million euro-yen long from 174.79. Spot is 174.37, with a one-year score still deeply cheap. The euro two-year at 3.08 stands above cash near 2.44, and the euro ten-year at 3.28 still clears Japan's ten-year at 2.72. Australia-Canada keeps trending down and stays untouched.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-12-02T04:46:49.477127-05:00",
+      "conviction": null,
+      "decision_fingerprint": "8caa6272a92c53c61a72266f0e7ae43f00aeffca55d79e532a022f2f53042bbc",
+      "event_id": "jde-2740f73553da4a10",
+      "funding_view": null,
+      "invalidation": "The long ends if the euro policy wedge versus Japan disappears, or if Japan's ten-year rebuilds enough yield support to pull the cross through this cheap extreme.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-070a1e04a209"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "47b6b84fd7f0f04291b91d6fb1d7beb5db21b31a6bd69cee6ff2ef8874d2ebf6",
+      "outcome_links": [],
+      "owner_id": "cross-merchant",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "01de25ed9211b025a47ef0709efdd99ff688dc73ad6285e6cc1e072d1adc6f91"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-02T04:46:49.477127-05:00",
+        "evidence_hash": "595f339caeff1fa491d60ad50352248423776c3897adfa4615829713a055c89a",
+        "overnight_run_id": "overnight-20261202",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 6 million euro-yen long from 174.79. Spot is 174.37, with a one-year score still deeply cheap. The euro two-year at 3.08 stands above cash near 2.44, and the euro ten-year at 3.28 still clears Japan's ten-year at 2.72. Australia-Canada keeps trending down and stays untouched.",
+      "run_id": "overnight-20261202",
+      "schema_version": 1,
+      "thesis": "Hold the 6 million euro-yen long from 174.79. Spot is 174.37, with a one-year score still deeply cheap. The euro two-year at 3.08 stands above cash near 2.44, and the euro ten-year at 3.28 still clears Japan's ten-year at 2.72. Australia-Canada keeps trending down and stays untouched."
     }
   ],
   "schema_version": 1,

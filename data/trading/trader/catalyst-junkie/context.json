@@ -33,16 +33,20 @@
   ],
   "as_of": "2026-12-02T04:46:49.477127-05:00",
   "calibration": {
-    "average_holding_seconds": 437558,
-    "average_realized_pnl_usd": -7733.33,
-    "breakeven": 0,
+    "average_holding_seconds": 339792,
+    "average_realized_pnl_usd": -5800.0,
+    "breakeven": 1,
     "by_asset_class": {
       "rates": {
         "count": 3,
         "total_realized_pnl_usd": -23200.0
+      },
+      "spot_fx": {
+        "count": 1,
+        "total_realized_pnl_usd": 0.0
       }
     },
-    "closed_trade_count": 3,
+    "closed_trade_count": 4,
     "conviction_buckets": {
       "high": {
         "average_pnl_usd": -20500.0,
@@ -55,8 +59,8 @@
         "hit_rate": null
       },
       "medium": {
-        "average_pnl_usd": -2750.0,
-        "count": 1,
+        "average_pnl_usd": -1375.0,
+        "count": 2,
         "hit_rate": 0.0
       }
     },
@@ -85,7 +89,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 25000.0,
     "risk_capital_utilization": 0.0025,
-    "session_pnl_change_usd": 0.0,
+    "session_pnl_change_usd": 2.8,
     "status": "ok"
   },
   "learning": {
@@ -96,58 +100,8 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "33e7740f283448e7702610a9b47870cf409e9fba56e0979e2583f4abb0475f5f",
-  "open_positions": [
-    {
-      "asset_class": "spot_fx",
-      "conviction": 54,
-      "current_notional_usd": 2500000.0,
-      "entry_mark": 1.09,
-      "harvest": {
-        "asset_class": "spot_fx",
-        "catalyst_by": null,
-        "catalyst_logic": "The December meeting either confirms hike chatter and pays the short, or kills that chatter and exhausts the edge.",
-        "current_mark": 1.0907,
-        "current_notional_usd": 2500000.0,
-        "entry_mark": 1.0907,
-        "expected_mark_direction": null,
-        "framing": "tactical",
-        "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": null,
-        "holding_seconds": 46492,
-        "horizon_elapsed_fraction": 0.0359,
-        "horizon_status": "within",
-        "instrument": "EURUSD",
-        "intended_horizon_days": 15,
-        "mae_usd": -0.0,
-        "mechanical_order": false,
-        "mfe_usd": -0.0,
-        "move_versus_entry_intent": "unknown",
-        "order_policy": "review_only",
-        "position_id": "pos-2b921ef7116b",
-        "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-        "realization_logic": "Euro-dollar extends lower if the December meeting keeps the hike path alive and the dollar bid behind the one-year extreme continues.",
-        "realized_pnl_usd": 0.0,
-        "recorded_mfe_usd": -0.0,
-        "retained_mfe_fraction": null,
-        "review_move_bp": null,
-        "review_required": false,
-        "review_threshold_usd": 100000.0,
-        "review_triggers": [],
-        "risk_context": "legacy_or_spot",
-        "side": "short",
-        "total_pnl_usd": 0.0,
-        "trade_id": "trd-trader-catalyst-junkie-pos-2b921ef7116b",
-        "unrealized_pnl_usd": -0.0
-      },
-      "instrument": "EURUSD",
-      "opened_at": "2026-12-01T15:51:56.673142-05:00",
-      "position_id": "pos-2b921ef7116b",
-      "risk_capital_usd": 25000.0,
-      "side": "short",
-      "trade_id": "trd-trader-catalyst-junkie-pos-2b921ef7116b"
-    }
-  ],
+  "memory_context_sha256": "ed4a5a04bd23075662a879b0ec223bfb56da981814b2f4196ce55584e06d518e",
+  "open_positions": [],
   "owner_id": "catalyst-junkie",
   "owner_type": "trader",
   "postmortems_due": [],
@@ -166,7 +120,7 @@
       "chase_pressure": {
         "band": "elevated",
         "trend": "down",
-        "value": 0.29
+        "value": 0.26
       },
       "complacency": {
         "band": "calm",
@@ -181,12 +135,12 @@
       "external_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.2
+        "value": 0.19
       },
       "frustration": {
         "band": "calm",
         "trend": "down",
-        "value": 0.13
+        "value": 0.12
       },
       "revenge_pressure": {
         "band": "calm",
@@ -216,17 +170,12 @@
       {
         "kind": "flat_with_market",
         "magnitude": 1.0,
-        "run_id": "overnight-20261125"
-      },
-      {
-        "kind": "flat_with_market",
-        "magnitude": 1.0,
         "run_id": "overnight-20261127"
       }
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "39846c8ae4c06094953390548fc3ee8b3f2f04f6bf2f9834ad224c2a6439f06c",
+    "state_sha256": "52c656e12b28f2901d9eede33ea57f68ccb62f1414f52d47493fedb46cde87b5",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 0,
@@ -234,6 +183,17 @@
     }
   },
   "recent_closed_trades": [
+    {
+      "asset_class": "spot_fx",
+      "closed_at": "2026-12-02T04:46:49.477127-05:00",
+      "conviction": 54,
+      "holding_duration_seconds": 46492,
+      "instrument": "EURUSD",
+      "opened_at": "2026-12-01T15:51:56.673142-05:00",
+      "realized_pnl_usd": 0.0,
+      "side": "short",
+      "trade_id": "trd-trader-catalyst-junkie-pos-2b921ef7116b"
+    },
     {
       "asset_class": "rates",
       "closed_at": "2026-11-16T05:49:50.389382-05:00",

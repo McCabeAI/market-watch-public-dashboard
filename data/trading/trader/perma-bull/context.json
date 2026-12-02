@@ -177,7 +177,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 50000.0,
     "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": 0.0,
+    "session_pnl_change_usd": 5.6,
     "status": "ok"
   },
   "learning": {
@@ -188,7 +188,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "b3b65c2720859f09f1d4d101bb6191099a50df3592a38aff9f86feefcdafe960",
+  "memory_context_sha256": "a29f54e48d76b81ba4ef82d914cc1735277634afc2f8128a8ade3b3c73fac548",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -257,13 +257,13 @@
     "axes": {
       "chase_pressure": {
         "band": "calm",
-        "trend": "down",
-        "value": 0.13
+        "trend": "flat",
+        "value": 0.12
       },
       "complacency": {
         "band": "calm",
         "trend": "flat",
-        "value": 0.12
+        "value": 0.11
       },
       "defensiveness": {
         "band": "calm",
@@ -273,17 +273,17 @@
       "external_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.19
+        "value": 0.18
       },
       "frustration": {
         "band": "calm",
         "trend": "down",
-        "value": 0.13
+        "value": 0.12
       },
       "revenge_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.11
+        "value": 0.09
       },
       "self_trust": {
         "band": "steady",
@@ -306,11 +306,6 @@
     "profile_version": 1,
     "recent_events": [
       {
-        "kind": "reentry_same_family_after_loss",
-        "magnitude": 1.0,
-        "run_id": "overnight-20261125"
-      },
-      {
         "kind": "verdict_inconclusive",
         "magnitude": 1.0,
         "run_id": "overnight-20261125"
@@ -318,7 +313,7 @@
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "9437d7843c3f77ac9626bec88e38b8e27224d705b76412f0892da89cf0466afa",
+    "state_sha256": "bbeadb75b4c2cedaf1728fc62730e6f4f72cf21f299fa717e7183d722d35579f",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 1,

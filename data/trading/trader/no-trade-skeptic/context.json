@@ -60,7 +60,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "4639b94a93f8bd784a9775bc89283a41738d4e48ae304e8c488b064058bb395b",
+  "memory_context_sha256": "33d184c99dfe944862a528d7dd57c6fe047b4cba395d132ccd58974782df767a",
   "open_positions": [],
   "owner_id": "no-trade-skeptic",
   "owner_type": "trader",
@@ -130,25 +130,34 @@
       {
         "kind": "flat_with_market",
         "magnitude": 1.0,
-        "run_id": "overnight-20261127"
+        "run_id": "overnight-20261201"
       },
       {
         "kind": "flat_with_market",
         "magnitude": 1.0,
-        "run_id": "overnight-20261201"
+        "run_id": "overnight-20261202"
       }
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "ef785f1c8dd033ebefe376056e7500c9450c14c6dd392536179dcb131c1addbf",
+    "state_sha256": "eed2b41257dc97a46fa28fb1a35a4d27105458e2fc2c0124aa026de2d94558f9",
     "streaks": {
-      "flat_cycles": 42,
+      "flat_cycles": 43,
       "session_loss": 0,
       "session_win": 0
     }
   },
   "recent_closed_trades": [],
   "recent_funding_views": [
+    {
+      "current_sofr": {
+        "observation_date": "2026-11-30",
+        "rate": 4.03
+      },
+      "forward_funding_assessment": "about_the_same",
+      "implication": "Staying flat keeps the book at the zero SOFR benchmark of 4.03 percent. Putting on risk means paying that fixing on shocked capital for a path the forwards already contain.",
+      "sr3_forward_view": "December 9 prices a 3.727 post rate, about 52 basis points easier on the week, while the 2027 path steps rates higher."
+    },
     {
       "current_sofr": "Official NY Fed SOFR is 4.03 percent, effective 2026-11-30.",
       "forward_funding_assessment": "about_the_same",
@@ -174,12 +183,6 @@
       "forward_funding_assessment": "higher",
       "implication": "Paying up for forward dollars of funding is the consensus, not a residual edge, until the December path actually cheapens.",
       "sr3_forward_view": "March 2027 SOFR implied at 4.525 percent is well above the 3.94 percent fixing, so forward funding is already priced richer than cash."
-    },
-    {
-      "current_sofr": "3.92 percent official NY Fed fixing dated 2026-11-23",
-      "forward_funding_assessment": "higher",
-      "implication": "The forward path is already above official SOFR, so remaining at the cash benchmark avoids paying SOFR on shocked-risk capital before the growth print. Flat cash is not alpha. It is the refusal to fund a pre-data bet the strip has already marked higher.",
-      "sr3_forward_view": "December SOFR futures imply 4.28 and March 2027 implies 4.525, a strip above the 3.92 cash fixing."
     }
   ],
   "recent_performance_reflections": [],

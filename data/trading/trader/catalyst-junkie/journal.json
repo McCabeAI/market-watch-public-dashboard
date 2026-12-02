@@ -2628,6 +2628,64 @@
       "run_id": "overnight-20261201",
       "schema_version": 1,
       "thesis": "Short euro-dollar in 2.5 million tactical notional into the December meeting. The catalyst is whether hike chatter survives that meeting. Euro-dollar at 1.0907 already holds a firm dollar and a one-year extreme, so the meeting must confirm a hike path hawkish enough to extend it. The fresh German 10-year at 3.28 is only about one basis point higher and can still rally if stability stress wins, which is why the dollar spot is the expression with a signed path."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pos-2b921ef7116b",
+          "rationale": "Close the euro short. The catalyst was a December 9 confirmation of a hike path strong enough to extend an already extreme euro. The meeting price is easier, with a post rate of 3.727 and about 52 basis points of easing over the last week. The 2027 path still prices higher rates, and that is a later story than this ticket. Spot is 1.0907, the entry, so the short comes off flat.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-12-02T04:46:49.477127-05:00",
+      "conviction": null,
+      "decision_fingerprint": "620db77485ede228bed5c56a7b0d89626216a7e933456497b6e506d020f36a9f",
+      "event_id": "jde-9460ae0292c14ae5",
+      "funding_view": null,
+      "invalidation": "The short was invalidated because the December hike path dropped in the meeting price. The close is wrong only if December 4 payrolls or the December 9 decision restore a hike large enough to extend the euro from 1.0907. That restore is not in the marks.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-2b921ef7116b"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-catalyst-junkie-pos-2b921ef7116b"
+      ],
+      "memory_context_sha256": "33e7740f283448e7702610a9b47870cf409e9fba56e0979e2583f4abb0475f5f",
+      "outcome_links": [],
+      "owner_id": "catalyst-junkie",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "39846c8ae4c06094953390548fc3ee8b3f2f04f6bf2f9834ad224c2a6439f06c"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-02T04:46:49.477127-05:00",
+        "evidence_hash": "595f339caeff1fa491d60ad50352248423776c3897adfa4615829713a055c89a",
+        "overnight_run_id": "overnight-20261202",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the euro short. The catalyst was a December 9 confirmation of a hike path strong enough to extend an already extreme euro. The meeting price is easier, with a post rate of 3.727 and about 52 basis points of easing over the last week. The 2027 path still prices higher rates, and that is a later story than this ticket. Spot is 1.0907, the entry, so the short comes off flat.",
+      "run_id": "overnight-20261202",
+      "schema_version": 1,
+      "thesis": "Close the euro short. The catalyst was a December 9 confirmation of a hike path strong enough to extend an already extreme euro. The meeting price is easier, with a post rate of 3.727 and about 52 basis points of easing over the last week. The 2027 path still prices higher rates, and that is a later story than this ticket. Spot is 1.0907, the entry, so the short comes off flat."
     }
   ],
   "schema_version": 1,

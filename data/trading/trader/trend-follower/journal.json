@@ -2756,6 +2756,62 @@
       "run_id": "overnight-20261201",
       "schema_version": 1,
       "thesis": "Buy 5 million dollars of dollar-franc at 0.843. It is the persistent leader, up about 0.62 percent over five sessions and about 2.1 one-year standard deviations above its mean, while the euro, sterling, and the kiwi are still falling against the dollar. There is no reversal close. Paying Canada's two-year is the best rates trend, but that mark is a session behind and dollar-Canada fell over the same window."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDCHF",
+          "notional_usd": null,
+          "position_id": "pos-c4d9560662ec",
+          "rationale": "Hold the long dollar-franc, 5 million, marked at 0.84285, the same as entry. The uptrend is intact: trend up, RSI about 63.5, five-day return about 0.62 percent, with euro, sterling, and the kiwi still down against the dollar. There is no reversal close. The one-year extension is a reason not to add, not a reason to exit.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-12-02T04:46:49.477127-05:00",
+      "conviction": null,
+      "decision_fingerprint": "3d68342893a5904b31513d8b02f632bff96374bd5db6119ad618cffd9106a9be",
+      "event_id": "jde-506e193668984a10",
+      "funding_view": null,
+      "invalidation": "Dollar-franc gives back the five-day advance, or the dollar stops making highs against the euro.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-c4d9560662ec"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "26e652152beea042e90690cb2ca08d58231854ec0b222d845865e86523f44884",
+      "outcome_links": [],
+      "owner_id": "trend-follower",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "027e6d6732f100bf7fa1dd8d077f0254433921ace9108f829d0f2c0158d51903"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-02T04:46:49.477127-05:00",
+        "evidence_hash": "595f339caeff1fa491d60ad50352248423776c3897adfa4615829713a055c89a",
+        "overnight_run_id": "overnight-20261202",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the long dollar-franc, 5 million, marked at 0.84285, the same as entry. The uptrend is intact: trend up, RSI about 63.5, five-day return about 0.62 percent, with euro, sterling, and the kiwi still down against the dollar. There is no reversal close. The one-year extension is a reason not to add, not a reason to exit.",
+      "run_id": "overnight-20261202",
+      "schema_version": 1,
+      "thesis": "Hold the long dollar-franc, 5 million, marked at 0.84285, the same as entry. The uptrend is intact: trend up, RSI about 63.5, five-day return about 0.62 percent, with euro, sterling, and the kiwi still down against the dollar. There is no reversal close. The one-year extension is a reason not to add, not a reason to exit."
     }
   ],
   "schema_version": 1,

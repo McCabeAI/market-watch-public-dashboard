@@ -211,7 +211,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 50000.0,
     "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": 0.0,
+    "session_pnl_change_usd": 5.6,
     "status": "ok"
   },
   "learning": {
@@ -222,7 +222,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "fccb5b063f5cab3b28e3f264d370e6173f9c2e0dc5112b83828f7e787b5e2e0b",
+  "memory_context_sha256": "524bb5d5d0d0ae894d1891a70f8c3bd408989a7537a1ff0ca19f737848cc0ef9",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -297,7 +297,7 @@
       "complacency": {
         "band": "calm",
         "trend": "flat",
-        "value": 0.13
+        "value": 0.12
       },
       "defensiveness": {
         "band": "calm",
@@ -312,17 +312,17 @@
       "frustration": {
         "band": "calm",
         "trend": "down",
-        "value": 0.14
+        "value": 0.13
       },
       "revenge_pressure": {
         "band": "calm",
         "trend": "flat",
-        "value": 0.06
+        "value": 0.05
       },
       "self_trust": {
         "band": "steady",
         "trend": "flat",
-        "value": 0.58
+        "value": 0.59
       },
       "thesis_attachment": {
         "band": "calm",
@@ -340,11 +340,6 @@
     "profile_version": 1,
     "recent_events": [
       {
-        "kind": "giveback",
-        "magnitude": 1.0,
-        "run_id": "overnight-20261125"
-      },
-      {
         "kind": "trade_win_close",
         "magnitude": 0.18319648000000002,
         "run_id": "overnight-20261127"
@@ -352,7 +347,7 @@
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "821b6b318a812877b255b2c6299d34452f0ec7900a107788011ce48e6873ea55",
+    "state_sha256": "f8314676d433441ee8c98ac2ea3897276d148fad33960585e2814dc8b99385ed",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 0,

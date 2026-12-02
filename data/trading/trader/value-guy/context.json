@@ -186,7 +186,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 50000.0,
     "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": 0.0,
+    "session_pnl_change_usd": 5.6,
     "status": "ok"
   },
   "learning": {
@@ -197,7 +197,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "dceab52f06af13f4dffe81583d27b6764a8ca850987cbd97ad6b326d1b38c282",
+  "memory_context_sha256": "0f4f71fb7351f73404edd535a66690e27fcb9fcc400c26cbe60f75de94dce255",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -282,7 +282,7 @@
       "external_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.21
+        "value": 0.2
       },
       "frustration": {
         "band": "calm",
@@ -315,11 +315,6 @@
     "profile_version": 1,
     "recent_events": [
       {
-        "kind": "learning_default_entered",
-        "magnitude": 1.0,
-        "run_id": "overnight-20261125"
-      },
-      {
         "kind": "learning_default_cleared",
         "magnitude": 1.0,
         "run_id": "overnight-20261127"
@@ -327,7 +322,7 @@
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "0d9cd796f89fed9d5953307bc8673deb661338f05005117cefd096bc9cc5faa7",
+    "state_sha256": "c8e40f8b19880e1ed12672af4cd02e75b267830e02dd95aaf2a9289ae840ae83",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 0,

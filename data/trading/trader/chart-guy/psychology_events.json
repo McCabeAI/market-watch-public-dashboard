@@ -473,6 +473,55 @@
       "run_id": "overnight-20261201",
       "seq": 20,
       "skipped_reason": null
+    },
+    {
+      "annotations": {
+        "flat_cycles": 3,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          100000.0,
+          100000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-12-02T04:46:49.477127-05:00",
+      "event_id": "pse-000021",
+      "flat_cycles": 3,
+      "kind": "decay_tick",
+      "owner_id": "chart-guy",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261202",
+      "seq": 21,
+      "skipped_reason": null
+    },
+    {
+      "at": "2026-12-02T04:46:49.477127-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "chase_pressure": 0.0464,
+        "external_pressure": 0.0177,
+        "frustration": 0.0179
+      },
+      "event_id": "pse-000022",
+      "kind": "flat_with_market",
+      "magnitude": 1.0,
+      "mismatch": false,
+      "owner_id": "chart-guy",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261202",
+      "scale": 1.0,
+      "seq": 22,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "flat_cycles": 3
+      }
     }
   ],
   "owner_id": "chart-guy",

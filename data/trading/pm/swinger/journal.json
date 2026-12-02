@@ -2771,6 +2771,62 @@
       "run_id": "overnight-20261201",
       "schema_version": 1,
       "thesis": "Euro-dollar at 1.0907 is still falling, about half a percent lower over five sessions and a deep one-year extreme, while Brent near 95.7 taxes the euro area and December hike chatter is still the public story. The 150 million short from 1.0968 is ahead, and neither a rebound through 1.1120 nor a policy reversal before December 4 has printed. Adding here would pile into an extreme that is already the book. Hold the short."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": null,
+          "position_id": "pm-swinger-cca5e82a9a1e",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-12-02T06:42:15.129967-05:00",
+      "conviction": null,
+      "decision_fingerprint": "b56416227e5a054e3d109e99f4aa34b5470793360ab1c88ef39c475d58dc124e",
+      "event_id": "jde-27659c18b69b46ca",
+      "funding_view": null,
+      "invalidation": "The short comes off if euro trades back through 1.1120, or if policy communication before December 4 clearly reverses the hawkish lean. Softer pricing for the December 9 meeting does not, on its own, retire a short that still has the downtrend and a higher 2027 path behind it.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-swinger-cca5e82a9a1e"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "100129b2a806490010fecdf9ac427242bba807116389a57f5ee6a74f3eb9e263",
+      "outcome_links": [],
+      "owner_id": "swinger",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "c068f0e4d1ce6247b2303a70b756b10ce0cbae70cf59f95aa94922889f8701b8"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-02T04:46:49.477127-05:00",
+        "evidence_hash": "1da93637e9e1558168323a7c4f7c8b5c503364891164b761b6ad8831c5a55f75",
+        "overnight_run_id": "overnight-20261202",
+        "review_id": "review-001",
+        "review_packet_id": "prp-swinger-overnight-20261202-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The euro short still stands. Spot at 1.0907 is through the 1.0968 entry and well short of 1.1120, and the one-year picture is still a downtrend. December 9 is priced at 3.727, so that meeting is not a hike, but that is not a policy communication reversing the hawkish lean, and the 2027 path still prices higher rates. Brent at 94.79 leaves the oil tax in place. The 150 million is already the concentrated swing, so the position stays and does not grow.",
+      "run_id": "overnight-20261202",
+      "schema_version": 1,
+      "thesis": "The euro short still stands. Spot at 1.0907 is through the 1.0968 entry and well short of 1.1120, and the one-year picture is still a downtrend. December 9 is priced at 3.727, so that meeting is not a hike, but that is not a policy communication reversing the hawkish lean, and the 2027 path still prices higher rates. Brent at 94.79 leaves the oil tax in place. The 150 million is already the concentrated swing, so the position stays and does not grow."
     }
   ],
   "schema_version": 1,

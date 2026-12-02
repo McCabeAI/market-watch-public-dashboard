@@ -3433,6 +3433,77 @@
       "run_id": "overnight-20261201",
       "schema_version": 1,
       "thesis": "Euro-dollar at 1.0907, sterling near 1.306, the New Zealand dollar at 0.544, and euro-yen at 174.37 are already one-year extremes, so those levels are the market's conclusion rather than an unpriced discrepancy. Dollar-yen at 159.87 carries only a modest one-year z-score and sits directly under the 160 intervention watch. Australia's yields are last marked on 25 November, Canada and Japan are a session behind, and neither the US Treasury curve nor a SOFR futures strip is available to test December hike chatter. Nothing here clears 4.03 percent financing on shocked-risk capital."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": "Stay flat. Euro at 1.0907 and dollar-franc at 0.8429 are already one-year extremes, and dollar-yen at 159.87 is firm with 160 still intact, so the strong-dollar narrative is the price. The December 9 mark is a 3.727 post rate, about 52 basis points easier on the week, while the 2027 path already steps rates higher. Flat cash at the 4.03 percent SOFR fixing is the zero benchmark.",
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-02T04:46:49.477127-05:00",
+      "conviction": null,
+      "decision_fingerprint": "ea028894edb36f1930326d167c7453f7c1781c753b006a0c5ab1d1fb7751ef0d",
+      "event_id": "jde-9e1776e735be4ba8",
+      "funding_view": {
+        "current_sofr": {
+          "observation_date": "2026-11-30",
+          "rate": 4.03
+        },
+        "forward_funding_assessment": "about_the_same",
+        "implication": "Staying flat keeps the book at the zero SOFR benchmark of 4.03 percent. Putting on risk means paying that fixing on shocked capital for a path the forwards already contain.",
+        "sr3_forward_view": "December 9 prices a 3.727 post rate, about 52 basis points easier on the week, while the 2027 path steps rates higher."
+      },
+      "invalidation": "The flat hold breaks only if a markable expression shows an edge outside the current price, with an entry and a horizon that can be marked. Until that print exists, stay at the zero benchmark.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "4639b94a93f8bd784a9775bc89283a41738d4e48ae304e8c488b064058bb395b",
+      "outcome_links": [],
+      "owner_id": "no-trade-skeptic",
+      "owner_type": "trader",
+      "payload": {
+        "funding_view": {
+          "current_sofr": {
+            "observation_date": "2026-11-30",
+            "rate": 4.03
+          },
+          "forward_funding_assessment": "about_the_same",
+          "implication": "Staying flat keeps the book at the zero SOFR benchmark of 4.03 percent. Putting on risk means paying that fixing on shocked capital for a path the forwards already contain.",
+          "sr3_forward_view": "December 9 prices a 3.727 post rate, about 52 basis points easier on the week, while the 2027 path steps rates higher."
+        },
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "ef785f1c8dd033ebefe376056e7500c9450c14c6dd392536179dcb131c1addbf"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-02T04:46:49.477127-05:00",
+        "evidence_hash": "595f339caeff1fa491d60ad50352248423776c3897adfa4615829713a055c89a",
+        "overnight_run_id": "overnight-20261202",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Stay flat. Euro at 1.0907 and dollar-franc at 0.8429 are already one-year extremes, and dollar-yen at 159.87 is firm with 160 still intact, so the strong-dollar narrative is the price. The December 9 mark is a 3.727 post rate, about 52 basis points easier on the week, while the 2027 path already steps rates higher. Flat cash at the 4.03 percent SOFR fixing is the zero benchmark.",
+      "run_id": "overnight-20261202",
+      "schema_version": 1,
+      "thesis": "Stay flat. Euro at 1.0907 and dollar-franc at 0.8429 are already one-year extremes, and dollar-yen at 159.87 is firm with 160 still intact, so the strong-dollar narrative is the price. The December 9 mark is a 3.727 post rate, about 52 basis points easier on the week, while the 2027 path already steps rates higher. Flat cash at the 4.03 percent SOFR fixing is the zero benchmark."
     }
   ],
   "schema_version": 1,
