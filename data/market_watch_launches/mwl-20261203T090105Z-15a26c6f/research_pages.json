@@ -1,0 +1,331 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-03T09:21:52+00:00",
+      "release_sha256": "eccca0a2da6373ba9c7b6705ebf3f1801e21aac30ada9ddb2a1e2ca8233fb172",
+      "run_attempt": "1",
+      "run_id": "47071667635",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/47071667635",
+      "site_sha256": "f224abe6707275a7a2fbdc24ccdd12779dae16c641840e672d7c00deab591d66"
+    }
+  ],
+  "launch_id": "mwl-20261203T090105Z-15a26c6f",
+  "launch_terminal": false,
+  "packet_sha256": "041189785bb44efe1d1a9aae6f779aa0707a4c8e885652bfa2de41b987d013e3",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-02T06:44:35.060278-05:00",
+      "as_of": "2026-12-02T04:46:49.477127-05:00",
+      "books_run_id": "overnight-20261202",
+      "overnight_run_id": "overnight-20261202",
+      "packet_sha256": "efe43055d545697b699ed12553185ddd7eedba79fac62ae4b8ecdf66a1047947"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-03T04:01:05.179220-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 15,
+        "partial": true
+      },
+      "as_of": "2026-12-03T04:01:05.179220-05:00",
+      "counts": {
+        "considered": 18,
+        "eligible": 7,
+        "rejected": {
+          "unattributed": 5,
+          "unverified_source": 6
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "credit_spreads",
+            "UST"
+          ],
+          "channel": "credit_funding",
+          "currency": "current",
+          "discovery_source": "bloomberg_politics",
+          "headline": "AI Chip Loan Worth $3.1 Billion Stalls Despite Nvidia Backstop",
+          "id": "news:d9066cb0bbfd58f4",
+          "published_at": "2026-12-02T11:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-03/ai-chip-loan-worth-3-1-billion-stalls-despite-nvidia-backstop",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "EUR"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Incoming ECB Leaders Pledge to Tackle Gender Imbalance",
+          "id": "news:bf0f659945a514d2",
+          "published_at": "2026-12-02T19:55:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-03/incoming-ecb-leaders-pledge-to-tackle-gender-imbalance",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "US Targets Top Pakistani Bank\u2019s UAE Branches Over Iran Violation",
+          "id": "news:74e179cc26b6e657",
+          "published_at": "2026-12-02T18:27:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-03/us-targets-top-pakistani-bank-s-uae-branches-over-iran-violation",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Finance Insiders Sound Optimistic Note on 2027 After Rocky Year",
+          "id": "news:1315a11db7d2188b",
+          "published_at": "2026-12-02T11:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-03/finance-insiders-sound-optimistic-note-on-2027-after-rocky-year",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg_equity",
+          "headline": "Pictet Says US 10-Year Yield May Briefly Hit 5.5% Before Sliding",
+          "id": "news:262ad4b19ca6bd78",
+          "published_at": "2026-12-02T10:36:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-02/pictet-says-us-10-year-yield-may-briefly-hit-5-5-before-sliding",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "ecb_press",
+          "headline": "Philip R. Lane: The euro yield curve: 2026 versus 2019",
+          "id": "news:5070fbb0b4ec6113",
+          "published_at": "2026-12-02T10:00:00-05:00",
+          "source_name": "European Central Bank",
+          "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html",
+          "verification_status": "official"
+        },
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg_credit",
+          "headline": "Chevron Increases 2027 Capital Spending on Venezuela, Chemicals",
+          "id": "news:c8fecc3e6fc3f324",
+          "published_at": "2026-12-02T09:59:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-02/chevron-increases-2027-capital-spending-on-venezuela-chemicals",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-12-03T04:01:05.179220-05:00",
+      "news_family_digest": "65b08104ad48c8514a1c6ee4c25ef8f7d0ffe1a259526caca45b1773df337c2d",
+      "packet_sha256": "041189785bb44efe1d1a9aae6f779aa0707a4c8e885652bfa2de41b987d013e3",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-03T04:01:05.179220-05:00",
+        "start": "2026-12-02T04:46:49.477127-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/freeze_binding.json",
+        "sha256": "eccdd4c5d073a66362195e2519feca6008c5262f0e76900294bd00093e4e356d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/remote_freeze.json",
+        "sha256": "8945bdf6af88c45428cf3a2b98a5b24171068470682d2bb48ef836bf8a28b5d2"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/artifacts/00_authenticate.json",
+        "sha256": "adcb56c4bc501efae335c8ababfe93fe199fea57466911cba6426b00c94a6e9c"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/artifacts/01_ingest.json",
+        "sha256": "4ac7df96a9240b40ab66420295b84e2a091db35877e3ce29a9cb43ae7a18134e"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/artifacts/02_acquire.json",
+        "sha256": "10118381a6273b75251050b834c5930aa3ff72e879789136114cb4e014e84a4f"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/artifacts/03_quality_gate.json",
+        "sha256": "3cc66399c6525b888907ca6ecd1ccb5fc0ac05b03b5b7a4bfba685982b9fa48c"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/artifacts/04_freeze.json",
+        "sha256": "7ff84c1ed84a2ba1e957e6db63d180a6cf88e29f114d34fe0f1d71ad4d4a1674"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/lineage/temperature_scores.json",
+        "sha256": "3773111ef04266c6da829b4e5d35c9efb0f87ab1a4ada884e42ec9c9ff6318d9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/lineage/history/au.json",
+        "sha256": "92170c6604c1e733cad64f384109dde27744ec16dd4fe6121a572f8ecbc486f6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/lineage/history/ca.json",
+        "sha256": "567554f0b341f5b093811bc39cc28dacba58cbcaa433d3968a42cd27046feb72"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/lineage/history/ea.json",
+        "sha256": "92feab9b97c97f1a9bd57641623f31c94a551bb8953fbe31979eaa97fb6c6bf6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/lineage/history/jp.json",
+        "sha256": "bb1544ca08afd1e49a5fd9ea59245a6401a455cfd58dc7b29723357083cd1e5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261203T090105Z-15a26c6f/lineage/history/us.json",
+        "sha256": "6481ab1d2aa3870e2ba697978c0c2a5b1d15242f759af883f35af29a332b6370"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261203/reviews/review-001/evidence_snapshot.json",
+        "sha256": "566afa55fdd911aa7698bd9ca42c72a9ba5aec707bae68cd6ec380532e31a55c"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "db773417013fc14085f24838730bddd453fd8c7d8085e19acab899ab39a1669c"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261202/assembled_dataset.json",
+        "sha256": "1ff5e973b420b3490a9521b268c81cb6c49334ec097ee57089e7b007212ee4d2"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "1851a74366bb4ff01bc04cb0918b576dd86ab4f265c342213e7c57849b10cdfd"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "26987cd34beef47d781364cfeb9d8299a31a15bd913fd725828d8ebf70e1226c"
+      }
+    ],
+    "launch_id": "mwl-20261203T090105Z-15a26c6f",
+    "market_state": {
+      "as_of": "2026-12-03T09:19:49Z",
+      "digest": "33f2745bfc7ee2c2af2fb7b9f977cc9fbaaba3003af37f5bf8dbe8820184255f",
+      "generated_at": "2026-12-03T09:19:49Z"
+    },
+    "news": {
+      "age_label": "23 h before this freeze",
+      "as_of": "2026-12-02T04:46:49.477127-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261202",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261203",
+    "packet_sha256": "041189785bb44efe1d1a9aae6f779aa0707a4c8e885652bfa2de41b987d013e3",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Consumer.retail",
+        "AU.Consumer.retail",
+        "EA.Consumer.income",
+        "EA.Consumer.retail",
+        "EA.Consumer.spending",
+        "EA.Labor.employment",
+        "EA.Activity.business_surveys",
+        "JP.Consumer.income",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.confidence",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "5e41000eedf8bb6e68e458e94b10d8f0d94e124e",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 1,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-03T09:01:05Z",
+      "inputs_last_ingested_at": "2026-12-03T09:01:05Z",
+      "score_state_sha256": "3773111ef04266c6da829b4e5d35c9efb0f87ab1a4ada884e42ec9c9ff6318d9"
+    },
+    "session_date": "2026-12-03",
+    "site_sha256": "f224abe6707275a7a2fbdc24ccdd12779dae16c641840e672d7c00deab591d66",
+    "source_commit": "2ef0fd6492d420e3f1718295ef4fc4f186c3bfe7",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261203",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "eccca0a2da6373ba9c7b6705ebf3f1801e21aac30ada9ddb2a1e2ca8233fb172",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-03",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
