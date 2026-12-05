@@ -1,0 +1,290 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-05T09:15:27+00:00",
+      "release_sha256": "fbbaaa0a94263e4af07d33ca61553b515c4ae243a54964e4b1c11114f38d522d",
+      "run_attempt": "1",
+      "run_id": "47501626645",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/47501626645",
+      "site_sha256": "ceb71637ecf3a05d546e54cbe95a08d969f26208b7d792a254c8cd84f4cca22a"
+    }
+  ],
+  "launch_id": "mwl-20261205T085737Z-b9888088",
+  "launch_terminal": false,
+  "packet_sha256": "1a0a2cc80a6fd435444839789704d7838164ec825df1bdab8f058718d29a41d4",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-02T06:44:35.060278-05:00",
+      "as_of": "2026-12-02T04:46:49.477127-05:00",
+      "books_run_id": "overnight-20261202",
+      "overnight_run_id": "overnight-20261202",
+      "packet_sha256": "efe43055d545697b699ed12553185ddd7eedba79fac62ae4b8ecdf66a1047947"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-05T03:57:37.874101-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "boc_press",
+          "cnbc_credit",
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 13,
+        "partial": true
+      },
+      "as_of": "2026-12-05T03:57:37.874101-05:00",
+      "counts": {
+        "considered": 15,
+        "eligible": 4,
+        "rejected": {
+          "unattributed": 5,
+          "unverified_source": 6
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "credit_spreads",
+            "UST"
+          ],
+          "channel": "credit_funding",
+          "currency": "current",
+          "discovery_source": "reuters_credit",
+          "headline": "New US chip curbs prompt tighter bank scrutiny of Asia AI data centre financing",
+          "id": "news:0c9ef7d18642e953",
+          "published_at": "2026-12-04T09:09:00-05:00",
+          "source_name": "Reuters",
+          "url": "https://www.reuters.com/business/finance/new-us-chip-curbs-prompt-tighter-bank-scrutiny-asia-ai-data-centre-financing-2026-12-04/",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "cnbc_investing",
+          "headline": "Junk bond yields top 18% as CCC stress grows. What it means for fund investors",
+          "id": "news:07651f3af1cd6942",
+          "published_at": "2026-12-04T16:42:58-05:00",
+          "source_name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/04/junk-bond-ccc-yields-bond-funds.html",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "reuters_credit",
+          "headline": "Oracle's five-year CDS widens to new peak, bond yield hits record high",
+          "id": "news:ea3e5ce10789d396",
+          "published_at": "2026-12-04T09:09:00-05:00",
+          "source_name": "Reuters",
+          "url": "https://www.reuters.com/business/oracles-five-year-cds-widens-new-peak-bond-yield-hits-record-high-2026-12-04/",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Estonia Warns Russia Risks Losing Baltic Sea in War Time",
+          "id": "news:902e624eef7cba11",
+          "published_at": "2026-12-04T06:52:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-04/estonia-warns-russia-risks-losing-baltic-sea-access-in-war-time",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-12-05T03:57:37.874101-05:00",
+      "news_family_digest": "199cd9b3a25497c971f073f244b80310a545cecbd843d5c3f3afd4f559b078ac",
+      "packet_sha256": "1a0a2cc80a6fd435444839789704d7838164ec825df1bdab8f058718d29a41d4",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-05T03:57:37.874101-05:00",
+        "start": "2026-12-04T03:57:37.874101-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/freeze_binding.json",
+        "sha256": "9e7b281b3952f4024ae8950ca72297da93cca94a86ec4a33d553d3140f39ffe2"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/remote_freeze.json",
+        "sha256": "043332b4e248f5dc37366e362f4c3a4e5035369ba471bd3290255f1a0edc72d8"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/artifacts/00_authenticate.json",
+        "sha256": "19f26f648c7cd25353c04ebf5052971e16f4febb9e3231d86125113a7258108c"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/artifacts/01_ingest.json",
+        "sha256": "50bed7e83c8331ed87c85a82ef7d5f7cf3b9a79bc2559be2e5361a0e8b85d80d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/artifacts/02_acquire.json",
+        "sha256": "f2155ce07f2aa9f67124dad949a8faec6564333207a93bd67b8143650380ff8f"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/artifacts/03_quality_gate.json",
+        "sha256": "0070b66ab14d34fec8e658e40b09edfcc41c95452772c4ac3aa57b2c0e365816"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/artifacts/04_freeze.json",
+        "sha256": "d15de4eb5a0e20d4e8787f12f31688cb47f378a006474ede71689be975b7f8a9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/lineage/temperature_scores.json",
+        "sha256": "3c5618a39dfae6eed7f7fcd08385dd30fdc68f439151da41a272ed887db1501f"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/lineage/history/au.json",
+        "sha256": "92170c6604c1e733cad64f384109dde27744ec16dd4fe6121a572f8ecbc486f6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/lineage/history/ca.json",
+        "sha256": "1d02983dbb38d0eecc7bb92c51bac41088475dcaebc4c0eb6f58850f30615992"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/lineage/history/ea.json",
+        "sha256": "bcf43cd7eaa8a8b155dbab6149dbbfc7cd6640150681e30e04f9f4040173ad8a"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/lineage/history/jp.json",
+        "sha256": "bb1544ca08afd1e49a5fd9ea59245a6401a455cfd58dc7b29723357083cd1e5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261205T085737Z-b9888088/lineage/history/us.json",
+        "sha256": "fd66f4ee8f1c4d6c9dde0fc6c3e79c352cbf3e0bfacac9118df47c9bbed74ca1"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261205/reviews/review-001/evidence_snapshot.json",
+        "sha256": "cfe475b2c434c154d3b8e7f11b44fe5d0bdb03348a05441790dde9827485d5af"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "db773417013fc14085f24838730bddd453fd8c7d8085e19acab899ab39a1669c"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261202/assembled_dataset.json",
+        "sha256": "1ff5e973b420b3490a9521b268c81cb6c49334ec097ee57089e7b007212ee4d2"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "1851a74366bb4ff01bc04cb0918b576dd86ab4f265c342213e7c57849b10cdfd"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "26987cd34beef47d781364cfeb9d8299a31a15bd913fd725828d8ebf70e1226c"
+      }
+    ],
+    "launch_id": "mwl-20261205T085737Z-b9888088",
+    "market_state": {
+      "as_of": "2026-12-05T09:13:48Z",
+      "digest": "0e626704bfe18c3f03ec37d1e197ae2f71c4e317fcd98cb2f0725106dd2bbb94",
+      "generated_at": "2026-12-05T09:13:48Z"
+    },
+    "news": {
+      "age_label": "71 h before this freeze",
+      "as_of": "2026-12-02T04:46:49.477127-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261202",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261205",
+    "packet_sha256": "1a0a2cc80a6fd435444839789704d7838164ec825df1bdab8f058718d29a41d4",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "CA.Activity.business_surveys",
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Consumer.retail",
+        "AU.Consumer.retail",
+        "EA.Consumer.income",
+        "EA.Activity.business_surveys",
+        "EA.Consumer.spending",
+        "EA.Labor.employment",
+        "JP.Consumer.income",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.confidence",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "03736ef066c48144d4c2dda8ad9792b4753c85c0",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 17,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-05T08:57:37Z",
+      "inputs_last_ingested_at": "2026-12-05T08:57:37Z",
+      "score_state_sha256": "3c5618a39dfae6eed7f7fcd08385dd30fdc68f439151da41a272ed887db1501f"
+    },
+    "session_date": "2026-12-05",
+    "site_sha256": "ceb71637ecf3a05d546e54cbe95a08d969f26208b7d792a254c8cd84f4cca22a",
+    "source_commit": "2f67118baf1160f4432fde3985beed4537f8f54b",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261205",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "fbbaaa0a94263e4af07d33ca61553b515c4ae243a54964e4b1c11114f38d522d",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-05",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
