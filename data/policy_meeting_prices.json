@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "banks": {
     "AU": {
       "anchor": 4.85,
@@ -14,7 +14,7 @@
     "CA": {
       "anchor": 2.5,
       "basis_bp": 4.0,
-      "calendar_retrieved_at": "2026-12-05T09:12:25Z",
+      "calendar_retrieved_at": "2026-12-06T09:14:29Z",
       "fixing": 2.54,
       "futures_as_of": null,
       "meetings": [
@@ -259,7 +259,7 @@
     "EA": {
       "anchor": 2.5,
       "basis_bp": -5.5,
-      "calendar_retrieved_at": "2026-12-05T09:12:25Z",
+      "calendar_retrieved_at": "2026-12-06T09:14:29Z",
       "fixing": 2.445,
       "futures_as_of": "2026-12-04",
       "meetings": [
@@ -492,7 +492,7 @@
     "JP": {
       "anchor": null,
       "basis_bp": null,
-      "calendar_retrieved_at": "2026-12-05T09:12:25Z",
+      "calendar_retrieved_at": "2026-12-06T09:14:29Z",
       "fixing": 1.227,
       "futures_as_of": null,
       "meetings": [
@@ -621,30 +621,30 @@
     "US": {
       "anchor": 3.875,
       "basis_bp": 5.5,
-      "calendar_retrieved_at": "2026-12-05T09:12:25Z",
+      "calendar_retrieved_at": "2026-12-06T09:14:29Z",
       "fixing": 3.93,
-      "futures_as_of": "2026-12-05",
+      "futures_as_of": "2026-12-06",
       "meetings": [
         {
           "baseline": {
-            "fixed_days": 4,
+            "fixed_days": 5,
             "forward_days": null,
             "kind": "sr1_forward",
             "meeting_month_average": 4.105,
             "monthly_average": null,
-            "rate": 3.9675,
+            "rate": 3.96,
             "source_expiry": null,
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": 33.82,
-          "chg_1w_bp": -25.18,
+          "chg_1d_bp": 1.05,
+          "chg_1w_bp": -24.13,
           "contracts": [
             {
-              "as_of": "2026-12-05",
+              "as_of": "2026-12-06",
               "code": "SR1Z26",
               "expiry": "2026-12",
               "implied_rate": 4.105,
-              "observation_date": "2026-12-05",
+              "observation_date": "2026-12-06",
               "price": 95.895,
               "product": "SR1",
               "role": "meeting_month",
@@ -653,14 +653,14 @@
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 19.38,
+          "cumulative_bp": 20.43,
           "decision_date": "2026-12-09",
           "effective_date": "2026-12-10",
-          "incremental_bp": 19.38,
+          "incremental_bp": 20.43,
           "instrument_id": "PM:US:2026-12-09",
           "method": "identified",
-          "post_rate": 4.0688,
-          "sofr_post_rate": 4.1613,
+          "post_rate": 4.0793,
+          "sofr_post_rate": 4.1643,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
           "target_lower": 3.75,
           "target_upper": 4.0,
@@ -677,15 +677,15 @@
             "source_expiry": "2027-02",
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": -3.75,
-          "chg_1w_bp": -16.88,
+          "chg_1d_bp": 0.75,
+          "chg_1w_bp": -16.13,
           "contracts": [
             {
-              "as_of": "2026-12-05",
+              "as_of": "2026-12-06",
               "code": "SR1F27",
               "expiry": "2027-01",
               "implied_rate": 4.205,
-              "observation_date": "2026-12-05",
+              "observation_date": "2026-12-06",
               "price": 95.795,
               "product": "SR1",
               "role": "meeting_month",
@@ -694,11 +694,11 @@
               "weight": 1.0
             },
             {
-              "as_of": "2026-12-05",
+              "as_of": "2026-12-06",
               "code": "SR1G27",
               "expiry": "2027-02",
               "implied_rate": 4.34,
-              "observation_date": "2026-12-05",
+              "observation_date": "2026-12-06",
               "price": 95.66,
               "product": "SR1",
               "role": "cross_month_anchor",
@@ -707,19 +707,19 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 37.25,
+          "cumulative_bp": 38.0,
           "decision_date": "2027-01-27",
           "effective_date": "2027-01-28",
           "estimate_note": "Post-meeting SOFR is anchored from the meeting-free following month SR1 average under a flat inter-meeting SOFR assumption; the meeting month has fewer than seven post-meeting accrual days.",
-          "incremental_bp": 17.87,
+          "incremental_bp": 17.57,
           "instrument_id": "PM:US:2027-01-27",
           "method": "estimated",
           "n_post": 4,
           "n_pre": 27,
-          "post_rate": 4.2475,
+          "post_rate": 4.255,
           "sofr_post_rate": 4.34,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
-          "strip_identity_residual_bp": -2.07,
+          "strip_identity_residual_bp": -1.8,
           "target_lower": 3.75,
           "target_upper": 4.0,
           "zq_cross_check": null
@@ -735,15 +735,15 @@
             "source_expiry": "2027-02",
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": -5.96,
-          "chg_1w_bp": -15.77,
+          "chg_1d_bp": 0.75,
+          "chg_1w_bp": -15.02,
           "contracts": [
             {
-              "as_of": "2026-12-05",
+              "as_of": "2026-12-06",
               "code": "SR1H27",
               "expiry": "2027-03",
               "implied_rate": 4.415,
-              "observation_date": "2026-12-05",
+              "observation_date": "2026-12-06",
               "price": 95.585,
               "product": "SR1",
               "role": "meeting_month",
@@ -752,11 +752,11 @@
               "weight": 1.0
             },
             {
-              "as_of": "2026-12-05",
+              "as_of": "2026-12-06",
               "code": "SR1G27",
               "expiry": "2027-02",
               "implied_rate": 4.34,
-              "observation_date": "2026-12-05",
+              "observation_date": "2026-12-06",
               "price": 95.66,
               "product": "SR1",
               "role": "forward_baseline",
@@ -765,13 +765,13 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 53.86,
+          "cumulative_bp": 54.61,
           "decision_date": "2027-03-17",
           "effective_date": "2027-03-18",
           "incremental_bp": 16.61,
           "instrument_id": "PM:US:2027-03-17",
           "method": "identified",
-          "post_rate": 4.4136,
+          "post_rate": 4.4211,
           "sofr_post_rate": 4.5061,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
           "target_lower": 3.75,
@@ -789,15 +789,15 @@
             "source_expiry": "2027-05",
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": 1.75,
-          "chg_1w_bp": -10.38,
+          "chg_1d_bp": 0.75,
+          "chg_1w_bp": -9.63,
           "contracts": [
             {
-              "as_of": "2026-12-05",
+              "as_of": "2026-12-06",
               "code": "SR1J27",
               "expiry": "2027-04",
               "implied_rate": 4.5125,
-              "observation_date": "2026-12-05",
+              "observation_date": "2026-12-06",
               "price": 95.4875,
               "product": "SR1",
               "role": "meeting_month",
@@ -806,11 +806,11 @@
               "weight": 1.0
             },
             {
-              "as_of": "2026-12-05",
+              "as_of": "2026-12-06",
               "code": "SR1K27",
               "expiry": "2027-05",
               "implied_rate": 4.5875,
-              "observation_date": "2026-12-05",
+              "observation_date": "2026-12-06",
               "price": 95.4125,
               "product": "SR1",
               "role": "cross_month_anchor",
@@ -819,7 +819,7 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 62.0,
+          "cumulative_bp": 62.75,
           "decision_date": "2027-04-28",
           "effective_date": "2027-04-29",
           "estimate_note": "Post-meeting SOFR is anchored from the meeting-free following month SR1 average under a flat inter-meeting SOFR assumption; the meeting month has fewer than seven post-meeting accrual days.",
@@ -828,7 +828,7 @@
           "method": "estimated",
           "n_post": 2,
           "n_pre": 28,
-          "post_rate": 4.495,
+          "post_rate": 4.5025,
           "sofr_post_rate": 4.5875,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
           "strip_identity_residual_bp": -0.1,
@@ -847,15 +847,15 @@
             "source_expiry": "2027-05",
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": -0.4,
-          "chg_1w_bp": -7.88,
+          "chg_1d_bp": 0.75,
+          "chg_1w_bp": -7.13,
           "contracts": [
             {
-              "as_of": "2026-12-05",
+              "as_of": "2026-12-06",
               "code": "SR1M27",
               "expiry": "2027-06",
               "implied_rate": 4.655,
-              "observation_date": "2026-12-05",
+              "observation_date": "2026-12-06",
               "price": 95.345,
               "product": "SR1",
               "role": "meeting_month",
@@ -864,11 +864,11 @@
               "weight": 1.0
             },
             {
-              "as_of": "2026-12-05",
+              "as_of": "2026-12-06",
               "code": "SR1K27",
               "expiry": "2027-05",
               "implied_rate": 4.5875,
-              "observation_date": "2026-12-05",
+              "observation_date": "2026-12-06",
               "price": 95.4125,
               "product": "SR1",
               "role": "forward_baseline",
@@ -877,13 +877,13 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 71.64,
+          "cumulative_bp": 72.39,
           "decision_date": "2027-06-09",
           "effective_date": "2027-06-10",
           "incremental_bp": 9.64,
           "instrument_id": "PM:US:2027-06-09",
           "method": "identified",
-          "post_rate": 4.5914,
+          "post_rate": 4.5989,
           "sofr_post_rate": 4.6839,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
           "target_lower": 3.75,
@@ -901,15 +901,15 @@
             "source_expiry": "2027-08",
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": -1.5,
-          "chg_1w_bp": -4.63,
+          "chg_1d_bp": 0.75,
+          "chg_1w_bp": -3.88,
           "contracts": [
             {
-              "as_of": "2026-12-05",
+              "as_of": "2026-12-06",
               "code": "SR1N27",
               "expiry": "2027-07",
               "implied_rate": 4.69,
-              "observation_date": "2026-12-05",
+              "observation_date": "2026-12-06",
               "price": 95.31,
               "product": "SR1",
               "role": "meeting_month",
@@ -918,11 +918,11 @@
               "weight": 1.0
             },
             {
-              "as_of": "2026-12-05",
+              "as_of": "2026-12-06",
               "code": "SR1Q27",
               "expiry": "2027-08",
               "implied_rate": 4.715,
-              "observation_date": "2026-12-05",
+              "observation_date": "2026-12-06",
               "price": 95.285,
               "product": "SR1",
               "role": "cross_month_anchor",
@@ -931,7 +931,7 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 74.75,
+          "cumulative_bp": 75.5,
           "decision_date": "2027-07-28",
           "effective_date": "2027-07-29",
           "estimate_note": "Post-meeting SOFR is anchored from the meeting-free following month SR1 average under a flat inter-meeting SOFR assumption; the meeting month has fewer than seven post-meeting accrual days.",
@@ -940,7 +940,7 @@
           "method": "estimated",
           "n_post": 3,
           "n_pre": 28,
-          "post_rate": 4.6225,
+          "post_rate": 4.63,
           "sofr_post_rate": 4.715,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
           "strip_identity_residual_bp": -0.31,
@@ -959,15 +959,15 @@
             "source_expiry": "2027-08",
             "turn_adjustment_bp": null
           },
-          "chg_1d_bp": -2.0,
-          "chg_1w_bp": -1.63,
+          "chg_1d_bp": 0.75,
+          "chg_1w_bp": -0.88,
           "contracts": [
             {
-              "as_of": "2026-12-05",
+              "as_of": "2026-12-06",
               "code": "SR1U27",
               "expiry": "2027-09",
               "implied_rate": 4.73,
-              "observation_date": "2026-12-05",
+              "observation_date": "2026-12-06",
               "price": 95.27,
               "product": "SR1",
               "role": "meeting_month",
@@ -976,11 +976,11 @@
               "weight": 1.0
             },
             {
-              "as_of": "2026-12-05",
+              "as_of": "2026-12-06",
               "code": "SR1Q27",
               "expiry": "2027-08",
               "implied_rate": 4.715,
-              "observation_date": "2026-12-05",
+              "observation_date": "2026-12-06",
               "price": 95.285,
               "product": "SR1",
               "role": "forward_baseline",
@@ -989,13 +989,13 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 77.75,
+          "cumulative_bp": 78.5,
           "decision_date": "2027-09-15",
           "effective_date": "2027-09-16",
           "incremental_bp": 3.0,
           "instrument_id": "PM:US:2027-09-15",
           "method": "identified",
-          "post_rate": 4.6525,
+          "post_rate": 4.66,
           "sofr_post_rate": 4.745,
           "step_meaning": "SR1 step is the implied SOFR change versus the pre-meeting forward baseline. It is not the monthly-average gap, the spot SOFR fixing, or the Fed target lower bound.",
           "target_lower": 3.75,
