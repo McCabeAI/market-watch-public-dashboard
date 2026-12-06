@@ -1,0 +1,244 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-06T09:17:58+00:00",
+      "release_sha256": "0bc5f1a7d5cb6a9732db42898764af9bea07e84b80369375daf1b061b371aa6d",
+      "run_attempt": "1",
+      "run_id": "47630609994",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/47630609994",
+      "site_sha256": "7dfc0f865171b7469166d1e455165f82f952a5984a875dc87f91a19420c82747"
+    }
+  ],
+  "launch_id": "mwl-20261206T085939Z-48a1a756",
+  "launch_terminal": false,
+  "packet_sha256": "658e16015df49881dc758c64e3a824fbbd3a6ff9ec4df50d823055f3a8e2babd",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-02T06:44:35.060278-05:00",
+      "as_of": "2026-12-02T04:46:49.477127-05:00",
+      "books_run_id": "overnight-20261202",
+      "overnight_run_id": "overnight-20261202",
+      "packet_sha256": "efe43055d545697b699ed12553185ddd7eedba79fac62ae4b8ecdf66a1047947"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-06T03:59:39.889827-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "boc_press",
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 14,
+        "partial": true
+      },
+      "as_of": "2026-12-06T03:59:39.889827-05:00",
+      "counts": {
+        "considered": 12,
+        "eligible": 1,
+        "rejected": {
+          "unattributed": 5,
+          "unverified_source": 6
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Iran to Lose All Oil Revenue by End of Year, CIA Chief Says",
+          "id": "news:4ba02fdb26a5b404",
+          "published_at": "2026-12-05T11:13:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-06/iran-to-lose-all-oil-revenue-by-end-of-year-cia-chief-says",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-12-06T03:59:39.889827-05:00",
+      "news_family_digest": "117d47577ea9d74a6951399781a9dc60c55d10f78e369f0a62af579303ce4d1c",
+      "packet_sha256": "658e16015df49881dc758c64e3a824fbbd3a6ff9ec4df50d823055f3a8e2babd",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-06T03:59:39.889827-05:00",
+        "start": "2026-12-05T03:59:39.889827-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/freeze_binding.json",
+        "sha256": "6fe301b0b5f5ff24be864107effea8abc2e50e80106c5299c69df2e949a69b6e"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/remote_freeze.json",
+        "sha256": "8b4ced0d525008cf5cf475569a37d7ed4da85eeaf7837a3266cc2fae04ed9052"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/artifacts/00_authenticate.json",
+        "sha256": "6d57cfe3e721bfe11318ab76eb4d395fa6e9c9c8a493a1894d667350d8933bb6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/artifacts/01_ingest.json",
+        "sha256": "8357dfe0572053d3b4a69478ae9f874f60db70aabf9be326c88aa8bb226eb017"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/artifacts/02_acquire.json",
+        "sha256": "1b9159bbb1e377ef0e80af255f176831e55363c42d7f0c79ca6c2bec0b5629c3"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/artifacts/03_quality_gate.json",
+        "sha256": "b21340b1e636b5de71fc3f19680d291641eb013e23804e4fa4f9349e1563d449"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/artifacts/04_freeze.json",
+        "sha256": "652175d04d23dc688e0282b6eff697e742e0eb2a9d18aab7f05468d248d1d60c"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/lineage/temperature_scores.json",
+        "sha256": "163552431016038d6702ad10d8824e4ba0ca144b642e0c1fc4b0e490f2ae4050"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/lineage/history/au.json",
+        "sha256": "92170c6604c1e733cad64f384109dde27744ec16dd4fe6121a572f8ecbc486f6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/lineage/history/ca.json",
+        "sha256": "cef732f80049a760117810d105a9cd8e838a65c8192e24fd9c5642d1344739c3"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/lineage/history/ea.json",
+        "sha256": "d61b3dfcf2f1ed8747a06186ca9de646105d0159b4ef7231cb66f0a7d3580c44"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/lineage/history/jp.json",
+        "sha256": "bb1544ca08afd1e49a5fd9ea59245a6401a455cfd58dc7b29723357083cd1e5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261206T085939Z-48a1a756/lineage/history/us.json",
+        "sha256": "76dc08a017440c8fee6ac86e63af6aefe7e466b7e94cf8d7cfe7f1699ec465fa"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261206/reviews/review-001/evidence_snapshot.json",
+        "sha256": "c11d47f4dc111adc9cb4d5d18f3a797b34a8c742b6623afd60f0ec5160efd40c"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "db773417013fc14085f24838730bddd453fd8c7d8085e19acab899ab39a1669c"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261202/assembled_dataset.json",
+        "sha256": "1ff5e973b420b3490a9521b268c81cb6c49334ec097ee57089e7b007212ee4d2"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "1851a74366bb4ff01bc04cb0918b576dd86ab4f265c342213e7c57849b10cdfd"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "26987cd34beef47d781364cfeb9d8299a31a15bd913fd725828d8ebf70e1226c"
+      }
+    ],
+    "launch_id": "mwl-20261206T085939Z-48a1a756",
+    "market_state": {
+      "as_of": "2026-12-06T09:16:27Z",
+      "digest": "305f977c88e1a7e801cbf8c1251d400b4743154f7a35099a78acfdbac56cccfe",
+      "generated_at": "2026-12-06T09:16:27Z"
+    },
+    "news": {
+      "age_label": "95 h before this freeze",
+      "as_of": "2026-12-02T04:46:49.477127-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261202",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261206",
+    "packet_sha256": "658e16015df49881dc758c64e3a824fbbd3a6ff9ec4df50d823055f3a8e2babd",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "CA.Activity.business_surveys",
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Consumer.retail",
+        "AU.Consumer.retail",
+        "EA.Consumer.income",
+        "EA.Activity.business_surveys",
+        "EA.Consumer.spending",
+        "EA.Labor.employment",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.income",
+        "JP.Consumer.confidence",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "8676ccf3318afe4584af9ce69a72e6c62f654d66",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 17,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-06T08:59:39Z",
+      "inputs_last_ingested_at": "2026-12-06T08:59:39Z",
+      "score_state_sha256": "163552431016038d6702ad10d8824e4ba0ca144b642e0c1fc4b0e490f2ae4050"
+    },
+    "session_date": "2026-12-06",
+    "site_sha256": "7dfc0f865171b7469166d1e455165f82f952a5984a875dc87f91a19420c82747",
+    "source_commit": "5f1382c85b2f07bdd3a87f8737da8ea17bc37468",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261206",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "0bc5f1a7d5cb6a9732db42898764af9bea07e84b80369375daf1b061b371aa6d",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-06",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
