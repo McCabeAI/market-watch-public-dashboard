@@ -1,0 +1,63 @@
+{
+  "added_by": "au-labor-reliability-20261014",
+  "as_of": "2026-12-07",
+  "partial": true,
+  "observations": [],
+  "gaps": [
+    {
+      "id": "AU.Labor.jsa_ivi_national_sa",
+      "publisher": "jsa_ivi",
+      "status": "source_failed",
+      "reason": "transport_error:The read operation timed out"
+    },
+    {
+      "id": "AU.Labor.jsa_reos_recruiting_share",
+      "publisher": "jsa_reos",
+      "status": "source_failed",
+      "reason": "transport_error:The read operation timed out"
+    },
+    {
+      "id": "AU.Labor.jsa_reos_recruitment_difficulty",
+      "publisher": "jsa_reos",
+      "status": "source_failed",
+      "reason": "transport_error:The read operation timed out"
+    },
+    {
+      "id": "AU.Labor.jsa_reos_hiring_intent",
+      "publisher": "jsa_reos",
+      "status": "source_failed",
+      "reason": "transport_error:The read operation timed out"
+    },
+    {
+      "id": "AU.Labor.anz_indeed_job_ads_sa",
+      "publisher": "anz_indeed",
+      "status": "not_yet_released",
+      "reason": "release_date 2026-12-07 not eligible at as_of 2026-12-07"
+    },
+    {
+      "id": "AU.Labor.nab_employment_subindex",
+      "publisher": "nab_business_survey",
+      "status": "qualitative_only",
+      "reason": "employment sub-index level not found in report"
+    },
+    {
+      "id": "AU.Labor.seek_job_ad_trend",
+      "publisher": "seek_employment_report",
+      "status": "source_failed",
+      "reason": "period or release date missing on https://au.seek.com/about/news/article/seek-employment-report-october-2026/"
+    },
+    {
+      "id": "AU.Labor.seek_job_ad_trend",
+      "publisher": "seek_employment_report",
+      "status": "source_failed",
+      "reason": "period or release date missing on https://au.seek.com/about/news/article/seek-employment-report-september26/"
+    },
+    {
+      "id": "AU.Labor.seek_job_ad_trend",
+      "publisher": "seek_employment_report",
+      "status": "source_failed",
+      "reason": "period or release date missing on https://au.seek.com/about/news/article/seek-employment-report-august26/"
+    }
+  ],
+  "packet_sha256": "864c7b55d2da2547dbbb5716cda6533955c0b93ec05b105f5b2183077127d950"
+}

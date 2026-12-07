@@ -1,0 +1,387 @@
+{
+  "active_lessons": [
+    {
+      "contradiction_count": 0,
+      "future_rule": "Do not keep or add to a SOFR pay whose implied rate is drifting lower while the US 10-year is still making a documented backup; migrate to the confirming tenor or exit.",
+      "lesson_id": "les-1d92cbbe59eb",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-06b0602f8ba0"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": "rates",
+        "catalyst_type": null,
+        "countries": [
+          "US"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": "sofr",
+        "instruments": [
+          "SOFR_2027-03"
+        ],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261021",
+      "status": "active",
+      "text": "When a SOFR contract stops confirming a live US 10-year backup, rotate the pay to the confirming tenor instead of holding or adding to the laggard.",
+      "trade_ids": [
+        "trd-trader-trend-follower-pos-662bff0986be"
+      ]
+    },
+    {
+      "contradiction_count": 0,
+      "future_rule": "Do not re-open a higher-yield short in US 10-year unless that tenor prints a confirmed new yield high; a stall at the post-exit yield, especially into Fed week, is stay-flat, not add. If STIR implied and 10-year disagree, do not pay the lagging expression; migrate to the confirming tenor or exit.",
+      "lesson_id": "les-3a79c05761f0",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-661371860aba"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261026",
+      "status": "active",
+      "text": "Do not treat a stalled backup as a dip to re-short: if US 10-year fails to print a new yield high after a higher-yield short, the trend is invalid and the seat goes flat.",
+      "trade_ids": [
+        "trd-trader-trend-follower-pos-06e7a6ec76da"
+      ]
+    },
+    {
+      "contradiction_count": 0,
+      "future_rule": "Do not open or hold a SOFR receive once the US two-year reclaims 4.67, or once that contract's implied is rising while the curve reverses higher together. Stand with the higher-yield trend until one of those conditions breaks.",
+      "lesson_id": "les-ca8f7625127e",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-fa1a2ebadbd1"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261112",
+      "status": "active",
+      "text": "Do not receive SOFR in front of a live hike reprice. A receive is only a trend trade after the front end has actually reversed. When March implied is printing higher and the two-year and ten-year are reversing higher together, the trend is higher yields and the receive is a premature fade.",
+      "trade_ids": [
+        "trd-trader-trend-follower-pos-96a63a1df145"
+      ]
+    },
+    {
+      "contradiction_count": 0,
+      "future_rule": "If a dollar-yen long is open, hold it until price falls back inside the prior range or until the two-year is below 4.67 and March secured funding is below 4.53. Do not close an open trend for lack of a new breakout.",
+      "lesson_id": "les-76474359febf",
+      "maturity": "candidate",
+      "postmortem_ids": [
+        "pmd-ee7810d122cf"
+      ],
+      "reflection_ids": [],
+      "reinforcement_count": 1,
+      "scope": {
+        "asset_class": null,
+        "catalyst_type": null,
+        "countries": [],
+        "currencies": [],
+        "decision_dimension": null,
+        "failure_mode": null,
+        "instrument_family": null,
+        "instruments": [],
+        "market_drivers": [],
+        "setup_type": null,
+        "technical_setup": null
+      },
+      "source_run_id": "overnight-20261119",
+      "status": "active",
+      "text": "A trend position stays open until the written invalidation prints. Lack of a fresh breakout is a reason not to add, not an exit signal while the stated stops are unmet.",
+      "trade_ids": [
+        "trd-trader-trend-follower-pos-111b627e5627"
+      ]
+    }
+  ],
+  "as_of": "2026-12-07T04:01:30.641258-05:00",
+  "calibration": {
+    "average_holding_seconds": 964622,
+    "average_realized_pnl_usd": -43416.76,
+    "breakeven": 0,
+    "by_asset_class": {
+      "rates": {
+        "count": 4,
+        "total_realized_pnl_usd": -220937.5
+      },
+      "spot_fx": {
+        "count": 1,
+        "total_realized_pnl_usd": 3853.71
+      }
+    },
+    "closed_trade_count": 5,
+    "conviction_buckets": {
+      "high": {
+        "average_pnl_usd": -56875.0,
+        "count": 2,
+        "hit_rate": 0.0
+      },
+      "low": {
+        "average_pnl_usd": null,
+        "count": 0,
+        "hit_rate": null
+      },
+      "medium": {
+        "average_pnl_usd": -53593.75,
+        "count": 2,
+        "hit_rate": 0.0
+      }
+    },
+    "losses": 4,
+    "sample_note": "Calibration is descriptive only. No competence label is inferred from small samples.",
+    "total_realized_pnl_usd": -217083.79,
+    "wins": 1
+  },
+  "capital_owner": null,
+  "consequence": {
+    "competition_cohort_size": 15,
+    "competition_eligible": true,
+    "competition_rank": 15,
+    "competitive_rank": 15,
+    "drawdown_usd": 281791.82,
+    "giveback_usd": 281791.82,
+    "high_water_nav_usd": 100062016.81,
+    "material_threshold_usd": 2000000.0,
+    "nav_usd": 99780224.99,
+    "net_pnl_usd": -219775.01,
+    "pressure_flags": [],
+    "prior_competition_rank": 15,
+    "rank_change": 0,
+    "raw_pnl_rank": 15,
+    "recent_pattern": "mixed",
+    "risk_capital_limit_usd": 10000000.0,
+    "risk_capital_usd": 50000.0,
+    "risk_capital_utilization": 0.005,
+    "session_pnl_change_usd": 0.0,
+    "status": "ok"
+  },
+  "learning": {
+    "competition_eligible": true,
+    "learning_default_age_runs": 0,
+    "learning_default_count": 0,
+    "learning_status": "compliant",
+    "repeated_error_escalations": []
+  },
+  "learning_obligations": [],
+  "memory_context_sha256": "cd9283e9a27eab5028296e741b0e128f06a80022ed9af4c06ef1fd6f2f2a7449",
+  "open_positions": [
+    {
+      "asset_class": "spot_fx",
+      "conviction": 62,
+      "current_notional_usd": 5000000.0,
+      "entry_mark": 0.84,
+      "harvest": {
+        "asset_class": "spot_fx",
+        "catalyst_by": null,
+        "catalyst_logic": "The December meeting either keeps the hike path alive and extends the dollar, or kills the chatter and ends the trend.",
+        "current_mark": 0.8428532135325938,
+        "current_notional_usd": 5000000.0,
+        "entry_mark": 0.8428532135325938,
+        "expected_mark_direction": null,
+        "framing": "tactical",
+        "full_size_hold_requires_reunderwrite": false,
+        "giveback_usd": null,
+        "holding_seconds": 475773,
+        "horizon_elapsed_fraction": 0.3671,
+        "horizon_status": "within",
+        "instrument": "USDCHF",
+        "intended_horizon_days": 15,
+        "mae_usd": 0.0,
+        "mechanical_order": false,
+        "mfe_usd": 0.0,
+        "move_versus_entry_intent": "unknown",
+        "order_policy": "review_only",
+        "position_id": "pos-c4d9560662ec",
+        "question": "If flat today, would you initiate this exact trade at this exact size and level?",
+        "realization_logic": "Dollar-franc extends as the dollar's strongest trend keeps making highs while hike chatter persists.",
+        "realized_pnl_usd": 0.0,
+        "recorded_mfe_usd": 0.0,
+        "retained_mfe_fraction": null,
+        "review_move_bp": null,
+        "review_required": false,
+        "review_threshold_usd": 100000.0,
+        "review_triggers": [],
+        "risk_context": "legacy_or_spot",
+        "side": "long",
+        "total_pnl_usd": 0.0,
+        "trade_id": "trd-trader-trend-follower-pos-c4d9560662ec",
+        "unrealized_pnl_usd": 0.0
+      },
+      "instrument": "USDCHF",
+      "opened_at": "2026-12-01T15:51:56.673142-05:00",
+      "position_id": "pos-c4d9560662ec",
+      "risk_capital_usd": 50000.0,
+      "side": "long",
+      "trade_id": "trd-trader-trend-follower-pos-c4d9560662ec"
+    }
+  ],
+  "owner_id": "trend-follower",
+  "owner_type": "trader",
+  "postmortems_due": [],
+  "profit_harvest": {
+    "mechanical_orders": false,
+    "note": "Thresholds trigger a harvest review. They are not take-profit or stop orders. An intact thesis does not by itself justify holding full size.",
+    "obligations_due": [],
+    "order_policy": "review_only",
+    "question": "If flat today, would you initiate this exact trade at this exact size and level?",
+    "review_required_position_ids": []
+  },
+  "psychology": {
+    "active_flags": [],
+    "applicable": true,
+    "axes": {
+      "chase_pressure": {
+        "band": "calm",
+        "trend": "flat",
+        "value": 0.11
+      },
+      "complacency": {
+        "band": "calm",
+        "trend": "flat",
+        "value": 0.1
+      },
+      "defensiveness": {
+        "band": "calm",
+        "trend": "flat",
+        "value": 0.2
+      },
+      "external_pressure": {
+        "band": "calm",
+        "trend": "flat",
+        "value": 0.12
+      },
+      "frustration": {
+        "band": "calm",
+        "trend": "flat",
+        "value": 0.11
+      },
+      "revenge_pressure": {
+        "band": "calm",
+        "trend": "flat",
+        "value": 0.05
+      },
+      "self_trust": {
+        "band": "steady",
+        "trend": "flat",
+        "value": 0.49
+      },
+      "thesis_attachment": {
+        "band": "calm",
+        "trend": "flat",
+        "value": 0.25
+      }
+    },
+    "boundary": "Private decision machinery. Never quote or paraphrase in public prose. This state never sizes, forces, or blocks a trade.",
+    "metrics": {
+      "conviction_volatility": 0.0,
+      "distortion_verdicts": 0,
+      "self_report_mismatches": 0,
+      "sharpened_verdicts": 0
+    },
+    "profile_version": 1,
+    "recent_events": [],
+    "required_checks": {},
+    "schema_version": 1,
+    "state_sha256": "4cbe6e426135c32a9d761411ad5ff4a7cdfd93a8bef3e1957add32b7a7dd0a99",
+    "streaks": {
+      "flat_cycles": 0,
+      "session_loss": 1,
+      "session_win": 0
+    }
+  },
+  "recent_closed_trades": [
+    {
+      "asset_class": "rates",
+      "closed_at": "2026-11-25T06:28:51.354917-05:00",
+      "conviction": 71,
+      "holding_duration_seconds": 610528,
+      "instrument": "SOFR_2027-03",
+      "opened_at": "2026-11-18T04:53:22.859808-05:00",
+      "realized_pnl_usd": -1250.0,
+      "side": "short",
+      "trade_id": "trd-trader-trend-follower-pos-9ff89eedf5b8"
+    },
+    {
+      "asset_class": "spot_fx",
+      "closed_at": "2026-11-18T04:53:22.859808-05:00",
+      "conviction": null,
+      "holding_duration_seconds": 518579,
+      "instrument": "USDJPY",
+      "opened_at": "2026-11-12T04:50:23.662182-05:00",
+      "realized_pnl_usd": 3853.71,
+      "side": "long",
+      "trade_id": "trd-trader-trend-follower-pos-111b627e5627"
+    },
+    {
+      "asset_class": "rates",
+      "closed_at": "2026-11-11T06:25:27.481006-05:00",
+      "conviction": 64,
+      "holding_duration_seconds": 781009,
+      "instrument": "SOFR_2027-03",
+      "opened_at": "2026-11-02T05:28:38.279813-05:00",
+      "realized_pnl_usd": -30937.5,
+      "side": "long",
+      "trade_id": "trd-trader-trend-follower-pos-96a63a1df145"
+    },
+    {
+      "asset_class": "rates",
+      "closed_at": "2026-10-23T15:46:45.247147-04:00",
+      "conviction": 70,
+      "holding_duration_seconds": 281725,
+      "instrument": "US_10Y",
+      "opened_at": "2026-10-20T09:31:20.120731-04:00",
+      "realized_pnl_usd": -112500.0,
+      "side": "short",
+      "trade_id": "trd-trader-trend-follower-pos-06e7a6ec76da"
+    },
+    {
+      "asset_class": "rates",
+      "closed_at": "2026-10-20T09:31:20.120731-04:00",
+      "conviction": 63,
+      "holding_duration_seconds": 2631270,
+      "instrument": "SOFR_2027-03",
+      "opened_at": "2026-09-19T22:36:50.082404-04:00",
+      "realized_pnl_usd": -76250.0,
+      "side": "short",
+      "trade_id": "trd-trader-trend-follower-pos-662bff0986be"
+    }
+  ],
+  "recent_funding_views": [],
+  "recent_performance_reflections": [],
+  "reflections_due": [],
+  "schema_version": 5,
+  "type": "IDENTITY_MEMORY_CONTEXT"
+}
