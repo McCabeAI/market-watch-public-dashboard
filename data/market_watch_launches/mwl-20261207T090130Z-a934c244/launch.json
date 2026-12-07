@@ -5041,16 +5041,90 @@
       "status": "succeeded"
     },
     "05_acp_handoff": {
-      "artifact": null,
-      "details": {},
+      "artifact": "artifacts/05_acp_handoff.json",
+      "details": {
+        "delegation_request": {
+          "base_packet_sha256": "92a4169dc053fabedcc484d8fd229aa9913bfdbea2ae02d770695f57d30a899b",
+          "binding_relpath": "data/market_watch_launches/mwl-20261207T090130Z-a934c244/freeze_binding.json",
+          "budget": {
+            "composer_cap": 2,
+            "current_graph": {
+              "composer_calls": 2,
+              "grok_family_calls": 19,
+              "nodes": {
+                "automated_pms": 3,
+                "learning_examiner": 1,
+                "parent": 1,
+                "synthesis": 1,
+                "traders": 15
+              },
+              "total_calls": 21,
+              "version": 1
+            },
+            "frozen_command": ".cursor/commands/overnight-scheduled.md",
+            "grok_cap": 19,
+            "launch_command": ".cursor/commands/manual-market-watch-review.md",
+            "launcher_id": "manual-market-watch-launch-v1",
+            "legacy_schedule_id_inactive": "market-watch-weekday-0205",
+            "parent_model": "grok-4.7",
+            "total_model_cap": 21
+          },
+          "dispatch_when": "freeze-succeeded",
+          "freeze_commit_sha": null,
+          "launch_id": "mwl-20261207T090130Z-a934c244",
+          "origin": {
+            "actor": "kevinnmccabe-PC",
+            "actor_type": "User",
+            "issue_number": 391,
+            "issue_url": "https://github.com/McCabeAI/market-watch-public-dashboard/issues/391",
+            "repository_permission": "admin",
+            "source": "github_issue"
+          },
+          "overnight_run_id": "overnight-20261207",
+          "public_verification": {
+            "readable_without_secrets": true,
+            "ref": "main",
+            "repo": "McCabeAI/market-watch-public-dashboard"
+          },
+          "review_id": "review-001",
+          "score_state_sha256": "55a1e753cadf025bb1beb89ef2e108f0c1e76ff115f7430633fed5ae6d7d3603",
+          "session_date": "2026-12-07",
+          "single_use": true,
+          "starting_pm_books_sha256": "b14eab32d52f76c301692b1b25dd6ab357d8b3494d23d414ef229fbaad31f9f3",
+          "starting_trader_books_sha256": "26987cd34beef47d781364cfeb9d8299a31a15bd913fd725828d8ebf70e1226c",
+          "target_repo": "McCabeAI/market-watch-public-dashboard",
+          "type": "MW_ACP_ONE_SHOT_DELEGATION_REQUEST",
+          "version": 1
+        },
+        "dispatch_implemented": false,
+        "grant_present": false,
+        "grant_verified": false,
+        "handoff_status": "request_ready",
+        "handoff_url": null,
+        "live_model_calls": 0,
+        "live_provider_dispatched": false,
+        "receipt_matches": false,
+        "receipt_present": false,
+        "remote_freeze_verified": true,
+        "research_publication": {
+          "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+          "public_state": "matched",
+          "receipt_path": "research_pages.json",
+          "receipt_sha256": "3785cc53a11343bf579ea1ac041c53287ee05582efb1c07b3e83509e26253b92",
+          "recorded_at": "2026-12-07T09:20:34+00:00",
+          "release_sha256": "0fb83e26833436ff695ce93d83aac624153c5088c30d9b928fa92b2a94d5e3cd",
+          "run_id": 47785594152,
+          "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/47785594152"
+        }
+      },
       "finished_at": null,
-      "input_sha256": null,
-      "output_sha256": null,
-      "reason": null,
+      "input_sha256": "92a4169dc053fabedcc484d8fd229aa9913bfdbea2ae02d770695f57d30a899b",
+      "output_sha256": "76b788d8fba63daedcc418339a840ba7f3f5a79b362f0a0dc79424e3a2387f91",
+      "reason": "awaiting_acp_one_shot_authority",
       "source_run_url": null,
       "stage": "05_acp_handoff",
       "started_at": null,
-      "status": "pending"
+      "status": "blocked"
     },
     "06_acceptance": {
       "artifact": null,
@@ -5091,7 +5165,7 @@
   },
   "starting_pm_books_sha256": "b14eab32d52f76c301692b1b25dd6ab357d8b3494d23d414ef229fbaad31f9f3",
   "starting_trader_books_sha256": "26987cd34beef47d781364cfeb9d8299a31a15bd913fd725828d8ebf70e1226c",
-  "status": "running",
+  "status": "blocked",
   "supersedes": [
     "mwl-20261206T085939Z-48a1a756"
   ],
