@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from hashlib import sha256
@@ -19,6 +20,80 @@ ACTIVE_STATUSES = frozenset(
 _COMPLETED_FAILURE_CONCLUSIONS = frozenset({"failure", "cancelled", "timed_out"})
 _RECOVERY_OK_CONCLUSIONS = frozenset({"success", "skipped", "neutral"})
 _PAGES_RECONCILED = "pages_publication_reconciled"
+_RECOVERY_TITLE = re.compile(r"^recover acceptance PR (\d+) ([0-9a-f]{40})$")
+
+
+def recovery_scope_from_title(display_title: str) -> tuple[int, str] | None:
+    """Parse the recovery workflow run-name. None means the run is unscoped."""
+    match = _RECOVERY_TITLE.match((display_title or "").strip())
+    if match is None:
+        return None
+    return int(match.group(1)), match.group(2)
+
+
+def jobs_count_for_run(
+    *,
+    conclusion: str | None,
+    jobs_len: int | None,
+    jobs_api_ok: bool,
+) -> int | None:
+    """Map a jobs listing to the planner's jobs_count. Unknown stays None."""
+    if not jobs_api_ok or jobs_len is None:
+        return None
+    if conclusion == "startup_failure" and jobs_len == 0:
+        return 0
+    return jobs_len
+
+
+def _journal_has_review_readonly(
+    repo_root: Path,
+    *,
+    owner_type: str,
+    owner_id: str,
+    kind: str,
+    run_id: str,
+    review_id: str,
+) -> bool:
+    path = repo_root / "data" / "trading" / owner_type / owner_id / "journal.json"
+    if not path.is_file():
+        return False
+    document = json.loads(path.read_text(encoding="utf-8"))
+    for event in document.get("events") or []:
+        if not isinstance(event, dict):
+            continue
+        if event.get("kind") != kind or event.get("run_id") != run_id:
+            continue
+        provenance = event.get("provenance") or {}
+        if isinstance(provenance, dict) and provenance.get("review_id") == review_id:
+            return True
+    return False
+
+
+def _effects_recorded_readonly(repo_root: Path, run_id: str, review_id: str) -> bool:
+    from scripts.overnight.constants import STANDING_SEATS
+    from scripts.pm.constants import AUTOMATED_PM_IDS
+
+    for seat in STANDING_SEATS:
+        if not _journal_has_review_readonly(
+            repo_root,
+            owner_type="trader",
+            owner_id=seat,
+            kind="OVERNIGHT_DECISION",
+            run_id=run_id,
+            review_id=review_id,
+        ):
+            return False
+    for pm_id in AUTOMATED_PM_IDS:
+        if not _journal_has_review_readonly(
+            repo_root,
+            owner_type="pm",
+            owner_id=pm_id,
+            kind="PM_DECISION",
+            run_id=run_id,
+            review_id=review_id,
+        ):
+            return False
+    return True
 
 
 def _git_blob(repo_root: Path, git_path: str) -> str:
@@ -39,7 +114,6 @@ def collect_trusted_facts(repo_root: Path, payload: dict[str, Any]) -> dict[str,
     from scripts.overnight.reviews import (
         later_review_accepted,
         load_review,
-        review_effects_recorded,
         starting_books_match,
     )
     from scripts.overnight.store import OvernightStore
@@ -64,15 +138,18 @@ def collect_trusted_facts(repo_root: Path, payload: dict[str, Any]) -> dict[str,
     books_match: bool | None = None
     later_accepted = False
     effects_recorded = False
-    try:
-        review = load_review(store, run_id, review_id)
+    review_path = (
+        repo_root / "data" / "overnight" / "runs" / run_id / "reviews" / review_id / "review.json"
+    )
+    review = load_review(store, run_id, review_id) if review_path.is_file() else None
+    if isinstance(review, dict):
         review_status = review.get("status")
         review_packet_sha256 = review.get("packet_sha256")
         books_match = starting_books_match(store, review)
         later_accepted = later_review_accepted(store, run_id, review_id)
-        effects_recorded = review_effects_recorded(store, run_id, review_id)
-    except Exception:
-        pass
+        # Read journal files directly. review_effects_recorded() goes through
+        # TradingStore.read_journal(), which rewrites data/trading/index.json.
+        effects_recorded = _effects_recorded_readonly(repo_root, run_id, review_id)
 
     inbox_file = repo_root / _inbox_path(run_id)
     inbox_on_main = inbox_file.is_file()

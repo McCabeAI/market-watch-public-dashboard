@@ -14,7 +14,9 @@ import yaml
 from scripts.overnight.acceptance_recovery import (
     MAX_FAILED_RECOVERY_DISPATCHES,
     collect_trusted_facts,
+    jobs_count_for_run,
     plan_acceptance_recovery,
+    recovery_scope_from_title,
 )
 from scripts.overnight.constants import ROOT
 
@@ -463,6 +465,37 @@ class OvernightAcceptanceRecoveryLiveTreeTests(unittest.TestCase):
 
 
 class RecoverStartupFailedAcceptanceShellTests(unittest.TestCase):
+    def test_collect_trusted_facts_does_not_dirty_the_worktree(self) -> None:
+        before = subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True)
+        collect_trusted_facts(ROOT, load_dec8_fixture()["payload"])
+        after = subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True)
+        self.assertEqual(before, after)
+
+    def test_recovery_scope_from_title_and_zero_job_count(self) -> None:
+        self.assertEqual(
+            recovery_scope_from_title(
+                "recover acceptance PR 394 dd84af9a0557f1d6a82772730174f97d23f25d8d"
+            ),
+            (394, HEAD_SHA),
+        )
+        self.assertIsNone(recovery_scope_from_title("Recover startup-failed overnight acceptance"))
+        self.assertEqual(
+            jobs_count_for_run(conclusion="startup_failure", jobs_len=0, jobs_api_ok=True),
+            0,
+        )
+        self.assertIsNone(jobs_count_for_run(conclusion="startup_failure", jobs_len=None, jobs_api_ok=False))
+
+    def test_shell_lists_recovery_runs_without_pr_head_filter(self) -> None:
+        text = (ROOT / "scripts" / "overnight" / "recover_startup_failed_acceptance.sh").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("def list_recovery_runs", text)
+        recovery = text.split("def list_recovery_runs", 1)[1].split("def list_acceptance_runs", 1)[0]
+        self.assertNotIn("head_sha=", recovery)
+        self.assertIn("recovery_scope_from_title", recovery)
+        acceptance = text.split("def list_acceptance_runs", 1)[1].split("def list_recovery_runs", 1)[0]
+        self.assertIn("head_sha={head_sha}", acceptance)
+
     def test_fixture_dry_run_prints_accept_plan_and_is_idempotent(self) -> None:
         script = ROOT / "scripts" / "overnight" / "recover_startup_failed_acceptance.sh"
         env = {
@@ -512,7 +545,16 @@ class RecoverOvernightAcceptanceWorkflowContractTests(unittest.TestCase):
         permissions = doc.get("permissions") or {}
         for forbidden_perm in ("id-token", "administration", "secrets"):
             self.assertNotIn(forbidden_perm, permissions)
-        mutate_keys = {k for k, v in permissions.items() if v == "write"}
+        self.assertTrue(permissions)
+        self.assertTrue(all(value == "read" for value in permissions.values()))
+        jobs = doc.get("jobs") or {}
+        preflight_perms = (jobs.get("preflight") or {}).get("permissions") or {}
+        self.assertTrue(preflight_perms)
+        self.assertTrue(all(value == "read" for value in preflight_perms.values()))
+        recover_perms = (jobs.get("recover") or {}).get("permissions") or {}
+        for forbidden_perm in ("id-token", "administration", "secrets"):
+            self.assertNotIn(forbidden_perm, recover_perms)
+        mutate_keys = {k for k, v in recover_perms.items() if v == "write"}
         self.assertEqual(mutate_keys, {"contents", "pull-requests", "actions"})
         blob = yaml.dump(doc)
         self.assertIn("ref: main", blob)

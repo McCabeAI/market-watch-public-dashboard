@@ -26,8 +26,10 @@ _run_planner() {
 _read_plan() {
   local outfile="$1"
   shift
+  set +e
   _run_planner "$@" >"$outfile"
   PLAN_EXIT=$?
+  set -e
   PLAN_JSON="$(tail -n 1 "$outfile")"
   return "$PLAN_EXIT"
 }
@@ -60,7 +62,10 @@ _fixture_mode() {
   if [ "$PLAN_EXIT" -eq 0 ]; then
     exit 0
   fi
-  exit 2
+  if [ "$PLAN_EXIT" -eq 2 ]; then
+    exit 2
+  fi
+  exit "$PLAN_EXIT"
 }
 
 _require_main_checkout() {
@@ -111,7 +116,12 @@ pr = {
     "base_repo": "",
     "files": files,
 }
-pr["base_repo"] = (raw.get("baseRepository") or {}).get("nameWithOwner") or pr["head_repo"]
+base_repo = (raw.get("baseRepository") or {}).get("nameWithOwner") or ""
+head_repo = pr["head_repo"]
+if not base_repo or not head_repo:
+    raise SystemExit("PR head or base repository is missing; refusing")
+pr["head_repo"] = head_repo
+pr["base_repo"] = base_repo
 out.write_text(json.dumps(pr))
 PY
 
@@ -177,7 +187,7 @@ trusted = collect_trusted_facts(Path("."), payload)
 (work / "trusted.json").write_text(json.dumps(trusted))
 PY
 
-  competing="$(gh pr list --repo "$REPO" --state open --json number,headRefOid,title,files --limit 100)" || {
+  competing="$(gh pr list --repo "$REPO" --state open --json number,headRefOid,title,files --limit 200)" || {
     echo "::error::failed to list open PRs"
     exit 1
   }
@@ -186,6 +196,8 @@ import json, sys
 from pathlib import Path
 trusted = json.loads(Path(sys.argv[1]).read_text())
 rows = json.loads(sys.argv[2])
+if len(rows) >= 200:
+    raise SystemExit("open PR list reached the scan cap; refusing")
 self_num = int(sys.argv[3])
 competing = []
 for row in rows:
@@ -203,11 +215,12 @@ Path(sys.argv[1]).write_text(json.dumps(trusted))
 PY
 
   python3 - <<'PY' "$REPO" "$EXPECTED_HEAD_SHA" "$PR_NUMBER" "$WORK_DIR/runs.json"
-import json, subprocess, sys, re
+import json, subprocess, sys
+from scripts.overnight.acceptance_recovery import jobs_count_for_run, recovery_scope_from_title
+
 repo, head_sha, pr_number, out_path = sys.argv[1:5]
 pr_number = int(pr_number)
 runs = []
-title_re = re.compile(r"^recover acceptance PR (\d+) ([0-9a-f]{40})$")
 
 def workflow_id(workflow_file: str) -> str:
     leaf = workflow_file.rsplit("/", 1)[-1]
@@ -217,8 +230,25 @@ def workflow_id(workflow_file: str) -> str:
     )
     return str(json.loads(data)["id"])
 
-def list_runs(workflow_file: str, workflow_kind: str):
-    wid = workflow_id(workflow_file)
+def jobs_count(row: dict) -> int | None:
+    try:
+        jobs = json.loads(
+            subprocess.check_output(
+                ["gh", "api", f"repos/{repo}/actions/runs/{row['id']}/jobs", "-f", "per_page=100"],
+                text=True,
+            )
+        ).get("jobs") or []
+    except subprocess.CalledProcessError:
+        return jobs_count_for_run(conclusion=row.get("conclusion"), jobs_len=None, jobs_api_ok=False)
+    return jobs_count_for_run(
+        conclusion=row.get("conclusion"),
+        jobs_len=len(jobs),
+        jobs_api_ok=True,
+    )
+
+def list_acceptance_runs() -> None:
+    # pull_request_target runs carry the PR head SHA. Filter on that SHA only.
+    wid = workflow_id(".github/workflows/overnight-scheduled-output.yml")
     raw = subprocess.check_output(
         [
             "gh", "api", f"repos/{repo}/actions/workflows/{wid}/runs",
@@ -227,46 +257,67 @@ def list_runs(workflow_file: str, workflow_kind: str):
         text=True,
     )
     for row in json.loads(raw).get("workflow_runs") or []:
-        if workflow_kind == "acceptance" and row.get("head_sha") != head_sha:
+        if row.get("head_sha") != head_sha:
             continue
-        jobs_count = None
-        try:
-            jobs = json.loads(
-                subprocess.check_output(
-                    ["gh", "api", f"repos/{repo}/actions/runs/{row['id']}/jobs", "-f", "per_page=100"],
-                    text=True,
-                )
-            ).get("jobs") or []
-            if row.get("conclusion") == "startup_failure" and not jobs:
-                jobs_count = 0
-            else:
-                jobs_count = len(jobs)
-        except subprocess.CalledProcessError:
-            jobs_count = None
-        entry = {
-            "workflow": workflow_kind,
+        runs.append({
+            "workflow": "acceptance",
             "id": row["id"],
             "event": row.get("event") or "",
             "status": row.get("status") or "",
             "conclusion": row.get("conclusion"),
-            "jobs_count": jobs_count,
+            "jobs_count": jobs_count(row),
             "head_sha": row.get("head_sha") or "",
-            "pr_number": None,
+            "pr_number": pr_number,
             "rerun_failed_jobs_http_status": None,
             "html_url": row.get("html_url") or "",
-        }
-        if workflow_kind == "acceptance":
-            entry["pr_number"] = pr_number
-        else:
-            display = row.get("display_title") or row.get("name") or ""
-            m = title_re.match(display.strip())
-            if m:
-                entry["pr_number"] = int(m.group(1))
-                entry["head_sha"] = m.group(2)
-        runs.append(entry)
+        })
 
-list_runs(".github/workflows/overnight-scheduled-output.yml", "acceptance")
-list_runs(".github/workflows/recover-overnight-acceptance.yml", "recovery")
+def list_recovery_runs() -> None:
+    # workflow_dispatch runs are on main, not the PR head. Do not filter by head_sha.
+    wid = workflow_id(".github/workflows/recover-overnight-acceptance.yml")
+    scanned = 0
+    total = None
+    for page in range(1, 21):
+        raw = json.loads(subprocess.check_output(
+            [
+                "gh", "api", f"repos/{repo}/actions/workflows/{wid}/runs",
+                "-f", "per_page=100", "-f", f"page={page}",
+            ],
+            text=True,
+        ))
+        if total is None:
+            total = int(raw.get("total_count") or 0)
+        batch = raw.get("workflow_runs") or []
+        scanned += len(batch)
+        for row in batch:
+            display = row.get("display_title") or row.get("name") or ""
+            scope = recovery_scope_from_title(display)
+            entry = {
+                "workflow": "recovery",
+                "id": row["id"],
+                "event": row.get("event") or "",
+                "status": row.get("status") or "",
+                "conclusion": row.get("conclusion"),
+                # Retry accounting uses status and conclusion, not job counts.
+                "jobs_count": None,
+                "head_sha": row.get("head_sha") or "",
+                "pr_number": None,
+                "rerun_failed_jobs_http_status": None,
+                "html_url": row.get("html_url") or "",
+            }
+            if scope is not None:
+                entry["pr_number"], entry["head_sha"] = scope
+            runs.append(entry)
+        if not batch or scanned >= total:
+            break
+    else:
+        raise SystemExit("recovery workflow run history exceeded the bounded scan; refusing")
+    if total is not None and scanned < total:
+        raise SystemExit("recovery workflow run history was truncated; refusing")
+
+list_acceptance_runs()
+list_recovery_runs()
+from pathlib import Path
 Path(out_path).write_text(json.dumps(runs))
 PY
 
@@ -307,6 +358,7 @@ _stage_in_plan() {
 _execute_live() {
   local work="$OUTPUT_WORK_DIR"
   local pr_url="https://github.com/${GITHUB_REPOSITORY:-McCabeAI/market-watch-public-dashboard}/pull/$PR_NUMBER"
+  mkdir -p /tmp/mw-output /tmp/mw-generated
 
   _redicide() {
     _read_plan "$work/plan.out" \
@@ -410,7 +462,7 @@ PY
       bash scripts/overnight/append_generated_state.sh
 
     python3 - <<'PY' "$work/scheduled_output.json" "$EXPECTED_RUN_ID"
-import hashlib, json, os, subprocess
+import hashlib, json, os, subprocess, sys
 from pathlib import Path
 run_id = os.environ["EXPECTED_RUN_ID"]
 payload = json.loads(Path(sys.argv[1]).read_text())
