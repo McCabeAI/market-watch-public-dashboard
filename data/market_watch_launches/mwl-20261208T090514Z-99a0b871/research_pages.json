@@ -1,0 +1,285 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-08T09:25:12+00:00",
+      "release_sha256": "9d9f480933b02a7c46376304dc72a2ecd7159f7aa7bf33dd7fbc8cfe76173a82",
+      "run_attempt": "1",
+      "run_id": "48025569490",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/48025569490",
+      "site_sha256": "ea56157af20f9e6a806794fa048e4eb14f12e7fb1fdcfbf445779726e4332db9"
+    }
+  ],
+  "launch_id": "mwl-20261208T090514Z-99a0b871",
+  "launch_terminal": false,
+  "packet_sha256": "bff0ee49874a77b7c98f39abe54b3e648df08854e65a304f9e46ac9c720be20e",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-02T06:44:35.060278-05:00",
+      "as_of": "2026-12-02T04:46:49.477127-05:00",
+      "books_run_id": "overnight-20261202",
+      "overnight_run_id": "overnight-20261202",
+      "packet_sha256": "efe43055d545697b699ed12553185ddd7eedba79fac62ae4b8ecdf66a1047947"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-08T04:05:14.158578-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "boc_press",
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 14,
+        "partial": true
+      },
+      "as_of": "2026-12-08T04:05:14.158578-05:00",
+      "counts": {
+        "considered": 15,
+        "eligible": 4,
+        "rejected": {
+          "unattributed": 5,
+          "unverified_source": 6
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "RBI Said to Reduce Offshore Currency Defense After Rupee Rally",
+          "id": "news:f4b68a9a5c0b1dfa",
+          "published_at": "2026-12-07T19:28:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-08/rbi-said-to-reduce-offshore-currency-defense-after-rupee-rally",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "EUR"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "ECB Hike This Month Would Be Proportionate Response, Lane Says",
+          "id": "news:fb7c791f085663e0",
+          "published_at": "2026-12-07T18:55:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-08/ecb-hike-this-month-would-be-proportionate-response-lane-says",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "EUR"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "ECB\u2019s Lane Says M\u00e9lenchon Debt Cancelation Would Be \u2018Disaster\u2019",
+          "id": "news:4ea3f58fcde5f3de",
+          "published_at": "2026-12-07T18:46:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-08/ecb-s-lane-says-melenchon-debt-cancelation-would-be-disaster",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Oil Supertankers Bound for Fujairah U-Turn After Recent Attacks",
+          "id": "news:2820541fdd410e77",
+          "published_at": "2026-12-07T18:04:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-08/oil-supertankers-bound-for-fujairah-u-turn-after-recent-attacks",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-12-08T04:05:14.158578-05:00",
+      "news_family_digest": "d17c72c3a5f9b854a04a075e05c3db7235bc6cad154f600782b57e761c1415c1",
+      "packet_sha256": "bff0ee49874a77b7c98f39abe54b3e648df08854e65a304f9e46ac9c720be20e",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-08T04:05:14.158578-05:00",
+        "start": "2026-12-07T04:05:14.158578-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/freeze_binding.json",
+        "sha256": "c914c9e6dcc71cc159d2b06d39d1b9a23865403d8a663adeb73adbc6fb3b7d16"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/remote_freeze.json",
+        "sha256": "6e2fc8d73d0524df4b74bf9a93099b461a2ef1a924e72656abea14f6b8514052"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/artifacts/00_authenticate.json",
+        "sha256": "bac1be1b9280fdce1371c5efaebb55290ddadc2d2bdd361470a76c7406b73063"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/artifacts/01_ingest.json",
+        "sha256": "fec678f62d4761d51d75b683dcd923d7165bb0327fa410b3365c585ba85b7ca4"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/artifacts/02_acquire.json",
+        "sha256": "5a7620d8f0cb6d7c90106c187ce5f56df13a6b28c53c4ca3f9e72755f8b98221"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/artifacts/03_quality_gate.json",
+        "sha256": "b5992ebb5e3fb7af09a82a288259f95b720e2feb0bd2dd42f755011520b3fd0b"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/artifacts/04_freeze.json",
+        "sha256": "85b6653fe50e9965e4219a0941552fc61c822b9136de8b7c9a35001434d62d1d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/lineage/temperature_scores.json",
+        "sha256": "23b4224a7d3b3a8e4d8e03f01b498df7fbd4ce739f12238312b55a13d3b40fe4"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/lineage/history/au.json",
+        "sha256": "92170c6604c1e733cad64f384109dde27744ec16dd4fe6121a572f8ecbc486f6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/lineage/history/ca.json",
+        "sha256": "67c6c08c96d4ff72f3deb05eaaa1b8c1c9b45a94e9f39c372adc38afd64c553c"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/lineage/history/ea.json",
+        "sha256": "1e9861b0b2b4ac51ae1ad71672ac6319ca25b08aa558d402c7c25fb263d60866"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/lineage/history/jp.json",
+        "sha256": "bb1544ca08afd1e49a5fd9ea59245a6401a455cfd58dc7b29723357083cd1e5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261208T090514Z-99a0b871/lineage/history/us.json",
+        "sha256": "7588c707b30dc21805365f8b83aa2626461c89dc290f516002d0d92f9ec4c276"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261208/reviews/review-001/evidence_snapshot.json",
+        "sha256": "e87ac6195321567dde46829d8684c6c371da8347b8caa4debb06ce40eca6fb3a"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "db773417013fc14085f24838730bddd453fd8c7d8085e19acab899ab39a1669c"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261202/assembled_dataset.json",
+        "sha256": "1ff5e973b420b3490a9521b268c81cb6c49334ec097ee57089e7b007212ee4d2"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "1851a74366bb4ff01bc04cb0918b576dd86ab4f265c342213e7c57849b10cdfd"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "26987cd34beef47d781364cfeb9d8299a31a15bd913fd725828d8ebf70e1226c"
+      }
+    ],
+    "launch_id": "mwl-20261208T090514Z-99a0b871",
+    "market_state": {
+      "as_of": "2026-12-08T09:23:34Z",
+      "digest": "5244d743d5c02ae39a77b590c12c36f447467cb397bc93274309f8db2acc2a4d",
+      "generated_at": "2026-12-08T09:23:34Z"
+    },
+    "news": {
+      "age_label": "143 h before this freeze",
+      "as_of": "2026-12-02T04:46:49.477127-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261202",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261208",
+    "packet_sha256": "bff0ee49874a77b7c98f39abe54b3e648df08854e65a304f9e46ac9c720be20e",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "US.Activity.manufacturing_surveys",
+        "US.Activity.services_surveys",
+        "CA.Activity.business_surveys",
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Consumer.retail",
+        "AU.Consumer.retail",
+        "EA.Activity.business_surveys",
+        "EA.Consumer.income",
+        "EA.Labor.employment",
+        "JP.Consumer.income",
+        "JP.Consumer.spending",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Inflation.headline",
+        "JP.Consumer.confidence",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "f4c0e15618c76996b6fcc4e68ed270c203a2396e",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 24,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-08T09:05:14Z",
+      "inputs_last_ingested_at": "2026-12-08T09:05:14Z",
+      "score_state_sha256": "23b4224a7d3b3a8e4d8e03f01b498df7fbd4ce739f12238312b55a13d3b40fe4"
+    },
+    "session_date": "2026-12-08",
+    "site_sha256": "ea56157af20f9e6a806794fa048e4eb14f12e7fb1fdcfbf445779726e4332db9",
+    "source_commit": "870d34bf62a793dc64eb70cb676d33f2070b6965",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261208",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "9d9f480933b02a7c46376304dc72a2ecd7159f7aa7bf33dd7fbc8cfe76173a82",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-08",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
