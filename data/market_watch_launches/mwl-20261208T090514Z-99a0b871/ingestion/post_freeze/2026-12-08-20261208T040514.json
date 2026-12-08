@@ -1,0 +1,59 @@
+{
+  "session_date": "2026-12-08",
+  "observed_at": "2026-12-08T04:05:14.158578-05:00",
+  "freeze_cutoff": "01:50 America/New_York",
+  "run_id": "mwl-20261208T090514Z-99a0b871",
+  "cutoff_class": "post_freeze",
+  "trusted_packet_statement": "These macro points were not in the trusted trader packet frozen at 01:50 America/New_York.",
+  "changed_series": [
+    {
+      "id": "AU.Labor.anz_indeed_job_ads_sa",
+      "period": "2026-09",
+      "value": 122.38293714228085,
+      "transformation": "sa_level",
+      "revision_status": "latest_available"
+    },
+    {
+      "id": "EA.Consumer.spending",
+      "period": "2024-Q2",
+      "value": 0.1,
+      "transformation": "qoq_sa_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "EA.Consumer.spending",
+      "period": "2026-Q1",
+      "value": 0.4,
+      "transformation": "qoq_sa_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "EA.Consumer.spending",
+      "period": "2026-Q2",
+      "value": 0.4,
+      "transformation": "qoq_sa_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "EA.Consumer.spending",
+      "period": "2026-Q3",
+      "value": 0.3,
+      "transformation": "qoq_sa_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "EA.Activity.gdp_components",
+      "period": "2025-Q2",
+      "value": 0.1,
+      "transformation": "qoq_sa_pct",
+      "revision_status": "final"
+    },
+    {
+      "id": "EA.Activity.gdp_components",
+      "period": "2026-Q3",
+      "value": 0.3,
+      "transformation": "qoq_sa_pct",
+      "revision_status": "final"
+    }
+  ]
+}
