@@ -424,13 +424,13 @@ _execute_live() {
       exit 1
     fi
 
+    # Keep the pre-apply durable facts. apply() marks the review accepted in
+    # this runner only; re-reading that checkout would plan finalize before the
+    # inbox is on main and would skip the merge.
     python3 - <<'PY' "$work/trusted.json" "$TRADER_BOOK_BLOB" "$PM_BOOK_BLOB"
 import json, subprocess, sys
 from pathlib import Path
-from scripts.overnight.acceptance_recovery import collect_trusted_facts
-work = Path(sys.argv[1]).parent
-payload = json.loads((work / "payload_meta.json").read_text())
-trusted = collect_trusted_facts(Path("."), payload)
+trusted = json.loads(Path(sys.argv[1]).read_text())
 trusted["validated_trader_book_blob"] = sys.argv[2]
 trusted["validated_pm_book_blob"] = sys.argv[3]
 trusted["trader_book_blob"] = subprocess.check_output(
@@ -439,8 +439,6 @@ trusted["trader_book_blob"] = subprocess.check_output(
 trusted["pm_book_blob"] = subprocess.check_output(
     ["git", "rev-parse", "origin/main:data/pm/books/latest.json"], text=True
 ).strip()
-existing = json.loads(Path(sys.argv[1]).read_text())
-trusted["competing_open_prs"] = existing.get("competing_open_prs") or []
 Path(sys.argv[1]).write_text(json.dumps(trusted))
 PY
 

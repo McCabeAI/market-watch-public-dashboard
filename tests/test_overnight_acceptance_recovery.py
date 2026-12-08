@@ -556,6 +556,11 @@ class RecoverStartupFailedAcceptanceShellTests(unittest.TestCase):
         self.assertNotIn("baseRepository", text)
         self.assertIn("MW_MATCH_HEAD_COMMIT", text)
         self.assertLess(text.index("pulls/$PR_NUMBER"), text.index("merge_accepted_output.sh"))
+        apply_at = text.index("scheduled_output.py apply")
+        merge_at = text.index("merge_accepted_output.sh")
+        window = text[apply_at:merge_at]
+        self.assertNotIn("collect_trusted_facts", window)
+        self.assertIn("validated_trader_book_blob", window)
 
     def test_fixture_dry_run_prints_accept_plan_and_is_idempotent(self) -> None:
         script = ROOT / "scripts" / "overnight" / "recover_startup_failed_acceptance.sh"
