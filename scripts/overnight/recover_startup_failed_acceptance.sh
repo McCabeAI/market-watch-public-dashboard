@@ -1,0 +1,516 @@
+#!/usr/bin/env bash
+# Trusted workflow_dispatch recovery for overnight acceptance startup failures.
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$REPO_ROOT"
+
+PYTHONPATH=. export PYTHONPATH
+
+_run_planner() {
+  local pr_path="$1" identity_path="$2" payload_path="$3" trusted_path="$4" runs_path="$5"
+  local current_arg=()
+  if [ -n "${CURRENT_RUN_ID:-}" ]; then
+    current_arg=(--current-run-id "$CURRENT_RUN_ID")
+  fi
+  python3 -m scripts.overnight.acceptance_recovery \
+    --pr "$pr_path" \
+    --identity "$identity_path" \
+    --payload "$payload_path" \
+    --trusted "$trusted_path" \
+    --runs "$runs_path" \
+    --repo-root "$REPO_ROOT" \
+    "${current_arg[@]}"
+}
+
+_read_plan() {
+  local outfile="$1"
+  shift
+  _run_planner "$@" >"$outfile"
+  PLAN_EXIT=$?
+  PLAN_JSON="$(tail -n 1 "$outfile")"
+  return "$PLAN_EXIT"
+}
+
+_fixture_mode() {
+  local fixture_dir="${ACCEPTANCE_RECOVERY_FIXTURE_DIR}"
+  [ -d "$fixture_dir" ] || { echo "::error::fixture dir missing: $fixture_dir"; exit 1; }
+  WORK_DIR="$(mktemp -d)"
+  cp "$fixture_dir"/{pr,identity,payload_meta,trusted,runs}.json "$WORK_DIR/"
+  if [ -f "$fixture_dir/current_run_id.txt" ]; then
+    CURRENT_RUN_ID="$(tr -d '[:space:]' <"$fixture_dir/current_run_id.txt")"
+  fi
+  _read_plan "$WORK_DIR/plan.out" \
+    "$WORK_DIR/pr.json" \
+    "$WORK_DIR/identity.json" \
+    "$WORK_DIR/payload_meta.json" \
+    "$WORK_DIR/trusted.json" \
+    "$WORK_DIR/runs.json" || true
+  echo "$PLAN_JSON"
+  if [ "${ACCEPTANCE_RECOVERY_EXECUTE:-}" = "1" ]; then
+    if [ "${ACCEPTANCE_RECOVERY_ALLOW_FIXTURE_EXECUTE:-}" != "1" ]; then
+      echo "::error::fixture execute requires ACCEPTANCE_RECOVERY_ALLOW_FIXTURE_EXECUTE=1"
+      exit 1
+    fi
+    stages="$(echo "$PLAN_JSON" | python3 -c 'import json,sys; print(" ".join(json.load(sys.stdin).get("stages") or []))')"
+    for stage in $stages; do
+      echo "$stage" >>"${ACCEPTANCE_RECOVERY_COMMAND_LOG:?}"
+    done
+  fi
+  if [ "$PLAN_EXIT" -eq 0 ]; then
+    exit 0
+  fi
+  exit 2
+}
+
+_require_main_checkout() {
+  if [ "${ACCEPTANCE_RECOVERY_ALLOW_NON_MAIN:-}" = "1" ]; then
+    return 0
+  fi
+  branch="$(git rev-parse --abbrev-ref HEAD)"
+  if [ "$branch" != "main" ]; then
+    echo "::error::trusted recovery requires main checkout (on $branch)"
+    exit 1
+  fi
+}
+
+_live_collect() {
+  : "${GH_TOKEN:?GH_TOKEN is required}"
+  : "${PR_NUMBER:?PR_NUMBER is required}"
+  : "${EXPECTED_HEAD_SHA:?EXPECTED_HEAD_SHA is required}"
+  : "${EXPECTED_LAUNCH_ID:?EXPECTED_LAUNCH_ID is required}"
+  : "${EXPECTED_REVIEW_ID:?EXPECTED_REVIEW_ID is required}"
+  : "${EXPECTED_RUN_ID:?EXPECTED_RUN_ID is required}"
+  : "${EXPECTED_PACKET_SHA256:?EXPECTED_PACKET_SHA256 is required}"
+
+  REPO="${GITHUB_REPOSITORY:-McCabeAI/market-watch-public-dashboard}"
+  WORK_DIR="$(mktemp -d)"
+  CURRENT_RUN_ID="${GITHUB_RUN_ID:-}"
+
+  pr_json="$(gh pr view "$PR_NUMBER" --repo "$REPO" --json number,state,isDraft,title,baseRefName,headRefOid,headRepository,baseRepository,files,mergedAt)"
+  python3 - <<'PY' "$pr_json" "$WORK_DIR/pr.json" "$EXPECTED_RUN_ID"
+import json, sys
+from pathlib import Path
+raw = json.loads(sys.argv[1])
+out = Path(sys.argv[2])
+run_id = sys.argv[3]
+expected_file = f"data/overnight/inbox/{run_id}/scheduled_output.json"
+files = [row["path"] for row in (raw.get("files") or {}).get("nodes") or []]
+if not files and "files" in raw:
+    # gh pr view --json files returns list directly on some gh versions
+    files = [row["path"] for row in raw.get("files") or []]
+pr = {
+    "number": raw["number"],
+    "state": str(raw.get("state") or "").lower(),
+    "merged": bool(raw.get("mergedAt")),
+    "draft": bool(raw.get("isDraft")),
+    "title": raw.get("title") or "",
+    "base_ref": raw.get("baseRefName") or "",
+    "head_sha": raw.get("headRefOid") or "",
+    "head_repo": (raw.get("headRepository") or {}).get("nameWithOwner") or "",
+    "base_repo": "",
+    "files": files,
+}
+pr["base_repo"] = (raw.get("baseRepository") or {}).get("nameWithOwner") or pr["head_repo"]
+out.write_text(json.dumps(pr))
+PY
+
+  # gh pr view files may need separate call
+  mapfile -t PR_FILES < <(gh api "repos/$REPO/pulls/$PR_NUMBER/files?per_page=100" --paginate --jq '.[].filename')
+  python3 - <<'PY' "$WORK_DIR/pr.json" "${PR_FILES[@]}"
+import json, sys
+from pathlib import Path
+pr = json.loads(Path(sys.argv[1]).read_text())
+pr["files"] = sys.argv[2:]
+Path(sys.argv[1]).write_text(json.dumps(pr))
+PY
+
+  gh api "repos/$REPO/contents/data/overnight/inbox/$EXPECTED_RUN_ID/scheduled_output.json?ref=$EXPECTED_HEAD_SHA" \
+    --jq '.content' | tr -d '\n' | base64 -d >"$WORK_DIR/scheduled_output.json"
+
+  python3 - <<'PY' "$WORK_DIR/scheduled_output.json" "$WORK_DIR/payload_meta.json" \
+    "$EXPECTED_LAUNCH_ID" "$EXPECTED_REVIEW_ID" "$EXPECTED_RUN_ID" "$EXPECTED_PACKET_SHA256"
+import hashlib, json, sys
+from pathlib import Path
+raw = Path(sys.argv[1]).read_bytes()
+payload_file = json.loads(raw.decode())
+digest = hashlib.sha256(raw).hexdigest()
+meta = {
+    "launch_id": payload_file["launch_id"],
+    "review_id": payload_file["review_id"],
+    "overnight_run_id": payload_file["overnight_run_id"],
+    "base_packet_sha256": payload_file["base_packet_sha256"],
+    "sha256": digest,
+}
+for key, expected in (
+    ("launch_id", sys.argv[3]),
+    ("review_id", sys.argv[4]),
+    ("overnight_run_id", sys.argv[5]),
+    ("base_packet_sha256", sys.argv[6]),
+):
+    if str(meta[key]) != expected:
+        raise SystemExit(f"payload field {key} does not match operator input")
+Path(sys.argv[2]).write_text(json.dumps(meta))
+PY
+
+  identity_json="$(python3 - <<'PY'
+import json, os
+print(json.dumps({
+    "pr_number": int(os.environ["PR_NUMBER"]),
+    "head_sha": os.environ["EXPECTED_HEAD_SHA"],
+    "launch_id": os.environ["EXPECTED_LAUNCH_ID"],
+    "review_id": os.environ["EXPECTED_REVIEW_ID"],
+    "overnight_run_id": os.environ["EXPECTED_RUN_ID"],
+    "base_packet_sha256": os.environ["EXPECTED_PACKET_SHA256"],
+}))
+PY
+)"
+  echo "$identity_json" >"$WORK_DIR/identity.json"
+
+  python3 - <<'PY' "$WORK_DIR"
+import json, sys
+from pathlib import Path
+from scripts.overnight.acceptance_recovery import collect_trusted_facts
+work = Path(sys.argv[1])
+payload = json.loads((work / "payload_meta.json").read_text())
+trusted = collect_trusted_facts(Path("."), payload)
+(work / "trusted.json").write_text(json.dumps(trusted))
+PY
+
+  competing="$(gh pr list --repo "$REPO" --state open --json number,headRefOid,title,files --limit 100)" || {
+    echo "::error::failed to list open PRs"
+    exit 1
+  }
+  python3 - <<'PY' "$WORK_DIR/trusted.json" "$competing" "$PR_NUMBER"
+import json, sys
+from pathlib import Path
+trusted = json.loads(Path(sys.argv[1]).read_text())
+rows = json.loads(sys.argv[2])
+self_num = int(sys.argv[3])
+competing = []
+for row in rows:
+    if row.get("number") == self_num:
+        continue
+    files = [f.get("path") for f in (row.get("files") or [])]
+    competing.append({
+        "number": row["number"],
+        "head_sha": row.get("headRefOid") or "",
+        "title": row.get("title") or "",
+        "files": files,
+    })
+trusted["competing_open_prs"] = competing
+Path(sys.argv[1]).write_text(json.dumps(trusted))
+PY
+
+  python3 - <<'PY' "$REPO" "$EXPECTED_HEAD_SHA" "$PR_NUMBER" "$WORK_DIR/runs.json"
+import json, subprocess, sys, re
+repo, head_sha, pr_number, out_path = sys.argv[1:5]
+pr_number = int(pr_number)
+runs = []
+title_re = re.compile(r"^recover acceptance PR (\d+) ([0-9a-f]{40})$")
+
+def workflow_id(workflow_file: str) -> str:
+    leaf = workflow_file.rsplit("/", 1)[-1]
+    data = subprocess.check_output(
+        ["gh", "api", f"repos/{repo}/actions/workflows/{leaf}"],
+        text=True,
+    )
+    return str(json.loads(data)["id"])
+
+def list_runs(workflow_file: str, workflow_kind: str):
+    wid = workflow_id(workflow_file)
+    raw = subprocess.check_output(
+        [
+            "gh", "api", f"repos/{repo}/actions/workflows/{wid}/runs",
+            "-f", f"head_sha={head_sha}", "-f", "per_page=100",
+        ],
+        text=True,
+    )
+    for row in json.loads(raw).get("workflow_runs") or []:
+        if workflow_kind == "acceptance" and row.get("head_sha") != head_sha:
+            continue
+        jobs_count = None
+        try:
+            jobs = json.loads(
+                subprocess.check_output(
+                    ["gh", "api", f"repos/{repo}/actions/runs/{row['id']}/jobs", "-f", "per_page=100"],
+                    text=True,
+                )
+            ).get("jobs") or []
+            if row.get("conclusion") == "startup_failure" and not jobs:
+                jobs_count = 0
+            else:
+                jobs_count = len(jobs)
+        except subprocess.CalledProcessError:
+            jobs_count = None
+        entry = {
+            "workflow": workflow_kind,
+            "id": row["id"],
+            "event": row.get("event") or "",
+            "status": row.get("status") or "",
+            "conclusion": row.get("conclusion"),
+            "jobs_count": jobs_count,
+            "head_sha": row.get("head_sha") or "",
+            "pr_number": None,
+            "rerun_failed_jobs_http_status": None,
+            "html_url": row.get("html_url") or "",
+        }
+        if workflow_kind == "acceptance":
+            entry["pr_number"] = pr_number
+        else:
+            display = row.get("display_title") or row.get("name") or ""
+            m = title_re.match(display.strip())
+            if m:
+                entry["pr_number"] = int(m.group(1))
+                entry["head_sha"] = m.group(2)
+        runs.append(entry)
+
+list_runs(".github/workflows/overnight-scheduled-output.yml", "acceptance")
+list_runs(".github/workflows/recover-overnight-acceptance.yml", "recovery")
+Path(out_path).write_text(json.dumps(runs))
+PY
+
+  OUTPUT_WORK_DIR="$WORK_DIR"
+}
+
+_live_restore_overlay() {
+  local run_id="$EXPECTED_RUN_ID"
+  local review_id="$EXPECTED_REVIEW_ID"
+  PYTHONPATH=. python3 - <<'PY'
+import os
+from scripts.overnight.reviews import restore_assembly_stale_overlay_for_acceptance
+from scripts.overnight.store import OvernightStore
+store = OvernightStore()
+changed = restore_assembly_stale_overlay_for_acceptance(
+    store, run_id=os.environ["EXPECTED_RUN_ID"], review_id=os.environ["EXPECTED_REVIEW_ID"]
+)
+print("Trusted runner-local freeze-bound book restore:", "performed" if changed else "not needed")
+PY
+  python3 - <<'PY' "$OUTPUT_WORK_DIR"
+import json, sys
+from pathlib import Path
+from scripts.overnight.acceptance_recovery import collect_trusted_facts
+work = Path(sys.argv[1])
+payload = json.loads((work / "payload_meta.json").read_text())
+trusted = collect_trusted_facts(Path("."), payload)
+existing = json.loads((work / "trusted.json").read_text())
+trusted["competing_open_prs"] = existing.get("competing_open_prs") or []
+(work / "trusted.json").write_text(json.dumps(trusted))
+PY
+}
+
+_stage_in_plan() {
+  local stage="$1"
+  echo "$PLAN_JSON" | python3 -c 'import json,sys; stages=json.load(sys.stdin).get("stages") or []; sys.exit(0 if sys.argv[1] in stages else 1)' "$stage"
+}
+
+_execute_live() {
+  local work="$OUTPUT_WORK_DIR"
+  local pr_url="https://github.com/${GITHUB_REPOSITORY:-McCabeAI/market-watch-public-dashboard}/pull/$PR_NUMBER"
+
+  _redicide() {
+    _read_plan "$work/plan.out" \
+      "$work/pr.json" "$work/identity.json" "$work/payload_meta.json" "$work/trusted.json" "$work/runs.json" || true
+    action="$(echo "$PLAN_JSON" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("action"))')"
+    if [ "$action" = "refuse" ]; then
+      echo "$PLAN_JSON"
+      exit 2
+    fi
+    if [ "$action" = "reconcile" ]; then
+      echo "$PLAN_JSON"
+      exit 0
+    fi
+  }
+
+  _maybe_accept() {
+    _redicide
+    _stage_in_plan accept || return 0
+    TRADER_BOOK_BLOB="$(git rev-parse HEAD:data/overnight/books/latest.json)"
+    PM_BOOK_BLOB="$(git rev-parse HEAD:data/pm/books/latest.json)"
+
+    PYTHONPATH=. python3 scripts/overnight/scheduled_output.py validate --input "$work/scheduled_output.json"
+    PYTHONPATH=. python3 -m unittest \
+      tests.test_overnight_pipeline \
+      tests.test_overnight_scheduled_output \
+      tests.test_overnight_acceptance_handoff \
+      tests.test_overnight_acceptance_recovery \
+      tests.test_pm_scheduled_output \
+      tests.test_pm_overnight_packets \
+      tests.test_pm_portfolio \
+      tests.test_trading_memory -v
+
+    PYTHONPATH=. python3 scripts/overnight/scheduled_output.py apply --input "$work/scheduled_output.json"
+    mkdir -p /tmp/mw-generated
+    cp -a data/overnight/books /tmp/mw-generated/
+    mkdir -p "/tmp/mw-generated/runs/$EXPECTED_RUN_ID"
+    cp "data/overnight/runs/$EXPECTED_RUN_ID/run.json" "/tmp/mw-generated/runs/$EXPECTED_RUN_ID/run.json"
+    if [ -d "data/overnight/runs/$EXPECTED_RUN_ID/reviews" ]; then
+      mkdir -p "/tmp/mw-generated/runs/$EXPECTED_RUN_ID/reviews"
+      cp -a "data/overnight/runs/$EXPECTED_RUN_ID/reviews/." "/tmp/mw-generated/runs/$EXPECTED_RUN_ID/reviews/"
+    fi
+    if [ -d data/pm ]; then
+      mkdir -p /tmp/mw-generated/pm
+      for name in books review_packets public data_requests; do
+        if [ -e "data/pm/$name" ]; then
+          cp -a "data/pm/$name" "/tmp/mw-generated/pm/$name"
+        fi
+      done
+    fi
+    if [ -d data/trading ]; then
+      mkdir -p /tmp/mw-generated/trading
+      cp -a data/trading/. /tmp/mw-generated/trading/
+    fi
+    if [ -d "data/overnight/runs/$EXPECTED_RUN_ID/memory" ]; then
+      mkdir -p "/tmp/mw-generated/runs/$EXPECTED_RUN_ID/memory"
+      cp -a "data/overnight/runs/$EXPECTED_RUN_ID/memory/." "/tmp/mw-generated/runs/$EXPECTED_RUN_ID/memory/"
+    fi
+    if [ -d "data/overnight/runs/$EXPECTED_RUN_ID/pm_memory" ]; then
+      mkdir -p "/tmp/mw-generated/runs/$EXPECTED_RUN_ID/pm_memory"
+      cp -a "data/overnight/runs/$EXPECTED_RUN_ID/pm_memory/." "/tmp/mw-generated/runs/$EXPECTED_RUN_ID/pm_memory/"
+    fi
+
+    git fetch origin main
+    CURRENT_TRADER="$(git rev-parse origin/main:data/overnight/books/latest.json)"
+    CURRENT_PM="$(git rev-parse origin/main:data/pm/books/latest.json)"
+    if [ "$CURRENT_TRADER" != "$TRADER_BOOK_BLOB" ] || [ "$CURRENT_PM" != "$PM_BOOK_BLOB" ]; then
+      echo "::error::Canonical books on main changed after validation"
+      exit 1
+    fi
+
+    python3 - <<'PY' "$work/trusted.json" "$TRADER_BOOK_BLOB" "$PM_BOOK_BLOB"
+import json, subprocess, sys
+from pathlib import Path
+from scripts.overnight.acceptance_recovery import collect_trusted_facts
+work = Path(sys.argv[1]).parent
+payload = json.loads((work / "payload_meta.json").read_text())
+trusted = collect_trusted_facts(Path("."), payload)
+trusted["validated_trader_book_blob"] = sys.argv[2]
+trusted["validated_pm_book_blob"] = sys.argv[3]
+trusted["trader_book_blob"] = subprocess.check_output(
+    ["git", "rev-parse", "origin/main:data/overnight/books/latest.json"], text=True
+).strip()
+trusted["pm_book_blob"] = subprocess.check_output(
+    ["git", "rev-parse", "origin/main:data/pm/books/latest.json"], text=True
+).strip()
+existing = json.loads(Path(sys.argv[1]).read_text())
+trusted["competing_open_prs"] = existing.get("competing_open_prs") or []
+Path(sys.argv[1]).write_text(json.dumps(trusted))
+PY
+
+    _read_plan "$work/plan.out" \
+      "$work/pr.json" "$work/identity.json" "$work/payload_meta.json" "$work/trusted.json" "$work/runs.json" || {
+      echo "$PLAN_JSON"
+      exit 2
+    }
+
+    GH_TOKEN="${GH_TOKEN}" PR_URL="$pr_url" MW_PAGES_REQUIRE_LAUNCH=1 MW_PAGES_OUTPUT="$work/scheduled_output.json" \
+      bash scripts/overnight/merge_accepted_output.sh
+
+    HEAD_REF=main RUN_ID="$EXPECTED_RUN_ID" GENERATED_DIR=/tmp/mw-generated \
+      bash scripts/overnight/append_generated_state.sh
+
+    python3 - <<'PY' "$work/scheduled_output.json" "$EXPECTED_RUN_ID"
+import hashlib, json, os, subprocess
+from pathlib import Path
+run_id = os.environ["EXPECTED_RUN_ID"]
+payload = json.loads(Path(sys.argv[1]).read_text())
+review_id = payload["review_id"]
+base_packet = payload["base_packet_sha256"]
+local_sha = hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest()
+remote_path = f"data/overnight/inbox/{run_id}/scheduled_output.json"
+remote_bytes = subprocess.check_output(["git", "show", f"origin/main:{remote_path}"])
+if hashlib.sha256(remote_bytes).hexdigest() != local_sha:
+    raise SystemExit("inbox scheduled_output sha256 mismatch against origin/main")
+review_path = f"data/overnight/runs/{run_id}/reviews/{review_id}/review.json"
+review = json.loads(subprocess.check_output(["git", "show", f"origin/main:{review_path}"]))
+if review.get("status") != "accepted":
+    raise SystemExit("review is not accepted on origin/main")
+if review.get("packet_sha256") != base_packet:
+    raise SystemExit("review packet_sha256 does not match scheduled output payload")
+PY
+    git fetch origin main
+  }
+
+  _maybe_finalize() {
+    _redicide
+    _stage_in_plan finalize || return 0
+    LAUNCH_ID="$EXPECTED_LAUNCH_ID" RUN_ID="$EXPECTED_RUN_ID" MW_DEFER_PAGES=1 \
+      bash scripts/market_watch_launch/recover_accepted_finalization.sh | tee /tmp/mw-output/continuation-finalize.json
+    git fetch origin main
+    launch_id="$EXPECTED_LAUNCH_ID"
+    git show "origin/main:data/market_watch_launches/$launch_id/launch.json" >/tmp/mw-output/remote-launch.json
+    python3 -c 'import json; d=json.load(open("/tmp/mw-output/remote-launch.json")); assert d["stages"]["06_acceptance"]["status"]=="succeeded"; assert d["stages"]["07_finalize"]["status"]=="succeeded"; pub=(d["stages"]["07_finalize"].get("details") or {}).get("publication") or {}; assert pub.get("may_publish") is True'
+    python3 -c 'import json,os,subprocess; latest=json.loads(subprocess.check_output(["git","show","origin/main:data/overnight/latest.json"])); assert latest["overnight_run_id"]==os.environ["EXPECTED_RUN_ID"]'
+  }
+
+  _maybe_publish() {
+    _redicide
+    _stage_in_plan publish || return 0
+    mkdir -p /tmp/mw-output
+    git fetch origin main
+    git reset --hard origin/main
+    launch_id="$(python3 -c 'import json, os; print(json.load(open("data/overnight/inbox/" + os.environ["EXPECTED_RUN_ID"] + "/scheduled_output.json"))["launch_id"])')"
+    payload="$(python3 -c 'import json, os; d=json.load(open("data/overnight/inbox/" + os.environ["EXPECTED_RUN_ID"] + "/scheduled_output.json")); print(json.dumps({"launch_id":d["launch_id"],"review_id":d["review_id"],"base_packet_sha256":d["base_packet_sha256"]},separators=(",",":")))' )"
+    LAUNCH_ID="$launch_id" CLIENT_PAYLOAD="$payload" MW_ENABLE_PAGES_DISPATCH=1 MW_CONTINUATION_DECISION=/tmp/mw-output/continuation-pages.json RUN_ID="$EXPECTED_RUN_ID" \
+      PYTHONPATH=. python3 -m scripts.market_watch_launch.continuation
+    python3 - <<'PY'
+import json
+decision = json.load(open("/tmp/mw-output/continuation-pages.json"))
+confirmed = (
+    decision["status"] == "pending"
+    and decision["production_published"] is False
+    and decision.get("dispatch_confirmed") is True
+    and str(decision.get("run_id") or "").isdigit()
+    and decision["reason"] in {"pages_dispatch_requested", "pages_deploy_failed"}
+)
+published = (
+    decision["status"] == "succeeded"
+    and decision["production_published"] is True
+    and decision["reason"] == "pages_publication_reconciled"
+)
+if not (confirmed or published):
+    raise SystemExit("Pages dispatch was not confirmed against an Actions run: " + json.dumps(decision))
+PY
+    git add "data/market_watch_launches/$launch_id" "data/market_watch_launches/index.json"
+    if ! git diff --cached --quiet; then
+      git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+        commit -m "chore: record market watch launch $launch_id Pages dispatch"
+      git pull --rebase origin main
+      git push origin HEAD:main
+    fi
+  }
+
+  _maybe_accept
+  _maybe_finalize
+  _maybe_publish
+}
+
+if [ -n "${ACCEPTANCE_RECOVERY_FIXTURE_DIR:-}" ]; then
+  _fixture_mode
+fi
+
+_require_main_checkout
+_live_collect
+
+if [ "${ACCEPTANCE_RECOVERY_EXECUTE:-}" = "1" ]; then
+  _live_restore_overlay
+  _read_plan "$OUTPUT_WORK_DIR/plan.out" \
+    "$OUTPUT_WORK_DIR/pr.json" \
+    "$OUTPUT_WORK_DIR/identity.json" \
+    "$OUTPUT_WORK_DIR/payload_meta.json" \
+    "$OUTPUT_WORK_DIR/trusted.json" \
+    "$OUTPUT_WORK_DIR/runs.json" || true
+  _execute_live
+fi
+
+_read_plan "$OUTPUT_WORK_DIR/plan.out" \
+  "$OUTPUT_WORK_DIR/pr.json" \
+  "$OUTPUT_WORK_DIR/identity.json" \
+  "$OUTPUT_WORK_DIR/payload_meta.json" \
+  "$OUTPUT_WORK_DIR/trusted.json" \
+  "$OUTPUT_WORK_DIR/runs.json" || true
+echo "$PLAN_JSON"
+if [ "$PLAN_EXIT" -eq 0 ]; then
+  exit 0
+fi
+exit 2
