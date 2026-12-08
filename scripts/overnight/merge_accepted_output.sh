@@ -17,7 +17,11 @@ fi
 
 state="$(gh pr view "$PR_URL" --json state --jq .state)"
 if [ "$state" != "MERGED" ]; then
-  gh pr merge "$PR_URL" --squash --delete-branch
+  if [ -n "${MW_MATCH_HEAD_COMMIT:-}" ]; then
+    gh pr merge "$PR_URL" --squash --delete-branch --match-head-commit "$MW_MATCH_HEAD_COMMIT"
+  else
+    gh pr merge "$PR_URL" --squash --delete-branch
+  fi
   state="$(gh pr view "$PR_URL" --json state --jq .state)"
 fi
 if [ "$state" != "MERGED" ]; then

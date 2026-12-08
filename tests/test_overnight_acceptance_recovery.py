@@ -485,6 +485,64 @@ class RecoverStartupFailedAcceptanceShellTests(unittest.TestCase):
         )
         self.assertIsNone(jobs_count_for_run(conclusion="startup_failure", jobs_len=None, jobs_api_ok=False))
 
+    def test_merge_pins_the_validated_head_sha(self) -> None:
+        script = ROOT / "scripts" / "overnight" / "merge_accepted_output.sh"
+        import stat
+        import tempfile
+        import textwrap
+
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        log_path = root / "gh.log"
+        state = root / "state"
+        state.write_text("OPEN\n", encoding="utf-8")
+        draft = root / "draft"
+        draft.write_text("false\n", encoding="utf-8")
+        bin_dir = root / "bin"
+        bin_dir.mkdir()
+        fake = bin_dir / "gh"
+        fake.write_text(
+            textwrap.dedent(
+                f"""\
+                #!/usr/bin/env bash
+                set -euo pipefail
+                printf '%s\\n' "$*" >> {log_path}
+                if [[ "$1" == "pr" && "$2" == "view" && "$*" == *isDraft* ]]; then
+                  printf 'false\\n'
+                  exit 0
+                fi
+                if [[ "$1" == "pr" && "$2" == "view" && "$*" == *state* ]]; then
+                  tr -d '[:space:]' < {state}
+                  printf '\\n'
+                  exit 0
+                fi
+                if [[ "$1" == "pr" && "$2" == "merge" ]]; then
+                  printf 'MERGED\\n' > {state}
+                  exit 0
+                fi
+                echo "unexpected gh invocation: $*" >&2
+                exit 1
+                """
+            ),
+            encoding="utf-8",
+        )
+        fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+        env = {
+            "PATH": f"{bin_dir}{os.pathsep}{os.environ.get('PATH', '')}",
+            "PR_URL": "https://example.test/pull/394",
+            "MW_PAGES_REQUIRE_LAUNCH": "1",
+            "MW_MATCH_HEAD_COMMIT": HEAD_SHA,
+        }
+        result = _run(["bash", str(script)], cwd=root, env=env)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        calls = [line.strip() for line in log_path.read_text(encoding="utf-8").splitlines()]
+        self.assertIn(
+            f"pr merge https://example.test/pull/394 --squash --delete-branch --match-head-commit {HEAD_SHA}",
+            calls,
+        )
+        self.assertNotIn("workflow run deploy-pages.yml --ref main", calls)
+
     def test_shell_lists_recovery_runs_without_pr_head_filter(self) -> None:
         text = (ROOT / "scripts" / "overnight" / "recover_startup_failed_acceptance.sh").read_text(
             encoding="utf-8"
@@ -495,6 +553,9 @@ class RecoverStartupFailedAcceptanceShellTests(unittest.TestCase):
         self.assertIn("recovery_scope_from_title", recovery)
         acceptance = text.split("def list_acceptance_runs", 1)[1].split("def list_recovery_runs", 1)[0]
         self.assertIn("head_sha={head_sha}", acceptance)
+        self.assertNotIn("baseRepository", text)
+        self.assertIn("MW_MATCH_HEAD_COMMIT", text)
+        self.assertLess(text.index("pulls/$PR_NUMBER"), text.index("merge_accepted_output.sh"))
 
     def test_fixture_dry_run_prints_accept_plan_and_is_idempotent(self) -> None:
         script = ROOT / "scripts" / "overnight" / "recover_startup_failed_acceptance.sh"

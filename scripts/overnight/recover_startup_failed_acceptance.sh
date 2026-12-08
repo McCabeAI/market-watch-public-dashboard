@@ -92,37 +92,32 @@ _live_collect() {
   WORK_DIR="$(mktemp -d)"
   CURRENT_RUN_ID="${GITHUB_RUN_ID:-}"
 
-  pr_json="$(gh pr view "$PR_NUMBER" --repo "$REPO" --json number,state,isDraft,title,baseRefName,headRefOid,headRepository,baseRepository,files,mergedAt)"
-  python3 - <<'PY' "$pr_json" "$WORK_DIR/pr.json" "$EXPECTED_RUN_ID"
+  # REST pull object. gh pr view's JSON field set omits the base repository,
+  # so a missing field must not be copied from the head.
+  gh api "repos/$REPO/pulls/$PR_NUMBER" >"$WORK_DIR/pull.json"
+  python3 - <<'PY' "$WORK_DIR/pull.json" "$WORK_DIR/pr.json"
 import json, sys
 from pathlib import Path
-raw = json.loads(sys.argv[1])
-out = Path(sys.argv[2])
-run_id = sys.argv[3]
-expected_file = f"data/overnight/inbox/{run_id}/scheduled_output.json"
-files = [row["path"] for row in (raw.get("files") or {}).get("nodes") or []]
-if not files and "files" in raw:
-    # gh pr view --json files returns list directly on some gh versions
-    files = [row["path"] for row in raw.get("files") or []]
+raw = json.loads(Path(sys.argv[1]).read_text())
+head = raw.get("head") or {}
+base = raw.get("base") or {}
+head_repo = ((head.get("repo") or {}).get("full_name")) or ""
+base_repo = ((base.get("repo") or {}).get("full_name")) or ""
+if not head_repo or not base_repo:
+    raise SystemExit("PR head or base repository is missing; refusing")
 pr = {
     "number": raw["number"],
     "state": str(raw.get("state") or "").lower(),
-    "merged": bool(raw.get("mergedAt")),
-    "draft": bool(raw.get("isDraft")),
+    "merged": bool(raw.get("merged")),
+    "draft": bool(raw.get("draft")),
     "title": raw.get("title") or "",
-    "base_ref": raw.get("baseRefName") or "",
-    "head_sha": raw.get("headRefOid") or "",
-    "head_repo": (raw.get("headRepository") or {}).get("nameWithOwner") or "",
-    "base_repo": "",
-    "files": files,
+    "base_ref": base.get("ref") or "",
+    "head_sha": head.get("sha") or "",
+    "head_repo": head_repo,
+    "base_repo": base_repo,
+    "files": [],
 }
-base_repo = (raw.get("baseRepository") or {}).get("nameWithOwner") or ""
-head_repo = pr["head_repo"]
-if not base_repo or not head_repo:
-    raise SystemExit("PR head or base repository is missing; refusing")
-pr["head_repo"] = head_repo
-pr["base_repo"] = base_repo
-out.write_text(json.dumps(pr))
+Path(sys.argv[2]).write_text(json.dumps(pr))
 PY
 
   # gh pr view files may need separate call
@@ -455,7 +450,46 @@ PY
       exit 2
     }
 
+    # Re-read the live PR after the long validate/apply window. A new head SHA
+    # fails the planner before merge. GitHub also rejects the squash unless the
+    # head is still the SHA whose inbox bytes were validated.
+    gh api "repos/$REPO/pulls/$PR_NUMBER" >"$work/pull.json"
+    mapfile -t PIN_FILES < <(gh api "repos/$REPO/pulls/$PR_NUMBER/files?per_page=100" --paginate --jq '.[].filename')
+    python3 - <<'PY' "$work/pr.json" "$work/pull.json" "${PIN_FILES[@]}"
+import json, sys
+from pathlib import Path
+pr = json.loads(Path(sys.argv[1]).read_text())
+raw = json.loads(Path(sys.argv[2]).read_text())
+head = raw.get("head") or {}
+base = raw.get("base") or {}
+pr.update({
+    "state": str(raw.get("state") or "").lower(),
+    "merged": bool(raw.get("merged")),
+    "draft": bool(raw.get("draft")),
+    "title": raw.get("title") or "",
+    "base_ref": base.get("ref") or "",
+    "head_sha": head.get("sha") or "",
+    "head_repo": ((head.get("repo") or {}).get("full_name")) or "",
+    "base_repo": ((base.get("repo") or {}).get("full_name")) or "",
+    "files": list(sys.argv[3:]),
+})
+if not pr["head_repo"] or not pr["base_repo"]:
+    raise SystemExit("PR head or base repository is missing; refusing")
+Path(sys.argv[1]).write_text(json.dumps(pr))
+PY
+    _read_plan "$work/plan.out" \
+      "$work/pr.json" "$work/identity.json" "$work/payload_meta.json" "$work/trusted.json" "$work/runs.json" || {
+      echo "$PLAN_JSON"
+      exit 2
+    }
+    pin_action="$(echo "$PLAN_JSON" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("action"))')"
+    if [ "$pin_action" != "accept" ]; then
+      echo "$PLAN_JSON"
+      exit 2
+    fi
+
     GH_TOKEN="${GH_TOKEN}" PR_URL="$pr_url" MW_PAGES_REQUIRE_LAUNCH=1 MW_PAGES_OUTPUT="$work/scheduled_output.json" \
+      MW_MATCH_HEAD_COMMIT="$EXPECTED_HEAD_SHA" \
       bash scripts/overnight/merge_accepted_output.sh
 
     HEAD_REF=main RUN_ID="$EXPECTED_RUN_ID" GENERATED_DIR=/tmp/mw-generated \
