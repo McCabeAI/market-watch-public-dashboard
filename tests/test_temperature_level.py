@@ -348,8 +348,13 @@ class ActivityTransformTest(unittest.TestCase):
             self.assertTrue(res.observed, cc)
             self.assertIsNotNone(res.level)
             if cc == "CA":
-                self.assertAlmostEqual(res.level, 50.2, delta=0.3)
-                self.assertAlmostEqual(res.impulse or 0, 28.4, delta=0.5)
+                # Cutoff 2026-09 includes 2026-Q3 (quarter-end month). The two-quarter
+                # window is 2026-Q2 0.8 and 2026-Q3 0.5 qoq, SAAR mean about 2.63
+                # versus the 1.8 anchor. An older history that stopped at 2026-Q2
+                # scored about 50.2 / impulse 28.4.
+                self.assertAlmostEqual(res.level, 58.268, delta=0.3)
+                self.assertAlmostEqual(res.impulse or 0, -12.236, delta=0.5)
+                self.assertEqual(res.as_of, "2026-Q3")
             if cc == "NZ":
                 self.assertAlmostEqual(res.level, 52.2, delta=0.3)
                 self.assertAlmostEqual(res.impulse or 0, -28.5, delta=0.5)
