@@ -1,0 +1,328 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-09T09:27:46+00:00",
+      "release_sha256": "bf035ef7656dcf26dfec1f9ff4c8c2335042071853b40f54c6a57ed3d0a521b5",
+      "run_attempt": "1",
+      "run_id": "48266548065",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/48266548065",
+      "site_sha256": "6fedacbd7a72aa1e7a35f0a58fb398f122e7f50678e5263b5b33523c85829e56"
+    }
+  ],
+  "launch_id": "mwl-20261209T090307Z-3c1b7053",
+  "launch_terminal": false,
+  "packet_sha256": "cb1cae842a97ff88517661f60fc209cdd3c28c8bde7744462ebd0fedbf038cdc",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-02T06:44:35.060278-05:00",
+      "as_of": "2026-12-02T04:46:49.477127-05:00",
+      "books_run_id": "overnight-20261202",
+      "overnight_run_id": "overnight-20261202",
+      "packet_sha256": "efe43055d545697b699ed12553185ddd7eedba79fac62ae4b8ecdf66a1047947"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-09T04:03:07.478654-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "boc_press",
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 14,
+        "partial": true
+      },
+      "as_of": "2026-12-09T04:03:07.478654-05:00",
+      "counts": {
+        "considered": 18,
+        "eligible": 7,
+        "rejected": {
+          "unattributed": 5,
+          "unverified_source": 6
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "credit_spreads",
+            "UST"
+          ],
+          "channel": "credit_funding",
+          "currency": "current",
+          "discovery_source": "bloomberg_credit",
+          "headline": "AI Demand to Drive Double-Digit Asia Bond Sale Growth, Banks Say",
+          "id": "news:68c76b1cdfe47532",
+          "published_at": "2026-12-08T09:30:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-08/ai-demand-to-drive-double-digit-asia-bond-sale-growth-banks-say",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD"
+          ],
+          "channel": "geopolitics_haven",
+          "claim": "possible",
+          "currency": "current",
+          "discovery_source": "bloomberg_politics",
+          "headline": "Defense Bill Requires Release of Iran School Attack Inquiry",
+          "id": "news:d5e7ef5e80fbaf26",
+          "published_at": "2026-12-08T11:01:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-09/defense-bill-would-require-release-of-iran-school-attack-inquiry",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "AUD"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "rba_media",
+          "headline": "Review of Payments System Regulation \u2013 Issues Prioritisation Paper",
+          "id": "news:5990d577f708d6dd",
+          "published_at": "2026-12-08T20:30:00-05:00",
+          "source_name": "Reserve Bank of Australia",
+          "url": "https://www.rba.gov.au/media-releases/2026/mr-26-34.html",
+          "verification_status": "official"
+        },
+        {
+          "affected_assets": [
+            "USD"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Fed Hawkishness Is Peaking and Looks Priced In",
+          "id": "news:436e66a7d9914c0c",
+          "published_at": "2026-12-08T18:16:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-09/fed-hawkishness-is-peaking-and-looks-priced-in-taking-stock",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "credit_spreads"
+          ],
+          "channel": "credit_funding",
+          "currency": "current",
+          "discovery_source": "cnbc_credit",
+          "headline": "Nvidia's credit rating could be next casualty of Jensen Huang scandal",
+          "id": "news:bd940629dc8c070f",
+          "published_at": "2026-12-08T08:17:00-05:00",
+          "source_name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/08/nvidia-credit-rating-jensen-huang.html",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg_equity",
+          "headline": "US Stocks Gain as Investors Await Nvidia Filing, Fed Decision",
+          "id": "news:5bbc08b41f75745b",
+          "published_at": "2026-12-08T08:12:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-08/us-stock-futures-rise-as-nvidia-gains-after-four-day-rout",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "NZD"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "rbnz_news",
+          "headline": "OCR increased by 25 basis points to 3%",
+          "id": "news:23674bb50d83f373",
+          "published_at": "2026-12-08T06:00:00-05:00",
+          "source_name": "Reserve Bank of New Zealand",
+          "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
+          "verification_status": "official"
+        }
+      ],
+      "news_family_as_of": "2026-12-09T04:03:07.478654-05:00",
+      "news_family_digest": "39fd3a8e372c83d774513b2e3d199cff28a345f9e93c4e00afd7a058ac1a0410",
+      "packet_sha256": "cb1cae842a97ff88517661f60fc209cdd3c28c8bde7744462ebd0fedbf038cdc",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-09T04:03:07.478654-05:00",
+        "start": "2026-12-08T04:03:07.478654-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/freeze_binding.json",
+        "sha256": "2b3f69b34db32981e650ca795f432b86df7cd5b7f2c4dab2a6c7b9584e033283"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/remote_freeze.json",
+        "sha256": "d4ff48fb37c8879761c8dcb613179980ec8947bc82790e259cfcfca20ab8de4d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/artifacts/00_authenticate.json",
+        "sha256": "235e91606cfc404c3c0c53ca2a055a445a6f52ed14591a33387dc63c7a8ac519"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/artifacts/01_ingest.json",
+        "sha256": "f5b5aeb67117b64ad10934081d01d3a365985e6716e2fdee3916f23b3b138106"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/artifacts/02_acquire.json",
+        "sha256": "fd28398668035d3a6d2e58ab2ad61a1f739cd4c9f7b8dac22893e704f4e12575"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/artifacts/03_quality_gate.json",
+        "sha256": "fca2eddc42c5421086f0fc6371eadbe4e613b8fad1d15b0235a0d6a788a86e3d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/artifacts/04_freeze.json",
+        "sha256": "8879a46653ee7cf43a6d1f4cdc7d001bfaa6756062ddc4f8b1cda7ddee26125d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/lineage/temperature_scores.json",
+        "sha256": "656c76bdf1bc64568713a142f1049044ba8d2434122491a929f826d563d2c82e"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/lineage/history/au.json",
+        "sha256": "92170c6604c1e733cad64f384109dde27744ec16dd4fe6121a572f8ecbc486f6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/lineage/history/ca.json",
+        "sha256": "451671ba2e5163b91ac2d0e085954c807bbb98832fb317bbf101e5396df405bf"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/lineage/history/ea.json",
+        "sha256": "8042dccc88ccd2eadc99cf4b5cd39c763e719039e07cf80b74d47b9c6ce57dce"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/lineage/history/jp.json",
+        "sha256": "bb1544ca08afd1e49a5fd9ea59245a6401a455cfd58dc7b29723357083cd1e5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261209T090307Z-3c1b7053/lineage/history/us.json",
+        "sha256": "a5d05992516c8c2e283d987510f754438483c6244adc5b4d03e131d89fe66ed4"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261209/reviews/review-001/evidence_snapshot.json",
+        "sha256": "2fe0c7d3328c8c15f60524a2db7c0f68595a2c64c23f40c1bcf86f42ecb5924c"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "db773417013fc14085f24838730bddd453fd8c7d8085e19acab899ab39a1669c"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261202/assembled_dataset.json",
+        "sha256": "1ff5e973b420b3490a9521b268c81cb6c49334ec097ee57089e7b007212ee4d2"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "1851a74366bb4ff01bc04cb0918b576dd86ab4f265c342213e7c57849b10cdfd"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "26987cd34beef47d781364cfeb9d8299a31a15bd913fd725828d8ebf70e1226c"
+      }
+    ],
+    "launch_id": "mwl-20261209T090307Z-3c1b7053",
+    "market_state": {
+      "as_of": "2026-12-09T09:25:53Z",
+      "digest": "cfd1bbcce409abd4b56ed94ded3fb20aefad9b76d9f55725b66534e597e8a797",
+      "generated_at": "2026-12-09T09:25:53Z"
+    },
+    "news": {
+      "age_label": "167 h before this freeze",
+      "as_of": "2026-12-02T04:46:49.477127-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261202",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261209",
+    "packet_sha256": "cb1cae842a97ff88517661f60fc209cdd3c28c8bde7744462ebd0fedbf038cdc",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "CA.Activity.business_surveys",
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Consumer.retail",
+        "AU.Consumer.retail",
+        "EA.Consumer.income",
+        "EA.Activity.business_surveys",
+        "EA.Labor.employment",
+        "JP.Consumer.income",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.confidence",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "3c86a9b4281f80c1b69a954a8e46512f2d0d85aa",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 24,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-09T09:03:07Z",
+      "inputs_last_ingested_at": "2026-12-09T09:03:07Z",
+      "score_state_sha256": "656c76bdf1bc64568713a142f1049044ba8d2434122491a929f826d563d2c82e"
+    },
+    "session_date": "2026-12-09",
+    "site_sha256": "6fedacbd7a72aa1e7a35f0a58fb398f122e7f50678e5263b5b33523c85829e56",
+    "source_commit": "f64a2978ca05aeae26604da4200b661a87ab07a6",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261209",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "bf035ef7656dcf26dfec1f9ff4c8c2335042071853b40f54c6a57ed3d0a521b5",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-09",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
