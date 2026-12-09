@@ -1,33 +1,30 @@
-# Dec 8 acceptance startup failure recovery (PR 394)
+# Acceptance recovery after a zero-job startup failure
 
-Run this procedure only after the repair PR is merged to `main`.
+## Do not recover December 8
 
-## What failed
+Launch `mwl-20261208T090514Z-99a0b871` is superseded by `mwl-20261209T090307Z-3c1b7053` (`newer_launch_frozen`, recorded 2026-12-09). PR 394 is not eligible. Do not dispatch recovery for it, merge its output, rerun traders, re-freeze, or edit canonical books or launch JSON.
 
-Accept ACP Overnight Output GitHub Actions runs [48050617840](https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/48050617840) (2026-12-08T11:31:41Z) and [48174377411](https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/48174377411) (2026-12-08T22:15:28Z) concluded `startup_failure` with **zero jobs** on `pull_request_target` for PR 394 head `dd84af9a0557f1d6a82772730174f97d23f25d8d`. No validator ran. Failed-jobs retry returned HTTP **403** because there are no jobs to rerun. Closing and reopening the unchanged PR reproduced `startup_failure`; that is not a recovery path.
+The Dec 8 record is only a fixture for the planner. On current main, `collect_trusted_facts` for that launch returns `superseded` and the plan refuses.
 
-## Why existing dispatch cannot recover today
+## What failed on December 8
 
-- `scripts/market_watch_launch/recover_accepted_finalization.sh` and `.github/workflows/recover-accepted-finalization.yml` require the immutable inbox file already on `main` and replay stages 06–07 only.
-- PR 394 is open and unmerged. `data/overnight/inbox/overnight-20261208/scheduled_output.json` is absent on main at `68450949366714b656a3140764a7b06b4bc339e4`.
-- Launch `mwl-20261208T090514Z-99a0b871` stages `06_acceptance` and `07_finalize` are `pending`.
-- Review `review-001` is `frozen`, packet `bff0ee49874a77b7c98f39abe54b3e648df08854e65a304f9e46ac9c720be20e`.
+Accept ACP Overnight Output runs [48050617840](https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/48050617840) (2026-12-08T11:31:41Z) and [48174377411](https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/48174377411) (2026-12-08T22:15:28Z) concluded `startup_failure` with zero jobs on `pull_request_target` for PR 394 head `dd84af9a0557f1d6a82772730174f97d23f25d8d`. No validator ran. Failed-jobs retry returned HTTP 403 because there are no jobs. Closing and reopening the unchanged PR reproduced `startup_failure`.
 
-Do **not** hand-merge the provider PR, edit launch JSON or books to simulate acceptance, or rerun traders, freeze, or the overnight pipeline.
+`recover-accepted-finalization.yml` could not have recovered it then: the inbox file was not on main, and stages 06 and 07 were pending. That path still only replays stages 06–07 after the inbox file is already on main.
 
-## Pre-dispatch eligibility (after repair is on main)
+## No unattended discovery
 
-Stop if any of these changed:
+`.github/workflows/overnight-pipeline.yml` has no `schedule` trigger. Its `scheduled-reconcile` job runs only when `github.event_name == 'schedule'`, so it never starts. That job reconciles deterministic pipeline stages. It does not list output PRs and it does not call acceptance recovery.
 
-- PR 394 not open, or head not `dd84af9a0557f1d6a82772730174f97d23f25d8d`, or base not `main`
-- Another open PR delivers `data/overnight/inbox/overnight-20261208/scheduled_output.json`
-- Review `review-001` not `frozen`
-- Starting book content hashes not `26987cd34beef47d781364cfeb9d8299a31a15bd913fd725828d8ebf70e1226c` (trader) and `b14eab32d52f76c301692b1b25dd6ab357d8b3494d23d414ef229fbaad31f9f3` (PM)
-- Git blobs on `main` not `de681d2e3098ccbb9251337a4bdc8ec99f60801f` (trader books) and `e852a42ffce44710b5df44ab9d5dd079b12cf627` (PM books)
-- A newer freeze superseded launch `mwl-20261208T090514Z-99a0b871`
-- Any Accept ACP Overnight Output or recovery workflow run for this head is queued or in progress
+There is no other target-repo clock that can safely discover a completed output PR and dispatch this recovery. Adding a cron would be a new schedule, and it could run beside the current launch `mwl-20261209T090307Z-3c1b7053` (freeze succeeded, stage 05 still blocked, stages 06 and 07 pending). This repair does not add that cron. Recovery stays an explicit `workflow_dispatch` of `recover-overnight-acceptance.yml` from trusted main.
 
-## Local fixture proof (no network, no mutation)
+## Current-cycle use
+
+Use the dispatch only for an output PR whose launch is still the current freeze. The workflow checks out main, downloads the one JSON file, and refuses a superseded, stale, forked, competing, queued, or in-progress run. Two failed recovery dispatches stop further mutation. An already accepted, finalized, or published launch is resumed or reconciled and is not applied again. The squash merge is pinned to the validated head SHA.
+
+Do not `gh run rerun --failed` on a zero-job `startup_failure`.
+
+Local fixture, no network and no mutation. This fixture is the Dec 8 morning shape, before the Dec 9 freeze, so it still plans `accept`:
 
 ```bash
 ACCEPTANCE_RECOVERY_FIXTURE_DIR=tests/fixtures/overnight_acceptance_recovery/dec8 \
@@ -35,36 +32,20 @@ ACCEPTANCE_RECOVERY_EXECUTE=0 \
 bash scripts/overnight/recover_startup_failed_acceptance.sh
 ```
 
-Expect exit code **0** and plan JSON with `action` `accept`, `reason` `startup_failed_zero_jobs`.
+Expect exit code 0, `action` `accept`, `reason` `startup_failed_zero_jobs`. That command does not merge PR 394.
 
-## Live dispatch (once, from trusted main)
-
-Only if the re-check passed:
+For a later eligible PR, after the repair is on main and the pre-dispatch identity still matches:
 
 ```bash
 gh workflow run recover-overnight-acceptance.yml --ref main \
-  -f pr_number=394 \
-  -f expected_head_sha=dd84af9a0557f1d6a82772730174f97d23f25d8d \
-  -f expected_launch_id=mwl-20261208T090514Z-99a0b871 \
-  -f expected_review_id=review-001 \
-  -f expected_run_id=overnight-20261208 \
-  -f expected_packet_sha256=bff0ee49874a77b7c98f39abe54b3e648df08854e65a304f9e46ac9c720be20e
+  -f pr_number=PR \
+  -f expected_head_sha=HEAD \
+  -f expected_launch_id=LAUNCH \
+  -f expected_review_id=REVIEW \
+  -f expected_run_id=overnight-YYYYMMDD \
+  -f expected_packet_sha256=PACKET
 ```
 
-At most **two** failed recovery dispatches are allowed; the printed plan JSON includes the count. A third non-success recovery dispatch is refused (`retry_bound`). Do not loop. Do not `gh run rerun --failed` on runs 48050617840 or 48174377411.
+Stop if the launch is superseded, the head moved, canonical book blobs moved, or any acceptance or recovery run for that head is queued or in progress. At most two failed recovery dispatches are allowed. The plan JSON prints the count. A third non-success dispatch is refused (`retry_bound`).
 
-The recovery workflow checks out **`main` only**, downloads the one inbox JSON from the PR, and re-checks canonical book blobs immediately before merge. Stages already accepted, finalized, or published are resumed or reconciled without re-applying books or P&L. A confirmed Pages dispatch is not repeated.
-
-## Expected artifacts after a successful live run
-
-(Not claimed to exist today.)
-
-- PR 394 merged; inbox sha256 `4be52221bd88cb01dcb2153dc36833fe15679d886e7b5d5180720815e88494ac` on `main`
-- Review status `accepted`
-- Launch stages `06_acceptance` and `07_finalize` `succeeded`
-- Pages continuation shows `dispatch_confirmed` true with a numeric run id, or `production_published` true
-- Live site publication is verified only via that Pages run’s success and the existing pages publication reconcile — this document does not claim the site was published.
-
-## Authoring note
-
-This repair was not live-dispatched by the authoring agent.
+A successful live run should show the PR merged, the inbox sha256 on main, the review `accepted`, stages 06 and 07 `succeeded`, and a Pages continuation with `dispatch_confirmed` and a numeric run id, or `production_published`. Live Pages is verified only by that Pages run and the existing publication reconcile. This document does not claim a site was published, and it does not authorize recovery of PR 394.

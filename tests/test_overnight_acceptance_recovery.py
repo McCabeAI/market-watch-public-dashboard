@@ -427,29 +427,21 @@ class OvernightAcceptanceRecoveryPlanTests(unittest.TestCase):
 
 
 class OvernightAcceptanceRecoveryLiveTreeTests(unittest.TestCase):
-    LIVE_TRUSTED_KEYS = (
-        "freeze_status",
-        "provider",
-        "mode",
-        "publish_production",
-        "remote_freeze_verified",
-        "trader_refusal",
-        "review_status",
-        "review_packet_sha256",
-        "starting_books_match",
-        "stage_06",
-        "stage_07",
-        "inbox_on_main",
-        "trader_book_blob",
-        "pm_book_blob",
-        "superseded_by",
-    )
+    def test_collect_trusted_facts_refuses_superseded_dec8_launch(self) -> None:
+        """Dec 8 output is not recoverable once a newer freeze is on main.
 
-    def test_collect_trusted_facts_matches_fixture_and_plans_accept(self) -> None:
+        The checked-in fixture still describes the morning of Dec 8, before
+        mwl-20261209T090307Z-3c1b7053. Live facts must refuse that launch.
+        """
         fixture = load_dec8_fixture()
         collected = collect_trusted_facts(ROOT, fixture["payload"])
-        for key in self.LIVE_TRUSTED_KEYS:
-            self.assertEqual(collected.get(key), fixture["trusted"].get(key), key)
+        self.assertEqual(collected["freeze_status"], "succeeded")
+        self.assertEqual(collected["provider"], "acp")
+        self.assertEqual(collected["review_packet_sha256"], PACKET_SHA256)
+        self.assertEqual(collected["review_status"], "frozen")
+        superseded = collected.get("superseded_by") or {}
+        self.assertEqual(superseded.get("launch_id"), "mwl-20261209T090307Z-3c1b7053")
+        self.assertTrue(collected.get("trader_refusal"))
         collected["competing_open_prs"] = []
         plan = plan_acceptance_recovery(
             pr=fixture["pr"],
@@ -458,10 +450,10 @@ class OvernightAcceptanceRecoveryLiveTreeTests(unittest.TestCase):
             trusted=collected,
             runs=fixture["runs"],
         )
-        self.assertTrue(plan["eligible"])
-        self.assertEqual(plan["action"], "accept")
-        self.assertEqual(plan["reason"], "startup_failed_zero_jobs")
-        self.assertEqual(plan["stages"], ["accept", "finalize", "publish"])
+        self.assertFalse(plan["eligible"])
+        self.assertEqual(plan["action"], "refuse")
+        self.assertEqual(plan["reason"], "superseded")
+        self.assertEqual(plan["stages"], [])
 
 
 class RecoverStartupFailedAcceptanceShellTests(unittest.TestCase):
@@ -626,6 +618,16 @@ class RecoverOvernightAcceptanceWorkflowContractTests(unittest.TestCase):
         self.assertIn("ref: main", blob)
         self.assertNotIn("github.event.pull_request.head.sha", text)
         self.assertIn("ACCEPTANCE_RECOVERY_EXECUTE", text)
+
+    def test_deterministic_pipeline_has_no_schedule_to_discover_output_prs(self) -> None:
+        text = (ROOT / ".github" / "workflows" / "overnight-pipeline.yml").read_text(encoding="utf-8")
+        doc = yaml.safe_load(text)
+        on_block = doc.get("on") or doc.get(True) or {}
+        triggers = set(on_block.keys()) if isinstance(on_block, dict) else set()
+        self.assertNotIn("schedule", triggers)
+        self.assertNotIn("cron:", text)
+        self.assertIn("github.event_name == 'schedule'", text)
+        self.assertIn("workflow_dispatch", triggers)
 
 
 class OvernightScheduledOutputWorkflowStillIntactTests(unittest.TestCase):
