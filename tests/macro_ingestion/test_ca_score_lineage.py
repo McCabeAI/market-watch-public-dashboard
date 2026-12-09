@@ -548,12 +548,17 @@ class CaScoreLineageTests(unittest.TestCase):
             "value": 6.5,
             "transformation": "percent",
         }
+        # 2026-Q3 is already the latest observation inside the 2026-09 cutoff:
+        # quarter-end sorts as 2026-09, so that print is not newer. A same-period
+        # transform mismatch is skipped and does not join the rejection list.
+        # 2026-10 is strictly newer, still before checked_at, and still the wrong
+        # transform, so lineage must keep failing closed on it.
         bad_gdp = {
             "country": "CA",
             "catalog_id": "CA.Activity.gdp_domestic_demand",
             "role": "scored",
             "series_id": GDP_COMBINED,
-            "period": "2026-Q3",
+            "period": "2026-10",
             "value": 0.4,
             "transformation": "mom_sa_pct",
         }
@@ -583,7 +588,7 @@ class CaScoreLineageTests(unittest.TestCase):
             reasons,
         )
         self.assertIn(
-            ("CA.Activity.gdp_domestic_demand", "2026-Q3", "partial_transform_mismatch", GDP_COMBINED, "mom_sa_pct"),
+            ("CA.Activity.gdp_domestic_demand", "2026-10", "partial_transform_mismatch", GDP_COMBINED, "mom_sa_pct"),
             reasons,
         )
     def test_already_calibrated_unemployment_idempotent_and_forward_merges(self) -> None:

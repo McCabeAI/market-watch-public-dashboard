@@ -330,12 +330,16 @@ class SixEconomyReconciliationMatrixTests(unittest.TestCase):
             (work / "us.json").write_text(json.dumps(histories["US"], indent=2) + "\n")
             launch_dir = Path(tmp) / "launch"
             launch_dir.mkdir()
+            # Committed US manufacturing history already contains 2026-11, so that
+            # print is not newer and a same-period skip does not fail the launch.
+            # 2026-12 is strictly newer. The unplaced March 2023 break must still
+            # reject it and must not append it.
             point = {
                 "country": "US",
                 "catalog_id": "US.Activity.manufacturing_surveys",
                 "role": "scored",
                 "series_id": "NAPM",
-                "period": "2026-11",
+                "period": "2026-12",
                 "value": 56.0,
                 "transformation": "diffusion_index",
             }

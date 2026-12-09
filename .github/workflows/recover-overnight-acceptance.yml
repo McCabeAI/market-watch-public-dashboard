@@ -1,0 +1,110 @@
+# pull_request_target acceptance runs can fail at startup with zero jobs, and
+# failed-jobs rerun returns HTTP 403. Reopen reproduced it. This trusted
+# workflow_dispatch runs code from main, treats the PR as data only, and is
+# bounded by the acceptance recovery planner (no model cron).
+name: Recover startup-failed overnight acceptance
+run-name: recover acceptance PR ${{ inputs.pr_number }} ${{ inputs.expected_head_sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Overnight output PR number
+        required: true
+        type: string
+      expected_head_sha:
+        description: Expected PR head commit SHA
+        required: true
+        type: string
+      expected_launch_id:
+        description: Bound manual launch id
+        required: true
+        type: string
+      expected_review_id:
+        description: Bound review id
+        required: true
+        type: string
+      expected_run_id:
+        description: Overnight run id (inbox directory)
+        required: true
+        type: string
+      expected_packet_sha256:
+        description: Base packet sha256 from freeze / payload
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+
+concurrency:
+  group: overnight-accept-${{ inputs.expected_run_id }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Plan recovery (read-only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          EXPECTED_HEAD_SHA: ${{ inputs.expected_head_sha }}
+          EXPECTED_LAUNCH_ID: ${{ inputs.expected_launch_id }}
+          EXPECTED_REVIEW_ID: ${{ inputs.expected_review_id }}
+          EXPECTED_RUN_ID: ${{ inputs.expected_run_id }}
+          EXPECTED_PACKET_SHA256: ${{ inputs.expected_packet_sha256 }}
+          ACCEPTANCE_RECOVERY_EXECUTE: "0"
+        run: bash scripts/overnight/recover_startup_failed_acceptance.sh
+
+  recover:
+    needs: preflight
+    if: needs.preflight.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Execute bounded recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          EXPECTED_HEAD_SHA: ${{ inputs.expected_head_sha }}
+          EXPECTED_LAUNCH_ID: ${{ inputs.expected_launch_id }}
+          EXPECTED_REVIEW_ID: ${{ inputs.expected_review_id }}
+          EXPECTED_RUN_ID: ${{ inputs.expected_run_id }}
+          EXPECTED_PACKET_SHA256: ${{ inputs.expected_packet_sha256 }}
+          ACCEPTANCE_RECOVERY_EXECUTE: "1"
+        run: bash scripts/overnight/recover_startup_failed_acceptance.sh
