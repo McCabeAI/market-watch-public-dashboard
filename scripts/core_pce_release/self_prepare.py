@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import inspect
 import io
 import json
 import os
@@ -21,13 +22,15 @@ from xml.etree import ElementTree as ET
 from scripts.core_pce_release.acquire import cached_cpi_series, fetch_plan, load_registry
 from scripts.core_pce_release.bea_workbook import parse_bea_monthly_sheet, parse_bea_workbook, workbook_sha256
 from scripts.core_pce_release.bls import fetch_series
+from scripts.core_pce_release.cpi_acquire import acquire_cpi_release, prioritized_cpi_series
+from scripts.core_pce_release.cpi_fallback import validate_official_rounded_table
 from scripts.core_pce_release.calculator import calculate
 from scripts.core_pce_release.classify import classify_source
 from scripts.core_pce_release.history import shift_month
 from scripts.core_pce_release.oneshot import run_oneshot
 from scripts.core_pce_release.packet import prepare
 from scripts.core_pce_release.preflight import assess_release
-from scripts.core_pce_release.prepare_model import load_component_history, load_cpi_cache
+from scripts.core_pce_release.prepare_model import build_baseline, load_component_history, load_cpi_cache
 from scripts.core_pce_release.release_bundle import resolve_release
 from scripts.core_pce_release.report import render_detailed, render_flash
 from scripts.core_pce_release.snapshot import REPO_ROOT, load_snapshot, residual_weight, validate_snapshot
@@ -43,6 +46,7 @@ FROZEN_PCEPILFE_SHA = "8aa0635d4a3e066a0365551faeabc030547a7a313c58c3b18f87b7f0f
 FROZEN_CPI_RAW_SHA = "ad8ce29871dd767fd511ed30a33a2a9763465b98e359e34b14c1e6c9438c60fc"
 FROZEN_CROSSWALK_SHA = "66c53c60cd0c2b1258589e0d8239beed95d0a1ff9822575a640c3dc5da701c7b"
 OCTOBER_FROZEN_PRE_CPI = "0.2777814111959602086682108972"
+LOCKED_BASELINE_RELEASES = frozenset({"2026-09", "2026-10"})
 
 TEMPLATE_SNAPSHOT = REPO_ROOT / "data" / "core_pce_release" / "snapshot_2026-09-30"
 REGISTRY_PATH = REPO_ROOT / "data" / "core_pce_release" / "series_registry.json"
@@ -69,6 +73,8 @@ class OfficialSources:
     survey_url: str = SURVEY_URL
     survey_body: bytes | None = None
     survey_error: str | None = None
+    official_cpi_fallback: dict | None = None
+    cpi_acquire_result: dict | None = None
 
 
 def _http_get(url: str, *, timeout: float, transport) -> tuple[bytes | None, str | None]:
@@ -104,25 +110,30 @@ def fetch_official_sources(release: str, *, transport=None, clock=None) -> Offic
     cpi_error = None
     cpi_requests = 0
     cpi_raw_sha = None
+    cpi_acquire_result = None
     if load_registry is not None:
         registry = load_registry()
-        series = cached_cpi_series(registry)
+        series = prioritized_cpi_series(registry)
         anchor = shift_month(release, -1)
         try:
-            fetched = fetch_series(
+            acquired = acquire_cpi_release(
                 series,
-                start_year=str(int(anchor[:4]) - 1),
-                end_year=release[:4],
+                release=release,
+                anchor=anchor,
+                fetch=fetch_series,
                 timeout=8,
                 max_requests=4,
                 max_elapsed_seconds=20,
                 max_attempts_per_request=1,
             )
-            cpi_requests = int(fetched.get("requests_made") or 0)
-            cpi_points = fetched.get("points") or {}
-            raw_bytes = json.dumps(fetched.get("raw_documents") or [], sort_keys=True).encode("utf-8")
+            cpi_acquire_result = acquired
+            cpi_requests = int(acquired.get("requests_made") or 0)
+            cpi_points = acquired.get("points") or {}
+            raw_bytes = json.dumps(acquired.get("raw_documents") or [], sort_keys=True).encode("utf-8")
             cpi_raw_sha = hashlib.sha256(raw_bytes).hexdigest()
-            if fetched.get("errors"):
+            if acquired.get("transport_or_timeout") and not cpi_points:
+                cpi_error = "transport_error"
+            elif acquired.get("errors") and not cpi_points:
                 cpi_error = "bls_errors"
         except Exception:
             cpi_error = "transport_error"
@@ -146,6 +157,8 @@ def fetch_official_sources(release: str, *, transport=None, clock=None) -> Offic
         survey_url=SURVEY_URL,
         survey_body=survey_body,
         survey_error=survey_error,
+        official_cpi_fallback=None,
+        cpi_acquire_result=cpi_acquire_result,
     )
 
 
@@ -384,6 +397,126 @@ def _usable_cpi_ids(registry: dict) -> list[str]:
         if row.get("role") == "cpi_context_only":
             series_ids.append(str(row["series_id"]))
     return list(dict.fromkeys(series_ids))
+
+
+def _sa_pce_rate_cpi_ids(registry: dict) -> list[str]:
+    series_ids: list[str] = []
+    for row in registry.get("verified") or []:
+        if row.get("source_family") != "CPI":
+            continue
+        if not row.get("usable_as_pce_rate"):
+            continue
+        if row.get("role") != "pce_component":
+            continue
+        series_ids.append(str(row["series_id"]))
+    return list(dict.fromkeys(series_ids))
+
+
+def _cpi_row_labels(registry: dict) -> dict[str, str]:
+    labels: dict[str, str] = {}
+    for row in registry.get("verified") or []:
+        if row.get("source_family") != "CPI":
+            continue
+        sid = str(row.get("series_id") or "")
+        if not sid:
+            continue
+        name = row.get("item_name") or row.get("bea_source_text") or sid
+        labels[sid] = str(name)
+    return labels
+
+
+def _count_pre_target_nsa_months(cpi_points: dict, series_id: str, *, anchor: str) -> int:
+    series = cpi_points.get(series_id) or {}
+    prior = shift_month(anchor, -1)
+    count = 0
+    for period in (prior, shift_month(anchor, -2)):
+        if period in series:
+            count += 1
+    return count
+
+
+def _baseline_call_kwargs(
+    release: str,
+    *,
+    cpi_points: dict,
+    rounded_sa_moms: dict[str, str] | None = None,
+) -> dict:
+    kwargs: dict = {}
+    params = inspect.signature(build_baseline).parameters
+    anchor = shift_month(release, -1)
+    has_nsa_depth = any(
+        _count_pre_target_nsa_months(cpi_points, sid, anchor=anchor) >= 2 for sid in cpi_points
+    )
+    if "admission" in params:
+        if release in LOCKED_BASELINE_RELEASES:
+            kwargs["admission"] = "legacy"
+        elif rounded_sa_moms or has_nsa_depth:
+            kwargs["admission"] = "corrected"
+        else:
+            kwargs["admission"] = "legacy"
+    if rounded_sa_moms and "rounded_sa_moms" in params:
+        kwargs["rounded_sa_moms"] = rounded_sa_moms
+    return kwargs
+
+
+def _calculate_cpi_time(
+    snapshot: dict,
+    history: dict,
+    cache_points: dict,
+    registry: dict,
+    release: str,
+    *,
+    rounded_sa_moms: dict[str, str] | None = None,
+) -> dict:
+    baseline_kwargs = _baseline_call_kwargs(release, cpi_points=cache_points, rounded_sa_moms=rounded_sa_moms)
+    if baseline_kwargs:
+        baseline = build_baseline(
+            snapshot["components"],
+            history,
+            cache_points,
+            registry,
+            target_period=release,
+            anchor_period=shift_month(release, -1),
+            **baseline_kwargs,
+        )
+        return calculate(
+            snapshot["components"],
+            snapshot["levels"],
+            release,
+            [],
+            residual_weight=residual_weight(snapshot),
+            baseline=baseline,
+        )
+    return calculate(
+        snapshot["components"],
+        snapshot["levels"],
+        release,
+        [],
+        residual_weight=residual_weight(snapshot),
+        history=history,
+        cpi_points=cache_points,
+        registry=registry,
+    )
+
+
+def upgrade_provisional_cpi_packet(packet_dir: Path, new_document: dict) -> None:
+    packet_dir = Path(packet_dir)
+    frozen_path = packet_dir / "frozen_cpi_packet.json"
+    if new_document.get("status") != "READY":
+        raise ValueError("upgrade requires new_document status READY")
+    if not frozen_path.is_file():
+        raise ValueError("no frozen_cpi_packet.json to upgrade")
+    existing = json.loads(frozen_path.read_text(encoding="utf-8"))
+    if existing.get("status") == "READY":
+        raise ValueError("refusing to overwrite validated READY packet")
+    if existing.get("status") != "PROVISIONAL":
+        raise ValueError("existing packet is not PROVISIONAL")
+    provisional_path = packet_dir / "frozen_cpi_packet_provisional.json"
+    provisional_path.write_text(json.dumps(existing, indent=2) + "\n", encoding="utf-8")
+    new_document = dict(new_document)
+    new_document["supersedes_provisional_central"] = existing.get("central_mom_percent")
+    new_document["supersedes_status"] = "PROVISIONAL"
+    frozen_path.write_text(json.dumps(new_document, indent=2) + "\n", encoding="utf-8")
 
 
 def _body_sha256(body: bytes | None) -> str | None:
@@ -792,8 +925,80 @@ def build_cpi_packet(release: str, sources: OfficialSources, dest: Path) -> dict
         if release not in series or anchor not in series:
             latest = max(series) if series else None
             missing_cpi.append({"series_id": series_id, "latest": latest})
-    if missing_cpi:
-        problems.append("cpi_not_published")
+
+    sa_ids = _sa_pce_rate_cpi_ids(registry)
+    exact_sa_with_target = [
+        sid
+        for sid in sa_ids
+        if release in (cache_points.get(sid) or {}) and anchor in (cache_points.get(sid) or {})
+    ]
+    missing_sa = [
+        sid
+        for sid in sa_ids
+        if release not in (cache_points.get(sid) or {}) or anchor not in (cache_points.get(sid) or {})
+    ]
+
+    rounded_sa_moms: dict[str, str] = {}
+    cpi_fallback_rejected: list[dict] = []
+    coverage_reason = None
+    if sources.official_cpi_fallback:
+        fallback_report = validate_official_rounded_table(
+            sources.official_cpi_fallback,
+            release=release,
+            expected_seasonal="SA",
+            expected_labels_by_series=_cpi_row_labels(registry),
+        )
+        if fallback_report.get("table_reason"):
+            cpi_fallback_rejected.append({"reason": fallback_report["table_reason"], "scope": "table"})
+        else:
+            for row in fallback_report.get("rejected") or []:
+                cpi_fallback_rejected.append(row)
+            for series_id, mom in (fallback_report.get("accepted") or {}).items():
+                if series_id in missing_sa and series_id not in exact_sa_with_target:
+                    rounded_sa_moms[series_id] = mom
+        if rounded_sa_moms:
+            coverage_reason = "official_rounded_fallback"
+            audit["cpi_fallback_accepted"] = {
+                sid: {"mom_percent": mom, "input_basis": "approximate_rounded_mom"} for sid, mom in rounded_sa_moms.items()
+            }
+    if cpi_fallback_rejected:
+        audit["cpi_fallback_rejected"] = cpi_fallback_rejected
+
+    if sources.cpi_acquire_result:
+        audit["cpi_acquire"] = {
+            "attempts": sources.cpi_acquire_result.get("attempts"),
+            "unpublished_target": sources.cpi_acquire_result.get("unpublished_target"),
+            "transport_or_timeout": sources.cpi_acquire_result.get("transport_or_timeout"),
+            "series_missing": sources.cpi_acquire_result.get("series_missing"),
+            "budget_exhausted": sources.cpi_acquire_result.get("budget_exhausted"),
+            "quota_exhausted": sources.cpi_acquire_result.get("quota_exhausted"),
+            "quota_reason": sources.cpi_acquire_result.get("quota_reason"),
+        }
+
+    packet_cpi_status = "READY"
+    if not exact_sa_with_target and not rounded_sa_moms:
+        if sources.cpi_points is None or (
+            sources.cpi_acquire_result
+            and sources.cpi_acquire_result.get("transport_or_timeout")
+            and not cache_points
+        ):
+            problems.append("cpi_missing")
+        else:
+            problems.append("cpi_not_published")
+        audit["cpi_series_missing"] = missing_cpi
+    elif missing_sa and (exact_sa_with_target or rounded_sa_moms):
+        packet_cpi_status = "PROVISIONAL"
+        audit["cpi_series_missing"] = [{"series_id": sid} for sid in missing_sa if sid not in rounded_sa_moms]
+        audit["cpi_source_coverage"] = {
+            "usable_sa_total": len(sa_ids),
+            "exact_target_count": len(exact_sa_with_target),
+            "missing_count": len([sid for sid in missing_sa if sid not in rounded_sa_moms]),
+            "rounded_fallback_count": len(rounded_sa_moms),
+            "missing_series_ids": [sid for sid in missing_sa if sid not in rounded_sa_moms],
+        }
+        coverage_reason = coverage_reason or "partial_cpi_acquisition"
+        audit["cpi_coverage_reason"] = coverage_reason
+    elif missing_cpi:
         audit["cpi_series_missing"] = missing_cpi
 
     cpi_cache = {
@@ -888,12 +1093,15 @@ def build_cpi_packet(release: str, sources: OfficialSources, dest: Path) -> dict
         "locked_regression": False,
         "origin": "acquired",
         "source_audit": audit,
-        "status": "READY",
+        "status": packet_cpi_status,
         "problems": [],
     }
     report = assess_release(release, bundle=bundle)
     if report["status"] != "READY":
-        blocking = [g for g in report["blocking_gaps"] if g != "ppi_not_yet_applied"]
+        blocking = [g for g in report["blocking_gaps"] if g not in {"ppi_not_yet_applied", "target_cpi_missing"}]
+        if packet_cpi_status != "PROVISIONAL":
+            if "target_cpi_missing" in report["blocking_gaps"]:
+                blocking.append("target_cpi_missing")
         if blocking:
             problems.extend(blocking)
     if problems:
@@ -901,15 +1109,13 @@ def build_cpi_packet(release: str, sources: OfficialSources, dest: Path) -> dict
         bundle["problems"] = problems
         return bundle
 
-    calculated = calculate(
-        snapshot["components"],
-        snapshot["levels"],
+    calculated = _calculate_cpi_time(
+        snapshot,
+        history,
+        cache_points,
+        registry,
         release,
-        [],
-        residual_weight=residual_weight(snapshot),
-        history=history,
-        cpi_points=cache_points,
-        registry=registry,
+        rounded_sa_moms=rounded_sa_moms or None,
     )
     if (
         release == "2026-10"
@@ -923,10 +1129,13 @@ def build_cpi_packet(release: str, sources: OfficialSources, dest: Path) -> dict
         "anchor_period": anchor,
         "central_mom_percent": calculated.get("central_mom_percent"),
         "origin": bundle["origin"],
-        "status": "READY",
+        "status": packet_cpi_status,
         "source_audit_sha256": hashlib.sha256(json.dumps(audit, sort_keys=True).encode()).hexdigest(),
     }
     (dest / "frozen_cpi_packet.json").write_text(json.dumps(frozen, indent=2) + "\n", encoding="utf-8")
+    (dest / "detailed.json").write_text(json.dumps(calculated, indent=2) + "\n", encoding="utf-8")
+    (dest / "flash.txt").write_text(render_flash(calculated), encoding="utf-8")
+    bundle["status"] = packet_cpi_status
     return bundle
 
 
@@ -943,24 +1152,25 @@ def load_frozen_cpi_packet(release: str, *locations: Path) -> dict | None:
             document = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        if document.get("release") != release or document.get("status") != "READY":
+        if document.get("release") != release or document.get("status") not in {"READY", "PROVISIONAL"}:
             continue
         if not document.get("source_audit_sha256"):
             continue
         packet_dir = path.parent
-        audit_path = packet_dir / "source_audit.json"
-        if audit_path.is_file():
-            audit = json.loads(audit_path.read_text(encoding="utf-8"))
-            if not audit.get("sources") and not audit.get("missing") is not None:
-                pass
-        return {"path": path, "packet_dir": packet_dir, "document": document}
+        return {
+            "path": path,
+            "packet_dir": packet_dir,
+            "document": document,
+            "status": document.get("status"),
+        }
     return None
 
 
 def _render_cpi_comment(release: str, bundle: dict, calculated: dict, audit: dict) -> str:
+    status = bundle.get("status") or "READY"
     lines = [
         f"[run-cpi] {release}",
-        f"status: {bundle.get('status')}",
+        f"status: {status}",
         f"release: {release}",
         f"anchor_period: {bundle.get('anchor_period')}",
         f"central_mom_percent: {calculated.get('central_mom_percent')}",
@@ -972,6 +1182,13 @@ def _render_cpi_comment(release: str, bundle: dict, calculated: dict, audit: dic
         f"weight_quarter_lags_anchor: {audit.get('weight_quarter_lags_anchor')}",
         "not_official_pce: true",
     ]
+    coverage = audit.get("cpi_source_coverage") or {}
+    if status == "PROVISIONAL":
+        lines.append(f"cpi_coverage_reason: {audit.get('cpi_coverage_reason')}")
+        lines.append(f"cpi_missing_sa_count: {coverage.get('missing_count')}")
+        lines.append(f"cpi_exact_sa_count: {coverage.get('exact_target_count')}")
+        if coverage.get("missing_series_ids"):
+            lines.append("cpi_missing_series: " + ",".join(coverage["missing_series_ids"][:12]))
     for source in audit.get("sources") or []:
         lines.append(
             f"source {source.get('name')} url {source.get('url')} sha256 {source.get('sha256')} error {source.get('error')}"
@@ -1025,7 +1242,7 @@ def run_cpi_trigger(
     audit = bundle.get("source_audit") or {}
     shutil.copy(packet_dest / "source_audit.json", out_dir / "source_audit.json") if (packet_dest / "source_audit.json").is_file() else None
 
-    if bundle.get("status") != "READY":
+    if bundle.get("status") == "NOT READY":
         comment = _render_not_ready_comment(release, bundle)
         (out_dir / "comment.md").write_text(comment, encoding="utf-8")
         state = {"schema": "core_pce_pre_release_v1", "status": "NOT READY", "release": release, "problems": bundle.get("problems")}
@@ -1059,23 +1276,30 @@ def run_cpi_trigger(
     history = load_component_history(bundle["component_history"])
     cache = load_cpi_cache(bundle["cpi_cache"])
     registry = load_registry(bundle["registry"])
-    calculated = calculate(
-        snapshot["components"],
-        snapshot["levels"],
-        release,
-        [],
-        residual_weight=residual_weight(snapshot),
-        history=history,
-        cpi_points=cache["points"],
-        registry=registry,
-    )
+    detailed_path = packet_dest / "detailed.json"
+    if detailed_path.is_file():
+        calculated = json.loads(detailed_path.read_text(encoding="utf-8"))
+    else:
+        rounded = None
+        accepted = (audit.get("cpi_fallback_accepted") or {})
+        if accepted:
+            rounded = {sid: row["mom_percent"] for sid, row in accepted.items() if row.get("mom_percent")}
+        calculated = _calculate_cpi_time(
+            snapshot,
+            history,
+            cache["points"],
+            registry,
+            release,
+            rounded_sa_moms=rounded,
+        )
     comment = _render_cpi_comment(release, bundle, calculated, audit)
     (out_dir / "comment.md").write_text(comment, encoding="utf-8")
     (out_dir / "flash.txt").write_text(render_flash(calculated), encoding="utf-8")
     (out_dir / "detailed.json").write_text(json.dumps(calculated, indent=2) + "\n", encoding="utf-8")
+    packet_status = bundle.get("status") or "READY"
     state = {
         "schema": "core_pce_pre_release_v1",
-        "status": "READY",
+        "status": packet_status,
         "release": release,
         "anchor_period": bundle["anchor_period"],
         "central_mom_percent": calculated.get("central_mom_percent"),
@@ -1086,6 +1310,67 @@ def run_cpi_trigger(
     if packet_store is not None:
         shutil.copytree(packet_dest, packet_store / release, dirs_exist_ok=True)
     return 0, comment
+
+
+def _seed_ppi_out_from_cpi_packet(
+    out_dir: Path,
+    packet_dir: Path,
+    release: str,
+    *,
+    frozen_document: dict,
+    packet_status: str,
+) -> None:
+    """Write PPI baseline artifacts using the CPI-time central without recomputing it away."""
+    anchor = shift_month(release, -1)
+    bundle = _bundle_from_packet_dir(packet_dir, release)
+    if bundle is None:
+        raise ValueError("cpi packet incomplete")
+    snapshot = load_snapshot(bundle["snapshot_dir"])
+    history = load_component_history(bundle["component_history"])
+    cache = load_cpi_cache(bundle["cpi_cache"])
+    registry = load_registry(bundle["registry"])
+    detailed_path = packet_dir / "detailed.json"
+    if detailed_path.is_file():
+        calculated = json.loads(detailed_path.read_text(encoding="utf-8"))
+    else:
+        calculated = _calculate_cpi_time(
+            snapshot,
+            history,
+            cache["points"],
+            registry,
+            release,
+        )
+    stored_central = frozen_document.get("central_mom_percent")
+    if stored_central not in (None, ""):
+        calculated["central_mom_percent"] = stored_central
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "detailed.json").write_text(json.dumps(calculated, indent=2) + "\n", encoding="utf-8")
+    (out_dir / "flash.txt").write_text(render_flash(calculated), encoding="utf-8")
+    (out_dir / "detailed.txt").write_text(render_detailed(calculated), encoding="utf-8")
+    planned = fetch_plan(registry, "ppi")
+    state = {
+        "schema": "core_pce_pre_release_v1",
+        "status": "READY",
+        "problems": [],
+        "kind": "ppi",
+        "release": release,
+        "anchor_period": anchor,
+        "snapshot_dir": str(snapshot["root"]),
+        "cpi_cache": str(bundle["cpi_cache"]),
+        "component_history": str(bundle["component_history"]),
+        "registry": str(bundle["registry"]),
+        "listener": "not_armed",
+        "fetch_series": planned,
+        "headline": calculated.get("headline"),
+        "information_stage": calculated.get("information_stage"),
+        "central_mom_percent": calculated.get("central_mom_percent"),
+        "low_mom_percent": calculated.get("low_mom_percent"),
+        "high_mom_percent": calculated.get("high_mom_percent"),
+        "projected_core_pce_mom_percent": calculated.get("projected_core_pce_mom_percent"),
+        "estimate_status": calculated.get("headline"),
+        "cpi_packet_status": packet_status,
+    }
+    (out_dir / "pre_release_state.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
 
 
 def _bundle_from_packet_dir(packet_dir: Path, release: str) -> dict | None:
@@ -1142,10 +1427,12 @@ def run_ppi_trigger(
     comment_extra: list[str] = []
     cpi_time_bundle: dict | None = None
 
+    cpi_packet_status: str | None = None
     if frozen is not None and frozen.get("packet_dir") is not None:
         cpi_time_bundle = _bundle_from_packet_dir(frozen["packet_dir"], release)
         if cpi_time_bundle is not None:
             cpi_time_bundle["origin"] = "cpi_time_packet"
+            cpi_packet_status = frozen.get("status") or (frozen.get("document") or {}).get("status")
     elif release == "2026-10":
         resolved = resolve_release("2026-10")
         if resolved is not None:
@@ -1210,8 +1497,42 @@ def run_ppi_trigger(
         _not_published(out_dir, release, "release_bundle_missing")
         return 0
 
-    result = run_oneshot(out_dir, release=release, bundle=bundle, ppi_points_path=ppi_points_path, poster=poster)
+    seeded_ppi = False
+    if frozen is not None and frozen.get("packet_dir") is not None:
+        try:
+            _seed_ppi_out_from_cpi_packet(
+                out_dir,
+                frozen["packet_dir"],
+                release,
+                frozen_document=frozen.get("document") or {},
+                packet_status=cpi_packet_status or "READY",
+            )
+            seeded_ppi = (out_dir / "detailed.json").is_file()
+        except ValueError:
+            seeded_ppi = False
+
+    import scripts.core_pce_release.oneshot as oneshot_module
+
+    original_prepare = oneshot_module.prepare
+
+    def _prepare_skip_when_seeded(kind: str, rel: str, odir: Path, snapshot_dir=None, bundle=None):  # noqa: ANN001
+        if seeded_ppi and kind == "ppi" and (odir / "detailed.json").is_file():
+            flash = (odir / "flash.txt").read_text(encoding="utf-8") if (odir / "flash.txt").is_file() else ""
+            return 0, flash
+        return original_prepare(kind, rel, odir, snapshot_dir=snapshot_dir, bundle=bundle)
+
+    oneshot_module.prepare = _prepare_skip_when_seeded
+    try:
+        result = run_oneshot(out_dir, release=release, bundle=bundle, ppi_points_path=ppi_points_path, poster=poster)
+    finally:
+        oneshot_module.prepare = original_prepare
     comment_path = out_dir / "comment.md"
+    if cpi_packet_status == "PROVISIONAL" and comment_path.is_file():
+        text = comment_path.read_text(encoding="utf-8")
+        if "cpi_packet_status: PROVISIONAL" not in text:
+            insert = "cpi_packet_status: PROVISIONAL\nCPI packet is provisional; not fully validated.\n"
+            text = insert + text
+            comment_path.write_text(text, encoding="utf-8")
     if comment_path.is_file() and comment_extra:
         text = comment_path.read_text(encoding="utf-8")
         text = text + "\n" + "\n".join(comment_extra) + "\n"

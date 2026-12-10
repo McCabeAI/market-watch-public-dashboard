@@ -329,6 +329,15 @@ def fetch_series(
         raw_documents = _scrub_secret(raw_documents, registration_key_for_redact)
         footnotes = _scrub_secret(footnotes, registration_key_for_redact)
 
+    if quota is None and not quota_exhausted:
+        error_reasons = {error.get("reason") for error in errors}
+        if error_reasons & {"bls_quota", "ceiling", "bls_throttled"}:
+            quota_exhausted = True
+            quota_reason = next(
+                (r for r in ("bls_throttled", "bls_quota", "ceiling") if r in error_reasons),
+                "bls_quota",
+            )
+
     result = {
         "points": points,
         "latest": latest,
@@ -341,9 +350,9 @@ def fetch_series(
         "elapsed_seconds": elapsed_seconds(),
         "budget_exhausted": state["exhausted"],
         "key_present": key_present,
+        "quota_exhausted": quota_exhausted,
+        "quota_reason": quota_reason,
     }
     if quota is not None:
-        result["quota_exhausted"] = quota_exhausted
-        result["quota_reason"] = quota_reason
         result["quota_status"] = quota.status_dict(quota_reason)
     return result

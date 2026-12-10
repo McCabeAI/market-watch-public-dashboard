@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from scripts.core_pce_release.acquire import load_registry
+from scripts.core_pce_release.acquire import load_registry, REGISTRY_PATH
 from scripts.core_pce_release.history import shift_month
+from scripts.core_pce_release.snapshot import REPO_ROOT
 from scripts.core_pce_release.prepare_model import load_component_history, load_cpi_cache
 from scripts.core_pce_release.release_bundle import parse_release_month, resolve_release
 from scripts.core_pce_release.snapshot import load_snapshot, validate_snapshot
@@ -206,6 +207,40 @@ def _report(release: str, bundle: dict | None, checks: dict, gaps: list[dict]) -
         "cpi_cache": None if bundle is None else str(bundle["cpi_cache"]),
         "ppi_points": None if bundle is None or bundle.get("ppi_points") is None else str(bundle["ppi_points"]),
         "not_official_pce": True,
+    }
+
+
+def assess_pre_release(release: str) -> dict:
+    """Local inputs only. Does not contact BLS or require target-month CPI."""
+    gaps: list[dict] = []
+    parsed = parse_release_month(release)
+    if parsed is None:
+        gaps.append(_gap("release_month_invalid", f"release {release!r} is not YYYY-MM", blocking=True))
+        return {
+            "schema": "core_pce_pre_release_readiness_v1",
+            "release": release,
+            "anchor_period": None,
+            "status": "NOT READY",
+            "gaps": gaps,
+            "live_bls_endpoint": "unverified",
+        }
+    anchor = shift_month(parsed, -1)
+    registry_path = REGISTRY_PATH
+    template_snapshot = REPO_ROOT / "data" / "core_pce_release" / "snapshot_2026-09-30"
+    if not registry_path.is_file():
+        gaps.append(_gap("registry_missing", "series_registry.json is not committed", blocking=True))
+    if not template_snapshot.is_dir():
+        gaps.append(_gap("template_snapshot_missing", "template snapshot directory missing", blocking=True))
+    blocking = [gap for gap in gaps if gap["blocking"]]
+    return {
+        "schema": "core_pce_pre_release_readiness_v1",
+        "release": parsed,
+        "anchor_period": anchor,
+        "status": "READY" if not blocking else "NOT READY",
+        "gaps": gaps,
+        "live_bls_endpoint": "unverified",
+        "registry": str(registry_path),
+        "template_snapshot": str(template_snapshot),
     }
 
 
