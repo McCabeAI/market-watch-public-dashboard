@@ -30,7 +30,7 @@ from scripts.core_pce_release.packet import (
     load_packet,
     prepare,
 )
-from scripts.core_pce_release.prepare_model import load_component_history, load_cpi_cache
+from scripts.core_pce_release.prepare_model import load_component_history, load_cpi_cache, load_cpi_time_baseline
 from scripts.core_pce_release.release_bundle import parse_issue_title, parse_release_month, resolve_release
 from scripts.core_pce_release.report import render_detailed, render_flash
 from scripts.core_pce_release.snapshot import REPO_ROOT, load_snapshot, residual_weight
@@ -841,7 +841,9 @@ def run_oneshot(
     packet = load_packet(out_dir)
     if packet.get("release") != release:
         return _not_published(out_dir, release, "snapshot_release_mismatch")
-    if packet.get("listener") != "not_armed" or packet.get("status") != "READY":
+    if packet.get("listener") != "not_armed":
+        return _finish_without_fetch(out_dir, "baseline_not_ready", baseline, release=release)
+    if packet.get("status") != "READY" and packet.get("cpi_packet_status") != "PROVISIONAL":
         return _finish_without_fetch(out_dir, "baseline_not_ready", baseline, release=release)
 
     registry = load_registry()
@@ -1012,13 +1014,24 @@ def run_oneshot(
     if release != TARGET_RELEASE and release_bundle is None:
         return _not_published(out_dir, release, "release_bundle_missing")
     snapshot = load_snapshot(None if release == TARGET_RELEASE else release_bundle["snapshot_dir"])
-    calc_kwargs = {}
+    calc_kwargs: dict = {}
+    cpi_time_baseline = None
     if release != TARGET_RELEASE:
-        calc_kwargs = {
-            "history": load_component_history(release_bundle["component_history"]),
-            "cpi_points": load_cpi_cache(release_bundle["cpi_cache"])["points"],
-            "registry": load_registry(release_bundle["registry"]),
-        }
+        baseline_candidates = [out_dir]
+        if release_bundle is not None:
+            baseline_candidates.append(Path(release_bundle["cpi_cache"]).parent)
+        cpi_packet_dir = out_dir / "cpi_packet"
+        if cpi_packet_dir.is_dir():
+            baseline_candidates.append(cpi_packet_dir)
+        cpi_time_baseline = load_cpi_time_baseline(baseline_candidates)
+        if cpi_time_baseline is not None:
+            calc_kwargs["baseline"] = cpi_time_baseline
+        else:
+            calc_kwargs = {
+                "history": load_component_history(release_bundle["component_history"]),
+                "cpi_points": load_cpi_cache(release_bundle["cpi_cache"])["points"],
+                "registry": load_registry(release_bundle["registry"]),
+            }
     revised_full = calculate(
         snapshot["components"],
         snapshot["levels"],

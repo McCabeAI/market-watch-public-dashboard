@@ -23,14 +23,27 @@ from scripts.core_pce_release.acquire import cached_cpi_series, fetch_plan, load
 from scripts.core_pce_release.bea_workbook import parse_bea_monthly_sheet, parse_bea_workbook, workbook_sha256
 from scripts.core_pce_release.bls import fetch_series
 from scripts.core_pce_release.cpi_acquire import acquire_cpi_release, prioritized_cpi_series
-from scripts.core_pce_release.cpi_fallback import validate_official_rounded_table
+from scripts.core_pce_release.cpi_fallback import (
+    BLS_CPI_NSA_TABLE_URL,
+    BLS_CPI_SA_TABLE_URL,
+    attach_sa_series_ids,
+    parse_official_bls_percent_table,
+    validate_official_rounded_table,
+)
+from scripts.core_pce_release.source_treatment import release_observation_maps
 from scripts.core_pce_release.calculator import calculate
 from scripts.core_pce_release.classify import classify_source
 from scripts.core_pce_release.history import shift_month
 from scripts.core_pce_release.oneshot import run_oneshot
 from scripts.core_pce_release.packet import prepare
 from scripts.core_pce_release.preflight import assess_release
-from scripts.core_pce_release.prepare_model import build_baseline, load_component_history, load_cpi_cache
+from scripts.core_pce_release.prepare_model import (
+    build_baseline,
+    load_component_history,
+    load_cpi_cache,
+    load_cpi_time_baseline,
+    write_cpi_time_baseline,
+)
 from scripts.core_pce_release.release_bundle import resolve_release
 from scripts.core_pce_release.report import render_detailed, render_flash
 from scripts.core_pce_release.snapshot import REPO_ROOT, load_snapshot, residual_weight, validate_snapshot
@@ -75,6 +88,7 @@ class OfficialSources:
     survey_error: str | None = None
     official_cpi_fallback: dict | None = None
     cpi_acquire_result: dict | None = None
+    official_cpi_tables: dict | None = None
 
 
 def _http_get(url: str, *, timeout: float, transport) -> tuple[bytes | None, str | None]:
@@ -93,7 +107,40 @@ def _http_get(url: str, *, timeout: float, transport) -> tuple[bytes | None, str
         return None, "transport_error"
 
 
-def fetch_official_sources(release: str, *, transport=None, clock=None) -> OfficialSources:
+def _fetch_table_body(url: str, table_transport) -> tuple[bytes | str | None, str | None]:
+    if table_transport is None:
+        return _http_get(url, timeout=8, transport=None)
+    try:
+        payload = table_transport(url, timeout=8)
+    except (OSError, TimeoutError, urllib.error.URLError):
+        return None, "transport_error"
+    if isinstance(payload, tuple):
+        return payload[0], payload[1] if len(payload) > 1 else None
+    if payload is None:
+        return None, "transport_error"
+    return payload, None
+
+
+def _fetch_official_cpi_tables(release: str, *, table_transport=None) -> dict:
+    tables: dict = {"release": release, "sa": None, "nsa": None}
+    sa_body, sa_err = _fetch_table_body(BLS_CPI_SA_TABLE_URL, table_transport)
+    if sa_err or sa_body is None:
+        tables["sa"] = {"status": "blocked", "reason": sa_err or "transport_error", "url": BLS_CPI_SA_TABLE_URL}
+    else:
+        parsed_sa = parse_official_bls_percent_table(sa_body, release=release, seasonal_basis="SA")
+        parsed_sa["url"] = BLS_CPI_SA_TABLE_URL
+        tables["sa"] = parsed_sa
+    nsa_body, nsa_err = _fetch_table_body(BLS_CPI_NSA_TABLE_URL, table_transport)
+    if nsa_err or nsa_body is None:
+        tables["nsa"] = {"status": "blocked", "reason": nsa_err or "transport_error", "url": BLS_CPI_NSA_TABLE_URL}
+    else:
+        parsed_nsa = parse_official_bls_percent_table(nsa_body, release=release, seasonal_basis="NSA")
+        parsed_nsa["url"] = BLS_CPI_NSA_TABLE_URL
+        tables["nsa"] = parsed_nsa
+    return tables
+
+
+def fetch_official_sources(release: str, *, transport=None, table_transport=None, clock=None) -> OfficialSources:
     retrieved = clock() if clock is not None else __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
     bea_body, bea_error = _http_get(BEA_URL, timeout=45, transport=transport)
     crosswalk_body, crosswalk_error = _http_get(CROSSWALK_URL, timeout=20, transport=transport)
@@ -137,6 +184,14 @@ def fetch_official_sources(release: str, *, transport=None, clock=None) -> Offic
                 cpi_error = "bls_errors"
         except Exception:
             cpi_error = "transport_error"
+    table_fetcher = table_transport if table_transport is not None else transport
+    official_tables = _fetch_official_cpi_tables(release, table_transport=table_fetcher)
+    sa_table = official_tables.get("sa") if isinstance(official_tables, dict) else None
+    official_cpi_fallback = None
+    if sa_table and sa_table.get("status") == "ok":
+        registry_for_labels = load_registry(REGISTRY_PATH) if load_registry else None
+        if registry_for_labels is not None:
+            official_cpi_fallback = attach_sa_series_ids(sa_table, _cpi_row_labels(registry_for_labels))
     return OfficialSources(
         retrieved_at=retrieved,
         bea_url=BEA_URL,
@@ -157,8 +212,9 @@ def fetch_official_sources(release: str, *, transport=None, clock=None) -> Offic
         survey_url=SURVEY_URL,
         survey_body=survey_body,
         survey_error=survey_error,
-        official_cpi_fallback=None,
+        official_cpi_fallback=official_cpi_fallback,
         cpi_acquire_result=cpi_acquire_result,
+        official_cpi_tables=official_tables,
     )
 
 
@@ -425,37 +481,39 @@ def _cpi_row_labels(registry: dict) -> dict[str, str]:
     return labels
 
 
-def _count_pre_target_nsa_months(cpi_points: dict, series_id: str, *, anchor: str) -> int:
-    series = cpi_points.get(series_id) or {}
-    prior = shift_month(anchor, -1)
-    count = 0
-    for period in (prior, shift_month(anchor, -2)):
-        if period in series:
-            count += 1
-    return count
-
-
 def _baseline_call_kwargs(
     release: str,
     *,
+    components: list[dict],
+    registry: dict,
     cpi_points: dict,
     rounded_sa_moms: dict[str, str] | None = None,
+    official_tables: dict | None = None,
 ) -> dict:
-    kwargs: dict = {}
     params = inspect.signature(build_baseline).parameters
-    anchor = shift_month(release, -1)
-    has_nsa_depth = any(
-        _count_pre_target_nsa_months(cpi_points, sid, anchor=anchor) >= 2 for sid in cpi_points
+    if release in LOCKED_BASELINE_RELEASES:
+        return {"admission": "legacy"} if "admission" in params else {}
+
+    sa_table = (official_tables or {}).get("sa") if isinstance(official_tables, dict) else None
+    nsa_table = (official_tables or {}).get("nsa") if isinstance(official_tables, dict) else None
+    maps = release_observation_maps(
+        components,
+        registry,
+        cpi_points,
+        release,
+        sa_table=sa_table if sa_table and sa_table.get("status") == "ok" else None,
+        nsa_table=nsa_table if nsa_table and nsa_table.get("status") == "ok" else None,
+        rounded_sa_overrides=rounded_sa_moms,
     )
-    if "admission" in params:
-        if release in LOCKED_BASELINE_RELEASES:
-            kwargs["admission"] = "legacy"
-        elif rounded_sa_moms or has_nsa_depth:
-            kwargs["admission"] = "corrected"
-        else:
-            kwargs["admission"] = "legacy"
-    if rounded_sa_moms and "rounded_sa_moms" in params:
-        kwargs["rounded_sa_moms"] = rounded_sa_moms
+    admission = maps.get("admission") or "legacy"
+    rounded = maps.get("rounded_sa_moms") or rounded_sa_moms
+    kwargs: dict = {"admission": admission} if "admission" in params else {}
+    if rounded and "rounded_sa_moms" in params:
+        kwargs["rounded_sa_moms"] = rounded
+    if "nsa_identity_moms_by_line" in params:
+        kwargs["nsa_identity_moms_by_line"] = maps.get("nsa_identity_moms_by_line") or {}
+    if "nsa_target_moms_by_line" in params:
+        kwargs["nsa_target_moms_by_line"] = maps.get("nsa_target_moms_by_line") or {}
     return kwargs
 
 
@@ -467,35 +525,35 @@ def _calculate_cpi_time(
     release: str,
     *,
     rounded_sa_moms: dict[str, str] | None = None,
+    official_tables: dict | None = None,
+    baseline_out: Path | None = None,
 ) -> dict:
-    baseline_kwargs = _baseline_call_kwargs(release, cpi_points=cache_points, rounded_sa_moms=rounded_sa_moms)
-    if baseline_kwargs:
-        baseline = build_baseline(
-            snapshot["components"],
-            history,
-            cache_points,
-            registry,
-            target_period=release,
-            anchor_period=shift_month(release, -1),
-            **baseline_kwargs,
-        )
-        return calculate(
-            snapshot["components"],
-            snapshot["levels"],
-            release,
-            [],
-            residual_weight=residual_weight(snapshot),
-            baseline=baseline,
-        )
+    baseline_kwargs = _baseline_call_kwargs(
+        release,
+        components=snapshot["components"],
+        registry=registry,
+        cpi_points=cache_points,
+        rounded_sa_moms=rounded_sa_moms,
+        official_tables=official_tables,
+    )
+    baseline = build_baseline(
+        snapshot["components"],
+        history,
+        cache_points,
+        registry,
+        target_period=release,
+        anchor_period=shift_month(release, -1),
+        **baseline_kwargs,
+    )
+    if baseline_out is not None:
+        write_cpi_time_baseline(baseline_out, baseline)
     return calculate(
         snapshot["components"],
         snapshot["levels"],
         release,
         [],
         residual_weight=residual_weight(snapshot),
-        history=history,
-        cpi_points=cache_points,
-        registry=registry,
+        baseline=baseline,
     )
 
 
@@ -964,6 +1022,29 @@ def build_cpi_packet(release: str, sources: OfficialSources, dest: Path) -> dict
     if cpi_fallback_rejected:
         audit["cpi_fallback_rejected"] = cpi_fallback_rejected
 
+    official_tables = sources.official_cpi_tables or {}
+    if official_tables:
+        audit["official_cpi_tables"] = {
+            "sa": {
+                "status": (official_tables.get("sa") or {}).get("status"),
+                "reason": (official_tables.get("sa") or {}).get("reason"),
+                "url": (official_tables.get("sa") or {}).get("url"),
+            },
+            "nsa": {
+                "status": (official_tables.get("nsa") or {}).get("status"),
+                "reason": (official_tables.get("nsa") or {}).get("reason"),
+                "url": (official_tables.get("nsa") or {}).get("url"),
+            },
+        }
+        if (official_tables.get("sa") or {}).get("status") == "official_table_unparsed":
+            audit.setdefault("cpi_fallback_rejected", []).append(
+                {"reason": "official_table_unparsed", "scope": "sa_table"}
+            )
+        if (official_tables.get("nsa") or {}).get("status") == "official_table_unparsed":
+            audit.setdefault("cpi_fallback_rejected", []).append(
+                {"reason": "official_table_unparsed", "scope": "nsa_table"}
+            )
+
     if sources.cpi_acquire_result:
         audit["cpi_acquire"] = {
             "attempts": sources.cpi_acquire_result.get("attempts"),
@@ -1075,6 +1156,8 @@ def build_cpi_packet(release: str, sources: OfficialSources, dest: Path) -> dict
     (snapshot_dir / "pcepilfe.csv").write_text("\n".join(csv_lines) + "\n", encoding="utf-8")
     (dest / "cpi_cache.json").write_text(json.dumps(cpi_cache, indent=2) + "\n", encoding="utf-8")
     (dest / "source_audit.json").write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
+    if official_tables:
+        (dest / "official_cpi_tables.json").write_text(json.dumps(official_tables, indent=2) + "\n", encoding="utf-8")
 
     snapshot = load_snapshot(snapshot_dir)
     validation = list(validate_snapshot(snapshot))
@@ -1116,6 +1199,8 @@ def build_cpi_packet(release: str, sources: OfficialSources, dest: Path) -> dict
         registry,
         release,
         rounded_sa_moms=rounded_sa_moms or None,
+        official_tables=official_tables,
+        baseline_out=dest / "cpi_time_baseline.json",
     )
     if (
         release == "2026-10"
@@ -1284,6 +1369,10 @@ def run_cpi_trigger(
         accepted = (audit.get("cpi_fallback_accepted") or {})
         if accepted:
             rounded = {sid: row["mom_percent"] for sid, row in accepted.items() if row.get("mom_percent")}
+        tables_path = packet_dest / "official_cpi_tables.json"
+        tables = None
+        if tables_path.is_file():
+            tables = json.loads(tables_path.read_text(encoding="utf-8"))
         calculated = _calculate_cpi_time(
             snapshot,
             history,
@@ -1291,6 +1380,8 @@ def run_cpi_trigger(
             registry,
             release,
             rounded_sa_moms=rounded,
+            official_tables=tables,
+            baseline_out=packet_dest / "cpi_time_baseline.json",
         )
     comment = _render_cpi_comment(release, bundle, calculated, audit)
     (out_dir / "comment.md").write_text(comment, encoding="utf-8")
@@ -1329,28 +1420,44 @@ def _seed_ppi_out_from_cpi_packet(
     history = load_component_history(bundle["component_history"])
     cache = load_cpi_cache(bundle["cpi_cache"])
     registry = load_registry(bundle["registry"])
-    detailed_path = packet_dir / "detailed.json"
-    if detailed_path.is_file():
-        calculated = json.loads(detailed_path.read_text(encoding="utf-8"))
-    else:
-        calculated = _calculate_cpi_time(
-            snapshot,
-            history,
-            cache["points"],
-            registry,
+    baseline = load_cpi_time_baseline(packet_dir)
+    if baseline is not None:
+        calculated = calculate(
+            snapshot["components"],
+            snapshot["levels"],
             release,
+            [],
+            residual_weight=residual_weight(snapshot),
+            baseline=baseline,
         )
-    stored_central = frozen_document.get("central_mom_percent")
-    if stored_central not in (None, ""):
-        calculated["central_mom_percent"] = stored_central
+    else:
+        detailed_path = packet_dir / "detailed.json"
+        if detailed_path.is_file():
+            calculated = json.loads(detailed_path.read_text(encoding="utf-8"))
+        else:
+            tables = None
+            tables_path = packet_dir / "official_cpi_tables.json"
+            if tables_path.is_file():
+                tables = json.loads(tables_path.read_text(encoding="utf-8"))
+            calculated = _calculate_cpi_time(
+                snapshot,
+                history,
+                cache["points"],
+                registry,
+                release,
+                official_tables=tables,
+            )
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "detailed.json").write_text(json.dumps(calculated, indent=2) + "\n", encoding="utf-8")
     (out_dir / "flash.txt").write_text(render_flash(calculated), encoding="utf-8")
     (out_dir / "detailed.txt").write_text(render_detailed(calculated), encoding="utf-8")
+    baseline_path = packet_dir / "cpi_time_baseline.json"
+    if baseline_path.is_file():
+        shutil.copy2(baseline_path, out_dir / "cpi_time_baseline.json")
     planned = fetch_plan(registry, "ppi")
     state = {
         "schema": "core_pce_pre_release_v1",
-        "status": "READY",
+        "status": packet_status if packet_status == "PROVISIONAL" else "READY",
         "problems": [],
         "kind": "ppi",
         "release": release,
@@ -1433,6 +1540,8 @@ def run_ppi_trigger(
         if cpi_time_bundle is not None:
             cpi_time_bundle["origin"] = "cpi_time_packet"
             cpi_packet_status = frozen.get("status") or (frozen.get("document") or {}).get("status")
+            if cpi_packet_status:
+                cpi_time_bundle["status"] = cpi_packet_status
     elif release == "2026-10":
         resolved = resolve_release("2026-10")
         if resolved is not None:
@@ -1511,21 +1620,7 @@ def run_ppi_trigger(
         except ValueError:
             seeded_ppi = False
 
-    import scripts.core_pce_release.oneshot as oneshot_module
-
-    original_prepare = oneshot_module.prepare
-
-    def _prepare_skip_when_seeded(kind: str, rel: str, odir: Path, snapshot_dir=None, bundle=None):  # noqa: ANN001
-        if seeded_ppi and kind == "ppi" and (odir / "detailed.json").is_file():
-            flash = (odir / "flash.txt").read_text(encoding="utf-8") if (odir / "flash.txt").is_file() else ""
-            return 0, flash
-        return original_prepare(kind, rel, odir, snapshot_dir=snapshot_dir, bundle=bundle)
-
-    oneshot_module.prepare = _prepare_skip_when_seeded
-    try:
-        result = run_oneshot(out_dir, release=release, bundle=bundle, ppi_points_path=ppi_points_path, poster=poster)
-    finally:
-        oneshot_module.prepare = original_prepare
+    result = run_oneshot(out_dir, release=release, bundle=bundle, ppi_points_path=ppi_points_path, poster=poster)
     comment_path = out_dir / "comment.md"
     if cpi_packet_status == "PROVISIONAL" and comment_path.is_file():
         text = comment_path.read_text(encoding="utf-8")

@@ -30,6 +30,23 @@ def load_cpi_cache(path: Path | None = None) -> dict:
     return json.loads(target.read_text(encoding="utf-8"))
 
 
+def write_cpi_time_baseline(dest: Path, baseline: dict) -> None:
+    dest.write_text(json.dumps(baseline, indent=2) + "\n", encoding="utf-8")
+
+
+def load_cpi_time_baseline(locations: Path | list[Path]) -> dict | None:
+    paths = [locations] if isinstance(locations, Path) else list(locations)
+    for base in paths:
+        candidate = base if str(base).endswith(".json") else Path(base) / "cpi_time_baseline.json"
+        if not candidate.is_file():
+            continue
+        try:
+            return json.loads(candidate.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+    return None
+
+
 def _fmt(value: Decimal) -> str:
     return format(value, "f")
 

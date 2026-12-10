@@ -31,6 +31,8 @@ Fetch order: usable **SA** CPI components (by weight), then **NSA** CPI referenc
 
 Approximate only. A table must match release month, series label (case-folded), and seasonal basis (`SA` vs `NSA`). Exact BLS indexes are preferred. **NSA tables do not fill SA component series.**
 
+`fetch_official_sources` also requests the BLS release tables `cpi.t01.htm` (SA) and `cpi.t02.htm` (NSA) with an 8-second timeout and at most two table GETs, independent of API success. Parse failures are recorded in `source_audit` as blocked or `official_table_unparsed`; they are not silent `None`. The live `build_cpi_packet` path feeds the resulting maps into catalog-backed NSA admission via `release_observation_maps` and writes an immutable `cpi_time_baseline.json` beside the packet. The PPI one-shot path loads that baseline for fresh PPI updates instead of rebuilding from raw CPI caches.
+
 ## Packet status
 
 | Situation | Status |

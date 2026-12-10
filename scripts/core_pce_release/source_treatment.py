@@ -10,7 +10,8 @@ from pathlib import Path
 
 from scripts.core_pce_release.classify import classify_source, seasonal_treatment
 from scripts.core_pce_release.history import mom_percent, shift_month
-from scripts.core_pce_release.prepare_model import build_baseline
+from scripts.core_pce_release.cpi_fallback import _normalize_label, attach_sa_series_ids
+from scripts.core_pce_release.prepare_model import _cpi_mom, build_baseline
 from scripts.core_pce_release.snapshot import REPO_ROOT
 
 LOCKED_OLD_METHOD_RELEASES = frozenset({"2026-09", "2026-10"})
@@ -205,6 +206,133 @@ def _load_november_fixture_packet(repo_root: Path) -> tuple[list[dict], dict, di
     return components, history, cpi_points, registry, research
 
 
+def _cpi_label_from_source_text(source_text: str) -> str | None:
+    text = str(source_text or "").strip()
+    if not text.casefold().startswith("cpi "):
+        return None
+    return _normalize_label(text[4:])
+
+
+def _nsa_label_to_lines(components: list[dict]) -> dict[str, list[int]]:
+    by_label: dict[str, list[int]] = {}
+    for row in components:
+        if not _cpi_source_candidate(row):
+            continue
+        label = _cpi_label_from_source_text(row.get("source_text") or "")
+        if label is None:
+            continue
+        by_label.setdefault(label, []).append(int(row["line"]))
+    return by_label
+
+
+def _nsa_table_by_label(nsa_table: dict | None) -> dict[str, dict[str, str]]:
+    if not nsa_table or nsa_table.get("status") != "ok":
+        return {}
+    mapping: dict[str, dict[str, str]] = {}
+    for row in nsa_table.get("rows") or []:
+        label = _normalize_label(row.get("label") or "")
+        moms = row.get("moms_by_period") or {}
+        if label and moms:
+            mapping[label] = {str(period): str(value) for period, value in moms.items()}
+    return mapping
+
+
+def release_observation_maps(
+    components: list[dict],
+    registry: dict,
+    cpi_points: dict,
+    release: str,
+    *,
+    sa_table: dict | None = None,
+    nsa_table: dict | None = None,
+    rounded_sa_overrides: dict[str, str] | None = None,
+) -> dict:
+    """Build catalog-backed rounded SA and NSA admission maps for one release."""
+    anchor = shift_month(release, -1)
+    m2 = shift_month(anchor, -1)
+    identity_periods = (m2, anchor)
+    catalog = _nsa_catalog_by_line(registry)
+    table_by_label = _nsa_table_by_label(nsa_table)
+    label_to_lines = _nsa_label_to_lines(components)
+
+    nsa_identity_moms_by_line: dict[int, dict[str, str]] = {}
+    nsa_target_moms_by_line: dict[int, str] = {}
+    for label, lines in label_to_lines.items():
+        table_moms = table_by_label.get(label) or {}
+        for line in lines:
+            catalog_rows = catalog.get(line) or []
+            identity_map: dict[str, str] = {}
+            series_id = str(catalog_rows[0]["series_id"]) if len(catalog_rows) == 1 else None
+            for period in identity_periods:
+                exact = None
+                if series_id is not None:
+                    exact = _cpi_mom(cpi_points, series_id, period, shift_month(period, -1))
+                if exact is not None:
+                    identity_map[period] = format(exact, "f")
+                elif period in table_moms:
+                    identity_map[period] = table_moms[period]
+            if identity_map:
+                nsa_identity_moms_by_line[line] = identity_map
+            target_exact = None
+            if series_id is not None:
+                target_exact = _cpi_mom(cpi_points, series_id, release, anchor)
+            if target_exact is not None:
+                continue
+            if release in table_moms:
+                nsa_target_moms_by_line[line] = table_moms[release]
+
+    sa_labels = {
+        str(row["series_id"]): str(row.get("item_name") or row.get("bea_source_text") or row["series_id"])
+        for row in registry.get("verified") or []
+        if row.get("source_family") == "CPI"
+        and row.get("usable_as_pce_rate")
+        and row.get("role") == "pce_component"
+    }
+    rounded_sa_moms: dict[str, str] = dict(rounded_sa_overrides or {})
+    if sa_table and sa_table.get("status") == "ok":
+        validator_doc = attach_sa_series_ids(sa_table, sa_labels)
+        from scripts.core_pce_release.cpi_fallback import validate_official_rounded_table
+
+        report = validate_official_rounded_table(
+            validator_doc,
+            release=release,
+            expected_seasonal="SA",
+            expected_labels_by_series=sa_labels,
+        )
+        for series_id, mom in (report.get("accepted") or {}).items():
+            rounded_sa_moms.setdefault(series_id, mom)
+
+    has_nsa_identity_depth = any(
+        len([period for period in identity if period < release]) >= 2
+        for identity in nsa_identity_moms_by_line.values()
+    )
+    has_nsa_depth = any(
+        _count_pre_target_nsa_months(cpi_points, sid, anchor=anchor) >= 2 for sid in cpi_points
+    )
+    admission = "legacy"
+    if release not in LOCKED_OLD_METHOD_RELEASES and (
+        rounded_sa_moms or has_nsa_depth or has_nsa_identity_depth or nsa_target_moms_by_line
+    ):
+        admission = "corrected"
+
+    return {
+        "admission": admission,
+        "rounded_sa_moms": rounded_sa_moms or None,
+        "nsa_identity_moms_by_line": nsa_identity_moms_by_line,
+        "nsa_target_moms_by_line": nsa_target_moms_by_line,
+    }
+
+
+def _count_pre_target_nsa_months(cpi_points: dict, series_id: str, *, anchor: str) -> int:
+    series = cpi_points.get(series_id) or {}
+    prior = shift_month(anchor, -1)
+    count = 0
+    for period in (prior, shift_month(anchor, -2)):
+        if period in series:
+            count += 1
+    return count
+
+
 def _identity_and_target_maps(research: dict) -> tuple[dict[int, dict[str, str]], dict[int, str]]:
     identity: dict[int, dict[str, str]] = {}
     target: dict[int, str] = {}
@@ -250,10 +378,22 @@ def replay_november_2026(repo_root: Path | None = None) -> dict:
     components, history, cpi_points, registry, research = _load_november_fixture_packet(root)
     target_period = "2026-11"
     anchor_period = "2026-10"
-    identity_map, target_map = _identity_and_target_maps(research)
     rounded_sa = {
         str(k): str(v) for k, v in research["missing_sa_series_rounded_nov_mom_percent"].items()
     }
+    from scripts.core_pce_release.cpi_fallback import parse_bls_table2_fixture_rows
+
+    nsa_table = parse_bls_table2_fixture_rows(research["raw_bls_table2_rows"], release=target_period)
+    maps = release_observation_maps(
+        components,
+        registry,
+        cpi_points,
+        target_period,
+        nsa_table=nsa_table,
+        rounded_sa_overrides=rounded_sa,
+    )
+    identity_map = maps["nsa_identity_moms_by_line"]
+    target_map = maps["nsa_target_moms_by_line"]
 
     legacy_partial = build_baseline(
         components,

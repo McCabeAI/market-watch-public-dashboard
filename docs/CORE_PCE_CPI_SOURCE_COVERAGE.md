@@ -2,6 +2,10 @@
 
 Frozen November 2026 fixtures document how partial CPI API coverage and NSA admission rules affect the post-CPI baseline. Published BLS Table 2 month-over-month rates are **rounded**; they are not exact index ratios.
 
+## Live packet path (production entrypoints)
+
+`run-cpi` / `build_cpi_packet` builds NSA identity and target maps from monthly CPI history plus parsed official NSA Table 2 rows (identity months strictly before the target). SA gaps can be filled from official Table 1 rounded percents. That bundle is frozen in `cpi_time_baseline.json`. `run-ppi` / `run_oneshot` apply fresh PPI observations on that saved baseline. A provisional CPI packet stays labeled provisional. A later exact upgrade archives the provisional central and does not rewrite it.
+
 ## Legacy partial CPI plus twelve rounded SA fills
 
 With `admission="legacy"`, only exact seasonally adjusted CPI indexes in the API cache are observed; every other line carries the last published BEA component month (October for a November target).
@@ -23,6 +27,22 @@ The corrected path admits **only** catalog-backed CPI whose BEA seasonal status 
 On the November fixture the replay central is **0.1624811522629703612679170135**. It equals the legacy-plus-12 central plus the signed contribution of admitted NSA lines only, and it does **not** equal the 51-group sensitivity central. The hand reconstruction of that same sum agrees through 1e-27.
 
 The 25 cached SA series are exact index ratios on 32 PCE lines (signed weight 0.2310554658248422371700916101). The 12 missing SA series are approximate rounded rates on 22 PCE lines (signed weight 0.06563390610315834611448791443). Admitted NSA lines are 60, all approximate (signed weight 0.2491472507254702593548315031). The remaining signed weight, about 0.454, stays carried.
+
+The production calculator, given the frozen packet plus the parsed Table 2 rows and the twelve SA rounded rates, reproduces both references before any carried-line trend: SA-only `0.2710293113179345535386945609`, then corrected `0.1624811522629703612679170135`. The NSA admission moves the central by about -10.85 basis points versus the SA-only figure. Signed contribution of that step, in percentage points:
+
+| Group | Contribution |
+| --- | ---: |
+| goods | -0.07917943916685406588025508520 |
+| transport | -0.02498047749747436727546938549 |
+| recreation | 0.01858443733236479370039567959 |
+| food services | -0.01693512751444645108118182596 |
+| health | -0.007764668819004971572812434815 |
+| housing | 0.002311346333764079894437902844 |
+| other services | -0.0005842297233132100558923981100 |
+| nonprofits | 0 |
+| finance and insurance | 0 |
+
+Goods mappings were checked separately (`docs/CORE_PCE_GOODS_MAPPING_AUDIT.md`). No registry row changed. Unreleased lines stay on last month (`docs/CORE_PCE_COMPONENT_FORECAST.md`).
 
 ### Catalog exclusions (five groups / seven lines)
 
