@@ -1,0 +1,347 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-10T09:20:44+00:00",
+      "release_sha256": "1ceb59df07a5e9cbaf791288f3caa72d561cdaab08717ccd459418e008e54c60",
+      "run_attempt": "1",
+      "run_id": "48509998906",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/48509998906",
+      "site_sha256": "c4bb1ae578cc89a1b0bfdeadc499dbe0aaf2ae97ef1f778c6185d7f15b75f3d1"
+    }
+  ],
+  "launch_id": "mwl-20261210T090116Z-188c1fdc",
+  "launch_terminal": false,
+  "packet_sha256": "4a5c7e5ec012f51b256975b3193b11f139f6e4c631c15a0bbe41b21580793f03",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-02T06:44:35.060278-05:00",
+      "as_of": "2026-12-02T04:46:49.477127-05:00",
+      "books_run_id": "overnight-20261202",
+      "overnight_run_id": "overnight-20261202",
+      "packet_sha256": "efe43055d545697b699ed12553185ddd7eedba79fac62ae4b8ecdf66a1047947"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-10T04:01:16.875583-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "boc_press",
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 14,
+        "partial": true
+      },
+      "as_of": "2026-12-10T04:01:16.875583-05:00",
+      "counts": {
+        "considered": 23,
+        "eligible": 8,
+        "rejected": {
+          "over_cap": 4,
+          "unattributed": 5,
+          "unverified_source": 6
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "Brent",
+            "USD",
+            "WTI",
+            "CAD",
+            "UST"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "More Oil Tankers Appear Reluctant to Pick Up Cargoes Near Hormuz",
+          "id": "news:fe2a898b17e2304a",
+          "published_at": "2026-12-09T19:04:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-10/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "EUR"
+          ],
+          "channel": "geopolitics_haven",
+          "claim": "possible",
+          "currency": "current",
+          "discovery_source": "bloomberg_politics",
+          "headline": "Le Pen\u2019s National Rally Won\u2019t Back French No-Confidence Vote",
+          "id": "news:a4598860b6d7f015",
+          "published_at": "2026-12-09T11:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-10/le-pen-s-party-won-t-support-friday-no-confidence-votes-tanguy",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "credit_spreads",
+            "UST"
+          ],
+          "channel": "credit_funding",
+          "currency": "current",
+          "discovery_source": "bloomberg_credit",
+          "headline": "AI Debt Boom Raises Risk of Financial Contagion, Fitch Warns",
+          "id": "news:92e928ac994e25e5",
+          "published_at": "2026-12-09T11:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-10/ai-debt-boom-raises-risk-of-financial-contagion-fitch-warns",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "AUD",
+            "iron_ore"
+          ],
+          "channel": "china_spillover",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Sinopec Sees Record Drop in Chinese Oil Demand After Iran War",
+          "id": "news:809f44381c090098",
+          "published_at": "2026-12-09T15:19:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-10/sinopec-sees-record-drop-in-chinese-oil-demand-after-iran-war",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "rba_media",
+          "headline": "Appointments to the Payments System Board",
+          "id": "news:c1005c5deffd110c",
+          "published_at": "2026-12-10T00:45:00-05:00",
+          "source_name": "Reserve Bank of Australia",
+          "url": "https://www.rba.gov.au/media-releases/2026/mr-26-35.html",
+          "verification_status": "official"
+        },
+        {
+          "affected_assets": [
+            "USD"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Bitcoin\u2019s Rebound to $50,000 Falters as Fed Signals More Hikes",
+          "id": "news:6dc97a078d9e6dda",
+          "published_at": "2026-12-09T19:53:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-10/bitcoin-s-rebound-to-50-000-falters-as-fed-signals-more-hikes",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "SNB Keeps Rate at Zero While Stepping Up Inflation Vigilance",
+          "id": "news:45ee2a9d5ce41bdd",
+          "published_at": "2026-12-09T19:41:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-10/snb-keeps-rate-at-zero-while-stepping-up-vigilance-on-inflation",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "fed_monetary",
+          "headline": "Federal Reserve issues FOMC statement",
+          "id": "news:8855bc9babf29b29",
+          "published_at": "2026-12-09T14:00:00-05:00",
+          "source_name": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "verification_status": "official"
+        }
+      ],
+      "news_family_as_of": "2026-12-10T04:01:16.875583-05:00",
+      "news_family_digest": "0b747ae41a073fc6bc4b3bb6d99157408f2d1044810ea309efd0f509161ae090",
+      "packet_sha256": "4a5c7e5ec012f51b256975b3193b11f139f6e4c631c15a0bbe41b21580793f03",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-10T04:01:16.875583-05:00",
+        "start": "2026-12-09T04:01:16.875583-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/freeze_binding.json",
+        "sha256": "e590508d75c7ab74afc1033244e1e49c090d37dec516daa7f23f742991b9ee78"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/remote_freeze.json",
+        "sha256": "5d01bd68b9f057503c553b7de7ff201c4605abd1891c7dc15468b21febe2da5a"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/artifacts/00_authenticate.json",
+        "sha256": "316f4829ddcc9d64891ae476cb27b5ae21418ab5ed9cfdb0c90c9598128c78b8"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/artifacts/01_ingest.json",
+        "sha256": "0d8bcf5a9ca69d32a45707804d7accfa3ce34087fa121478621c71e591ad8e53"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/artifacts/02_acquire.json",
+        "sha256": "80692204a2cdfb86bcab4d11b4038773af58bcfce0e77ef57ce6d43a9540a34f"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/artifacts/03_quality_gate.json",
+        "sha256": "fa5736cecd617a9b39f54d48e4d2f6bedc72785e6b079b531b99e348e7dbf004"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/artifacts/04_freeze.json",
+        "sha256": "144a05e0f437d79e5cf3a933534bbc864523a2c66def9847f85bdc53ebc0ebdb"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/lineage/temperature_scores.json",
+        "sha256": "f99f2f47c022bb32b9f8d0e254c56a3fc407116ee439bb93468ba52357c6bf68"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/lineage/history/au.json",
+        "sha256": "92170c6604c1e733cad64f384109dde27744ec16dd4fe6121a572f8ecbc486f6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/lineage/history/ca.json",
+        "sha256": "0d21e24eae267e8d4fece1dd757f14230f82d80dbd4e91ab3806629151066dc8"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/lineage/history/ea.json",
+        "sha256": "547a5f4a77b48fd5237cf48ba5e1c3e12be794c00845d6ad3a3bf45e2a8106ee"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/lineage/history/jp.json",
+        "sha256": "bb1544ca08afd1e49a5fd9ea59245a6401a455cfd58dc7b29723357083cd1e5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261210T090116Z-188c1fdc/lineage/history/us.json",
+        "sha256": "7068add790672c50cfdfbfe461c7b01ae8c26b403e5aac58263f940b32909de0"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261210/reviews/review-001/evidence_snapshot.json",
+        "sha256": "f3cf11776ac6579dbf334aa661e654e3ba56c973e5d62a1ee34ad77d26525554"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "db773417013fc14085f24838730bddd453fd8c7d8085e19acab899ab39a1669c"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261202/assembled_dataset.json",
+        "sha256": "1ff5e973b420b3490a9521b268c81cb6c49334ec097ee57089e7b007212ee4d2"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "1851a74366bb4ff01bc04cb0918b576dd86ab4f265c342213e7c57849b10cdfd"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "26987cd34beef47d781364cfeb9d8299a31a15bd913fd725828d8ebf70e1226c"
+      }
+    ],
+    "launch_id": "mwl-20261210T090116Z-188c1fdc",
+    "market_state": {
+      "as_of": "2026-12-10T09:19:01Z",
+      "digest": "02fa3ff34cc45af2e68659654f41e3f1d89c57425e42e432b8c17de96b3eae5c",
+      "generated_at": "2026-12-10T09:19:01Z"
+    },
+    "news": {
+      "age_label": "191 h before this freeze",
+      "as_of": "2026-12-02T04:46:49.477127-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261202",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261210",
+    "packet_sha256": "4a5c7e5ec012f51b256975b3193b11f139f6e4c631c15a0bbe41b21580793f03",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "CA.Activity.business_surveys",
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Consumer.retail",
+        "AU.Consumer.retail",
+        "EA.Consumer.income",
+        "EA.Activity.business_surveys",
+        "EA.Labor.employment",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.confidence",
+        "JP.Consumer.income",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "2dc6435dd5c5d9725fdc727fbb47a7b06fc764c1",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 24,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-10T09:01:16Z",
+      "inputs_last_ingested_at": "2026-12-10T09:01:16Z",
+      "score_state_sha256": "f99f2f47c022bb32b9f8d0e254c56a3fc407116ee439bb93468ba52357c6bf68"
+    },
+    "session_date": "2026-12-10",
+    "site_sha256": "c4bb1ae578cc89a1b0bfdeadc499dbe0aaf2ae97ef1f778c6185d7f15b75f3d1",
+    "source_commit": "33e1d443c995dea8d718113713936d0c87afe1be",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261210",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "1ceb59df07a5e9cbaf791288f3caa72d561cdaab08717ccd459418e008e54c60",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-10",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
