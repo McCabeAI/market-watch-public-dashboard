@@ -27,7 +27,8 @@ from scripts.core_pce_release.cpi_fallback import (
     BLS_CPI_NSA_TABLE_URL,
     BLS_CPI_SA_TABLE_URL,
     attach_sa_series_ids,
-    parse_official_bls_percent_table,
+    merge_official_bls_table_documents,
+    parse_official_bls_html_page,
     validate_official_rounded_table,
 )
 from scripts.core_pce_release.source_treatment import release_observation_maps
@@ -122,22 +123,51 @@ def _fetch_table_body(url: str, table_transport) -> tuple[bytes | str | None, st
 
 
 def _fetch_official_cpi_tables(release: str, *, table_transport=None) -> dict:
-    tables: dict = {"release": release, "sa": None, "nsa": None}
+    sa_documents: list[dict] = []
+    nsa_documents: list[dict] = []
+    blocked: list[dict] = []
+
     sa_body, sa_err = _fetch_table_body(BLS_CPI_SA_TABLE_URL, table_transport)
     if sa_err or sa_body is None:
-        tables["sa"] = {"status": "blocked", "reason": sa_err or "transport_error", "url": BLS_CPI_SA_TABLE_URL}
+        blocked.append(
+            {"status": "blocked", "reason": sa_err or "transport_error", "url": BLS_CPI_SA_TABLE_URL}
+        )
     else:
-        parsed_sa = parse_official_bls_percent_table(sa_body, release=release, seasonal_basis="SA")
-        parsed_sa["url"] = BLS_CPI_SA_TABLE_URL
-        tables["sa"] = parsed_sa
+        parsed = parse_official_bls_html_page(sa_body, release=release)
+        sa_documents.append(parsed["sa"])
+        nsa_documents.append(parsed["nsa"])
+
     nsa_body, nsa_err = _fetch_table_body(BLS_CPI_NSA_TABLE_URL, table_transport)
     if nsa_err or nsa_body is None:
-        tables["nsa"] = {"status": "blocked", "reason": nsa_err or "transport_error", "url": BLS_CPI_NSA_TABLE_URL}
+        blocked.append(
+            {"status": "blocked", "reason": nsa_err or "transport_error", "url": BLS_CPI_NSA_TABLE_URL}
+        )
     else:
-        parsed_nsa = parse_official_bls_percent_table(nsa_body, release=release, seasonal_basis="NSA")
-        parsed_nsa["url"] = BLS_CPI_NSA_TABLE_URL
-        tables["nsa"] = parsed_nsa
-    return tables
+        parsed = parse_official_bls_html_page(nsa_body, release=release)
+        sa_documents.append(parsed["sa"])
+        nsa_documents.append(parsed["nsa"])
+
+    def _finalize(basis_docs: list[dict], url: str) -> dict:
+        ok_docs = [doc for doc in basis_docs if doc.get("status") == "ok"]
+        if ok_docs:
+            merged = merge_official_bls_table_documents(ok_docs)
+            merged["url"] = url
+            return merged
+        if basis_docs:
+            doc = dict(basis_docs[0])
+            doc["url"] = url
+            return doc
+        if blocked and len(blocked) == 2:
+            doc = dict(blocked[0])
+            doc["url"] = url
+            return doc
+        return merge_official_bls_table_documents([]) | {"url": url}
+
+    return {
+        "release": release,
+        "sa": _finalize(sa_documents, BLS_CPI_SA_TABLE_URL),
+        "nsa": _finalize(nsa_documents, BLS_CPI_NSA_TABLE_URL),
+    }
 
 
 def fetch_official_sources(release: str, *, transport=None, table_transport=None, clock=None) -> OfficialSources:

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+import gzip
 import json
 import shutil
 import tempfile
@@ -15,6 +17,7 @@ from scripts.core_pce_release.acquire import load_registry, priority_ppi_series
 from scripts.core_pce_release.cpi_fallback import (
     attach_sa_series_ids,
     parse_bls_table2_fixture_rows,
+    parse_official_bls_html_page,
     parse_official_bls_percent_table,
 )
 from scripts.core_pce_release.prepare_model import OFFSET_PRIMARY, build_baseline, load_cpi_time_baseline
@@ -32,6 +35,7 @@ from scripts.core_pce_release.source_treatment import release_observation_maps
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE_RESEARCH = ROOT / "tests" / "core_pce_release" / "fixtures" / "november_2026_release_research.json"
 FIXTURE_ZIP = ROOT / "tests" / "core_pce_release" / "fixtures" / "november_2026_api_retry_audit.zip"
+FIXTURE_HTML = ROOT / "tests" / "core_pce_release" / "fixtures" / "november_2026_official_bls_html.json"
 CATALOG_UNRESOLVED = {68, 110, 135, 139, 167, 310, 312, 313, 314}
 
 
@@ -48,6 +52,13 @@ class LiveCpiPacketPathTests(unittest.TestCase):
         with zipfile.ZipFile(FIXTURE_ZIP) as archive:
             archive.extractall(dest)
         return dest / "cpi_packet"
+
+    def _november_official_html_bodies(self) -> tuple[bytes, bytes]:
+        payload = json.loads(FIXTURE_HTML.read_text(encoding="utf-8"))
+        bodies: list[bytes] = []
+        for key in ("1", "2"):
+            bodies.append(gzip.decompress(base64.b64decode(payload["tables"][key]["html_gzip_base64"])))
+        return bodies[0], bodies[1]
 
     def _sa_table_from_research(self, registry: dict) -> dict:
         labels = {
@@ -147,28 +158,15 @@ class LiveCpiPacketPathTests(unittest.TestCase):
         )
 
     def test_fetch_build_zero_and_partial_api(self) -> None:
-        from tests.core_pce_release.test_self_prepare import _november_sources, make_stub_workbook, _pcepilfe_csv
+        from tests.core_pce_release.test_self_prepare import make_stub_workbook, _pcepilfe_csv
 
-        registry = load_registry()
-        sa_ids = [
-            str(row["series_id"])
-            for row in registry.get("verified") or []
-            if row.get("source_family") == "CPI"
-            and row.get("usable_as_pce_rate")
-            and row.get("role") == "pce_component"
-        ]
-        nsa_table = parse_bls_table2_fixture_rows(self.research["raw_bls_table2_rows"], release="2026-11")
-        sa_table = self._sa_table_from_research(registry)
+        html1, html2 = self._november_official_html_bodies()
 
         def table_transport(url, timeout=8):  # noqa: ANN001
             if url.endswith("cpi.t02.htm"):
-                return "\n".join(self.research["raw_bls_table2_rows"].values()), None
+                return html2, None
             if url.endswith("cpi.t01.htm"):
-                body = "\n".join(
-                    f"{row['label']} | 1 | 0.1 | 0.1 | 0.1 | 0.1 | {row['mom_percent']}"
-                    for row in sa_table.get("rows") or []
-                )
-                return body, None
+                return html1, None
             return None, "transport_error"
 
         def bea_transport(url, timeout=8):  # noqa: ANN001
@@ -194,6 +192,10 @@ class LiveCpiPacketPathTests(unittest.TestCase):
         self.assertEqual(tires["moms_by_period"]["2026-11"], "-1.5")
         bundle = build_cpi_packet("2026-11", sources, self.tempdir / "zero-api")
         self.assertEqual(bundle["status"], "PROVISIONAL")
+        zero_audit = json.loads((self.tempdir / "zero-api" / "source_audit.json").read_text(encoding="utf-8"))
+        zero_missing = set(zero_audit["cpi_source_coverage"]["missing_series_ids"])
+        for series_id in self.research["missing_sa_series_rounded_nov_mom_percent"]:
+            self.assertNotIn(series_id, zero_missing)
         zero_baseline = load_cpi_time_baseline(self.tempdir / "zero-api")
         self.assertIsNotNone(zero_baseline)
         self.assertTrue(
@@ -204,17 +206,55 @@ class LiveCpiPacketPathTests(unittest.TestCase):
             "flat stub BEA history must not admit NSA rows",
         )
 
-        partial_points = {sid: {"2026-10": "100.0", "2026-11": "100.2"} for sid in sa_ids[:25]}
-        base = _november_sources()
-        sources = OfficialSources(
-            **{
-                **base.__dict__,
-                "cpi_points": partial_points,
-                "official_cpi_tables": {"sa": sa_table, "nsa": nsa_table},
-            }
+        wrong = fetch_official_sources(
+            "2026-10",
+            transport=bea_transport,
+            table_transport=table_transport,
         )
-        bundle = build_cpi_packet("2026-11", sources, self.tempdir / "partial")
+        self.assertEqual(wrong.official_cpi_tables["sa"]["reason"], "month_mismatch")
+        wrong_bundle = build_cpi_packet("2026-10", wrong, self.tempdir / "wrong-month")
+        self.assertNotEqual(wrong_bundle["status"], "READY")
+
+        served: dict[str, dict[str, str]] = {}
+
+        def fetch_partial(series_ids, **kwargs):  # noqa: ANN001
+            if not served:
+                for sid in list(series_ids)[:25]:
+                    served[sid] = {"2026-10": "100.0", "2026-11": "100.2"}
+            points = {sid: served[sid] for sid in series_ids if sid in served}
+            return {
+                "points": points,
+                "errors": [],
+                "requests_made": 1,
+                "raw_documents": [],
+                "budget_exhausted": False,
+                "quota_exhausted": False,
+            }
+
+        with mock.patch(
+            "scripts.core_pce_release.self_prepare.fetch_series",
+            side_effect=fetch_partial,
+        ):
+            partial_sources = fetch_official_sources(
+                "2026-11",
+                transport=bea_transport,
+                table_transport=table_transport,
+            )
+        self.assertEqual(len(partial_sources.cpi_points or {}), 25)
+        bundle = build_cpi_packet("2026-11", partial_sources, self.tempdir / "partial")
         self.assertEqual(bundle["status"], "PROVISIONAL")
+        partial_audit = json.loads((self.tempdir / "partial" / "source_audit.json").read_text(encoding="utf-8"))
+        coverage = partial_audit["cpi_source_coverage"]
+        self.assertEqual(coverage["exact_target_count"], 25)
+        partial_missing = set(coverage["missing_series_ids"])
+        accepted = partial_audit.get("cpi_fallback_accepted") or {}
+        html_filled = []
+        for series_id, expected in self.research["missing_sa_series_rounded_nov_mom_percent"].items():
+            self.assertNotIn(series_id, partial_missing)
+            if series_id not in served:
+                html_filled.append(series_id)
+                self.assertEqual(accepted[series_id]["mom_percent"], expected)
+        self.assertTrue(html_filled or accepted)
         partial_baseline = load_cpi_time_baseline(self.tempdir / "partial")
         self.assertIsNotNone(partial_baseline)
         rounded_lines = {
@@ -370,17 +410,17 @@ class LiveCpiPacketPathTests(unittest.TestCase):
             any(row.get("method") == "observed_bls_nsa_direct_rounded" for row in revised["components"])
         )
 
-    def test_table_months_follow_the_release_argument(self) -> None:
-        parsed = parse_official_bls_percent_table(
-            "Widgets | 0.2 | 1.0 | 0.2 | 0.3 | 0.4 | 0.5\n",
-            release="2027-03",
-            seasonal_basis="NSA",
-        )
+    def test_research_pipe_rows_stay_off_the_live_html_parser(self) -> None:
+        pipe = "Widgets | 0.2 | 1.0 | 0.2 | 0.3 | 0.4 | 0.5\n"
+        parsed = parse_official_bls_percent_table(pipe, release="2027-03", seasonal_basis="NSA")
         self.assertEqual(parsed["status"], "ok")
         self.assertEqual(
             parsed["rows"][0]["moms_by_period"],
             {"2027-01": "0.3", "2027-02": "0.4", "2027-03": "0.5"},
         )
+        page = parse_official_bls_html_page(pipe, release="2027-03")
+        self.assertEqual(page["sa"]["rows"], [])
+        self.assertEqual(page["nsa"]["rows"], [])
 
     def _ready_november_packet(self) -> Path:
         packet_dir = self._unzip_packet()

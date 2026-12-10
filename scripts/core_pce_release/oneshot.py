@@ -1021,11 +1021,14 @@ def run_oneshot(
         if release_bundle is not None:
             baseline_candidates.append(Path(release_bundle["cpi_cache"]).parent)
         cpi_packet_dir = out_dir / "cpi_packet"
-        if cpi_packet_dir.is_dir():
+        has_cpi_packet_dir = cpi_packet_dir.is_dir()
+        if has_cpi_packet_dir:
             baseline_candidates.append(cpi_packet_dir)
         cpi_time_baseline = load_cpi_time_baseline(baseline_candidates)
         if cpi_time_baseline is not None:
             calc_kwargs["baseline"] = cpi_time_baseline
+        elif has_cpi_packet_dir:
+            return _not_published(out_dir, release, "corrected_baseline_missing")
         else:
             calc_kwargs = {
                 "history": load_component_history(release_bundle["component_history"]),
