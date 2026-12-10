@@ -6,11 +6,12 @@ Latest-vintage BEA history backtests only — not real-time forecast skill.
 from __future__ import annotations
 
 import json
+import os
 import statistics
 import zipfile
 from decimal import Decimal
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -29,6 +30,28 @@ ALL_RULES: tuple[str, ...] = (
     RULE_ROBUST_MEDIAN_36,
     RULE_SEASONAL_YOY,
     RULE_SIBLING_LAST,
+)
+
+# Pre-specified candidate set for official-history rule selection (no per-line tuning).
+CANDIDATE_RULES: tuple[str, ...] = (
+    RULE_LAST_PUBLISHED,
+    *TRAILING_MEAN_RULES,
+    *TRAILING_MEDIAN_RULES,
+    RULE_ROBUST_MEDIAN_36,
+)
+
+MIN_MONTHLY_HISTORY_MONTHS = 60
+OFFICIAL_HOLDOUT_MONTHS = 3
+AGGREGATE_HOLDOUT_IMPROVEMENT_FRAC = Decimal("0.10")
+MAX_HOLDOUT_GROUPS_WORSE_THAN_CARRY = 2
+MIN_ROBUST_MEDIAN_PRIOR_MONTHS = 12
+DEFAULT_OFFICIAL_WORKBOOK = Path("/tmp/Section2All_xls.xlsx")
+OFFICIAL_WORKBOOK_SUMMARY_FIXTURE = (
+    REPO_ROOT
+    / "tests"
+    / "core_pce_release"
+    / "fixtures"
+    / "bea_workbook_research_summary.json"
 )
 
 GROUP_NAMES: tuple[str, ...] = (
@@ -69,6 +92,7 @@ EXPLICIT_SIBLING_GROUP: dict[int, str] = {
 
 _selection_cache: str | None = None
 _eval_cache: dict[str, Any] | None = None
+_official_eval_cache: dict[str, Any] | None = None
 
 
 def shift_month(period: str, delta: int) -> str:
@@ -327,6 +351,637 @@ def load_research_payload(repo_root: Path | None = None) -> tuple[dict, dict]:
     return history, components
 
 
+def official_workbook_path() -> Path | None:
+    """Optional on-disk BEA workbook used for long-history research only."""
+    override = os.environ.get("BEA_OFFICIAL_WORKBOOK_PATH")
+    candidates = [Path(override)] if override else []
+    candidates.append(DEFAULT_OFFICIAL_WORKBOOK)
+    for path in candidates:
+        if path.is_file():
+            return path
+    return None
+
+
+def _quarter_key(quarter: str) -> int:
+    year_text, quarter_text = quarter.split("Q")
+    return int(year_text) * 4 + int(quarter_text)
+
+
+def calendar_quarter_for_month(period: str) -> str:
+    year_text, month_text = period.split("-")
+    quarter_index = (int(month_text) - 1) // 3 + 1
+    return f"{year_text}Q{quarter_index}"
+
+
+def is_cpi_source_row(component_row: dict) -> bool:
+    if str(component_row.get("source_family", "")).upper() == "CPI":
+        return True
+    text = str(component_row.get("source_text", "")).lower()
+    return "consumer price index" in text
+
+
+def forecast_population_lines(repo_root: Path | None = None) -> dict[str, set[int]]:
+    """November corrected admission: CPI-carried vs other forecast lines (fixed membership)."""
+    from scripts.core_pce_release.acquire import load_registry
+    from scripts.core_pce_release.cpi_fallback import (
+        attach_sa_series_ids,
+        parse_bls_table2_fixture_rows,
+        parse_official_bls_percent_table,
+    )
+    from scripts.core_pce_release.prepare_model import build_baseline
+    from scripts.core_pce_release.source_treatment import release_observation_maps
+
+    root = repo_root or REPO_ROOT
+    research_path = root / "tests" / "core_pce_release" / "fixtures" / "november_2026_release_research.json"
+    research = json.loads(research_path.read_text(encoding="utf-8"))
+    fixture_zip = root / "tests" / "core_pce_release" / "fixtures" / "november_2026_api_retry_audit.zip"
+    with zipfile.ZipFile(fixture_zip) as zf:
+        components = json.loads(zf.read("cpi_packet/snapshot/components.json"))["components"]
+        history = json.loads(zf.read("cpi_packet/snapshot/bea_component_history.json"))
+        cache = json.loads(zf.read("cpi_packet/cpi_cache.json"))
+
+    registry = load_registry()
+    nsa_table = parse_bls_table2_fixture_rows(research["raw_bls_table2_rows"], release="2026-11")
+    labels = {
+        str(row["series_id"]): str(row.get("item_name") or row["series_id"])
+        for row in registry.get("verified") or []
+        if row.get("source_family") == "CPI"
+    }
+    sa_lines = [
+        f"placeholder | 1 | 1 | 1 | 1 | 1 | {mom}"
+        for mom in research["missing_sa_series_rounded_nov_mom_percent"].values()
+    ]
+    sa_table = parse_official_bls_percent_table("\n".join(sa_lines), release="2026-11", seasonal_basis="SA")
+    attach_sa_series_ids(sa_table, labels)
+    maps = release_observation_maps(
+        components,
+        registry,
+        cache["points"],
+        "2026-11",
+        sa_table=sa_table,
+        nsa_table=nsa_table,
+        rounded_sa_overrides={
+            str(key): str(value) for key, value in research["missing_sa_series_rounded_nov_mom_percent"].items()
+        },
+    )
+    baseline = build_baseline(
+        components,
+        history,
+        cache["points"],
+        registry,
+        target_period="2026-11",
+        anchor_period="2026-10",
+        admission=maps["admission"],
+        rounded_sa_moms=maps["rounded_sa_moms"],
+        nsa_identity_moms_by_line=maps["nsa_identity_moms_by_line"],
+        nsa_target_moms_by_line=maps["nsa_target_moms_by_line"],
+    )
+    by_line_component = {int(row["line"]): row for row in components}
+    cpi_carried: set[int] = set()
+    non_cpi_forecast: set[int] = set()
+    for row in baseline["rows"]:
+        line = int(row["line"])
+        if str(row.get("method", "")).startswith("observed_bls"):
+            continue
+        component = by_line_component[line]
+        if is_cpi_source_row(component):
+            cpi_carried.add(line)
+        else:
+            non_cpi_forecast.add(line)
+    return {
+        "cpi_carried": cpi_carried,
+        "non_cpi_forecast": non_cpi_forecast,
+    }
+
+
+def build_history_from_workbook(
+    parsed_workbook: dict,
+    *,
+    component_lines: set[int],
+    max_period: str | None = None,
+) -> dict:
+    """History dict for workbook scoring; does not apply packet truncation."""
+    line_payload: dict[str, dict] = {}
+    periods: set[str] = set()
+    for line in sorted(component_lines):
+        monthly_row = parsed_workbook.get("monthly", {}).get(line)
+        if monthly_row is None:
+            continue
+        indexes = monthly_row["indexes"]
+        if max_period is not None:
+            indexes = {period: value for period, value in indexes.items() if period <= max_period}
+        if not indexes:
+            continue
+        periods.update(indexes)
+        line_payload[str(line)] = {
+            "indexes": indexes,
+            "price_series_code": monthly_row.get("series_code"),
+        }
+    included = sorted(periods)
+    return {
+        "schema": "bea_component_history_workbook",
+        "included_periods": included,
+        "lines": line_payload,
+    }
+
+
+def _expenditure_weight_map(
+    *,
+    population: set[int],
+    target_period: str,
+    quarterly: dict,
+    frozen_weights: dict[int, Decimal],
+    signs: dict[int, Decimal],
+) -> tuple[dict[int, Decimal], str]:
+    available_quarters = sorted(
+        {
+            quarter
+            for line in population
+            for quarter in (quarterly.get(line) or {}).get("quarters", {})
+        },
+        key=_quarter_key,
+    )
+    calendar_quarter = calendar_quarter_for_month(target_period)
+    weight_label = f"calendar_quarter:{calendar_quarter}"
+    chosen_quarter = calendar_quarter
+    if chosen_quarter not in available_quarters:
+        prior = [quarter for quarter in available_quarters if _quarter_key(quarter) <= _quarter_key(calendar_quarter)]
+        if prior:
+            chosen_quarter = prior[-1]
+            weight_label = f"lagged_quarter:{chosen_quarter}"
+        else:
+            return {line: frozen_weights[line] for line in population}, "frozen_packet"
+
+    raw: dict[int, Decimal] = {}
+    for line in population:
+        quarter_values = (quarterly.get(line) or {}).get("quarters", {})
+        text = quarter_values.get(chosen_quarter)
+        if text is None:
+            raw[line] = frozen_weights[line]
+            weight_label = f"mixed:{weight_label},frozen_packet_for_missing_lines"
+        else:
+            raw[line] = Decimal(str(text)) * signs.get(line, Decimal(1))
+
+    total_abs_raw = sum(abs(value) for value in raw.values())
+    if total_abs_raw == 0:
+        return {line: frozen_weights[line] for line in population}, "frozen_packet"
+    target_abs = sum(abs(frozen_weights[line]) for line in population)
+    scale = target_abs / total_abs_raw
+    return {line: raw[line] * scale for line in population}, weight_label
+
+
+def _official_target_months(included_periods: list[str]) -> tuple[list[str], list[str]]:
+    if len(included_periods) < MIN_MONTHLY_HISTORY_MONTHS:
+        return [], []
+    holdout = included_periods[-OFFICIAL_HOLDOUT_MONTHS:]
+    selection_end = shift_month(holdout[0], -1)
+    selection: list[str] = []
+    for period in included_periods:
+        if period > selection_end:
+            continue
+        prior_count = sum(1 for item in included_periods if item < period)
+        if prior_count >= MIN_PRIOR_MONTHS_TO_START:
+            selection.append(period)
+    return selection, holdout
+
+
+def _score_population_aggregate(
+    *,
+    rule: str,
+    population: set[int],
+    target_months: list[str],
+    line_moms: dict[int, dict[str, Decimal]],
+    line_indexes: dict[int, dict[str, Decimal]],
+    weights_for_target: Callable[[str], tuple[dict[int, Decimal], str]],
+    meta_by_line: dict[int, tuple[str, str]],
+) -> dict[str, Any]:
+    groups = {
+        line: group_for_component(meta_by_line[line][0], meta_by_line[line][1]) for line in population
+    }
+    abs_aggregate_errors: list[Decimal] = []
+    component_mae_num = Decimal(0)
+    component_w_abs = Decimal(0)
+    group_abs_aggregate: dict[str, list[Decimal]] = {name: [] for name in GROUP_NAMES}
+
+    for target in target_months:
+        weight_map, _ = weights_for_target(target)
+        signed_total = Decimal(0)
+        group_signed = {name: Decimal(0) for name in GROUP_NAMES}
+        for line in population:
+            moms = line_moms.get(line, {})
+            if target not in moms:
+                continue
+            pred = predict_carried_mom(
+                line_indexes[line],
+                target_period=target,
+                rule=rule,
+                moms=moms,
+            )
+            if pred is None:
+                continue
+            realized = moms[target]
+            weight = weight_map[line]
+            err = pred - realized
+            signed_total += weight * err
+            component_mae_num += abs(weight) * abs(err)
+            component_w_abs += abs(weight)
+            group = groups[line]
+            group_signed[group] += weight * err
+        abs_aggregate_errors.append(abs(signed_total))
+        for name in GROUP_NAMES:
+            group_abs_aggregate[name].append(abs(group_signed[name]))
+
+    def _mean(values: list[Decimal]) -> Decimal:
+        if not values:
+            return Decimal("NaN")
+        return sum(values) / Decimal(len(values))
+
+    return {
+        "mean_abs_aggregate": _mean(abs_aggregate_errors),
+        "component_mae": (component_mae_num / component_w_abs if component_w_abs else Decimal("NaN")),
+        "group_mean_abs_aggregate": {name: _mean(group_abs_aggregate[name]) for name in GROUP_NAMES},
+        "n_targets": len(target_months),
+    }
+
+
+def _score_population_with_group_fallback(
+    *,
+    global_rule: str,
+    groups_using_carry: list[str],
+    population: set[int],
+    target_months: list[str],
+    line_moms: dict[int, dict[str, Decimal]],
+    line_indexes: dict[int, dict[str, Decimal]],
+    weights_for_target: Callable[[str], tuple[dict[int, Decimal], str]],
+    meta_by_line: dict[int, tuple[str, str]],
+) -> dict[str, Any]:
+    per_line_rule = {
+        line: resolve_effective_rule_for_line(
+            line,
+            global_rule=global_rule,
+            groups_using_carry=groups_using_carry,
+            meta_by_line=meta_by_line,
+        )
+        for line in population
+    }
+    groups = {
+        line: group_for_component(meta_by_line[line][0], meta_by_line[line][1]) for line in population
+    }
+    abs_aggregate_errors: list[Decimal] = []
+    group_abs_aggregate: dict[str, list[Decimal]] = {name: [] for name in GROUP_NAMES}
+    for target in target_months:
+        weight_map, _ = weights_for_target(target)
+        signed_total = Decimal(0)
+        group_signed = {name: Decimal(0) for name in GROUP_NAMES}
+        for line in population:
+            line_mom_series = line_moms.get(line, {})
+            if target not in line_mom_series:
+                continue
+            rule = per_line_rule[line]
+            pred = predict_carried_mom(
+                line_indexes[line],
+                target_period=target,
+                rule=rule,
+                moms=line_mom_series,
+            )
+            if pred is None:
+                continue
+            err = pred - line_mom_series[target]
+            weight = weight_map[line]
+            signed_total += weight * err
+            group = groups[line]
+            group_signed[group] += weight * err
+        abs_aggregate_errors.append(abs(signed_total))
+        for name in GROUP_NAMES:
+            group_abs_aggregate[name].append(abs(group_signed[name]))
+
+    def _mean(values: list[Decimal]) -> Decimal:
+        if not values:
+            return Decimal("NaN")
+        return sum(values) / Decimal(len(values))
+
+    return {
+        "mean_abs_aggregate": _mean(abs_aggregate_errors),
+        "group_mean_abs_aggregate": {name: _mean(group_abs_aggregate[name]) for name in GROUP_NAMES},
+    }
+
+
+def _pick_official_rule(
+    per_rule_scores: dict[str, dict[str, Any]],
+    *,
+    n_selection: int,
+    n_holdout: int,
+    n_index_months: int,
+    mixed_holdout: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    leader = min(
+        (
+            (rule, per_rule_scores[rule]["selection"]["mean_abs_aggregate"])
+            for rule in CANDIDATE_RULES
+            if per_rule_scores[rule]["selection"]["mean_abs_aggregate"] == per_rule_scores[rule]["selection"]["mean_abs_aggregate"]
+        ),
+        key=lambda item: item[1],
+        default=None,
+    )
+    research_leader = leader[0] if leader is not None else None
+    if n_index_months < MIN_MONTHLY_HISTORY_MONTHS:
+        return {
+            "selected_rule": RULE_LAST_PUBLISHED,
+            "non_carry_adopted": False,
+            "research_leader": research_leader,
+            "adoption_blocked_reason": (
+                f"workbook_history_too_short: n_index_months={n_index_months} need {MIN_MONTHLY_HISTORY_MONTHS}"
+            ),
+        }
+    if n_selection < MIN_EXPANDING_TARGETS or n_holdout < MIN_HOLDOUT_TARGETS:
+        return {
+            "selected_rule": RULE_LAST_PUBLISHED,
+            "non_carry_adopted": False,
+            "research_leader": research_leader,
+            "adoption_blocked_reason": (
+                "oos_sample_too_short: "
+                f"selection_targets={n_selection} (need {MIN_EXPANDING_TARGETS}), "
+                f"holdout_targets={n_holdout} (need {MIN_HOLDOUT_TARGETS}); "
+                "latest-vintage proxy only, not a real-time vintage"
+            ),
+        }
+
+    carry_holdout = per_rule_scores[RULE_LAST_PUBLISHED]["holdout"]["mean_abs_aggregate"]
+    best_rule = min(
+        CANDIDATE_RULES,
+        key=lambda rule: per_rule_scores[rule]["selection"]["mean_abs_aggregate"],
+    )
+    global_rule = best_rule
+
+    groups_using_carry: list[str] = []
+    for group_name in GROUP_NAMES:
+        rule_group = per_rule_scores[global_rule]["selection"]["group_mean_abs_aggregate"][group_name]
+        carry_group = per_rule_scores[RULE_LAST_PUBLISHED]["selection"]["group_mean_abs_aggregate"][group_name]
+        if rule_group > carry_group:
+            groups_using_carry.append(group_name)
+
+    chosen_holdout = per_rule_scores[global_rule]["holdout"]["mean_abs_aggregate"]
+    holdout_group_scores = per_rule_scores[global_rule]["holdout"]["group_mean_abs_aggregate"]
+    if mixed_holdout is not None:
+        chosen_holdout = mixed_holdout["mean_abs_aggregate"]
+        holdout_group_scores = mixed_holdout["group_mean_abs_aggregate"]
+    if global_rule == RULE_LAST_PUBLISHED:
+        return {
+            "selected_rule": RULE_LAST_PUBLISHED,
+            "non_carry_adopted": False,
+            "research_leader": research_leader,
+            "adoption_blocked_reason": "carry_wins_selection_aggregate",
+            "global_rule": RULE_LAST_PUBLISHED,
+            "groups_using_carry": groups_using_carry,
+        }
+
+    if carry_holdout == 0:
+        improvement_frac = Decimal(0)
+    else:
+        improvement_frac = (carry_holdout - chosen_holdout) / carry_holdout
+
+    holdout_groups_worse = 0
+    for group_name in GROUP_NAMES:
+        rule_group = holdout_group_scores[group_name]
+        carry_group = per_rule_scores[RULE_LAST_PUBLISHED]["holdout"]["group_mean_abs_aggregate"][group_name]
+        if rule_group > carry_group:
+            holdout_groups_worse += 1
+
+    if improvement_frac < AGGREGATE_HOLDOUT_IMPROVEMENT_FRAC or holdout_groups_worse > MAX_HOLDOUT_GROUPS_WORSE_THAN_CARRY:
+        reason_parts = []
+        if improvement_frac < AGGREGATE_HOLDOUT_IMPROVEMENT_FRAC:
+            reason_parts.append(
+                "holdout_aggregate_improvement_below_10pct: "
+                f"carry={carry_holdout} rule={chosen_holdout} frac={improvement_frac}"
+            )
+        if holdout_groups_worse > MAX_HOLDOUT_GROUPS_WORSE_THAN_CARRY:
+            reason_parts.append(f"holdout_groups_worse_than_carry={holdout_groups_worse}")
+        return {
+            "selected_rule": RULE_LAST_PUBLISHED,
+            "non_carry_adopted": False,
+            "research_leader": research_leader,
+            "adoption_blocked_reason": "; ".join(reason_parts),
+            "global_rule": global_rule,
+            "groups_using_carry": groups_using_carry,
+            "holdout_improvement_frac": improvement_frac,
+            "holdout_groups_worse_than_carry": holdout_groups_worse,
+        }
+
+    return {
+        "selected_rule": global_rule,
+        "non_carry_adopted": True,
+        "research_leader": research_leader,
+        "adoption_blocked_reason": None,
+        "global_rule": global_rule,
+        "groups_using_carry": groups_using_carry,
+        "holdout_improvement_frac": improvement_frac,
+        "holdout_groups_worse_than_carry": holdout_groups_worse,
+    }
+
+
+def evaluate_official_workbook(workbook_path: Path) -> dict[str, Any]:
+    """Long-history backtest from one latest-vintage BEA workbook (not real-time vintages)."""
+    from scripts.core_pce_release.bea_workbook import parse_bea_workbook
+
+    body = workbook_path.read_bytes()
+    parsed = parse_bea_workbook(body)
+    populations = forecast_population_lines()
+    history_short, components_payload = load_research_payload()
+    component_rows = components_payload["components"]
+    component_lines = {int(row["line"]) for row in component_rows}
+    history = build_history_from_workbook(parsed, component_lines=component_lines)
+    included = history["included_periods"]
+    selection_targets, holdout_targets = _official_target_months(included)
+
+    frozen_weights = {int(row["line"]): Decimal(str(row["weight_share"])) for row in component_rows}
+    signs = {int(row["line"]): Decimal(str(row.get("sign", "1"))) for row in component_rows}
+    meta_by_line = {
+        int(row["line"]): (str(row["name"]), str(row.get("source_text") or "")) for row in component_rows
+    }
+
+    line_indexes = {
+        line: _decimal_map(payload["indexes"]) for line, payload in ((int(k), v) for k, v in history["lines"].items())
+    }
+    line_moms = {line: mom_series_from_indexes(indexes) for line, indexes in line_indexes.items()}
+
+    per_rule_scores: dict[str, Any] = {}
+    population_reports: dict[str, Any] = {}
+    for pop_name, pop in (
+        ("cpi_carried", populations["cpi_carried"]),
+        ("non_cpi_forecast", populations["non_cpi_forecast"]),
+    ):
+
+        def weights_for_target(target: str, population: set[int] = pop) -> tuple[dict[int, Decimal], str]:
+            return _expenditure_weight_map(
+                population=population,
+                target_period=target,
+                quarterly=parsed.get("quarterly", {}),
+                frozen_weights=frozen_weights,
+                signs=signs,
+            )
+
+        pop_scores: dict[str, Any] = {}
+        for rule in CANDIDATE_RULES:
+            pop_scores[rule] = {
+                "selection": _score_population_aggregate(
+                    rule=rule,
+                    population=pop,
+                    target_months=selection_targets,
+                    line_moms=line_moms,
+                    line_indexes=line_indexes,
+                    weights_for_target=weights_for_target,
+                    meta_by_line=meta_by_line,
+                ),
+                "holdout": _score_population_aggregate(
+                    rule=rule,
+                    population=pop,
+                    target_months=holdout_targets,
+                    line_moms=line_moms,
+                    line_indexes=line_indexes,
+                    weights_for_target=weights_for_target,
+                    meta_by_line=meta_by_line,
+                ),
+            }
+        population_reports[pop_name] = pop_scores
+        if pop_name == "cpi_carried":
+            per_rule_scores = pop_scores
+
+    global_rule = min(
+        CANDIDATE_RULES,
+        key=lambda rule: per_rule_scores[rule]["selection"]["mean_abs_aggregate"],
+    )
+    groups_using_carry: list[str] = []
+    if global_rule != RULE_LAST_PUBLISHED:
+        for group_name in GROUP_NAMES:
+            rule_group = per_rule_scores[global_rule]["selection"]["group_mean_abs_aggregate"][group_name]
+            carry_group = per_rule_scores[RULE_LAST_PUBLISHED]["selection"]["group_mean_abs_aggregate"][group_name]
+            if rule_group > carry_group:
+                groups_using_carry.append(group_name)
+
+    cpi_pop = populations["cpi_carried"]
+
+    def cpi_weights_for_target(target: str) -> tuple[dict[int, Decimal], str]:
+        return _expenditure_weight_map(
+            population=cpi_pop,
+            target_period=target,
+            quarterly=parsed.get("quarterly", {}),
+            frozen_weights=frozen_weights,
+            signs=signs,
+        )
+
+    mixed_holdout = None
+    if global_rule != RULE_LAST_PUBLISHED:
+        mixed_holdout = _score_population_with_group_fallback(
+            global_rule=global_rule,
+            groups_using_carry=groups_using_carry,
+            population=cpi_pop,
+            target_months=holdout_targets,
+            line_moms=line_moms,
+            line_indexes=line_indexes,
+            weights_for_target=cpi_weights_for_target,
+            meta_by_line=meta_by_line,
+        )
+
+    decision = _pick_official_rule(
+        per_rule_scores,
+        n_selection=len(selection_targets),
+        n_holdout=len(holdout_targets),
+        n_index_months=len(included),
+        mixed_holdout=mixed_holdout,
+    )
+    decision["selection_targets"] = selection_targets
+    decision["holdout_targets"] = holdout_targets
+    decision["first_period"] = included[0] if included else None
+    decision["last_period"] = included[-1] if included else None
+    decision["cpi_carried_line_count"] = len(populations["cpi_carried"])
+    decision["non_cpi_forecast_line_count"] = len(populations["non_cpi_forecast"])
+    return {
+        "workbook_path": str(workbook_path),
+        "workbook_sha256": parsed["sha256"],
+        "workbook_published": parsed.get("published"),
+        "vintage_label": "latest_vintage_proxy_not_realtime",
+        "decision": decision,
+        "populations": population_reports,
+        "packet_index_months": len(history_short["included_periods"]),
+    }
+
+
+def official_workbook_evaluation_tables(workbook_path: Path | None = None) -> dict[str, Any] | None:
+    path = workbook_path or official_workbook_path()
+    if path is None:
+        return None
+    return evaluate_official_workbook(path)
+
+
+def resolve_effective_rule_for_line(
+    line: int,
+    *,
+    global_rule: str,
+    groups_using_carry: list[str],
+    meta_by_line: dict[int, tuple[str, str]],
+) -> str:
+    if global_rule == RULE_LAST_PUBLISHED:
+        return RULE_LAST_PUBLISHED
+    group_name = group_for_component(meta_by_line[line][0], meta_by_line[line][1])
+    if group_name in groups_using_carry:
+        return RULE_LAST_PUBLISHED
+    return global_rule
+
+
+def november_research_central(
+    *,
+    rows: list[dict],
+    history: dict,
+    rule: str,
+    eligible_lines: set[int],
+    groups_using_carry: list[str] | None = None,
+    meta_by_line: dict[int, tuple[str, str]] | None = None,
+    target_period: str = "2026-11",
+) -> Decimal:
+    """Research-only November central if eligible carried lines use the selected rule.
+
+    Observed BLS rows stay on their published mom. Lines outside ``eligible_lines``
+    stay on their row mom, so a CPI-carried experiment does not rewrite PPI,
+    implicit, or other non-CPI lines.
+    """
+    groups_using_carry = groups_using_carry or []
+    meta = meta_by_line or {
+        int(row["line"]): (str(row["name"]), str(row.get("source_text") or "")) for row in rows
+    }
+    line_indexes = {
+        int(line_text): _decimal_map(payload["indexes"])
+        for line_text, payload in history["lines"].items()
+    }
+    moms = {
+        int(row["line"]): Decimal(str(row["mom_percent"]))
+        for row in rows
+    }
+    total = Decimal(0)
+    for row in rows:
+        line = int(row["line"])
+        weight = Decimal(str(row["weight_share"]))
+        method = str(row.get("method", ""))
+        if method.startswith("observed_bls") or line not in eligible_lines:
+            total += weight * moms[line]
+            continue
+        effective_rule = resolve_effective_rule_for_line(
+            line,
+            global_rule=rule,
+            groups_using_carry=groups_using_carry,
+            meta_by_line=meta,
+        )
+        if line in line_indexes and effective_rule != RULE_LAST_PUBLISHED:
+            pred = predict_carried_mom(
+                line_indexes[line],
+                target_period=target_period,
+                rule=effective_rule,
+            )
+            if pred is not None:
+                moms[line] = pred
+        total += weight * moms[line]
+    return total
+
+
 def _sorted_moms_before(moms: dict[str, Decimal], target_period: str) -> list[tuple[str, Decimal]]:
     return [(p, moms[p]) for p in sorted(moms) if p < target_period]
 
@@ -348,9 +1003,11 @@ def predict_carried_mom(
     sibling_last_moms: dict[int, Decimal] | None = None,
     sibling_weights: dict[int, Decimal] | None = None,
     sibling_keys: dict[int, str] | None = None,
+    moms: dict[str, Decimal] | None = None,
 ) -> Decimal | None:
     """Predict target-month MoM using only indexes strictly before target_period."""
-    moms = mom_series_from_indexes(history_indexes)
+    if moms is None:
+        moms = mom_series_from_indexes(history_indexes)
     before = _sorted_moms_before(moms, target_period)
     if not before:
         return None
@@ -373,7 +1030,7 @@ def predict_carried_mom(
         return _window_stat(vals, median=True)
 
     if rule == RULE_ROBUST_MEDIAN_36:
-        if len(before) < 24:
+        if len(before) < MIN_ROBUST_MEDIAN_PRIOR_MONTHS:
             return None
         vals = [m for _, m in before[-36:]]
         return _window_stat(vals, median=True)
@@ -655,6 +1312,18 @@ def _decision(history: dict, per_rule: dict[str, Any]) -> dict[str, Any]:
     return decision
 
 
+def _ensure_official_eval() -> dict[str, Any] | None:
+    global _official_eval_cache, _selection_cache
+    if _official_eval_cache is not None:
+        return _official_eval_cache
+    path = official_workbook_path()
+    if path is None:
+        return None
+    _official_eval_cache = evaluate_official_workbook(path)
+    _selection_cache = _official_eval_cache["decision"]["selected_rule"]
+    return _official_eval_cache
+
+
 def _ensure_eval() -> dict[str, Any]:
     global _eval_cache, _selection_cache
     if _eval_cache is None:
@@ -662,17 +1331,20 @@ def _ensure_eval() -> dict[str, Any]:
         per_rule = _evaluate_all(history, components)
         decision = _decision(history, per_rule)
         _eval_cache = {"per_rule": per_rule, "decision": decision}
-        _selection_cache = decision["selected_rule"]
+        if _official_eval_cache is None:
+            _selection_cache = decision["selected_rule"]
     return _eval_cache
 
 
 def selected_rule() -> str:
     """Carry rule eligible for a later calculator hook. Not wired.
 
-    On the frozen November history this is last_published_mom. A lower MAE on
-    the short latest-vintage window is reported by research_leader() and is
-    not selected.
+    Uses the official BEA workbook backtest when a workbook file is present;
+    otherwise falls back to the short November packet gate (carry).
     """
+    if _ensure_official_eval() is not None:
+        assert _selection_cache is not None
+        return _selection_cache
     _ensure_eval()
     assert _selection_cache is not None
     return _selection_cache
@@ -691,7 +1363,8 @@ def evaluation_tables(repo_root: Path | None = None) -> dict[str, Any]:
     per_rule = _evaluate_all(history, components)
     decision = _decision(history, per_rule)
     _eval_cache = {"per_rule": per_rule, "decision": decision}
-    _selection_cache = decision["selected_rule"]
+    if _official_eval_cache is None:
+        _selection_cache = decision["selected_rule"]
     return {
         "per_rule": per_rule,
         "selected_rule": decision["selected_rule"],
