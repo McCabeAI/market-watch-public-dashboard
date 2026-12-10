@@ -18,7 +18,11 @@ from scripts.prima_pressure.transmission import (
     transmission_for_snapshot,
     unavailable_transmission,
 )
-from scripts.prima_pressure.transmission_contract import TRANSMISSION_CHANNEL_ENERGY
+from scripts.prima_pressure.transmission_contract import (
+    TRANSMISSION_CHANNEL_ENERGY,
+    TRANSMISSION_CHANNEL_FOOD,
+    TRANSMISSION_CHANNEL_IMPORTED,
+)
 
 _PREVIEW_EXCLUSION_HUMAN: dict[str, str] = {
     "snapshot_hash_mismatch": (
@@ -484,6 +488,117 @@ def apply_transmission_futures_guard(
     return _strip_energy_numerics(transmission, reason="invalid_futures_inputs")
 
 
+_FUEL_H1_PLOT_DIRECTIONS = frozenset({"up", "down", "neutral", "mixed"})
+
+
+def _transmission_energy_invalid(transmission: Mapping[str, Any]) -> bool:
+    """True when the futures guard marked Brent inputs invalid for this observation."""
+    channels = transmission.get("channels") if isinstance(transmission.get("channels"), dict) else {}
+    energy = channels.get(TRANSMISSION_CHANNEL_ENERGY)
+    if isinstance(energy, dict):
+        notes = energy.get("notes")
+        if isinstance(notes, list):
+            for note in notes:
+                if isinstance(note, str) and (
+                    "invalid_futures_inputs" in note or "missing_as_of" in note
+                ):
+                    return True
+    missing = transmission.get("missing_inputs")
+    if isinstance(missing, list):
+        for entry in missing:
+            if not isinstance(entry, dict):
+                continue
+            reason = entry.get("reason")
+            if isinstance(reason, str) and (
+                "invalid_futures_inputs" in reason or "missing_as_of" in reason
+            ):
+                return True
+    return False
+
+
+def _channel_horizon_slice(channel: Any, horizon: str) -> dict[str, Any]:
+    if not isinstance(channel, dict):
+        return {}
+    remaining = channel.get("remaining")
+    if not isinstance(remaining, dict):
+        return {}
+    h = remaining.get(horizon)
+    return h if isinstance(h, dict) else {}
+
+
+def _remaining_horizon_direction(channel: Any, horizon: str) -> str:
+    direction = _channel_horizon_slice(channel, horizon).get("direction")
+    if isinstance(direction, str) and direction.strip():
+        return direction.strip()
+    return "unavailable"
+
+
+def _fuel_h1_history_plot_fields(h1: Mapping[str, Any], *, energy_invalid: bool) -> dict[str, Any]:
+    basis = str(h1.get("basis") or "unavailable")
+    direction = str(h1.get("direction") or "unavailable")
+    coverage_raw = h1.get("coverage")
+    coverage = str(coverage_raw) if coverage_raw is not None else None
+    pp_mid = _as_optional_float(h1.get("pp_mid"))
+    pp_low = _as_optional_float(h1.get("pp_low"))
+    pp_high = _as_optional_float(h1.get("pp_high"))
+
+    common = {
+        "fuel_h1_3m_basis": basis,
+        "fuel_h1_3m_direction": direction,
+        "fuel_h1_3m_coverage": coverage,
+    }
+
+    if energy_invalid:
+        return {
+            **common,
+            "fuel_h1_3m_pp_low": None,
+            "fuel_h1_3m_pp_high": None,
+            "fuel_h1_3m_plot": "gap",
+            "fuel_h1_3m_gap_reason": "invalid",
+        }
+
+    if basis in ("numerical", "range") and pp_mid is not None:
+        return {
+            **common,
+            "fuel_h1_3m_pp_low": pp_low,
+            "fuel_h1_3m_pp_high": pp_high,
+            "fuel_h1_3m_plot": "numeric",
+            "fuel_h1_3m_gap_reason": None,
+        }
+
+    if basis == "directional" or (pp_mid is None and direction in _FUEL_H1_PLOT_DIRECTIONS):
+        return {
+            **common,
+            "fuel_h1_3m_pp_low": None,
+            "fuel_h1_3m_pp_high": None,
+            "fuel_h1_3m_plot": "gap",
+            "fuel_h1_3m_gap_reason": "directional_only",
+        }
+
+    return {
+        **common,
+        "fuel_h1_3m_pp_low": None,
+        "fuel_h1_3m_pp_high": None,
+        "fuel_h1_3m_plot": "gap",
+        "fuel_h1_3m_gap_reason": "missing",
+    }
+
+
+def _fuel_h3_history_fields(h3: Mapping[str, Any]) -> dict[str, Any]:
+    basis = str(h3.get("basis") or "unavailable")
+    direction = str(h3.get("direction") or "unavailable")
+    pp_mid = _as_optional_float(h3.get("pp_mid"))
+    if basis in ("numerical", "range") and pp_mid is not None:
+        h3_pp_mid: float | None = pp_mid
+    else:
+        h3_pp_mid = None
+    return {
+        "fuel_h3_6m_basis": basis,
+        "fuel_h3_6m_direction": direction,
+        "fuel_h3_6m_pp_mid": h3_pp_mid,
+    }
+
+
 def _transmission_history_point(
     observation: dict[str, Any],
     transmission: dict[str, Any],
@@ -497,8 +612,19 @@ def _transmission_history_point(
     fx = decomp.get("fx_leg")
     combined = decomp.get("combined")
     spot = _usdcad_spot_from_snapshot(snapshot) if snapshot else None
-    pp_mid = h1.get("pp_mid") if isinstance(h1, dict) else None
-    return {
+    h1_dict = h1 if isinstance(h1, dict) else {}
+    h3 = (
+        (energy.get("remaining") or {}).get("h3_6m")
+        if isinstance(energy.get("remaining"), dict)
+        else {}
+    )
+    h3_dict = h3 if isinstance(h3, dict) else {}
+    channels = transmission.get("channels") if isinstance(transmission.get("channels"), dict) else {}
+    imported = channels.get(TRANSMISSION_CHANNEL_IMPORTED)
+    food = channels.get(TRANSMISSION_CHANNEL_FOOD)
+    energy_invalid = _transmission_energy_invalid(transmission)
+    pp_mid = h1_dict.get("pp_mid")
+    point: dict[str, Any] = {
         "observed_at": str(observation.get("observed_at") or ""),
         "source_id": str(observation.get("source_id") or ""),
         "provenance": str(transmission.get("provenance") or ""),
@@ -508,6 +634,13 @@ def _transmission_history_point(
         "fuel_h1_3m_pp_mid": float(pp_mid) if isinstance(pp_mid, (int, float)) else None,
         "usdcad_spot": spot,
     }
+    point.update(_fuel_h1_history_plot_fields(h1_dict, energy_invalid=energy_invalid))
+    point.update(_fuel_h3_history_fields(h3_dict))
+    point["imported_h1_3m_direction"] = _remaining_horizon_direction(imported, "h1_3m")
+    point["imported_h3_6m_direction"] = _remaining_horizon_direction(imported, "h3_6m")
+    point["food_h1_3m_direction"] = _remaining_horizon_direction(food, "h1_3m")
+    point["food_h3_6m_direction"] = _remaining_horizon_direction(food, "h3_6m")
+    return point
 
 
 def _build_transmission_for_observation(

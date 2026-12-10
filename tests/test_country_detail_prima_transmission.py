@@ -255,7 +255,7 @@ class CountryDetailPrimaTransmissionTest(unittest.TestCase):
         self.assertNotIn("-0.00%", chunk)
 
     def test_reconstructed_assumptions_exclude_tax_factor(self) -> None:
-        presentation = build_presentation(ROOT)
+        presentation = _pinned_presentation()
         html = render_prima_pressure_block(presentation, _esc)
         fuel = html.split('data-prima-tx-channel="energy_direct_fuel"', 1)[1][:2500]
         self.assertIn("Crude-cost-share elasticity", fuel)
@@ -276,7 +276,7 @@ class CountryDetailPrimaTransmissionTest(unittest.TestCase):
         self.assertNotIn("−0.18", chip)
 
     def test_reconstructed_caption_uses_cost_share_not_tax(self) -> None:
-        presentation = build_presentation(ROOT)
+        presentation = _pinned_presentation()
         html = render_prima_pressure_block(presentation, _esc)
         self.assertIn("crude-cost-share elasticity", html)
         self.assertNotIn("1.10 tax factor", html.split("prima-tx-caption", 1)[1][:500])
