@@ -20,10 +20,16 @@ from scripts.core_pce_release.cpi_fallback import (
     parse_official_bls_html_page,
     parse_official_bls_percent_table,
 )
+from scripts.core_pce_release.forecast_policy import (
+    POLICY_VERSION,
+    load_forecast_history_fixture,
+    overlay_forecast_history,
+)
 from scripts.core_pce_release.prepare_model import OFFSET_PRIMARY, build_baseline, load_cpi_time_baseline
 from scripts.core_pce_release.self_prepare import (
     OfficialSources,
     _calculate_cpi_time,
+    _write_live_frozen_cpi_packet,
     build_cpi_packet,
     fetch_official_sources,
     run_ppi_trigger,
@@ -37,6 +43,8 @@ FIXTURE_RESEARCH = ROOT / "tests" / "core_pce_release" / "fixtures" / "november_
 FIXTURE_ZIP = ROOT / "tests" / "core_pce_release" / "fixtures" / "november_2026_api_retry_audit.zip"
 FIXTURE_HTML = ROOT / "tests" / "core_pce_release" / "fixtures" / "november_2026_official_bls_html.json"
 CATALOG_UNRESOLVED = {68, 110, 135, 139, 167, 310, 312, 313, 314}
+POLICY_CENTRAL = Decimal("0.2291808128823447408519867739")
+CARRY_COMPARATOR = Decimal("0.1624811522629703612679170135")
 
 
 class LiveCpiPacketPathTests(unittest.TestCase):
@@ -59,6 +67,9 @@ class LiveCpiPacketPathTests(unittest.TestCase):
         for key in ("1", "2"):
             bodies.append(gzip.decompress(base64.b64decode(payload["tables"][key]["html_gzip_base64"])))
         return bodies[0], bodies[1]
+
+    def _history_with_fixture_overlay(self, history: dict) -> dict:
+        return overlay_forecast_history(history, load_forecast_history_fixture())
 
     def _sa_table_from_research(self, registry: dict) -> dict:
         labels = {
@@ -83,7 +94,9 @@ class LiveCpiPacketPathTests(unittest.TestCase):
     def test_production_november_central_and_nsa_coverage(self) -> None:
         packet_dir = self._unzip_packet()
         components = json.loads((packet_dir / "snapshot" / "components.json").read_text(encoding="utf-8"))["components"]
-        history = json.loads((packet_dir / "snapshot" / "bea_component_history.json").read_text(encoding="utf-8"))
+        history = self._history_with_fixture_overlay(
+            json.loads((packet_dir / "snapshot" / "bea_component_history.json").read_text(encoding="utf-8")),
+        )
         cache = json.loads((packet_dir / "cpi_cache.json").read_text(encoding="utf-8"))
         registry = load_registry()
         snapshot = load_snapshot(packet_dir / "snapshot")
@@ -100,6 +113,7 @@ class LiveCpiPacketPathTests(unittest.TestCase):
                 str(k): str(v) for k, v in self.research["missing_sa_series_rounded_nov_mom_percent"].items()
             },
         )
+        # Carry-only comparator (explicit build_baseline without forecast_policy), not production central.
         baseline = build_baseline(
             components,
             history,
@@ -131,7 +145,7 @@ class LiveCpiPacketPathTests(unittest.TestCase):
         )
         self.assertAlmostEqual(
             Decimal(sa_only["central_mom_percent"]),
-            Decimal("0.2710293113179345535386945609"),
+            Decimal("0.3377289719373089331227643209"),
             places=24,
         )
 
@@ -146,15 +160,15 @@ class LiveCpiPacketPathTests(unittest.TestCase):
             official_tables={"sa": sa_table, "nsa": nsa_table},
             baseline_out=baseline_path,
         )
-        self.assertAlmostEqual(
-            Decimal(result["central_mom_percent"]),
-            Decimal("0.1624811522629703612679170135"),
-            places=24,
-        )
+        self.assertAlmostEqual(Decimal(result["central_mom_percent"]), POLICY_CENTRAL, places=24)
+        self.assertAlmostEqual(Decimal(result["carry_only_comparator_mom_percent"]), CARRY_COMPARATOR, places=24)
         self.assertTrue(baseline_path.is_file())
-        self.assertEqual(
-            json.loads(baseline_path.read_text(encoding="utf-8"))["central_mom_percent"],
-            baseline["central_mom_percent"],
+        stored_baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+        self.assertAlmostEqual(Decimal(stored_baseline["central_mom_percent"]), POLICY_CENTRAL, places=24)
+        self.assertAlmostEqual(
+            Decimal(stored_baseline["carry_only_comparator_mom_percent"]),
+            CARRY_COMPARATOR,
+            places=24,
         )
 
     def test_fetch_build_zero_and_partial_api(self) -> None:
@@ -270,7 +284,9 @@ class LiveCpiPacketPathTests(unittest.TestCase):
         nsa_table = parse_bls_table2_fixture_rows(self.research["raw_bls_table2_rows"], release="2026-11")
         sa_table = self._sa_table_from_research(registry)
         components = json.loads((packet_dir / "snapshot" / "components.json").read_text(encoding="utf-8"))["components"]
-        history = json.loads((packet_dir / "snapshot" / "bea_component_history.json").read_text(encoding="utf-8"))
+        history = self._history_with_fixture_overlay(
+            json.loads((packet_dir / "snapshot" / "bea_component_history.json").read_text(encoding="utf-8")),
+        )
         cache = json.loads((packet_dir / "cpi_cache.json").read_text(encoding="utf-8"))
         maps = release_observation_maps(
             components,
@@ -294,13 +310,16 @@ class LiveCpiPacketPathTests(unittest.TestCase):
             rounded_sa_moms=maps["rounded_sa_moms"],
             baseline_out=packet_dir / "cpi_time_baseline.json",
         )
-        frozen_central = "0.1624811522629703612679170135"
+        frozen_central = format(POLICY_CENTRAL, "f")
+        baseline_doc = load_cpi_time_baseline(packet_dir)
         (packet_dir / "frozen_cpi_packet.json").write_text(
             json.dumps(
                 {
                     "release": "2026-11",
                     "anchor_period": "2026-10",
                     "central_mom_percent": frozen_central,
+                    "forecast_policy_version": (baseline_doc.get("forecast_policy") or {}).get("version"),
+                    "carry_only_comparator_mom_percent": baseline_doc.get("carry_only_comparator_mom_percent"),
                     "status": "PROVISIONAL",
                     "source_audit_sha256": "test",
                 },
@@ -405,7 +424,7 @@ class LiveCpiPacketPathTests(unittest.TestCase):
         path.write_text(json.dumps(stale), encoding="utf-8")
         run_ppi_trigger("2026-11", out, ppi_points_path=path)
         revised = json.loads((out / "detailed.json").read_text(encoding="utf-8"))
-        self.assertEqual(revised["central_mom_percent"], "0.1624811522629703612679170135")
+        self.assertAlmostEqual(Decimal(revised["central_mom_percent"]), POLICY_CENTRAL, places=24)
         self.assertTrue(
             any(row.get("method") == "observed_bls_nsa_direct_rounded" for row in revised["components"])
         )
@@ -428,7 +447,9 @@ class LiveCpiPacketPathTests(unittest.TestCase):
         nsa_table = parse_bls_table2_fixture_rows(self.research["raw_bls_table2_rows"], release="2026-11")
         sa_table = self._sa_table_from_research(registry)
         components = json.loads((packet_dir / "snapshot" / "components.json").read_text(encoding="utf-8"))["components"]
-        history = json.loads((packet_dir / "snapshot" / "bea_component_history.json").read_text(encoding="utf-8"))
+        history = self._history_with_fixture_overlay(
+            json.loads((packet_dir / "snapshot" / "bea_component_history.json").read_text(encoding="utf-8")),
+        )
         cache = json.loads((packet_dir / "cpi_cache.json").read_text(encoding="utf-8"))
         maps = release_observation_maps(
             components,
@@ -452,12 +473,15 @@ class LiveCpiPacketPathTests(unittest.TestCase):
             rounded_sa_moms=maps["rounded_sa_moms"],
             baseline_out=packet_dir / "cpi_time_baseline.json",
         )
+        baseline_doc = load_cpi_time_baseline(packet_dir)
         (packet_dir / "frozen_cpi_packet.json").write_text(
             json.dumps(
                 {
                     "release": "2026-11",
                     "anchor_period": "2026-10",
-                    "central_mom_percent": "0.1624811522629703612679170135",
+                    "central_mom_percent": format(POLICY_CENTRAL, "f"),
+                    "forecast_policy_version": (baseline_doc.get("forecast_policy") or {}).get("version"),
+                    "carry_only_comparator_mom_percent": baseline_doc.get("carry_only_comparator_mom_percent"),
                     "status": "PROVISIONAL",
                     "source_audit_sha256": "test",
                 },
@@ -467,6 +491,117 @@ class LiveCpiPacketPathTests(unittest.TestCase):
             encoding="utf-8",
         )
         return packet_dir
+
+    def test_frozen_pre_policy_packet_archived_on_policy_rebuild(self) -> None:
+        packet_dir = self.tempdir / "pre-policy"
+        packet_dir.mkdir(parents=True)
+        pre_policy = {
+            "release": "2026-11",
+            "anchor_period": "2026-10",
+            "central_mom_percent": format(CARRY_COMPARATOR, "f"),
+            "status": "PROVISIONAL",
+            "origin": "acquired",
+            "source_audit_sha256": "old",
+        }
+        (packet_dir / "frozen_cpi_packet.json").write_text(json.dumps(pre_policy, indent=2) + "\n", encoding="utf-8")
+        policy_baseline = {
+            "central_mom_percent": format(POLICY_CENTRAL, "f"),
+            "carry_only_comparator_mom_percent": format(CARRY_COMPARATOR, "f"),
+            "forecast_policy": {"version": POLICY_VERSION},
+            "rows": [],
+        }
+        frozen = dict(pre_policy)
+        frozen["central_mom_percent"] = format(POLICY_CENTRAL, "f")
+        _write_live_frozen_cpi_packet(packet_dir, frozen, baseline=policy_baseline)
+        archive_path = packet_dir / "frozen_cpi_packet_pre_policy.json"
+        self.assertTrue(archive_path.is_file())
+        archived = json.loads(archive_path.read_text(encoding="utf-8"))
+        self.assertEqual(archived["central_mom_percent"], format(CARRY_COMPARATOR, "f"))
+        updated = json.loads((packet_dir / "frozen_cpi_packet.json").read_text(encoding="utf-8"))
+        self.assertEqual(updated["forecast_policy_version"], POLICY_VERSION)
+        self.assertIsNotNone(updated.get("supersedes_pre_policy_sha256"))
+        self.assertEqual(updated.get("supersedes_pre_policy_central"), format(CARRY_COMPARATOR, "f"))
+        self.assertEqual(updated.get("supersedes_pre_policy_status"), "PROVISIONAL")
+        self.assertEqual(updated.get("supersedes_pre_policy_origin"), "acquired")
+
+    def test_november_ppi_restores_policy_without_reforecast(self) -> None:
+        packet_dir = self._ready_november_packet()
+        baseline_rows = {int(r["line"]): r for r in load_cpi_time_baseline(packet_dir)["rows"]}
+        forecast207 = baseline_rows[207]["mom_percent"]
+        out = self.tempdir / "ppi-restore"
+        (out / "cpi_packet").mkdir(parents=True)
+        shutil.copytree(packet_dir, out / "cpi_packet", dirs_exist_ok=True)
+        stale = {
+            "release": "2026-11",
+            "anchor": "2026-10",
+            "priority_series": [priority_ppi_series(load_registry())[0]],
+            "points": {priority_ppi_series(load_registry())[0]: {"2026-09": "100", "2026-10": "101"}},
+        }
+        path = self.tempdir / "stale-ppi-restore.json"
+        path.write_text(json.dumps(stale), encoding="utf-8")
+        run_ppi_trigger("2026-11", out, ppi_points_path=path)
+        revised = json.loads((out / "detailed.json").read_text(encoding="utf-8"))
+        frozen = json.loads((out / "cpi_packet" / "frozen_cpi_packet.json").read_text(encoding="utf-8"))
+        self.assertAlmostEqual(Decimal(revised["central_mom_percent"]), POLICY_CENTRAL, places=24)
+        self.assertAlmostEqual(Decimal(frozen["carry_only_comparator_mom_percent"]), CARRY_COMPARATOR, places=24)
+        self.assertEqual(frozen["forecast_policy_version"], POLICY_VERSION)
+        after207 = next(r for r in revised["components"] if int(r["line"]) == 207)
+        self.assertEqual(after207["mom_percent"], forecast207)
+
+        pre_policy_packet = out / "cpi_packet"
+        baseline_doc = json.loads((pre_policy_packet / "cpi_time_baseline.json").read_text(encoding="utf-8"))
+        del baseline_doc["forecast_policy"]
+        (pre_policy_packet / "cpi_time_baseline.json").write_text(json.dumps(baseline_doc, indent=2) + "\n", encoding="utf-8")
+        reject_out = self.tempdir / "ppi-pre-policy"
+        (reject_out / "cpi_packet").mkdir(parents=True)
+        shutil.copytree(pre_policy_packet, reject_out / "cpi_packet", dirs_exist_ok=True)
+        run_ppi_trigger("2026-11", reject_out, ppi_points_path=path)
+        audit = json.loads((reject_out / "audit.json").read_text(encoding="utf-8"))
+        self.assertEqual(audit.get("estimate"), "not_published")
+        self.assertEqual(audit.get("reason"), "pre_policy_cpi_packet")
+
+    def test_hospital_ppi_bridge_uses_carry_anchor(self) -> None:
+        packet_dir = self._ready_november_packet()
+        registry = load_registry()
+        baseline_rows = {int(r["line"]): r for r in load_cpi_time_baseline(packet_dir)["rows"]}
+        carry184 = Decimal(baseline_rows[184]["carry_mom_percent"])
+        forecast184 = Decimal(baseline_rows[184]["mom_percent"])
+        ppi_id = "PCU622---622---"
+        ppi_path = self.tempdir / "hospital-ppi.json"
+        ppi_path.write_text(
+            json.dumps(
+                {
+                    "release": "2026-11",
+                    "anchor": "2026-10",
+                    "priority_series": [ppi_id],
+                    "points": {
+                        ppi_id: {
+                            "2026-09": "100",
+                            "2026-10": "97.5",
+                            "2026-11": "98.9625",
+                        }
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        out = self.tempdir / "hospital-ppi-out"
+        (out / "cpi_packet").mkdir(parents=True)
+        shutil.copytree(packet_dir, out / "cpi_packet", dirs_exist_ok=True)
+        run_ppi_trigger("2026-11", out, ppi_points_path=ppi_path)
+        revised = json.loads((out / "detailed.json").read_text(encoding="utf-8"))
+        by_line = {int(r["line"]): r for r in revised["components"]}
+        expected = carry184 + (Decimal("1.5") - Decimal("-2.5"))
+        self.assertAlmostEqual(Decimal(by_line[184]["mom_percent"]), expected, places=24)
+        self.assertNotAlmostEqual(Decimal(by_line[184]["mom_percent"]), forecast184 + Decimal("4"), places=8)
+        self.assertEqual(by_line[184]["input_status"], "transformed")
+        self.assertEqual(by_line[359]["mom_percent"], by_line[184]["mom_percent"])
+        observed = next(r for r in revised["components"] if r.get("method") == "observed_bls_nsa_direct_rounded")
+        baseline_observed_mom = baseline_rows[int(observed["line"])]["mom_percent"]
+        self.assertEqual(observed["mom_percent"], baseline_observed_mom)
+        run_ppi_trigger("2026-11", out, ppi_points_path=ppi_path)
+        second = json.loads((out / "detailed.json").read_text(encoding="utf-8"))
+        self.assertEqual(second["central_mom_percent"], revised["central_mom_percent"])
 
 
 if __name__ == "__main__":

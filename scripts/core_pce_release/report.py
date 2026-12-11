@@ -99,6 +99,55 @@ def _reliability_lines(result: dict) -> list[str]:
     ]
 
 
+def _group_contribution_line(name: str, block: dict) -> str:
+    parts = [
+        f"observed {_signed(block['observed']['signed_contribution'])}%",
+        f"forecast {_signed(block['forecast']['signed_contribution'])}%",
+        f"carried {_signed(block['carried']['signed_contribution'])}%",
+    ]
+    if block.get("proxy") and Decimal(str(block["proxy"]["abs_weight"])) != 0:
+        parts.append(f"proxy {_signed(block['proxy']['signed_contribution'])}%")
+    if block.get("transformed") and Decimal(str(block["transformed"]["abs_weight"])) != 0:
+        parts.append(f"transformed {_signed(block['transformed']['signed_contribution'])}%")
+    return f"    {name}: " + " ".join(parts)
+
+
+def _forecast_policy_lines(result: dict) -> list[str]:
+    policy = result.get("forecast_policy")
+    frozen_policy = result.get("cpi_time_forecast_policy")
+    if not policy and not frozen_policy:
+        return []
+    lines = [
+        "Unavailable-input forecast policy (estimate, not released BEA data; latest-vintage policy, not real-time validation)",
+    ]
+    active = policy or frozen_policy
+    lines.append(f"  policy version: {active.get('version')}")
+    if frozen_policy and frozen_policy is not policy:
+        if frozen_policy.get("forecast_signed_weight") is not None:
+            lines.append(
+                f"  CPI-time forecast signed weight: {_display(frozen_policy.get('forecast_signed_weight'))}"
+            )
+    if policy and policy.get("forecast_signed_weight") is not None:
+        label = "current forecast signed weight" if frozen_policy and frozen_policy is not policy else "forecast signed weight"
+        lines.append(f"  {label}: {_display(policy.get('forecast_signed_weight'))}")
+    if policy and policy.get("carried_signed_weight") is not None:
+        lines.append(f"  still-carried signed weight: {_display(policy.get('carried_signed_weight'))}")
+    if policy and policy.get("proxy_signed_weight") is not None:
+        proxy_w = Decimal(str(policy.get("proxy_signed_weight")))
+        if proxy_w != 0:
+            lines.append(f"  current proxy signed weight: {_display(policy.get('proxy_signed_weight'))}")
+    if policy and policy.get("transformed_signed_weight") is not None:
+        transformed_w = Decimal(str(policy.get("transformed_signed_weight")))
+        if transformed_w != 0:
+            lines.append(f"  current transformed signed weight: {_display(policy.get('transformed_signed_weight'))}")
+    groups = result.get("current_group_contributions") or result.get("group_contributions") or {}
+    if groups:
+        lines.append("  group contributions (keyword diagnostics):")
+        for name in sorted(groups):
+            lines.append(_group_contribution_line(name, groups[name]))
+    return lines
+
+
 def _cpi_context_lines(result: dict) -> list[str]:
     context = result.get("cpi_context")
     if not context:
@@ -155,6 +204,10 @@ def render_flash(result: dict, *, component_limit: int = 15) -> str:
     lines.extend(_scenario_line(result))
     lines.append("")
     lines.extend(_reliability_lines(result))
+    forecast_lines = _forecast_policy_lines(result)
+    if forecast_lines:
+        lines.append("")
+        lines.extend(forecast_lines)
     context = _cpi_context_lines(result)
     if context:
         lines.append("")
@@ -192,6 +245,10 @@ def render_detailed(result: dict) -> str:
     lines.extend(_scenario_line(result))
     lines.append("")
     lines.extend(_reliability_lines(result))
+    forecast_lines = _forecast_policy_lines(result)
+    if forecast_lines:
+        lines.append("")
+        lines.extend(forecast_lines)
     context = _cpi_context_lines(result)
     if context:
         lines.append("")
