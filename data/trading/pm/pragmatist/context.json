@@ -61,7 +61,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-11T04:00:45.181682-05:00",
+  "as_of": "2026-12-11T06:52:27.579519-05:00",
   "calibration": {
     "average_holding_seconds": 2543083,
     "average_realized_pnl_usd": 485349.98,
@@ -122,8 +122,8 @@
     "stress_regime": "unknown"
   },
   "consequence": {
-    "best_trader_net_pnl_usd": 443922.1,
-    "best_trader_outearn_streak": 0,
+    "best_trader_net_pnl_usd": 485400.65,
+    "best_trader_outearn_streak": 1,
     "best_trader_seat": "dollar-king",
     "capital_normalized": false,
     "competition_cohort_size": 4,
@@ -131,7 +131,7 @@
     "competition_rank": 2,
     "competitive_rank": 2,
     "drawdown_usd": 110827.1,
-    "gap_to_best_trader_usd": 984891.38,
+    "gap_to_best_trader_usd": 943412.83,
     "high_water_nav_usd": 1001539640.58,
     "max_drawdown_usd": 50000000.0,
     "net_after_funding_pnl_usd": 1428813.48,
@@ -152,7 +152,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "31e31cdfea2de8ff093b3f6ee82ab53b7ac9fa33a97a343f25f03a8c9ed2ef04",
+  "memory_context_sha256": "43a2f2f7aff11032c162fa6d14c822222c3454cd00a29ed3e2d09a623d72d07d",
   "open_positions": [],
   "owner_id": "pragmatist",
   "owner_type": "pm",
@@ -172,7 +172,7 @@
       "chase_pressure": {
         "band": "calm",
         "trend": "flat",
-        "value": 0.21
+        "value": 0.22
       },
       "complacency": {
         "band": "calm",
@@ -187,7 +187,7 @@
       "external_pressure": {
         "band": "elevated",
         "trend": "flat",
-        "value": 0.4
+        "value": 0.41
       },
       "frustration": {
         "band": "calm",
@@ -222,24 +222,24 @@
       {
         "kind": "competitive_flag_active",
         "magnitude": 1.0,
-        "run_id": "overnight-20261130"
-      },
-      {
-        "kind": "competitive_flag_active",
-        "magnitude": 1.0,
         "run_id": "overnight-20261201"
       },
       {
         "kind": "competitive_flag_active",
         "magnitude": 1.0,
         "run_id": "overnight-20261202"
+      },
+      {
+        "kind": "competitive_flag_active",
+        "magnitude": 1.0,
+        "run_id": "overnight-20261211"
       }
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "43f553c6cf8776b234bda0c508408a86316dd62c08494cdfd31473356ed785ff",
+    "state_sha256": "4e33cefc9e0d25ee92b9694c9a475f700756cbb1d3c9f1304132a73c268c8906",
     "streaks": {
-      "flat_cycles": 8,
+      "flat_cycles": 9,
       "session_loss": 0,
       "session_win": 0
     }

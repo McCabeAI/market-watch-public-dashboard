@@ -130,8 +130,8 @@
   ],
   "as_of": "2026-12-11T04:00:45.181682-05:00",
   "calibration": {
-    "average_holding_seconds": 488392,
-    "average_realized_pnl_usd": 42836.8,
+    "average_holding_seconds": 535954,
+    "average_realized_pnl_usd": 29732.86,
     "breakeven": 1,
     "by_asset_class": {
       "rates_rv": {
@@ -139,11 +139,11 @@
         "total_realized_pnl_usd": -56000.0
       },
       "spot_fx": {
-        "count": 4,
-        "total_realized_pnl_usd": 313020.79
+        "count": 5,
+        "total_realized_pnl_usd": 264130.03
       }
     },
-    "closed_trade_count": 6,
+    "closed_trade_count": 7,
     "conviction_buckets": {
       "high": {
         "average_pnl_usd": null,
@@ -156,14 +156,14 @@
         "hit_rate": null
       },
       "medium": {
-        "average_pnl_usd": 42836.8,
-        "count": 6,
-        "hit_rate": 0.4
+        "average_pnl_usd": 29732.86,
+        "count": 7,
+        "hit_rate": 0.3333
       }
     },
-    "losses": 3,
+    "losses": 4,
     "sample_note": "Calibration is descriptive only. No competence label is inferred from small samples.",
-    "total_realized_pnl_usd": 257020.79,
+    "total_realized_pnl_usd": 208130.03,
     "wins": 2
   },
   "capital_owner": null,
@@ -186,7 +186,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 50000.0,
     "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": 0.0,
+    "session_pnl_change_usd": 48939.64,
     "status": "ok"
   },
   "learning": {
@@ -197,58 +197,8 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "e7f2ae03c68a2f405b0fe4304479570ed30ab4956b11d2c3cba64d261bc0ef72",
-  "open_positions": [
-    {
-      "asset_class": "spot_fx",
-      "conviction": 60,
-      "current_notional_usd": 5000000.0,
-      "entry_mark": 0.66,
-      "harvest": {
-        "asset_class": "spot_fx",
-        "catalyst_by": null,
-        "catalyst_logic": "Follow-through of this week's bounce realizes the gap; a break in oil or copper exhausts it.",
-        "current_mark": 0.6649393403645675,
-        "current_notional_usd": 5000000.0,
-        "entry_mark": 0.6649393403645675,
-        "expected_mark_direction": null,
-        "framing": "swing",
-        "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": null,
-        "holding_seconds": 821328,
-        "horizon_elapsed_fraction": 0.3169,
-        "horizon_status": "within",
-        "instrument": "AUDUSD",
-        "intended_horizon_days": 30,
-        "mae_usd": 0.0,
-        "mechanical_order": false,
-        "mfe_usd": 0.0,
-        "move_versus_entry_intent": "unknown",
-        "order_policy": "review_only",
-        "position_id": "pos-26c3f018cb1b",
-        "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-        "realization_logic": "AUDUSD pays as it lifts from 0.6649 toward the middle of its one-year range while oil, copper and gold stay firm.",
-        "realized_pnl_usd": 0.0,
-        "recorded_mfe_usd": 0.0,
-        "retained_mfe_fraction": null,
-        "review_move_bp": null,
-        "review_required": false,
-        "review_threshold_usd": 100000.0,
-        "review_triggers": [],
-        "risk_context": "legacy_or_spot",
-        "side": "long",
-        "total_pnl_usd": 0.0,
-        "trade_id": "trd-trader-value-guy-pos-26c3f018cb1b",
-        "unrealized_pnl_usd": 0.0
-      },
-      "instrument": "AUDUSD",
-      "opened_at": "2026-12-01T15:51:56.673142-05:00",
-      "position_id": "pos-26c3f018cb1b",
-      "risk_capital_usd": 50000.0,
-      "side": "long",
-      "trade_id": "trd-trader-value-guy-pos-26c3f018cb1b"
-    }
-  ],
+  "memory_context_sha256": "820a8f6acfcbb109b774272faf066396c6a6c2b2215f5e4fd7531d8cdc6f9607",
+  "open_positions": [],
   "owner_id": "value-guy",
   "owner_type": "trader",
   "postmortems_due": [],
@@ -261,7 +211,21 @@
     "review_required_position_ids": []
   },
   "psychology": {
-    "active_flags": [],
+    "active_flags": [
+      {
+        "basis": "revenge_pressure 0.06 families AUDUSD",
+        "check": "required",
+        "families": [
+          "AUDUSD"
+        ],
+        "id": "revenge_risk",
+        "relevant_actions": [
+          "OPEN",
+          "ADD"
+        ],
+        "scope": "family"
+      }
+    ],
     "applicable": true,
     "axes": {
       "chase_pressure": {
@@ -276,33 +240,33 @@
       },
       "defensiveness": {
         "band": "calm",
-        "trend": "flat",
-        "value": 0.2
+        "trend": "up",
+        "value": 0.21
       },
       "external_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.2
+        "value": 0.19
       },
       "frustration": {
         "band": "calm",
-        "trend": "down",
-        "value": 0.13
+        "trend": "up",
+        "value": 0.14
       },
       "revenge_pressure": {
         "band": "calm",
-        "trend": "flat",
-        "value": 0.05
+        "trend": "up",
+        "value": 0.06
       },
       "self_trust": {
         "band": "steady",
-        "trend": "flat",
-        "value": 0.51
+        "trend": "down",
+        "value": 0.5
       },
       "thesis_attachment": {
         "band": "calm",
-        "trend": "flat",
-        "value": 0.25
+        "trend": "up",
+        "value": 0.26
       }
     },
     "boundary": "Private decision machinery. Never quote or paraphrase in public prose. This state never sizes, forces, or blocks a trade.",
@@ -315,21 +279,48 @@
     "profile_version": 1,
     "recent_events": [
       {
-        "kind": "learning_default_cleared",
-        "magnitude": 1.0,
-        "run_id": "overnight-20261127"
+        "kind": "session_loss",
+        "magnitude": 0.09787928,
+        "run_id": "overnight-20261211"
+      },
+      {
+        "kind": "trade_loss_close",
+        "magnitude": 0.09778152000000001,
+        "run_id": "overnight-20261211"
+      },
+      {
+        "kind": "override_failed",
+        "magnitude": 0.09778152000000001,
+        "run_id": "overnight-20261211"
       }
     ],
-    "required_checks": {},
+    "required_checks": {
+      "revenge_risk": [
+        "would_take_if_flat_and_unscarred",
+        "size_vs_prior_loss",
+        "what_changed_in_evidence"
+      ]
+    },
     "schema_version": 1,
-    "state_sha256": "c8e40f8b19880e1ed12672af4cd02e75b267830e02dd95aaf2a9289ae840ae83",
+    "state_sha256": "e5c43ebcb2c30f7b5f4f9b44ab29795db864eb3b8133dbd71fefc31118f07d97",
     "streaks": {
       "flat_cycles": 0,
-      "session_loss": 0,
-      "session_win": 5
+      "session_loss": 1,
+      "session_win": 0
     }
   },
   "recent_closed_trades": [
+    {
+      "asset_class": "spot_fx",
+      "closed_at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": 60,
+      "holding_duration_seconds": 821328,
+      "instrument": "AUDUSD",
+      "opened_at": "2026-12-01T15:51:56.673142-05:00",
+      "realized_pnl_usd": -48890.76,
+      "side": "long",
+      "trade_id": "trd-trader-value-guy-pos-26c3f018cb1b"
+    },
     {
       "asset_class": "spot_fx",
       "closed_at": "2026-11-23T07:00:05.353220-05:00",

@@ -94,7 +94,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 25000.0,
     "risk_capital_utilization": 0.0025,
-    "session_pnl_change_usd": 0.0,
+    "session_pnl_change_usd": -11894.51,
     "status": "ok"
   },
   "learning": {
@@ -105,7 +105,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "078db88874b4e30706cd658403db8946a3d4a2521f143ebdb42d714bd69a0780",
+  "memory_context_sha256": "57bf765337186a2b628dc11f99575a33f657a74d9688d0879c88fa11e3f1a711",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -122,7 +122,7 @@
         "expected_mark_direction": null,
         "framing": "tactical",
         "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": null,
+        "giveback_usd": 11918.95,
         "holding_seconds": 821328,
         "horizon_elapsed_fraction": 0.6337,
         "horizon_status": "within",
@@ -130,15 +130,15 @@
         "intended_horizon_days": 15,
         "mae_usd": -0.0,
         "mechanical_order": false,
-        "mfe_usd": -0.0,
+        "mfe_usd": 11918.95,
         "move_versus_entry_intent": "unknown",
         "order_policy": "review_only",
         "position_id": "pos-c6463dda918b",
         "question": "If flat today, would you initiate this exact trade at this exact size and level?",
         "realization_logic": "Euro-dollar falls further if the dollar stays bid and Brent continues to tax the euro area's terms of trade.",
         "realized_pnl_usd": 0.0,
-        "recorded_mfe_usd": -0.0,
-        "retained_mfe_fraction": null,
+        "recorded_mfe_usd": 11918.95,
+        "retained_mfe_fraction": 0.0,
         "review_move_bp": null,
         "review_required": false,
         "review_threshold_usd": 100000.0,
@@ -190,7 +190,7 @@
       "external_pressure": {
         "band": "calm",
         "trend": "flat",
-        "value": 0.13
+        "value": 0.12
       },
       "frustration": {
         "band": "calm",
@@ -223,11 +223,6 @@
     "profile_version": 1,
     "recent_events": [
       {
-        "kind": "session_gain",
-        "magnitude": 0.08934334,
-        "run_id": "overnight-20261127"
-      },
-      {
         "kind": "trade_win_close",
         "magnitude": 0.09,
         "run_id": "overnight-20261127"
@@ -235,7 +230,7 @@
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "d7e8ccee38c1c4347c2f05df4837abafcc33f9b34409b995e286d921e2d5f80f",
+    "state_sha256": "b46951dc27f9271d75371388aba7acefc9351b075a1b1389bac6d34582339a08",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 0,

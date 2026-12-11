@@ -2758,6 +2758,62 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "Hold the short euro, 2.5 million notional, as the defensive expression. Entry and spot are 1.0907. Brent at 94.79 and WTI at 86.41 are an energy tax on Europe, the euro is a one-year extreme, and the trend is still down. The December 9 post rate of 3.727 is not a fresh hike, while the 2027 path still prices higher US rates. Equities are not breaking."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 2500000,
+          "position_id": "pos-c6463dda918b",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "a67d47bfd64b9a1184cab74b4de29eeb4dee3f4bff8b69c47c9ea29e10bb6f2b",
+      "event_id": "jde-75bf3b00429c4139",
+      "funding_view": null,
+      "invalidation": "Cover the euro short if spot trades back through the 1.0907 entry, including on the December 17 ECB or inflation reaction. Cover as well if the US front end reprices from three-month SR3 at 4.59 down toward the 3.875 funds rate before that meeting, because the hike premium supporting the dollar would be gone.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-c6463dda918b"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "078db88874b4e30706cd658403db8946a3d4a2521f143ebdb42d714bd69a0780",
+      "outcome_links": [],
+      "owner_id": "perma-bear",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "d7e8ccee38c1c4347c2f05df4837abafcc33f9b34409b995e286d921e2d5f80f"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the short EURUSD, 2.5 million notional, through the December 17 ECB and euro-area inflation print. Entry was 1.0907 and spot is 1.0855, with a one-year z-score of -2.57 and RSI 37. Funds at 3.875 and SOFR at 3.91 sit below three-month SR3 at 4.59 and the US two-year at 4.78, so receiving that strip would fade tightening rather than express a slowdown. The defensive expression is the dollar already on the book, with USDCHF at 0.859 on a twenty-session breakout and USDJPY at 161.20. The stretch in the euro says size stays 2.5 million.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "Hold the short EURUSD, 2.5 million notional, through the December 17 ECB and euro-area inflation print. Entry was 1.0907 and spot is 1.0855, with a one-year z-score of -2.57 and RSI 37. Funds at 3.875 and SOFR at 3.91 sit below three-month SR3 at 4.59 and the US two-year at 4.78, so receiving that strip would fade tightening rather than express a slowdown. The defensive expression is the dollar already on the book, with USDCHF at 0.859 on a twenty-session breakout and USDJPY at 161.20. The stretch in the euro says size stays 2.5 million."
     }
   ],
   "schema_version": 1,

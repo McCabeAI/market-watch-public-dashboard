@@ -33,8 +33,8 @@
   ],
   "as_of": "2026-12-11T04:00:45.181682-05:00",
   "calibration": {
-    "average_holding_seconds": 1591318,
-    "average_realized_pnl_usd": 43643.54,
+    "average_holding_seconds": 1398820,
+    "average_realized_pnl_usd": 29752.92,
     "breakeven": 0,
     "by_asset_class": {
       "rates": {
@@ -42,11 +42,11 @@
         "total_realized_pnl_usd": 250.0
       },
       "spot_fx": {
-        "count": 2,
-        "total_realized_pnl_usd": 130680.63
+        "count": 3,
+        "total_realized_pnl_usd": 118761.68
       }
     },
-    "closed_trade_count": 3,
+    "closed_trade_count": 4,
     "conviction_buckets": {
       "high": {
         "average_pnl_usd": null,
@@ -59,14 +59,14 @@
         "hit_rate": null
       },
       "medium": {
-        "average_pnl_usd": 59870.94,
-        "count": 2,
-        "hit_rate": 1.0
+        "average_pnl_usd": 35940.98,
+        "count": 3,
+        "hit_rate": 0.6667
       }
     },
-    "losses": 0,
+    "losses": 1,
     "sample_note": "Calibration is descriptive only. No competence label is inferred from small samples.",
-    "total_realized_pnl_usd": 130930.63,
+    "total_realized_pnl_usd": 119011.68,
     "wins": 3
   },
   "capital_owner": null,
@@ -89,7 +89,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 25000.0,
     "risk_capital_utilization": 0.0025,
-    "session_pnl_change_usd": 0.0,
+    "session_pnl_change_usd": 11943.39,
     "status": "ok"
   },
   "learning": {
@@ -100,58 +100,8 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "68074f743e18532b7b9ed4d3394ec50ea531cf308fa99731c8588463e8a31703",
-  "open_positions": [
-    {
-      "asset_class": "spot_fx",
-      "conviction": 56,
-      "current_notional_usd": 2500000.0,
-      "entry_mark": 1.09,
-      "harvest": {
-        "asset_class": "spot_fx",
-        "catalyst_by": null,
-        "catalyst_logic": "December hike chatter exhausts without dollar-yen through 160; a break of that level or Bund yields above 3.28 ends the edge.",
-        "current_mark": 1.0907,
-        "current_notional_usd": 2500000.0,
-        "entry_mark": 1.0907,
-        "expected_mark_direction": null,
-        "framing": "tactical",
-        "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": null,
-        "holding_seconds": 821328,
-        "horizon_elapsed_fraction": 0.6337,
-        "horizon_status": "within",
-        "instrument": "EURUSD",
-        "intended_horizon_days": 15,
-        "mae_usd": 0.0,
-        "mechanical_order": false,
-        "mfe_usd": 0.0,
-        "move_versus_entry_intent": "unknown",
-        "order_policy": "review_only",
-        "position_id": "pos-d6837d6ec3b5",
-        "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-        "realization_logic": "EURUSD reverts off the 1.0907 one-year extreme if dollar strength stops extending while German yields stay near 3.28 and 3.08.",
-        "realized_pnl_usd": 0.0,
-        "recorded_mfe_usd": 0.0,
-        "retained_mfe_fraction": null,
-        "review_move_bp": null,
-        "review_required": false,
-        "review_threshold_usd": 100000.0,
-        "review_triggers": [],
-        "risk_context": "legacy_or_spot",
-        "side": "long",
-        "total_pnl_usd": 0.0,
-        "trade_id": "trd-trader-mean-reverter-pos-d6837d6ec3b5",
-        "unrealized_pnl_usd": 0.0
-      },
-      "instrument": "EURUSD",
-      "opened_at": "2026-12-01T15:51:56.673142-05:00",
-      "position_id": "pos-d6837d6ec3b5",
-      "risk_capital_usd": 25000.0,
-      "side": "long",
-      "trade_id": "trd-trader-mean-reverter-pos-d6837d6ec3b5"
-    }
-  ],
+  "memory_context_sha256": "d0f751e8b510a30da00ffdc892f04110e79ceef19c3bc6a88ab9364a831e68d2",
+  "open_positions": [],
   "owner_id": "mean-reverter",
   "owner_type": "trader",
   "postmortems_due": [],
@@ -170,7 +120,7 @@
       "chase_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.15
+        "value": 0.14
       },
       "complacency": {
         "band": "calm",
@@ -185,7 +135,7 @@
       "external_pressure": {
         "band": "calm",
         "trend": "flat",
-        "value": 0.13
+        "value": 0.12
       },
       "frustration": {
         "band": "calm",
@@ -225,7 +175,7 @@
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "aaed891b522661c57544892b74ac71071ffbfa494d8963cd08ebeef826a5cf29",
+    "state_sha256": "ba2a148048b784b69af541fdb778137943006c83e4f9091813921b22a1ff13d9",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 0,
@@ -233,6 +183,17 @@
     }
   },
   "recent_closed_trades": [
+    {
+      "asset_class": "spot_fx",
+      "closed_at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": 56,
+      "holding_duration_seconds": 821328,
+      "instrument": "EURUSD",
+      "opened_at": "2026-12-01T15:51:56.673142-05:00",
+      "realized_pnl_usd": -11918.95,
+      "side": "long",
+      "trade_id": "trd-trader-mean-reverter-pos-d6837d6ec3b5"
+    },
     {
       "asset_class": "spot_fx",
       "closed_at": "2026-11-19T05:32:19.294844-05:00",

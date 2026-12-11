@@ -2756,6 +2756,64 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "The book is long euro-dollar, 2.5 million, at 1.0907, and spot is still there. The one-year score is about -2.71, RSI is about 32, and the three-month decline is about 6 percent, while the German ten-year is still 3.28 and dollar-yen is 159.87. That is a stretched euro fade whose stop is intact, so the long stays. The trend has not turned, so size does not increase."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 2500000,
+          "position_id": "pos-d6837d6ec3b5",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "4725cee17965588ee94c575c6e0c5c7d316bb680041fb4d48dcbd313b5327534",
+      "event_id": "jde-cdb2592057e44b3c",
+      "funding_view": null,
+      "invalidation": "The long ends here because the live hike path blocks the fade. The twenty-session average at 1.093 is the old anchor and is not a reason to stay long while the catalyst is intact.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-d6837d6ec3b5"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-mean-reverter-pos-d6837d6ec3b5"
+      ],
+      "memory_context_sha256": "68074f743e18532b7b9ed4d3394ec50ea531cf308fa99731c8588463e8a31703",
+      "outcome_links": [],
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "aaed891b522661c57544892b74ac71071ffbfa494d8963cd08ebeef826a5cf29"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the EURUSD long, 2.5 million, at 1.0855. The euro is 2.57 one-year standard deviations below normal, RSI 37, and under the twenty-session average of 1.093, from an entry at 1.0907. SOFR at 3.91, the US two-year at 4.78 and six-month SR3 at 4.75 still price a hike path, so that live dollar-funding catalyst blocks a fade of euro weakness. Dollar-swiss at the other one-year extreme does not reopen the fade.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "Close the EURUSD long, 2.5 million, at 1.0855. The euro is 2.57 one-year standard deviations below normal, RSI 37, and under the twenty-session average of 1.093, from an entry at 1.0907. SOFR at 3.91, the US two-year at 4.78 and six-month SR3 at 4.75 still price a hike path, so that live dollar-funding catalyst blocks a fade of euro weakness. Dollar-swiss at the other one-year extreme does not reopen the fade."
     }
   ],
   "schema_version": 1,

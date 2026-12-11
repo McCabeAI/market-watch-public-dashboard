@@ -2768,6 +2768,62 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "Hold the 6 million euro-yen long from 174.79. Spot is 174.37, with a one-year score still deeply cheap. The euro two-year at 3.08 stands above cash near 2.44, and the euro ten-year at 3.28 still clears Japan's ten-year at 2.72. Australia-Canada keeps trending down and stays untouched."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURJPY",
+          "notional_usd": 6000000,
+          "position_id": "pos-070a1e04a209",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "1990060f8a2a6499b80f04295dd45b379a6666fbb72b86c0277b5755738738e2",
+      "event_id": "jde-971d7850f0574e07",
+      "funding_view": null,
+      "invalidation": "The long ends if the December 17 ECB meeting removes the euro's yield premium over Japan, or if yen strength extends through the twenty-session low near 173.61. A further haven bid that takes EURJPY through that low also ends it.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-070a1e04a209"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "157e690d7c6bf356a99fb946d554b7b772b486164418353ec6a6896f7dad1aa0",
+      "outcome_links": [],
+      "owner_id": "cross-merchant",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "0677335d5522239f3bc726517f33c497dc575479db7b78707e184a1c549a256e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold long EURJPY, 6 million. The euro two-year at 3.02 and ten-year at 3.17 still clear Japan at 1.82 and 2.68. Spot at 174.98 is near the twenty-session average of 174.74, with RSI 48. Dollar-yen at 161.20 is the dollar extreme, so folding that into the yen gap would mix two trades. AUDCAD at 0.942 stays shut: it is cheap on a one-year look and not a same-session reverse, and Brent at 90.18 is not an oil hold that re-supports Canada.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "Hold long EURJPY, 6 million. The euro two-year at 3.02 and ten-year at 3.17 still clear Japan at 1.82 and 2.68. Spot at 174.98 is near the twenty-session average of 174.74, with RSI 48. Dollar-yen at 161.20 is the dollar extreme, so folding that into the yen gap would mix two trades. AUDCAD at 0.942 stays shut: it is cheap on a one-year look and not a same-session reverse, and Brent at 90.18 is not an oil hold that re-supports Canada."
     }
   ],
   "schema_version": 1,

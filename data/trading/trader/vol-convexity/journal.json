@@ -2634,6 +2634,60 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "Hold flat. Euro at 1.0907, dollar-franc at 0.8429, and dollar-yen at 159.87 into the December 9 meeting are already extended. That path belongs in listed convexity. No premium, strike, or implied volatility is quoted, so nothing is bought and a spot chase is not a substitute."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "c0dd9f95ca5e21edd0fd08e03523dd24a82478842d1aecd3093b83e975942798",
+      "event_id": "jde-94753eb5b03b4019",
+      "funding_view": null,
+      "invalidation": "The flat hold ends when premium, strike, and implied volatility are marked on a named structure. Until then there is no open convexity and no booked stop.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "8fff59bd2fc4632b8210022bd988beb27b6c128db043c861d61b559b9978b870",
+      "outcome_links": [],
+      "owner_id": "vol-convexity",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "9862d2778861e4d944f00ad31d29a99dab688b79fb662b7f141e64a6a27a9738"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. VIX is 20.73 as of December 9, USDCHF RSI is 73 on a breakout at 0.859, and EURUSD at 1.0855 and AUDUSD at 0.6584 sit near the bottom of their twenty-session ranges. Those stretches are where listed convexity would dominate a spot chase, but no option premium, strike, or implied volatility is marked, so no option can be priced. Spot and rates stay unopened while the option expression is unpriceable.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "The book stays flat. VIX is 20.73 as of December 9, USDCHF RSI is 73 on a breakout at 0.859, and EURUSD at 1.0855 and AUDUSD at 0.6584 sit near the bottom of their twenty-session ranges. Those stretches are where listed convexity would dominate a spot chase, but no option premium, strike, or implied volatility is marked, so no option can be priced. Spot and rates stay unopened while the option expression is unpriceable."
     }
   ],
   "schema_version": 1,

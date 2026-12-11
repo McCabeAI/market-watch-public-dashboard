@@ -170,14 +170,14 @@
     "nav_usd": 99917719.13,
     "net_pnl_usd": -82280.87,
     "pressure_flags": [],
-    "prior_competition_rank": 14,
-    "rank_change": 0,
+    "prior_competition_rank": 15,
+    "rank_change": -1,
     "raw_pnl_rank": 14,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 50000.0,
     "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": 0.0,
+    "session_pnl_change_usd": 48998.3,
     "status": "ok"
   },
   "learning": {
@@ -188,7 +188,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "33b218c8a0719b1dce0c440fe8295a7d5d0e97158b11f7d454b5a6beac3c2ce1",
+  "memory_context_sha256": "8352a020a35904c03a37954cc4c5fda329e513069b397dcd7a87a77bac3bde69",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -211,7 +211,7 @@
         "horizon_status": "within",
         "instrument": "AUDUSD",
         "intended_horizon_days": 45,
-        "mae_usd": -4513.78,
+        "mae_usd": -42950.29,
         "mechanical_order": false,
         "mfe_usd": 20377.88,
         "move_versus_entry_intent": "unknown",
@@ -273,17 +273,17 @@
       "external_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.18
+        "value": 0.17
       },
       "frustration": {
         "band": "calm",
-        "trend": "down",
-        "value": 0.12
+        "trend": "flat",
+        "value": 0.13
       },
       "revenge_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.09
+        "value": 0.08
       },
       "self_trust": {
         "band": "steady",
@@ -306,17 +306,17 @@
     "profile_version": 1,
     "recent_events": [
       {
-        "kind": "verdict_inconclusive",
-        "magnitude": 1.0,
-        "run_id": "overnight-20261125"
+        "kind": "session_loss",
+        "magnitude": 0.0979966,
+        "run_id": "overnight-20261211"
       }
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "bbeadb75b4c2cedaf1728fc62730e6f4f72cf21f299fa717e7183d722d35579f",
+    "state_sha256": "1c6fc8e0cc860e905be80ad7ad2896553cc2764f2f2d959e59f610a220c97a8e",
     "streaks": {
       "flat_cycles": 0,
-      "session_loss": 1,
+      "session_loss": 2,
       "session_win": 0
     }
   },

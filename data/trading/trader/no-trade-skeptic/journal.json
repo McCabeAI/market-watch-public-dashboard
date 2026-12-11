@@ -3504,6 +3504,79 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "Stay flat. Euro at 1.0907 and dollar-franc at 0.8429 are already one-year extremes, and dollar-yen at 159.87 is firm with 160 still intact, so the strong-dollar narrative is the price. The December 9 mark is a 3.727 post rate, about 52 basis points easier on the week, while the 2027 path already steps rates higher. Flat cash at the 4.03 percent SOFR fixing is the zero benchmark."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "6b90c28d548651b8d8210aa3ef92a891834adc9c3438d736458966a902ce2a5f",
+      "event_id": "jde-b9c46ef76d244f1c",
+      "funding_view": {
+        "current_sofr": {
+          "observation_date": "2026-12-09",
+          "percent_rate": 3.91,
+          "rate": 3.91
+        },
+        "forward_funding_assessment": "higher",
+        "implication": "Staying flat leaves financing at the official SOFR benchmark. Opening risk would fund at 3.91 while the strip already prices a higher path, so the hurdle rises with the path and does not pay for a gap that is already in the forwards.",
+        "sr3_forward_view": "Over the next two quarters the SR3 strip implies 4.59 at three months and 4.75 at six months, above the 3.91 official SOFR fixing, so the relevant forward funding path is already the higher one."
+      },
+      "invalidation": "A later print that reprices the path through the 4.59 three-month and 4.75 six-month SR3 strip, or a dollar cross that leaves the already-bid levels with a fresh discrepancy still open after the move, would make a markable pair actionable. The December 14 and December 15 prints matter once they print away from the path already in the forwards.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "33d184c99dfe944862a528d7dd57c6fe047b4cba395d132ccd58974782df767a",
+      "outcome_links": [],
+      "owner_id": "no-trade-skeptic",
+      "owner_type": "trader",
+      "payload": {
+        "funding_view": {
+          "current_sofr": {
+            "observation_date": "2026-12-09",
+            "percent_rate": 3.91,
+            "rate": 3.91
+          },
+          "forward_funding_assessment": "higher",
+          "implication": "Staying flat leaves financing at the official SOFR benchmark. Opening risk would fund at 3.91 while the strip already prices a higher path, so the hurdle rises with the path and does not pay for a gap that is already in the forwards.",
+          "sr3_forward_view": "Over the next two quarters the SR3 strip implies 4.59 at three months and 4.75 at six months, above the 3.91 official SOFR fixing, so the relevant forward funding path is already the higher one."
+        },
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "eed2b41257dc97a46fa28fb1a35a4d27105458e2fc2c0124aa026de2d94558f9"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. SOFR is 3.91 percent effective 2026-12-09. Three-month SR3 implies 4.59 and six-month SR3 implies 4.75, so forward funding already sits above the fixing and there is no hidden easing. The US two-year at 4.78 and ten-year at 4.93 already clear funds at 3.875. USDJPY at 161.20 and USDCHF at 0.859 already show the dollar bid. EURUSD at 1.0855 and AUDUSD at 0.6584 are already one-year extremes, so a fresh fade is the crowded catch-up. Brent at 90.18 and VIX at 20.73 leave no gap of their own. Canada CPI on December 14 and US PPI on December 15 are known calendar events.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "The book stays flat. SOFR is 3.91 percent effective 2026-12-09. Three-month SR3 implies 4.59 and six-month SR3 implies 4.75, so forward funding already sits above the fixing and there is no hidden easing. The US two-year at 4.78 and ten-year at 4.93 already clear funds at 3.875. USDJPY at 161.20 and USDCHF at 0.859 already show the dollar bid. EURUSD at 1.0855 and AUDUSD at 0.6584 are already one-year extremes, so a fresh fade is the crowded catch-up. Brent at 90.18 and VIX at 20.73 leave no gap of their own. Canada CPI on December 14 and US PPI on December 15 are known calendar events."
     }
   ],
   "schema_version": 1,

@@ -91,7 +91,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-11T04:00:45.181682-05:00",
+  "as_of": "2026-12-11T06:52:27.414963-05:00",
   "calibration": {
     "average_holding_seconds": 1378559,
     "average_realized_pnl_usd": 1249382.2,
@@ -137,8 +137,8 @@
     "standing": "good_standing"
   },
   "consequence": {
-    "best_trader_net_pnl_usd": 443922.1,
-    "best_trader_outearn_streak": 1,
+    "best_trader_net_pnl_usd": 485400.65,
+    "best_trader_outearn_streak": 0,
     "best_trader_seat": "dollar-king",
     "capital_normalized": false,
     "competition_cohort_size": 4,
@@ -146,7 +146,7 @@
     "competition_rank": 1,
     "competitive_rank": 1,
     "drawdown_usd": 1658888.37,
-    "gap_to_best_trader_usd": 2740667.67,
+    "gap_to_best_trader_usd": 2699189.12,
     "high_water_nav_usd": 1004843478.14,
     "max_drawdown_usd": 50000000.0,
     "net_after_funding_pnl_usd": 3184589.77,
@@ -164,7 +164,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "239101feeca83865d5d4591135de14a28862ab882d433b2d4fc2db96bc1635db",
+  "memory_context_sha256": "430564a9e2aeac032d28a020151186a79610b8ef676ca9d1670f8ed7c45c5e04",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -173,38 +173,35 @@
       "entry_mark": 1.1,
       "harvest": {
         "asset_class": "spot_fx",
-        "catalyst_by": "2026-12-04",
-        "catalyst_logic": "The catalyst is the hawkish minutes and the half-point remark. If the break cannot extend after that communication, the catalyst has been spent.",
+        "catalyst_by": null,
+        "catalyst_logic": "The live catalyst is the fresh dollar-franc 20-session upside breakout at 0.859, with US front-end yields still above SOFR and Brent near 90 weighing on the euro.",
         "current_mark": 1.0907,
         "current_notional_usd": 150000000.0,
         "entry_mark": 1.0968,
         "expected_mark_direction": "lower",
         "framing": "swing",
-        "full_size_hold_requires_reunderwrite": true,
-        "giveback_usd": 1335703.87,
-        "holding_seconds": 1891018,
-        "horizon_elapsed_fraction": 1.4591,
-        "horizon_status": "expired",
+        "full_size_hold_requires_reunderwrite": false,
+        "giveback_usd": 2046863.6,
+        "holding_seconds": 1901321,
+        "horizon_elapsed_fraction": 0.0,
+        "horizon_status": "within",
         "instrument": "EURUSD",
-        "intended_horizon_days": 15,
+        "intended_horizon_days": 10,
         "mae_usd": -2188183.81,
         "mechanical_order": false,
-        "mfe_usd": 834245.08,
+        "mfe_usd": 1545404.81,
         "move_versus_entry_intent": "with_intent",
         "order_policy": "review_only",
         "position_id": "pm-swinger-cca5e82a9a1e",
         "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-        "realization_logic": "The short pays if the 20-day downside break extends while dollar-franc and the Australian dollar keep the dollar bid.",
+        "realization_logic": "Over the next 10 days the short is paid by further euro downside while dollar-franc holds the 20-session breakout.",
         "realized_pnl_usd": -1335703.87,
-        "recorded_mfe_usd": 834245.08,
-        "retained_mfe_fraction": -0.6011,
+        "recorded_mfe_usd": 1545404.81,
+        "retained_mfe_fraction": -0.3245,
         "review_move_bp": null,
-        "review_required": true,
+        "review_required": false,
         "review_threshold_usd": 10000000.0,
-        "review_triggers": [
-          "horizon_expired",
-          "catalyst"
-        ],
+        "review_triggers": [],
         "risk_context": "legacy_or_spot",
         "side": "short",
         "total_pnl_usd": -501458.79,
@@ -228,9 +225,7 @@
     "obligations_due": [],
     "order_policy": "review_only",
     "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-    "review_required_position_ids": [
-      "pm-swinger-cca5e82a9a1e"
-    ]
+    "review_required_position_ids": []
   },
   "psychology": {
     "active_flags": [],
@@ -288,7 +283,7 @@
     "recent_events": [],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "b991c4e2aad485664e9db2cf19fdd08b2e758745d3854fc373b37fdfda05148e",
+    "state_sha256": "98fc312c1f8b61182feae63781e4fe185136c0304b07219a1118b043185c61b9",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 0,

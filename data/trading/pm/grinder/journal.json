@@ -2786,6 +2786,62 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "The book is flat and stays flat. Dollar-yen, euro, dollar-franc, and the Australian dollar are already crowded in the room, and the December 9 meeting mark disagrees with the hike headlines. Official SOFR at 4.03 percent is the zero benchmark. No single expression is clean enough to open."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-11T06:52:26.883899-05:00",
+      "conviction": null,
+      "decision_fingerprint": "1c481e76fd11d9f84028b0d1624cdce7df811e8d4cf2c698b5352072e79f40f2",
+      "event_id": "jde-86388ae864144073",
+      "funding_view": null,
+      "invalidation": "The flat book is wrong if dollar-franc fails the breakout back through the 20-session average and a fresh asymmetry clears SOFR, or if euro or the Australian dollar prints a new extreme with a catalyst that reprices the SR3 premium.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "2ec6b97afc74bdc93d489f22e56df38f25197a8d6367836e6f06074886c60e2a",
+      "outcome_links": [],
+      "owner_id": "grinder",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [
+            "rank_distortion_risk"
+          ],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "98968922cc202dd008d01770e375256ce7e57081e880f3efcba6a4ce17701d01"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6a7db627e5e26d525f74d8d79214ededa0bcb7dec2283e784bc2d071740c0a13",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": "prp-grinder-overnight-20261211-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book is flat and stays flat. Official SOFR at 3.91 percent is the zero-alpha hurdle, and three-month SR3 at 4.59 with six-month SR3 at 4.75 already prices richer forward funding. Dollar-franc at 0.859 is an extended breakout the room already holds. Euro at 1.0855 and the Australian dollar at 0.6584 are one-year cheap, and the seats that owned those longs are closing them. Dollar-yen at 161.20 is near the highs. None of that clears a fresh edge over SOFR.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "The book is flat and stays flat. Official SOFR at 3.91 percent is the zero-alpha hurdle, and three-month SR3 at 4.59 with six-month SR3 at 4.75 already prices richer forward funding. Dollar-franc at 0.859 is an extended breakout the room already holds. Euro at 1.0855 and the Australian dollar at 0.6584 are one-year cheap, and the seats that owned those longs are closing them. Dollar-yen at 161.20 is near the highs. None of that clears a fresh edge over SOFR."
     }
   ],
   "schema_version": 1,

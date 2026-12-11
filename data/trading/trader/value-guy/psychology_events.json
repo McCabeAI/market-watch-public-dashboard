@@ -1696,6 +1696,125 @@
       "run_id": "overnight-20261202",
       "seq": 69,
       "skipped_reason": null
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          50000.0,
+          150000.0,
+          150000.0,
+          50000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "event_id": "pse-000070",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "value-guy",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261211",
+      "seq": 70,
+      "skipped_reason": null
+    },
+    {
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "complacency": -0.0011,
+        "defensiveness": 0.0044,
+        "external_pressure": 0.0016,
+        "frustration": 0.0062,
+        "revenge_pressure": 0.003,
+        "self_trust": -0.002,
+        "thesis_attachment": 0.0019
+      },
+      "event_id": "pse-000071",
+      "kind": "session_loss",
+      "magnitude": 0.09787928,
+      "mismatch": false,
+      "owner_id": "value-guy",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261211",
+      "scale": 1.0,
+      "seq": 71,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "session_pnl_change_usd": -48939.64
+      }
+    },
+    {
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "complacency": -0.0009,
+        "defensiveness": 0.0037,
+        "frustration": 0.0062,
+        "revenge_pressure": 0.0079,
+        "self_trust": -0.003,
+        "thesis_attachment": 0.0029
+      },
+      "event_id": "pse-000072",
+      "kind": "trade_loss_close",
+      "magnitude": 0.09778152000000001,
+      "mismatch": false,
+      "owner_id": "value-guy",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261211",
+      "scale": 1.0,
+      "seq": 72,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "family": "AUDUSD",
+        "notional_usd": 5000000.0,
+        "realized_pnl_usd": -48890.76,
+        "side": "long",
+        "trade_id": "trd-trader-value-guy-pos-26c3f018cb1b"
+      }
+    },
+    {
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "complacency": -0.0005,
+        "frustration": 0.0046,
+        "self_trust": -0.003,
+        "thesis_attachment": 0.0115
+      },
+      "event_id": "pse-000073",
+      "kind": "override_failed",
+      "magnitude": 0.09778152000000001,
+      "mismatch": false,
+      "owner_id": "value-guy",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261211",
+      "scale": 1.0,
+      "seq": 73,
+      "soften": false,
+      "source": {
+        "layer": "L3"
+      },
+      "subject": {
+        "family": "AUDUSD",
+        "notional_usd": 5000000.0,
+        "realized_pnl_usd": -48890.76,
+        "side": "long",
+        "trade_id": "trd-trader-value-guy-pos-26c3f018cb1b"
+      }
     }
   ],
   "owner_id": "value-guy",

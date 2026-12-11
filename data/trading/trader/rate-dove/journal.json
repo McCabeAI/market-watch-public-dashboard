@@ -2748,6 +2748,60 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "Hold flat with no new risk. The dovish evidence is the easier December meeting price, 3.727, about 15 basis points easier than the funds anchor and about 52 basis points easier on the week. The 2027 path and the foreign curves do not pay a receive, and the December ease has no contract id to book."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "1e1f17c5eae9c542d13e9d731367554ca9e4f7a9aa36a5f0c1d5639f9295a3cf",
+      "event_id": "jde-39ea6b46f74f453c",
+      "funding_view": null,
+      "invalidation": "The flat stance changes only if a markable receive shows easing still underpriced while the policy path itself is intact. Spot stays sidelined while euro and the Australian dollar remain one-year cheap, and any future receive dies if the strip holds above the fixing while inflation stays firm and Brent holds near 90.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "fae246b2585c12703997c907fd8ab89ca74d4949a51180955a6593c7ca9c494c",
+      "outcome_links": [],
+      "owner_id": "rate-dove",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "ac3a1d9f0b4efa34f31b0b0b1ee1ef0aaa139ccbdd1e85659072b119c24f52c3"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. SOFR is 3.91, three-month SR3 is 4.59 and six-month SR3 is 4.75, and the US two-year is 4.78 against funds at 3.875. Canada two-year at 3.23 is above cash at 2.50. Australia's two-year at 4.55 is only modestly below cash at 4.85. EURUSD at 1.0855 and AUDUSD at 0.6584 are already cheap on one-year z-scores, so spot is not a cleaner easing expression. These marks do not show an underpriced easing cycle worth receiving.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "The book stays flat. SOFR is 3.91, three-month SR3 is 4.59 and six-month SR3 is 4.75, and the US two-year is 4.78 against funds at 3.875. Canada two-year at 3.23 is above cash at 2.50. Australia's two-year at 4.55 is only modestly below cash at 4.85. EURUSD at 1.0855 and AUDUSD at 0.6584 are already cheap on one-year z-scores, so spot is not a cleaner easing expression. These marks do not show an underpriced easing cycle worth receiving."
     }
   ],
   "schema_version": 1,

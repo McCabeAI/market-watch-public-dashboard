@@ -77,6 +77,32 @@
       "postmortem_id": "pmd-d130c67876f6",
       "status": "submitted",
       "trade_id": "trd-trader-mean-reverter-pos-35399779720e"
+    },
+    {
+      "created_at": "2026-12-11T04:00:45.181682-05:00",
+      "created_run_id": "overnight-20261211",
+      "facts": {
+        "asset_class": "spot_fx",
+        "closed_at": "2026-12-11T04:00:45.181682-05:00",
+        "conviction": 56,
+        "entry_mark": 1.09,
+        "exit_mark": 1.09,
+        "exit_reason_category": null,
+        "expression": null,
+        "holding_duration_seconds": 821328,
+        "instrument": "EURUSD",
+        "invalidation": "Dollar-yen trading through 160, or the German 10-year rising above 3.28, means the euro extreme is a confirmed dollar or European-rate move rather than an overshoot to fade.",
+        "opened_at": "2026-12-01T15:51:56.673142-05:00",
+        "rationale_status": "present",
+        "realized_pnl_usd": -11918.95,
+        "side": "long",
+        "thesis": null
+      },
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "postmortem_id": "pmd-661875f34805",
+      "status": "due",
+      "trade_id": "trd-trader-mean-reverter-pos-d6837d6ec3b5"
     }
   ],
   "schema_version": 1,

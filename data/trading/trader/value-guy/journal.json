@@ -2775,6 +2775,64 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "Hold the existing 5 million long Australian dollar at 0.6649. The mark equals the entry, the one-year score is about -1.99, and the five-day return is only about 0.12 percent, with the trend still down. Copper is 5.50 and WTI is 86.41, while Australia's two-year at 4.59 still clears SOFR at 4.03. The currency is the cheap object, and size stays put because December 4 and December 9 sit inside the horizon."
+    },
+    {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDUSD",
+          "notional_usd": 5000000,
+          "position_id": "pos-26c3f018cb1b",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "8ab2fe8ed1ea0c64169d14596472c55ff22d7e0e83938dbc65c19ec2ef1de0ba",
+      "event_id": "jde-775fe781426a4141",
+      "funding_view": null,
+      "invalidation": "A reopen would need AUDUSD back through 0.6649 with commodities still firm and a rates cross that is cheap versus cash, not merely a cheap currency. The close stands because the entry level has already failed.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-26c3f018cb1b"
+      ],
+      "linked_trade_ids": [
+        "trd-trader-value-guy-pos-26c3f018cb1b"
+      ],
+      "memory_context_sha256": "e7f2ae03c68a2f405b0fe4304479570ed30ab4956b11d2c3cba64d261bc0ef72",
+      "outcome_links": [],
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "c8e40f8b19880e1ed12672af4cd02e75b267830e02dd95aaf2a9289ae840ae83"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Close the 5 million AUDUSD long. Spot is 0.6584 against the 0.6649 entry, a one-year z-score of -2.33 that has not started back through the entry, with a twenty-day return still about -3.5 percent. Brent at 90.18, WTI at 81.91 and copper at 5.47 are firm, so the commodity sponsor has not collapsed, but the spot level that defined the ticket has already been lost. The Australian two-year at 4.55 versus the US two-year at 4.78 is far tighter than the cash gap of 4.85 versus SOFR at 3.91, so the rates cross is not the cheap expression.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "Close the 5 million AUDUSD long. Spot is 0.6584 against the 0.6649 entry, a one-year z-score of -2.33 that has not started back through the entry, with a twenty-day return still about -3.5 percent. Brent at 90.18, WTI at 81.91 and copper at 5.47 are firm, so the commodity sponsor has not collapsed, but the spot level that defined the ticket has already been lost. The Australian two-year at 4.55 versus the US two-year at 4.78 is far tighter than the cash gap of 4.85 versus SOFR at 3.91, so the rates cross is not the cheap expression."
     }
   ],
   "schema_version": 1,

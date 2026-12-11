@@ -1,0 +1,2704 @@
+{
+  "agent_packet": {
+    "base_evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+    "base_packet_sha256": "b142e4dbe4a2ec85a9658ee934c0dc7b06bf7bb84ed165328738fb92ce9f9550",
+    "competition": {
+      "flat_book_pnl": "A flat seat has zero net financing/competition P&L: paper NAV earning SOFR is benchmarked at SOFR, so those flows cancel, and shocked-risk financing is zero.",
+      "funding_basis": "Official NY Fed SOFR ACT/360 is the zero-return competition benchmark, not free alpha. Every seat has $100m paper NAV that may be described as earning SOFR, but that capital is equally funded/benchmarked at SOFR so those flows cancel. Deployed shocked-risk capital pays the same official SOFR on trusted standard-shock risk capital: the absolute MTM loss from a 1% adverse spot move, a 100bp (1 percentage point) adverse outright rate move, or a 100bp adverse curve/RV spread move. Supported STIR contracts use exchange DV01 and currency conversion; historical rows without that stamp keep the legacy duration-one vintage and are not silently restated. Equal risk capital receives equal financing treatment across asset classes. Notional is descriptive, not the funding base. A completely flat book \u2014 including no-trade-skeptic \u2014 therefore has zero net financing/competition P&L from SOFR cash or funding economics. Positive financing/carry alpha requires an explicit markable strategy that earns above SOFR or funds below SOFR. Weekends and holidays carry the last applicable published fixing until the next fixing. If official fixing history cannot be established, new funding accrual fails closed and prior canonical balances are preserved.",
+      "funding_convention": "ACT/360",
+      "funding_day_count": 360,
+      "funding_observation_date": "2026-12-09",
+      "funding_rate_annual": 0.0391,
+      "funding_source": "NY_FED",
+      "funding_source_url": "https://www.newyorkfed.org/markets/reference-rates/sofr",
+      "instruction": "Do not optimize for gross notional or fill available capacity. Size risk from plausible adverse paths and historical excursions while staying inside the trusted risk-capital and drawdown limits. Flat cash at SOFR is the zero benchmark, not a source of alpha. The no-trade-skeptic must include a structured funding_view on every new risk or NO_TRADE thesis: the frozen official SOFR fixing, the relevant SR3 forward-curve view, its own assessment of whether realized funding will print higher, lower, or about the same as the curve, and the implication for remaining at the zero SOFR benchmark versus paying SOFR on shocked-risk capital.",
+      "metric": "net_pnl_after_funding",
+      "no_trade_allowed": true,
+      "objective": "Finish with the highest cumulative net paper P&L across the 14 standing seats.",
+      "risk_limits": {
+        "max_drawdown_usd": 5000000,
+        "paper_nav_usd": 100000000,
+        "risk_capital_limit_usd": 10000000,
+        "risk_capital_method": "mtm_standard_1pct_move"
+      }
+    },
+    "cross_assets": {
+      "generated_at": null,
+      "marks": [
+        {
+          "as_of": "2026-12-10",
+          "id": "WTI",
+          "label": "WTI futures",
+          "source": "Yahoo Finance",
+          "status": "ok",
+          "symbol": "CL=F",
+          "unit": "USD/bbl",
+          "value": 81.91000366210938
+        },
+        {
+          "as_of": "2026-12-10",
+          "id": "BRENT",
+          "label": "Brent futures",
+          "source": "Yahoo Finance",
+          "status": "ok",
+          "symbol": "BZ=F",
+          "unit": "USD/bbl",
+          "value": 90.18000030517578
+        },
+        {
+          "as_of": "2026-12-10",
+          "id": "GOLD",
+          "label": "Gold futures",
+          "source": "Yahoo Finance",
+          "status": "ok",
+          "symbol": "GC=F",
+          "unit": "USD/oz",
+          "value": 3745.800048828125
+        },
+        {
+          "as_of": "2026-12-09",
+          "id": "SP500",
+          "label": "S&P 500",
+          "source": "FRED / original series publisher",
+          "status": "ok",
+          "symbol": "SP500",
+          "unit": "index",
+          "value": 7258.07
+        },
+        {
+          "as_of": "2026-12-10",
+          "id": "NASDAQ",
+          "label": "Nasdaq Composite",
+          "source": "FRED / original series publisher",
+          "status": "ok",
+          "symbol": "NASDAQCOM",
+          "unit": "index",
+          "value": 23334.34
+        },
+        {
+          "as_of": "2026-12-10",
+          "id": "DOW",
+          "label": "Dow Jones",
+          "source": "FRED / original series publisher",
+          "status": "ok",
+          "symbol": "DJIA",
+          "unit": "index",
+          "value": 49148.59
+        },
+        {
+          "as_of": "2026-12-10",
+          "id": "RUSSELL",
+          "label": "Russell 2000",
+          "source": "Yahoo Finance",
+          "status": "ok",
+          "symbol": "^RUT",
+          "unit": "index",
+          "value": 2653.030029296875
+        },
+        {
+          "as_of": "2026-12-10",
+          "id": "COPPER",
+          "label": "Copper futures",
+          "source": "Yahoo Finance",
+          "status": "ok",
+          "symbol": "HG=F",
+          "unit": "USD/lb",
+          "value": 5.474999904632568
+        },
+        {
+          "as_of": "2026-12-09",
+          "id": "VIX",
+          "label": "VIX",
+          "source": "FRED / original series publisher",
+          "status": "ok",
+          "symbol": "VIXCLS",
+          "unit": "points",
+          "value": 20.73
+        }
+      ],
+      "provenance": "frozen_market_state",
+      "status": "ok"
+    },
+    "economic_calendar": {
+      "allow_network": false,
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "content_hash": "4915817b779887da45a2b0d990d5847a4ffc26a29efef00641280a3c18d3e1d0",
+      "coverage_gaps": [
+        {
+          "country": "AU",
+          "kind": "policy_calendar",
+          "reason": "policy calendar status='unavailable'",
+          "source_url": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html"
+        },
+        {
+          "country": "NZ",
+          "kind": "policy_calendar",
+          "reason": "policy calendar status='unavailable'",
+          "source_url": "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028"
+        },
+        {
+          "country": "AU",
+          "kind": "release_schedule",
+          "reason": "no official release rows in the 30-day window"
+        },
+        {
+          "country": "JP",
+          "kind": "release_schedule",
+          "reason": "no official release rows in the 30-day window"
+        },
+        {
+          "country": "NZ",
+          "kind": "release_schedule",
+          "reason": "no official release rows in the 30-day window"
+        }
+      ],
+      "events": [
+        {
+          "clock": "standing",
+          "country": "CA",
+          "event_family": "ca_cpi",
+          "event_id": "CA:ca_cpi:2026-12-14:2026-11",
+          "local_date": "2026-12-14",
+          "locale": "CA",
+          "provenance": "Consumer Price Index \u2014 release date 2026-12-14, reference period 'November 2026' (Statistics Canada 2026\u20132027 major economic releases table). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "Statistics Canada",
+          "reference_period": "2026-11",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "CA.Inflation.headline",
+            "CA.Inflation.underlying"
+          ],
+          "source_url": "https://www150.statcan.gc.ca/n1/release-diffusion/2026-eng.pdf",
+          "time": "08:30",
+          "timezone": "America/Toronto",
+          "title": "Consumer Price Index"
+        },
+        {
+          "clock": "verified",
+          "country": "US",
+          "event_family": "us_ppi",
+          "event_id": "US:us_ppi:2026-12-15:2026-11",
+          "local_date": "2026-12-15",
+          "locale": "US",
+          "provenance": "November 2026 -> 2026-12-15 08:30 (BLS schedule table). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "Bureau of Labor Statistics",
+          "reference_period": "2026-11",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "US.Inflation.ppi_final_demand"
+          ],
+          "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+          "time": "08:30",
+          "timezone": "America/New_York",
+          "title": "Producer Price Index"
+        },
+        {
+          "clock": "tba",
+          "country": "EA",
+          "event_family": "ea_ecb_mp",
+          "event_id": "EA:ea_ecb_mp:2026-12-17:2026-12-17",
+          "local_date": "2026-12-17",
+          "locale": "EA",
+          "provenance": "ECB Governing Council calendar: monetary policy meeting in Frankfurt (Day 2), followed by press conference; the excerpt does not print a release clock. Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "European Central Bank",
+          "reference_period": "2026-12-17",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [],
+          "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+          "time": "",
+          "timezone": "Europe/Luxembourg",
+          "title": "ECB Governing Council monetary policy meeting"
+        },
+        {
+          "clock": "tba",
+          "country": "EA",
+          "event_family": "ea_hicp",
+          "event_id": "EA:ea_hicp:2026-12-17:2026-11",
+          "local_date": "2026-12-17",
+          "locale": "EA",
+          "provenance": "ECB HICP statistical calendar row: Euro area seasonally adjusted HICP (Dataset: HICP) Reference period: Nov-2026 \u2014 page prints 12:00 without a timezone (excerpt does not name CET/CEST/Central European Time or Frankfurt time). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "European Central Bank",
+          "reference_period": "2026-11",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "EA.Inflation.headline",
+            "EA.Inflation.underlying"
+          ],
+          "source_url": "https://www.ecb.europa.eu/press/calendars/statscal/ges/html/sthicp.en.html",
+          "time": "",
+          "timezone": "Europe/Luxembourg",
+          "title": "Euro area HICP"
+        },
+        {
+          "clock": "standing",
+          "country": "CA",
+          "event_family": "ca_retail",
+          "event_id": "CA:ca_retail:2026-12-18:2026-10",
+          "local_date": "2026-12-18",
+          "locale": "CA",
+          "provenance": "Retail trade \u2014 release date 2026-12-18, reference period 'October 2026' (Statistics Canada 2026\u20132027 major economic releases table). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "Statistics Canada",
+          "reference_period": "2026-10",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "CA.Consumer.retail",
+            "CA.Consumer.retail_sales_volume"
+          ],
+          "source_url": "https://www150.statcan.gc.ca/n1/release-diffusion/2026-eng.pdf",
+          "time": "08:30",
+          "timezone": "America/Toronto",
+          "title": "Retail trade"
+        },
+        {
+          "clock": "standing",
+          "country": "CA",
+          "event_family": "ca_gdp_industry",
+          "event_id": "CA:ca_gdp_industry:2026-12-23:2026-10",
+          "local_date": "2026-12-23",
+          "locale": "CA",
+          "provenance": "Gross domestic product by industry \u2014 release date 2026-12-23, reference period 'October 2026' (Statistics Canada 2026\u20132027 major economic releases table). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "Statistics Canada",
+          "reference_period": "2026-10",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "CA.Activity.gdp_domestic_demand"
+          ],
+          "source_url": "https://www150.statcan.gc.ca/n1/release-diffusion/2026-eng.pdf",
+          "time": "08:30",
+          "timezone": "America/Toronto",
+          "title": "Gross domestic product by industry"
+        },
+        {
+          "clock": "verified",
+          "country": "US",
+          "event_family": "us_gdp",
+          "event_id": "US:us_gdp:2026-12-23:2026-Q3",
+          "local_date": "2026-12-23",
+          "locale": "US",
+          "provenance": "2026-12-23 8:30 AM \u2014 GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026 Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "U.S. Bureau of Economic Analysis",
+          "reference_period": "2026-Q3",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "US.Activity.gdp_domestic_demand",
+            "US.Activity.gdp_level"
+          ],
+          "source_url": "https://www.bea.gov/news/schedule",
+          "time": "08:30",
+          "timezone": "America/New_York",
+          "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026"
+        },
+        {
+          "clock": "verified",
+          "country": "US",
+          "event_family": "us_pce",
+          "event_id": "US:us_pce:2026-12-23:2026-11",
+          "local_date": "2026-12-23",
+          "locale": "US",
+          "provenance": "2026-12-23 8:30 AM \u2014 Personal Income and Outlays, November 2026 Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "U.S. Bureau of Economic Analysis",
+          "reference_period": "2026-11",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "US.Consumer.income",
+            "US.Consumer.spending",
+            "US.Inflation.core_pce",
+            "US.Inflation.pce_headline"
+          ],
+          "source_url": "https://www.bea.gov/news/schedule",
+          "time": "08:30",
+          "timezone": "America/New_York",
+          "title": "Personal Income and Outlays, November 2026"
+        },
+        {
+          "clock": "tba",
+          "country": "EA",
+          "event_family": "ea_hicp_flash",
+          "event_id": "EA:ea_hicp_flash:2027-01-06:2026-12",
+          "local_date": "2027-01-06",
+          "locale": "EA",
+          "provenance": "ECB HICP statistical calendar row: Euro area seasonally adjusted HICP flash estimate (Dataset: HICP) Reference period: Dec-2026 \u2014 page prints 15:00 without a timezone (excerpt does not name CET/CEST/Central European Time or Frankfurt time). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "European Central Bank",
+          "reference_period": "2026-12",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "EA.Inflation.headline",
+            "EA.Inflation.hicp_flash"
+          ],
+          "source_url": "https://www.ecb.europa.eu/press/calendars/statscal/ges/html/sthicp.en.html",
+          "time": "",
+          "timezone": "Europe/Luxembourg",
+          "title": "Euro area HICP flash estimate"
+        },
+        {
+          "clock": "standing",
+          "country": "CA",
+          "event_family": "ca_lfs",
+          "event_id": "CA:ca_lfs:2027-01-08:2026-12",
+          "local_date": "2027-01-08",
+          "locale": "CA",
+          "provenance": "Labour Force Survey \u2014 release date 2027-01-08, reference period 'December 2026' (Statistics Canada 2026\u20132027 major economic releases table). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "Statistics Canada",
+          "reference_period": "2026-12",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "CA.Labor.employment",
+            "CA.Labor.participation",
+            "CA.Labor.unemployment",
+            "CA.Labor.wages"
+          ],
+          "source_url": "https://www150.statcan.gc.ca/n1/release-diffusion/2026-eng.pdf",
+          "time": "08:30",
+          "timezone": "America/Toronto",
+          "title": "Labour Force Survey"
+        },
+        {
+          "clock": "verified",
+          "country": "US",
+          "event_family": "us_empsit",
+          "event_id": "US:us_empsit:2027-01-08:2026-12",
+          "local_date": "2027-01-08",
+          "locale": "US",
+          "provenance": "December 2026 -> 2027-01-08 08:30 (BLS schedule table). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "Bureau of Labor Statistics",
+          "reference_period": "2026-12",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "US.Labor.participation",
+            "US.Labor.payrolls",
+            "US.Labor.unemployment",
+            "US.Labor.wages"
+          ],
+          "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+          "time": "08:30",
+          "timezone": "America/New_York",
+          "title": "Employment Situation"
+        }
+      ],
+      "policy_decisions": {
+        "AU": {
+          "clock": "verified",
+          "count": 0,
+          "decisions": [],
+          "retrieved_at": null,
+          "source_url": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html",
+          "timezone": "Australia/Sydney"
+        },
+        "CA": {
+          "count": 5,
+          "decisions": [
+            {
+              "clock": "verified",
+              "decision_date": "2027-01-27",
+              "effective_date": "2027-01-28",
+              "local_time": "09:45",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+              "timezone": "America/Toronto"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-03-03",
+              "effective_date": "2027-03-04",
+              "local_time": "09:45",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+              "timezone": "America/Toronto"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-04-28",
+              "effective_date": "2027-04-29",
+              "local_time": "09:45",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+              "timezone": "America/Toronto"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-06-02",
+              "effective_date": "2027-06-03",
+              "local_time": "09:45",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+              "timezone": "America/Toronto"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-07-21",
+              "effective_date": "2027-07-22",
+              "local_time": "09:45",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+              "timezone": "America/Toronto"
+            }
+          ],
+          "retrieved_at": "2026-12-11T09:12:33Z",
+          "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+          "timezone": "America/Toronto"
+        },
+        "EA": {
+          "count": 5,
+          "decisions": [
+            {
+              "clock": "verified",
+              "decision_date": "2026-12-17",
+              "effective_date": "2026-12-23",
+              "local_time": "14:15",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+              "timezone": "Europe/Berlin"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-02-04",
+              "effective_date": "2027-02-10",
+              "local_time": "14:15",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+              "timezone": "Europe/Berlin"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-03-18",
+              "effective_date": "2027-03-24",
+              "local_time": "14:15",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+              "timezone": "Europe/Berlin"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-04-29",
+              "effective_date": "2027-05-05",
+              "local_time": "14:15",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+              "timezone": "Europe/Berlin"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-06-10",
+              "effective_date": "2027-06-16",
+              "local_time": "14:15",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+              "timezone": "Europe/Berlin"
+            }
+          ],
+          "retrieved_at": "2026-12-11T09:12:33Z",
+          "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+          "timezone": "Europe/Berlin"
+        },
+        "JP": {
+          "count": 5,
+          "decisions": [
+            {
+              "clock": "tba",
+              "decision_date": "2026-12-18",
+              "effective_date": "2026-12-21",
+              "local_time": null,
+              "meeting_start": "2026-12-17",
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
+              "timezone": "Asia/Tokyo"
+            },
+            {
+              "clock": "tba",
+              "decision_date": "2027-01-22",
+              "effective_date": "2027-01-25",
+              "local_time": null,
+              "meeting_start": "2027-01-21",
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
+              "timezone": "Asia/Tokyo"
+            },
+            {
+              "clock": "tba",
+              "decision_date": "2027-03-18",
+              "effective_date": "2027-03-19",
+              "local_time": null,
+              "meeting_start": "2027-03-17",
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
+              "timezone": "Asia/Tokyo"
+            },
+            {
+              "clock": "tba",
+              "decision_date": "2027-04-28",
+              "effective_date": "2027-04-29",
+              "local_time": null,
+              "meeting_start": "2027-04-27",
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
+              "timezone": "Asia/Tokyo"
+            },
+            {
+              "clock": "tba",
+              "decision_date": "2027-06-11",
+              "effective_date": "2027-06-14",
+              "local_time": null,
+              "meeting_start": "2027-06-10",
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
+              "timezone": "Asia/Tokyo"
+            }
+          ],
+          "retrieved_at": "2026-12-11T09:12:33Z",
+          "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
+          "timezone": "Asia/Tokyo"
+        },
+        "NZ": {
+          "clock": "verified",
+          "count": 0,
+          "decisions": [],
+          "retrieved_at": null,
+          "source_url": "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028",
+          "timezone": "Pacific/Auckland"
+        },
+        "US": {
+          "count": 5,
+          "decisions": [
+            {
+              "clock": "verified",
+              "decision_date": "2027-01-27",
+              "effective_date": "2027-01-28",
+              "local_time": "14:00",
+              "meeting_start": "2027-01-26",
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+              "timezone": "America/New_York"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-03-17",
+              "effective_date": "2027-03-18",
+              "local_time": "14:00",
+              "meeting_start": "2027-03-16",
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+              "timezone": "America/New_York"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-04-28",
+              "effective_date": "2027-04-29",
+              "local_time": "14:00",
+              "meeting_start": "2027-04-27",
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+              "timezone": "America/New_York"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-06-09",
+              "effective_date": "2027-06-10",
+              "local_time": "14:00",
+              "meeting_start": "2027-06-08",
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+              "timezone": "America/New_York"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-07-28",
+              "effective_date": "2027-07-29",
+              "local_time": "14:00",
+              "meeting_start": "2027-07-27",
+              "retrieved_at": "2026-12-11T09:12:33Z",
+              "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+              "timezone": "America/New_York"
+            }
+          ],
+          "retrieved_at": "2026-12-11T09:12:33Z",
+          "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "timezone": "America/New_York"
+        }
+      },
+      "schedule_sources": {
+        "cache_path": "data/dashboard_repair/official_release_cache.json",
+        "countries_attempted": [
+          "US",
+          "CA",
+          "EA",
+          "AU",
+          "NZ",
+          "JP"
+        ],
+        "policy_calendar_path": "data/policy_meetings.json"
+      },
+      "window_end_exclusive": "2027-01-10",
+      "window_start": "2026-12-11"
+    },
+    "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+    "funding_snapshot": {
+      "sofr_effective_date": "2026-12-09",
+      "sofr_percent": 3.91,
+      "sr3_12m": {
+        "code": "SR3Z7",
+        "expiry": "2027-12",
+        "horizon_months": 12,
+        "implied_rate": 4.665,
+        "method": "exact_sr3_expiry_month"
+      },
+      "sr3_3m": {
+        "code": "SR3H7",
+        "expiry": "2027-03",
+        "horizon_months": 3,
+        "implied_rate": 4.59,
+        "method": "exact_sr3_expiry_month"
+      },
+      "sr3_6m": {
+        "code": "SR3M7",
+        "expiry": "2027-06",
+        "horizon_months": 6,
+        "implied_rate": 4.75,
+        "method": "exact_sr3_expiry_month"
+      }
+    },
+    "fx_spots": {
+      "AUDCAD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 12.103174603174603,
+        "ret_1d": 0.37946058663687054,
+        "ret_1m": -3.520998867064906,
+        "ret_5d": -0.16106873919730091,
+        "spot": 0.9420114036151885,
+        "z_1y": -1.3647344056287798
+      },
+      "AUDCHF": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 63.29365079365079,
+        "ret_1d": 0.3534019835969904,
+        "ret_1m": -0.642307644101825,
+        "ret_5d": 0.7340240901037465,
+        "spot": 0.5655707873347082,
+        "z_1y": 0.3219685314229808
+      },
+      "AUDJPY": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 12.5,
+        "ret_1d": -0.10098589476258413,
+        "ret_1m": -2.8231501881342047,
+        "ret_5d": 0.037149896864030474,
+        "spot": 106.13854179303651,
+        "z_1y": -1.5437476841035116
+      },
+      "AUDNOK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 0.5952380952380952,
+        "ret_1d": -0.3871483842717294,
+        "ret_1m": -1.2908067023719272,
+        "ret_5d": -1.015673002966655,
+        "spot": 6.458813538760159,
+        "z_1y": -2.423564050527915
+      },
+      "AUDNZD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 64.88095238095238,
+        "ret_1d": 0.27729453876823573,
+        "ret_1m": -0.9150173427931341,
+        "ret_5d": -0.6173214738731447,
+        "spot": 1.2172146063326459,
+        "z_1y": 0.4232098159154667
+      },
+      "AUDSEK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 79.16666666666667,
+        "ret_1d": 0.4079120269790515,
+        "ret_1m": 0.3886961373806619,
+        "ret_5d": -0.28618975517735734,
+        "spot": 6.838832949168991,
+        "z_1y": 0.7961556401139251
+      },
+      "AUDUSD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 1.3888888888888888,
+        "ret_1d": -0.10269129867768179,
+        "ret_1m": -4.006717803464621,
+        "ret_5d": -0.48940433949342665,
+        "spot": 0.6584374620890452,
+        "z_1y": -2.326975689118717
+      },
+      "CADCHF": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 99.4047619047619,
+        "ret_1d": -0.02596009471219629,
+        "ret_1m": 2.983748991137092,
+        "ret_5d": 0.8965368699338727,
+        "spot": 0.6003863490019318,
+        "z_1y": 2.8779404754303974
+      },
+      "CADJPY": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 27.57936507936508,
+        "ret_1d": -0.47863026817603904,
+        "ret_1m": 0.7233166499818644,
+        "ret_5d": 0.1985384193902373,
+        "spot": 112.67224726336123,
+        "z_1y": -0.7659529555446247
+      },
+      "CADNOK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 55.357142857142854,
+        "ret_1d": -0.7637109887106419,
+        "ret_1m": 2.311582975055959,
+        "ret_5d": -0.8559829847706868,
+        "spot": 6.8564069542820345,
+        "z_1y": -0.14464722520325907
+      },
+      "CADSEK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 98.61111111111111,
+        "ret_1d": 0.028343886464310408,
+        "ret_1m": 4.052379231267689,
+        "ret_5d": -0.12532287194984004,
+        "spot": 7.259819703799098,
+        "z_1y": 2.4575241957666347
+      },
+      "CHFJPY": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 0.1984126984126984,
+        "ret_1d": -0.4527877175841466,
+        "ret_1m": -2.1949408166814233,
+        "ret_5d": -0.6917962421677748,
+        "spot": 187.66623766623766,
+        "z_1y": -2.0391984073872775
+      },
+      "CHFNOK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 8.928571428571429,
+        "ret_1d": -0.7379424645611699,
+        "ret_1m": -0.6526913446692983,
+        "ret_5d": -1.736947480133777,
+        "spot": 11.419991419991419,
+        "z_1y": -1.2364631578797338
+      },
+      "CHFSEK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 94.24603174603175,
+        "ret_1d": 0.05431808220210943,
+        "ret_1m": 1.0376688075538931,
+        "ret_5d": -1.0127797975871045,
+        "spot": 12.091913341913342,
+        "z_1y": 1.4205939023384953
+      },
+      "EURAUD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 65.67460317460318,
+        "ret_1d": -0.12721875567940355,
+        "ret_1m": 1.6274195536925218,
+        "ret_5d": 0.7516958992849654,
+        "spot": 1.6486,
+        "z_1y": -0.008352887637257589
+      },
+      "EURCAD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 2.5793650793650795,
+        "ret_1d": 0.25175908592085516,
+        "ret_1m": -1.9508807374203019,
+        "ret_5d": 0.5894164129801149,
+        "spot": 1.553,
+        "z_1y": -2.520842557450395
+      },
+      "EURCHF": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 80.15873015873017,
+        "ret_1d": 0.22573363431150906,
+        "ret_1m": 0.974658869395717,
+        "ret_5d": 1.4912376183737974,
+        "spot": 0.9324,
+        "z_1y": 0.8345672772045771
+      },
+      "EURGBP": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 4.166666666666667,
+        "ret_1d": 0.03357716752609985,
+        "ret_1m": -0.2391829510392518,
+        "ret_5d": 0.021582733812963717,
+        "spot": 0.83418,
+        "z_1y": -2.050131115171368
+      },
+      "EURJPY": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 5.357142857142857,
+        "ret_1d": -0.22807617744327047,
+        "ret_1m": -1.2416751326334907,
+        "ret_5d": 0.7891250504003189,
+        "spot": 174.98,
+        "z_1y": -2.0125919290763625
+      },
+      "EURNOK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 10.515873015873016,
+        "ret_1d": -0.5138746145940343,
+        "ret_1m": 0.31560601064581917,
+        "ret_5d": -0.2716118759951258,
+        "spot": 10.648,
+        "z_1y": -1.0486647925445427
+      },
+      "EURNZD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 80.35714285714286,
+        "ret_1d": 0.14972301242701658,
+        "ret_1m": 0.6975110397430706,
+        "ret_5d": 0.12973404520730814,
+        "spot": 2.0067,
+        "z_1y": 0.880511600661536
+      },
+      "EURSEK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 95.83333333333333,
+        "ret_1d": 0.28017433069464914,
+        "ret_1m": 2.0224414080173725,
+        "ret_5d": 0.4633548674537691,
+        "spot": 11.2745,
+        "z_1y": 1.641304917723493
+      },
+      "EURUSD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 1.3888888888888888,
+        "ret_1d": -0.22977941176471894,
+        "ret_1m": -2.4445043587669746,
+        "ret_5d": 0.25861272744065467,
+        "spot": 1.0855,
+        "z_1y": -2.565028736717626
+      },
+      "GBPAUD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 89.08730158730158,
+        "ret_1d": -0.1607419506114649,
+        "ret_1m": 1.8710778038392162,
+        "ret_5d": 0.72995562109337,
+        "spot": 1.976312066939989,
+        "z_1y": 1.4079452783549264
+      },
+      "GBPCAD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 40.27777777777778,
+        "ret_1d": 0.21810868367666547,
+        "ret_1m": -1.7158016915007512,
+        "ret_5d": 0.5677111515804967,
+        "spot": 1.8617085041597736,
+        "z_1y": -0.17912184384267332
+      },
+      "GBPCHF": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 99.8015873015873,
+        "ret_1d": 0.1920919677436128,
+        "ret_1m": 1.216752083976269,
+        "ret_5d": 1.4693377613030023,
+        "spot": 1.1177443717183342,
+        "z_1y": 2.0140892732204874
+      },
+      "GBPJPY": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 18.452380952380953,
+        "ret_1d": -0.261565518676965,
+        "ret_1m": -1.0048957208341869,
+        "ret_5d": 0.7673766957177808,
+        "spot": 209.7628809129924,
+        "z_1y": -0.9579513009324075
+      },
+      "GBPNOK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 45.833333333333336,
+        "ret_1d": -0.5472680250185546,
+        "ret_1m": 0.5561191037687596,
+        "ret_5d": -0.2931313440503791,
+        "spot": 12.764631134767075,
+        "z_1y": -0.2299113507298836
+      },
+      "GBPNZD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 99.0079365079365,
+        "ret_1d": 0.11610685950620425,
+        "ret_1m": 0.93893977464381,
+        "ret_5d": 0.10812797442145694,
+        "spot": 2.4055959145508163,
+        "z_1y": 2.238108315111248
+      },
+      "GBPSEK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 99.8015873015873,
+        "ret_1d": 0.24651439061864622,
+        "ret_1m": 2.2670467483708157,
+        "ret_5d": 0.44167680771107776,
+        "spot": 13.51566808122947,
+        "z_1y": 2.0143413823865
+      },
+      "GBPUSD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 1.7857142857142858,
+        "ret_1d": -0.2632681812925197,
+        "ret_1m": -2.210608807108494,
+        "ret_5d": 0.23697884711393336,
+        "spot": 1.3012779016519216,
+        "z_1y": -2.516145253576261
+      },
+      "NOKJPY": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 35.91269841269841,
+        "ret_1d": 0.28727466874762797,
+        "ret_1m": -1.5523817332210976,
+        "ret_5d": 1.0636258605488447,
+        "spot": 16.43313298271976,
+        "z_1y": -0.27357833835207485
+      },
+      "NOKSEK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 96.62698412698413,
+        "ret_1d": 0.7981504377746695,
+        "ret_1m": 1.7014654700789222,
+        "ret_5d": 0.7369684372467988,
+        "spot": 1.0588373403456048,
+        "z_1y": 1.4373353101957147
+      },
+      "NZDCAD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 2.5793650793650795,
+        "ret_1d": 0.1018835304029464,
+        "ret_1m": -2.6300469096183665,
+        "ret_5d": 0.45908677592736424,
+        "spot": 0.7739074101759107,
+        "z_1y": -2.4911901425227088
+      },
+      "NZDCHF": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 59.72222222222222,
+        "ret_1d": 0.0758969866297754,
+        "ret_1m": 0.27522808338653615,
+        "ret_5d": 1.3597395280724234,
+        "spot": 0.4646434444610555,
+        "z_1y": -0.026337132730884675
+      },
+      "NZDJPY": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 3.7698412698412698,
+        "ret_1d": -0.3772343831878633,
+        "ret_1m": -1.9257538268361185,
+        "ret_5d": 0.6585366589461739,
+        "spot": 87.19788707828774,
+        "z_1y": -2.007623276738289
+      },
+      "NZDNOK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 5.357142857142857,
+        "ret_1d": -0.662605554025042,
+        "ret_1m": -0.3792596511611124,
+        "ret_5d": -0.40082591353056696,
+        "spot": 5.3062241491005135,
+        "z_1y": -1.4065748517197176
+      },
+      "NZDSEK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 83.13492063492063,
+        "ret_1d": 0.13025629461944632,
+        "ret_1m": 1.3157528469113444,
+        "ret_5d": 0.3331885632451792,
+        "spot": 5.618428265311207,
+        "z_1y": 1.0777776593425332
+      },
+      "NZDUSD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 1.7857142857142858,
+        "ret_1d": -0.3789350711880246,
+        "ret_1m": -3.120251301216348,
+        "ret_5d": 0.12871169933912352,
+        "spot": 0.5409378581751133,
+        "z_1y": -2.502224433381193
+      },
+      "SEKJPY": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 2.5793650793650795,
+        "ret_1d": -0.5068304991790895,
+        "ret_1m": -3.199410341100062,
+        "ret_5d": 0.3242676729005689,
+        "spot": 15.519978713024967,
+        "z_1y": -2.0451566338075993
+      },
+      "USDCAD": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 99.0079365079365,
+        "ret_1d": 0.48264752232327623,
+        "ret_1m": 0.5059926333233156,
+        "ret_5d": 0.32995039183194574,
+        "spot": 1.430677107323814,
+        "z_1y": 1.8009504409366015
+      },
+      "USDCHF": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 99.8015873015873,
+        "ret_1d": 0.4565621318571633,
+        "ret_1m": 3.504839174552399,
+        "ret_5d": 1.229445388681083,
+        "spot": 0.8589590050667896,
+        "z_1y": 2.6613251314275495
+      },
+      "USDJPY": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 87.89682539682539,
+        "ret_1d": 0.0017071570167948025,
+        "ret_1m": 1.2329692122696745,
+        "ret_5d": 0.5291438895149048,
+        "spot": 161.19760479041918,
+        "z_1y": 1.1962775731164967
+      },
+      "USDNOK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 82.73809523809524,
+        "ret_1d": -0.28474949855209486,
+        "ret_1m": 2.8292720479462075,
+        "ret_5d": -0.52885691215101,
+        "spot": 9.809304467987102,
+        "z_1y": 0.9321651876725172
+      },
+      "USDSEK": {
+        "as_of": "2026-12-10",
+        "pctile_1y": 99.4047619047619,
+        "ret_1d": 0.5111282098533287,
+        "ret_1m": 4.578876604975535,
+        "ret_5d": 0.2042140165750439,
+        "spot": 10.386457853523723,
+        "z_1y": 2.39037514784427
+      }
+    },
+    "fx_technical_daily": {
+      "AUDCAD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 0.942011,
+        "close_range_high_20": 0.967461,
+        "close_range_low_20": 0.936734,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.1718,
+        "ret_20d": -3.0723,
+        "ret_5d": -0.1611,
+        "rsi_14": 37.29,
+        "sma_20": 0.948863
+      },
+      "AUDCHF": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 0.565571,
+        "close_range_high_20": 0.568885,
+        "close_range_low_20": 0.545842,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.8562,
+        "ret_20d": -0.4738,
+        "ret_5d": 0.734,
+        "rsi_14": 52.49,
+        "sma_20": 0.560861
+      },
+      "AUDJPY": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 106.138542,
+        "close_range_high_20": 108.564587,
+        "close_range_low_20": 104.674357,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.3764,
+        "ret_20d": -2.5584,
+        "ret_5d": 0.0371,
+        "rsi_14": 42.73,
+        "sma_20": 106.310047
+      },
+      "AUDNOK": {
+        "breakout_down_20": true,
+        "breakout_up_20": false,
+        "close": 6.458814,
+        "close_range_high_20": 6.536427,
+        "close_range_low_20": 6.458814,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.0,
+        "ret_20d": -0.6628,
+        "ret_5d": -1.0157,
+        "rsi_14": 37.04,
+        "sma_20": 6.498256
+      },
+      "AUDNZD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 1.217215,
+        "close_range_high_20": 1.226547,
+        "close_range_low_20": 1.204398,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.5787,
+        "ret_20d": -0.8381,
+        "ret_5d": -0.6173,
+        "rsi_14": 44.1,
+        "sma_20": 1.21829
+      },
+      "AUDSEK": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 6.838833,
+        "close_range_high_20": 6.858461,
+        "close_range_low_20": 6.752283,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.8151,
+        "ret_20d": 0.43,
+        "ret_5d": -0.2862,
+        "rsi_14": 51.53,
+        "sma_20": 6.813648
+      },
+      "AUDUSD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 0.658437,
+        "close_range_high_20": 0.678536,
+        "close_range_low_20": 0.656835,
+        "failed_breakout_down_20": true,
+        "range_position_20": 0.0738,
+        "ret_20d": -3.4656,
+        "ret_5d": -0.4894,
+        "rsi_14": 34.18,
+        "sma_20": 0.66467
+      },
+      "CADCHF": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 0.600386,
+        "close_range_high_20": 0.600542,
+        "close_range_low_20": 0.582708,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.9913,
+        "ret_20d": 2.6809,
+        "ret_5d": 0.8965,
+        "rsi_14": 72.51,
+        "sma_20": 0.591119
+      },
+      "CADJPY": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 112.672247,
+        "close_range_high_20": 113.214124,
+        "close_range_low_20": 110.756795,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.7795,
+        "ret_20d": 0.5302,
+        "ret_5d": 0.1985,
+        "rsi_14": 54.03,
+        "sma_20": 112.043277
+      },
+      "CADNOK": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 6.856407,
+        "close_range_high_20": 6.974111,
+        "close_range_low_20": 6.707387,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.5587,
+        "ret_20d": 2.4859,
+        "ret_5d": -0.856,
+        "rsi_14": 53.84,
+        "sma_20": 6.849218
+      },
+      "CADSEK": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 7.25982,
+        "close_range_high_20": 7.290423,
+        "close_range_low_20": 7.048801,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.8733,
+        "ret_20d": 3.6133,
+        "ret_5d": -0.1253,
+        "rsi_14": 66.26,
+        "sma_20": 7.1816
+      },
+      "CHFJPY": {
+        "breakout_down_20": true,
+        "breakout_up_20": false,
+        "close": 187.666238,
+        "close_range_high_20": 191.766648,
+        "close_range_low_20": 187.666238,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.0,
+        "ret_20d": -2.0946,
+        "ret_5d": -0.6918,
+        "rsi_14": 35.97,
+        "sma_20": 189.552771
+      },
+      "CHFNOK": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 11.419991,
+        "close_range_high_20": 11.863291,
+        "close_range_low_20": 11.406756,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.029,
+        "ret_20d": -0.1899,
+        "ret_5d": -1.7369,
+        "rsi_14": 41.27,
+        "sma_20": 11.587312
+      },
+      "CHFSEK": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 12.091913,
+        "close_range_high_20": 12.370391,
+        "close_range_low_20": 11.987373,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.2729,
+        "ret_20d": 0.908,
+        "ret_5d": -1.0128,
+        "rsi_14": 47.84,
+        "sma_20": 12.149458
+      },
+      "EURAUD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 1.6486,
+        "close_range_high_20": 1.6644,
+        "close_range_low_20": 1.6288,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.5562,
+        "ret_20d": 1.4773,
+        "ret_5d": 0.7517,
+        "rsi_14": 59.22,
+        "sma_20": 1.64378
+      },
+      "EURCAD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 1.553,
+        "close_range_high_20": 1.5758,
+        "close_range_low_20": 1.5412,
+        "failed_breakout_down_20": true,
+        "range_position_20": 0.341,
+        "ret_20d": -1.6404,
+        "ret_5d": 0.5894,
+        "rsi_14": 41.14,
+        "sma_20": 1.559655
+      },
+      "EURCHF": {
+        "breakout_down_20": false,
+        "breakout_up_20": true,
+        "close": 0.9324,
+        "close_range_high_20": 0.9324,
+        "close_range_low_20": 0.9085,
+        "failed_breakout_down_20": false,
+        "range_position_20": 1.0,
+        "ret_20d": 0.9965,
+        "ret_5d": 1.4912,
+        "rsi_14": 62.84,
+        "sma_20": 0.92189
+      },
+      "EURGBP": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 0.83418,
+        "close_range_high_20": 0.83755,
+        "close_range_low_20": 0.8329,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.2753,
+        "ret_20d": -0.2117,
+        "ret_5d": 0.0216,
+        "rsi_14": 42.71,
+        "sma_20": 0.83524
+      },
+      "EURJPY": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 174.98,
+        "close_range_high_20": 176.83,
+        "close_range_low_20": 173.61,
+        "failed_breakout_down_20": true,
+        "range_position_20": 0.4255,
+        "ret_20d": -1.1189,
+        "ret_5d": 0.7891,
+        "rsi_14": 48.24,
+        "sma_20": 174.7425
+      },
+      "EURNOK": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 10.648,
+        "close_range_high_20": 10.7778,
+        "close_range_low_20": 10.5695,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.3769,
+        "ret_20d": 0.8047,
+        "ret_5d": -0.2716,
+        "rsi_14": 48.79,
+        "sma_20": 10.681655
+      },
+      "EURNZD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 2.0067,
+        "close_range_high_20": 2.0119,
+        "close_range_low_20": 1.989,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.7729,
+        "ret_20d": 0.6268,
+        "ret_5d": 0.1297,
+        "rsi_14": 54.96,
+        "sma_20": 2.002555
+      },
+      "EURSEK": {
+        "breakout_down_20": false,
+        "breakout_up_20": true,
+        "close": 11.2745,
+        "close_range_high_20": 11.2745,
+        "close_range_low_20": 11.095,
+        "failed_breakout_down_20": false,
+        "range_position_20": 1.0,
+        "ret_20d": 1.9136,
+        "ret_5d": 0.4634,
+        "rsi_14": 65.31,
+        "sma_20": 11.2
+      },
+      "EURUSD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 1.0855,
+        "close_range_high_20": 1.1052,
+        "close_range_low_20": 1.0801,
+        "failed_breakout_down_20": true,
+        "range_position_20": 0.2151,
+        "ret_20d": -2.0395,
+        "ret_5d": 0.2586,
+        "rsi_14": 36.51,
+        "sma_20": 1.092525
+      },
+      "GBPAUD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 1.976312,
+        "close_range_high_20": 1.987818,
+        "close_range_low_20": 1.949281,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.7014,
+        "ret_20d": 1.6926,
+        "ret_5d": 0.73,
+        "rsi_14": 62.16,
+        "sma_20": 1.968026
+      },
+      "GBPCAD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 1.861709,
+        "close_range_high_20": 1.885853,
+        "close_range_low_20": 1.846181,
+        "failed_breakout_down_20": true,
+        "range_position_20": 0.3914,
+        "ret_20d": -1.4317,
+        "ret_5d": 0.5677,
+        "rsi_14": 45.15,
+        "sma_20": 1.867312
+      },
+      "GBPCHF": {
+        "breakout_down_20": false,
+        "breakout_up_20": true,
+        "close": 1.117744,
+        "close_range_high_20": 1.117744,
+        "close_range_low_20": 1.085035,
+        "failed_breakout_down_20": false,
+        "range_position_20": 1.0,
+        "ret_20d": 1.2108,
+        "ret_5d": 1.4693,
+        "rsi_14": 65.39,
+        "sma_20": 1.10375
+      },
+      "GBPJPY": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 209.762881,
+        "close_range_high_20": 211.622925,
+        "close_range_low_20": 207.964337,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.4916,
+        "ret_20d": -0.9091,
+        "ret_5d": 0.7674,
+        "rsi_14": 50.92,
+        "sma_20": 209.213059
+      },
+      "GBPNOK": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 12.764631,
+        "close_range_high_20": 12.885881,
+        "close_range_low_20": 12.649146,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.4878,
+        "ret_20d": 1.0186,
+        "ret_5d": -0.2931,
+        "rsi_14": 51.77,
+        "sma_20": 12.788686
+      },
+      "GBPNZD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 2.405596,
+        "close_range_high_20": 2.411734,
+        "close_range_low_20": 2.379727,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.8082,
+        "ret_20d": 0.8403,
+        "ret_5d": 0.1081,
+        "rsi_14": 59.09,
+        "sma_20": 2.397585
+      },
+      "GBPSEK": {
+        "breakout_down_20": false,
+        "breakout_up_20": true,
+        "close": 13.515668,
+        "close_range_high_20": 13.515668,
+        "close_range_low_20": 13.293003,
+        "failed_breakout_down_20": false,
+        "range_position_20": 1.0,
+        "ret_20d": 2.1299,
+        "ret_5d": 0.4417,
+        "rsi_14": 64.75,
+        "sma_20": 13.409329
+      },
+      "GBPUSD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 1.301278,
+        "close_range_high_20": 1.322658,
+        "close_range_low_20": 1.294882,
+        "failed_breakout_down_20": true,
+        "range_position_20": 0.2303,
+        "ret_20d": -1.8317,
+        "ret_5d": 0.237,
+        "rsi_14": 37.9,
+        "sma_20": 1.308036
+      },
+      "NOKJPY": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 16.433133,
+        "close_range_high_20": 16.730214,
+        "close_range_low_20": 16.164709,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.4747,
+        "ret_20d": -1.9082,
+        "ret_5d": 1.0636,
+        "rsi_14": 49.44,
+        "sma_20": 16.359914
+      },
+      "NOKSEK": {
+        "breakout_down_20": false,
+        "breakout_up_20": true,
+        "close": 1.058837,
+        "close_range_high_20": 1.058837,
+        "close_range_low_20": 1.042745,
+        "failed_breakout_down_20": false,
+        "range_position_20": 1.0,
+        "ret_20d": 1.1001,
+        "ret_5d": 0.737,
+        "rsi_14": 61.43,
+        "sma_20": 1.048538
+      },
+      "NZDCAD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 0.773907,
+        "close_range_high_20": 0.790297,
+        "close_range_low_20": 0.766118,
+        "failed_breakout_down_20": true,
+        "range_position_20": 0.3222,
+        "ret_20d": -2.2531,
+        "ret_5d": 0.4591,
+        "rsi_14": 41.06,
+        "sma_20": 0.77885
+      },
+      "NZDCHF": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 0.464643,
+        "close_range_high_20": 0.465661,
+        "close_range_low_20": 0.453208,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.9183,
+        "ret_20d": 0.3674,
+        "ret_5d": 1.3597,
+        "rsi_14": 56.6,
+        "sma_20": 0.460361
+      },
+      "NZDJPY": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 87.197887,
+        "close_range_high_20": 88.512364,
+        "close_range_low_20": 86.469155,
+        "failed_breakout_down_20": true,
+        "range_position_20": 0.3567,
+        "ret_20d": -1.7348,
+        "ret_5d": 0.6585,
+        "rsi_14": 46.42,
+        "sma_20": 87.261126
+      },
+      "NZDNOK": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 5.306224,
+        "close_range_high_20": 5.376534,
+        "close_range_low_20": 5.29057,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.1821,
+        "ret_20d": 0.1768,
+        "ret_5d": -0.4008,
+        "rsi_14": 44.9,
+        "sma_20": 5.334003
+      },
+      "NZDSEK": {
+        "breakout_down_20": false,
+        "breakout_up_20": true,
+        "close": 5.618428,
+        "close_range_high_20": 5.618428,
+        "close_range_low_20": 5.555556,
+        "failed_breakout_down_20": false,
+        "range_position_20": 1.0,
+        "ret_20d": 1.2788,
+        "ret_5d": 0.3332,
+        "rsi_14": 58.01,
+        "sma_20": 5.592851
+      },
+      "NZDUSD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 0.540938,
+        "close_range_high_20": 0.553209,
+        "close_range_low_20": 0.536909,
+        "failed_breakout_down_20": true,
+        "range_position_20": 0.2472,
+        "ret_20d": -2.6497,
+        "ret_5d": 0.1287,
+        "rsi_14": 37.88,
+        "sma_20": 0.545577
+      },
+      "SEKJPY": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 15.519979,
+        "close_range_high_20": 15.919874,
+        "close_range_low_20": 15.469815,
+        "failed_breakout_down_20": true,
+        "range_position_20": 0.1115,
+        "ret_20d": -2.9756,
+        "ret_5d": 0.3243,
+        "rsi_14": 41.78,
+        "sma_20": 15.602517
+      },
+      "USDCAD": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 1.430677,
+        "close_range_high_20": 1.436237,
+        "close_range_low_20": 1.421721,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.617,
+        "ret_20d": 0.4075,
+        "ret_5d": 0.33,
+        "rsi_14": 59.94,
+        "sma_20": 1.427564
+      },
+      "USDCHF": {
+        "breakout_down_20": false,
+        "breakout_up_20": true,
+        "close": 0.858959,
+        "close_range_high_20": 0.858959,
+        "close_range_low_20": 0.830818,
+        "failed_breakout_down_20": false,
+        "range_position_20": 1.0,
+        "ret_20d": 3.0993,
+        "ret_5d": 1.2294,
+        "rsi_14": 73.19,
+        "sma_20": 0.843852
+      },
+      "USDJPY": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 161.197605,
+        "close_range_high_20": 161.357775,
+        "close_range_low_20": 158.644222,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.941,
+        "ret_20d": 0.9398,
+        "ret_5d": 0.5291,
+        "rsi_14": 62.58,
+        "sma_20": 159.947199
+      },
+      "USDNOK": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 9.809304,
+        "close_range_high_20": 9.951393,
+        "close_range_low_20": 9.563427,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.6338,
+        "ret_20d": 2.9034,
+        "ret_5d": -0.5289,
+        "rsi_14": 58.53,
+        "sma_20": 9.777581
+      },
+      "USDSEK": {
+        "breakout_down_20": false,
+        "breakout_up_20": false,
+        "close": 10.386458,
+        "close_range_high_20": 10.40274,
+        "close_range_low_20": 10.050217,
+        "failed_breakout_down_20": false,
+        "range_position_20": 0.9538,
+        "ret_20d": 4.0355,
+        "ret_5d": 0.2042,
+        "rsi_14": 65.51,
+        "sma_20": 10.252085
+      }
+    },
+    "learning_obligations": {
+      "identities": "standing_traders_and_automated_pms",
+      "manifest_sha256": "790f99466b48ba332a4693f7abb1cac2584aa357cff22b9747a4dd8bf5c2b038",
+      "obligation_count": 3,
+      "overnight_run_id": "overnight-20261211",
+      "review_id": "review-001",
+      "schema_version": 1,
+      "type": "LEARNING_OBLIGATION_MANIFEST"
+    },
+    "overnight_run_id": "overnight-20261211",
+    "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+    "research_supplement": {
+      "central_bank_research": [
+        {
+          "headline": "Fed Chairman Kevin Warsh stresses importance of AI to the economy, but says it could disappoint",
+          "published_at": "2026-11-16T12:46:07-05:00",
+          "summary": "Fed Chair Kevin Warsh emphasized AI\u2019s economic importance while warning that its payoff could disappoint."
+        },
+        {
+          "headline": "ECB's Vujcic warns AI and high debt threaten financial stability",
+          "published_at": "2026-11-15T19:30:00-05:00",
+          "summary": "ECB Vice President Boris Vujcic cited AI expansion and elevated public debt as the main threats to financial stability."
+        }
+      ],
+      "news": [
+        {
+          "headline": "Big US Bank Stocks Fall Into Bear Market as Fed Hikes Loom",
+          "published_at": "2026-12-10T08:08:00-05:00",
+          "source_name": "Bloomberg",
+          "summary": "Shares of large US lenders are on track to enter their first bear market since April 2025 after a report showing a slight easing in inflation wasn\u2019t enough to alter bets the Federal Reserve will raise ..."
+        },
+        {
+          "headline": "Japan Bonds Rally as AI-Driven Stock Selloff Spurs Haven Demand",
+          "published_at": "2026-12-10T15:03:00-05:00",
+          "source_name": "Bloomberg",
+          "summary": "Japanese government bonds broadly rallied Friday, tracking gains in US Treasuries, as a rout in technology shares fueled by concerns over the financing of the artificial intelligence boom drove ..."
+        },
+        {
+          "headline": "IRFC Modernizes Treasury Risk Management as Its Financing Model Evolves",
+          "published_at": "2026-12-10T19:39:00-05:00",
+          "source_name": "Bloomberg",
+          "summary": "Indian Railway Finance Corporation Limited (IRFC) is the dedicated financing arm of Indian Railways. Established in 1986, the company raises funds from domestic and international markets to support ..."
+        },
+        {
+          "headline": "US-Aktien fallen: S&P 500 minus 2,9% \u2014 das sagen Analysten zu KI- und Zinssorgen",
+          "published_at": "2026-12-10T11:00:00-05:00",
+          "source_name": "Bloomberg",
+          "summary": "Aktienm\u00e4rkte sind am Donnerstag abgesackt. Die hartn\u00e4ckige Inflation best\u00e4rkte die Erwartungen, dass die Federal Reserve die Zinsen weiter erh\u00f6hen wird, w\u00e4hrend Sorgen um die Finanzierung k\u00fcnstlicher ..."
+        },
+        {
+          "headline": "Junk bond yields top 18% as CCC stress grows. What it means for fund investors",
+          "published_at": "2026-12-10T07:42:37-05:00",
+          "source_name": "CNBC",
+          "summary": "Headline-only public metadata; article body was not retrieved."
+        },
+        {
+          "headline": "Japanese Bonds Drop as Fed Rate-Hike Bets Drive Treasury Selloff",
+          "published_at": "2026-12-01T11:00:00-05:00",
+          "source_name": "Bloomberg",
+          "summary": "Japanese government bonds fell broadly on Wednesday, tracking a sharp selloff in US Treasuries overnight as expectations for further Federal Reserve interest-rate hikes mounted."
+        },
+        {
+          "headline": "US 10-Year Yield Tops 5% as Wagers on Fed Rate Hikes Mount",
+          "published_at": "2026-12-01T03:13:00-05:00",
+          "source_name": "Bloomberg",
+          "summary": "Treasuries fell, pushing the yield on the 10-year note above 5%, as investors continued to migrate back into stocks and oil prices rose."
+        },
+        {
+          "headline": "Bob Michele Sees \u2018Good-as-It-Gets\u2019 Bond Market Before Fed Hike",
+          "published_at": "2026-12-01T01:51:00-05:00",
+          "source_name": "Bloomberg",
+          "summary": "JPMorgan Asset Management\u2019s Bob Michele said the US bond market is \u201cabout perfect right now,\u201d with 5% yields on 10-year Treasuries and a wave of high-grade corporate issuance likely cushioning ..."
+        },
+        {
+          "headline": "AI debt selloff exposes growing divide in financing its growth",
+          "published_at": "2026-12-01T16:03:00-05:00",
+          "source_name": "Reuters",
+          "summary": "A selloff in AI-related debt is splitting the sector between companies funded by established earnings and borrowers relying on future revenue, and \u200cbetween capital-heavy infrastructure builders and ..."
+        },
+        {
+          "headline": "SpaceX, CoreWeave tap structured deals as AI financing shifts beyond bonds",
+          "published_at": "2026-12-01T13:37:32-05:00",
+          "source_name": "CNBC",
+          "summary": "Headline-only public metadata; article body was not retrieved."
+        },
+        {
+          "headline": "Yen\u2019s Slide Past 160 Tests Tokyo as Traders Eye Fed Decision",
+          "published_at": "2026-12-01T13:45:00-05:00",
+          "source_name": "Bloomberg",
+          "summary": "The yen\u2019s slide past 160 per dollar is testing Japanese authorities\u2019 tolerance for further weakness, with traders betting Tokyo may hold off on intervention until after next week\u2019s Federal Reserve ..."
+        },
+        {
+          "headline": "Bank of Canada announces finalists for the twelfth annual Governor\u2019s Challenge",
+          "published_at": "2026-12-01T05:00:54-05:00",
+          "source_name": "Bank of Canada",
+          "summary": "The Bank of Canada has announced the five finalist teams in the 2026-27 edition of The Governor\u2019s Challenge, a competition where university students simulate the role of advisor to the Bank\u2019s Governing Council."
+        },
+        {
+          "headline": "Yen at Weakest Since July Puts Traders on Intervention Watch",
+          "published_at": "2026-12-01T03:55:00-05:00",
+          "source_name": "Bloomberg",
+          "summary": "The yen weakened past the closely watched level of 160 per US dollar, putting traders on alert for potential steps from Japanese authorities to support the currency."
+        },
+        {
+          "headline": "Apollo\u2019s Slok Says Fed Risks \u2018Big Mistake\u2019 With a December Hike",
+          "published_at": "2026-12-01T02:31:00-05:00",
+          "source_name": "Bloomberg",
+          "summary": "The Federal Reserve should keep interest rates steady at its meeting next week to avoid a \u201cbig mistake\u201d that could dent economic growth, according to Apollo Global Management Inc. Chief Economist ..."
+        },
+        {
+          "headline": "BlackRock Japan Upbeat on JGBs as Global Buyers Eye Lofty Yields",
+          "published_at": "2026-11-29T08:00:00-05:00",
+          "source_name": null,
+          "summary": "BlackRock Inc.\u2019s Japan team sees higher Japanese government bond yields drawing greater global investor interest in one of the world\u2019s largest sovereign debt markets."
+        },
+        {
+          "headline": "Mideast Looks to Oil Storage Near Consumers, Energy Aspects Says",
+          "published_at": "2026-12-01T17:15:00-05:00",
+          "source_name": "Bloomberg",
+          "summary": "State-run energy giants in the Persian Gulf region are likely to store more oil closer to their consumers as a safeguard against future supply disruptions, according to the founder of consultancy ..."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Bloomberg",
+          "role": "frozen_news_source"
+        },
+        {
+          "name": "CNBC",
+          "role": "frozen_news_source"
+        },
+        {
+          "name": "Reuters",
+          "role": "frozen_news_source"
+        },
+        {
+          "name": "Bank of Canada",
+          "role": "frozen_news_source"
+        }
+      ],
+      "summary": "Overnight trade left the dollar in command and European and commodity FX on the back foot. USD/JPY sat at 161.20, near a 20-session high, while USD/CHF at 0.859 broke to the upside and USDCAD held firm; EUR/USD at 1.0855 and AUD/USD at 0.6584, down 3.5% over 20 days, marked the other side of the ledger. US money markets still price policy above the 3.91% SOFR fixing, with three- and six-month SR3 near 4.59% and 4.75% and the two- and ten-year at 4.78% and 4.93% versus a 3.875% funds rate\u2014backdrop for December stories of large US bank stocks in bear territory, a 2.9% S&P slide on AI and rate worries, and a rally in Japanese bonds on haven demand. WTI at 81.91, Brent at 90.18, and gold at 3745.80 kept commodities firm; the VIX was 20.73. Next: Canada CPI on December 14, US PPI on the 15th, and the ECB plus euro-area HICP on the 17th, then Canada retail sales and late-month US GDP and income data."
+    },
+    "review_id": "review-001",
+    "schema_version": 1,
+    "sovereign_yields": {
+      "AU": {
+        "latest_observation": "2026-12-09",
+        "status": "ok",
+        "tenors": {
+          "10Y": 4.762,
+          "2Y": 4.545,
+          "5Y": 4.442
+        }
+      },
+      "CA": {
+        "latest_observation": "2026-12-09",
+        "status": "ok",
+        "tenors": {
+          "10Y": 3.62,
+          "2Y": 3.23,
+          "5Y": 3.36,
+          "LONG": 4.04
+        }
+      },
+      "EA": {
+        "latest_observation": "2026-12-10",
+        "status": "ok",
+        "tenors": {
+          "10Y": 3.17,
+          "2Y": 3.02,
+          "30Y": 3.59,
+          "5Y": 3.02
+        }
+      },
+      "JP": {
+        "latest_observation": "2026-12-10",
+        "status": "ok",
+        "tenors": {
+          "10Y": 2.681,
+          "2Y": 1.823,
+          "30Y": 3.947,
+          "5Y": 2.086
+        }
+      },
+      "NZ": {
+        "latest_observation": null,
+        "status": "unavailable",
+        "tenors": {
+          "10Y": null,
+          "2Y": null,
+          "5Y": null
+        }
+      },
+      "US": {
+        "latest_observation": "2026-12-10",
+        "status": "ok",
+        "tenors": {
+          "10Y": 4.93,
+          "2Y": 4.78,
+          "30Y": 5.3,
+          "5Y": 4.78
+        }
+      }
+    },
+    "trade_permissions": {
+      "block_why": null,
+      "blocked_expressions": [],
+      "blocked_legs": [],
+      "blocked_sources": [],
+      "countries": {
+        "AU": {
+          "eligible": true,
+          "gaps": [
+            "AU.Activity.business_surveys",
+            "AU.Consumer.confidence",
+            "AU.Consumer.retail"
+          ],
+          "scored_status": "partial"
+        },
+        "CA": {
+          "eligible": true,
+          "gaps": [
+            "CA.Consumer.confidence",
+            "CA.Activity.business_surveys",
+            "CA.Consumer.retail"
+          ],
+          "scored_status": "partial"
+        },
+        "EA": {
+          "eligible": true,
+          "gaps": [
+            "EA.Consumer.income",
+            "EA.Activity.business_surveys"
+          ],
+          "scored_status": "partial"
+        },
+        "JP": {
+          "eligible": true,
+          "gaps": [
+            "JP.Consumer.income",
+            "JP.Activity.gdp_domestic_demand",
+            "JP.Activity.business_surveys",
+            "JP.Consumer.spending",
+            "JP.Consumer.confidence",
+            "JP.Inflation.headline",
+            "JP.Inflation.underlying",
+            "JP.Labor.employment",
+            "JP.Labor.unemployment",
+            "JP.Labor.wages"
+          ],
+          "scored_status": "blocked"
+        },
+        "NZ": {
+          "eligible": true,
+          "gaps": [
+            "NZ.Consumer.confidence",
+            "NZ.Consumer.income"
+          ],
+          "scored_status": "partial",
+          "sovereign_admission": "research_only"
+        },
+        "US": {
+          "eligible": true,
+          "gaps": [],
+          "scored_status": "ok"
+        }
+      },
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "expansion_rule": "country_and_expression_specific",
+      "hold_decisions_emitted": 0,
+      "partial_expressions": [
+        "activity:US",
+        "activity:CA",
+        "activity:AU",
+        "activity:NZ",
+        "activity:EA",
+        "activity:JP",
+        "macro:CA",
+        "macro:AU",
+        "macro:NZ"
+      ],
+      "partial_legs": [
+        "NZ_rates"
+      ],
+      "quarantine_mode": null,
+      "quarantine_reason": null,
+      "quarantined_positions": [],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Consumer.retail",
+        "AU.Consumer.retail",
+        "EA.Consumer.income",
+        "EA.Activity.business_surveys",
+        "JP.Consumer.income",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.spending",
+        "JP.Consumer.confidence",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "restricted_seats": [],
+      "seat_risk": {},
+      "source_health": [],
+      "synthetic_holds": false,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_eligible": true,
+      "trader_execution": "allowed"
+    },
+    "type": "OVERNIGHT_AGENT_EVIDENCE_PACKET"
+  },
+  "base_packet_sha256": "b142e4dbe4a2ec85a9658ee934c0dc7b06bf7bb84ed165328738fb92ce9f9550",
+  "decisions": {
+    "carry-is-king": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "Spot dollar-yen is the cleaner positive-carry hold. US and Canada two-year receives pay through cash, and the Australia two-year receive is below cash.",
+            "selected": "spot",
+            "spot_candidate": {
+              "asset_class": "spot_fx",
+              "instrument": "USDJPY",
+              "rationale": "The open long of 5 million from 159.97, marked at 161.20, is the carry. SOFR at 3.91 versus yen overnight near 1.23 still pays the holder."
+            }
+          },
+          "instrument": "USDJPY",
+          "notional_usd": 5000000,
+          "position_id": "pos-f9d4174687a1",
+          "side": "long"
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "The long is invalidated by a cash-regime change that closes the gap between SOFR at 3.91 and yen overnight near 1.23, or by a large path reprice back through the 159.97 entry. A small backup from the highs is not the invalidation.",
+      "memory_context_sha256": "16aceeec97be5a21c71d7fdfd9c009be3c73fff9462752f39a676645d0d7d6b6",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "carry-is-king",
+      "thesis": "Hold long USDJPY, 5 million, from 159.97 with spot at 161.20. SOFR at 3.91 against yen overnight near 1.23, and against the Japan two-year at 1.82, still pays the holder. A US or Canada two-year receive pays through cash, at 4.78 versus funds of 3.875 and at 3.23 versus Canada cash of 2.50. Australia's two-year at 4.55 sits below cash at 4.85, so that receive has no cushion. Spot near the twenty-session high is a reason to keep the size already owned, not to add."
+    },
+    "catalyst-junkie": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "The two-year at 4.78 and six-month SR3 at 4.75 already hold the hike. Euro-dollar at 1.0855, dollar-yen at 161.20 and dollar-franc at 0.859 are the same priced dollar bid, so no new expression is opened ahead of the December data.",
+            "selected": "none",
+            "spot_candidate": null
+          }
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "The flat book ends if the December 15 PPI or the December 17 ECB removes the hike from the two-year and leaves a marked instrument to enter against that break, or if euro-dollar or dollar-yen prints a fresh dislocation against an unchanged 4.78 two-year.",
+      "memory_context_sha256": "b9e1dfcf87d628fed43a26ce2f677e8431069dbadf9b3f1f51da8fa0dcbfd1cc",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "postmortems": [
+        {
+          "causal": {
+            "assumptions_right": "The hike path stayed in the curve, and the frozen euro-dollar mark is below the 1.09 exit, so the belief that an intact hike path would weigh on the pair agrees with the latest print. Neither written invalidation had printed at the close.",
+            "assumptions_wrong_or_underweighted": "The exit treated an unchanged mark after about 13 hours as enough reason to flatten. That underweighted the written invalidation, which was still unmet, and it underweighted that a hike already sitting in the two-year can keep working on spot after the first session.",
+            "causal_divergence": "Nothing at the 13-hour close had killed the short. Entry and exit were the same price, so the flatten hid that the position was still inside its own hold rules. The later 1.0855 mark is the direction the short was waiting on, and it exists only after the risk had been taken off.",
+            "decision_quality_attribution": "timing",
+            "future_implication": "A catalyst position with a silent invalidation stays on through an unchanged first-day mark. The later choice of instrument still has to respect that a front SOFR pay is the wrong way to carry a hike the two-year already holds.",
+            "observed_reality": "The short was closed on 2026-12-02 at 1.09, flat, after about 13 hours, while neither kill condition had printed. The frozen euro-dollar mark is 1.0855, and the hike path is still in the curve, with SOFR at 3.91, the US two-year at 4.78, six-month SR3 at 4.75 and funds still at 3.875.",
+            "original_belief": "The short euro-dollar opened on 2026-12-01 at 1.09 was a bet that the December hike path would keep pressure on the pair until that path was dropped or euro-dollar reversed its five-day decline while hike headlines faded.",
+            "same_information_counterfactual": "On the information available at the close, hike headlines had not faded and euro-dollar had not reversed the five-day decline, so the short should have stayed open at 1.09 under the invalidation that was actually written."
+          },
+          "expression_assessment": "Euro-dollar was a markable way to hold that path, and the lower frozen spot shows the instrument was not what failed. A front SOFR pay would have been the wrong substitute because the two-year already held the hike.",
+          "future_rule": "Do not flatten a live catalyst position at an unchanged price unless one of its written invalidation conditions has already printed.",
+          "lesson": "An unchanged mark inside the first day does not close a catalyst position. The position stays until a written invalidation prints or the dated catalyst has passed.",
+          "postmortem_id": "pmd-34c807365b13",
+          "thesis_assessment": "The hike-path short agrees with the frozen facts. The path is still in the curve, funds are still 3.875, the two-year is still 4.78, and euro-dollar is 1.0855 versus the 1.09 close.",
+          "timing_assessment": "About 13 hours was not the horizon. The horizon was the path and the five-day reversal test. Neither had printed at the flat exit, so the close was early relative to a catalyst the frozen curve still shows as open.",
+          "trade_id": "trd-trader-catalyst-junkie-pos-2b921ef7116b",
+          "what_failed": "The exit failed. The short was taken off at the entry price after about 13 hours while both written kill conditions were still unmet, so the book was flat before the frozen mark of 1.0855."
+        }
+      ],
+      "review_id": "review-001",
+      "seat": "catalyst-junkie",
+      "thesis": "The book stays flat. Funds at 3.875 and the US two-year at 4.78 already hold the hike, with six-month SR3 at 4.75 and euro-dollar already at 1.0855 versus the prior 1.09 short. Dollar-yen at 161.20 and dollar-franc at 0.859 carry the same dollar bid. Canada CPI on December 14, US PPI on December 15 and the ECB on December 17 can confirm or break that path, and nothing here shows a fresh spot gap those prints must close. A front SOFR pay is the wrong replacement for a hike the two-year already holds."
+    },
+    "chart-guy": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "No five-day or twenty-day setup has both an adverse close and a farther target. Dollar-franc is extended at RSI 73, euro's failed breakdown is still below the average, and the Australian dollar has not closed through 0.657.",
+            "selected": "none",
+            "spot_candidate": null
+          }
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "No daily-close invalidation is live on a flat book. Standing aside changes only on a later fixing that gives one cross an adverse close already on the tape and a favorable close-range target farther than that distance. A USDCHF close back through the twenty-session average at 0.844 would remove the breakout-above-average read.",
+      "memory_context_sha256": "6b58c7407dcee8accb6651c9d64744edff0ee6bbf22c6a9afa3d1a4067fbb759",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "chart-guy",
+      "thesis": "The book stays flat. This is not a five-day mark and not a twenty-day mark. USDCHF closed 0.859 as a twenty-session upside breakout with RSI 73, a five-day return of 1.23 percent and a twenty-day return of 3.10 percent, but that RSI is the extension zone and the tape has no cited adverse close against a farther target. EURUSD at 1.0855 flags a failed downside break but remains below the twenty-session average. AUDUSD at 0.6584 has not closed through the twenty-session low at 0.657. USDJPY at 161.20 is near the high at 161.36 and is not a fresh breakout."
+    },
+    "cross-merchant": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "Spot euro-yen is the live non-dollar book. Euro yields still clear Japan, and the cross at 174.98 is the residual rather than a fresh AUDCAD reverse.",
+            "selected": "spot",
+            "spot_candidate": {
+              "asset_class": "spot_fx",
+              "instrument": "EURJPY",
+              "rationale": "Euro-yen isolates the euro yield premium over Japan. Dollar-yen at 161.20 is a separate dollar extreme and would mix that gap with the dollar."
+            }
+          },
+          "instrument": "EURJPY",
+          "notional_usd": 6000000,
+          "position_id": "pos-070a1e04a209",
+          "side": "long"
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "The long ends if the December 17 ECB meeting removes the euro's yield premium over Japan, or if yen strength extends through the twenty-session low near 173.61. A further haven bid that takes EURJPY through that low also ends it.",
+      "memory_context_sha256": "157e690d7c6bf356a99fb946d554b7b772b486164418353ec6a6896f7dad1aa0",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "cross-merchant",
+      "thesis": "Hold long EURJPY, 6 million. The euro two-year at 3.02 and ten-year at 3.17 still clear Japan at 1.82 and 2.68. Spot at 174.98 is near the twenty-session average of 174.74, with RSI 48. Dollar-yen at 161.20 is the dollar extreme, so folding that into the yen gap would mix two trades. AUDCAD at 0.942 stays shut: it is cheap on a one-year look and not a same-session reverse, and Brent at 90.18 is not an oil hold that re-supports Canada."
+    },
+    "dollar-king": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "Dollar-yen is the clean dollar expression. Franc at 0.859 with RSI 73 is already extended, and Canada at USDCAD 1.431 stays off the book with Brent at 90.18.",
+            "selected": "spot",
+            "spot_candidate": {
+              "asset_class": "spot_fx",
+              "instrument": "USDJPY",
+              "rationale": "Hold the live long from 159.87 with spot at 161.20. RSI 63 and SOFR at 3.91 versus the US two-year at 4.78 say dollar funding has not converged."
+            }
+          },
+          "instrument": "USDJPY",
+          "notional_usd": 5000000,
+          "position_id": "pos-c98c8a7a0527",
+          "side": "long"
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "The open long breaks on a delivered Bank of Japan hike that lets Japanese funding catch up, on dollar funding converging toward the two-year, or on intervention. Hike rhetoric alone leaves the stop unchanged.",
+      "memory_context_sha256": "267053766a24d5c7dfb5b839789c42abfe32ed1ce59dc56e1ca8d6df42d58095",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "dollar-king",
+      "thesis": "Hold long USDJPY, 5 million, entry 159.87, frozen spot 161.20. Spot is near the twenty-session high with RSI 63, SOFR is 3.91 against the US two-year at 4.78, and dollar funding has not converged. USDCHF at 0.859 is already a one-year extreme with RSI 73, so adding dollar-franc would stack a second dollar long on the live yen bid. Brent at 90.18 is not a three-digit oil harvest signal for Canada."
+    },
+    "mean-reverter": {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "The front end and the US two-year are the live catalyst, not an overshoot with a reversal condition. No replacement fade is opened.",
+            "selected": "spot",
+            "spot_candidate": {
+              "asset_class": "spot_fx",
+              "instrument": "EURUSD",
+              "rationale": "EURUSD at 1.0855 is stretched, but the live hike path blocks fading that cheapness, so the existing long is closed rather than held for a mean reversion."
+            }
+          },
+          "instrument": "EURUSD",
+          "notional_usd": 2500000,
+          "position_id": "pos-d6837d6ec3b5"
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "The long ends here because the live hike path blocks the fade. The twenty-session average at 1.093 is the old anchor and is not a reason to stay long while the catalyst is intact.",
+      "memory_context_sha256": "68074f743e18532b7b9ed4d3394ec50ea531cf308fa99731c8588463e8a31703",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "mean-reverter",
+      "thesis": "Close the EURUSD long, 2.5 million, at 1.0855. The euro is 2.57 one-year standard deviations below normal, RSI 37, and under the twenty-session average of 1.093, from an entry at 1.0907. SOFR at 3.91, the US two-year at 4.78 and six-month SR3 at 4.75 still price a hike path, so that live dollar-funding catalyst blocks a fade of euro weakness. Dollar-swiss at the other one-year extreme does not reopen the fade."
+    },
+    "no-trade-skeptic": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "The SR3 strip already prices funding above the 3.91 fixing, the two-year at 4.78 and ten-year at 4.93 already clear funds at 3.875, and the dollar bid plus the one-year FX extremes are already in the price.",
+            "selected": "none",
+            "spot_candidate": null
+          }
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "funding_view": {
+        "current_sofr": {
+          "observation_date": "2026-12-09",
+          "percent_rate": 3.91,
+          "rate": 3.91
+        },
+        "forward_funding_assessment": "higher",
+        "implication": "Staying flat leaves financing at the official SOFR benchmark. Opening risk would fund at 3.91 while the strip already prices a higher path, so the hurdle rises with the path and does not pay for a gap that is already in the forwards.",
+        "sr3_forward_view": "Over the next two quarters the SR3 strip implies 4.59 at three months and 4.75 at six months, above the 3.91 official SOFR fixing, so the relevant forward funding path is already the higher one."
+      },
+      "invalidation": "A later print that reprices the path through the 4.59 three-month and 4.75 six-month SR3 strip, or a dollar cross that leaves the already-bid levels with a fresh discrepancy still open after the move, would make a markable pair actionable. The December 14 and December 15 prints matter once they print away from the path already in the forwards.",
+      "memory_context_sha256": "33d184c99dfe944862a528d7dd57c6fe047b4cba395d132ccd58974782df767a",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "no-trade-skeptic",
+      "thesis": "The book stays flat. SOFR is 3.91 percent effective 2026-12-09. Three-month SR3 implies 4.59 and six-month SR3 implies 4.75, so forward funding already sits above the fixing and there is no hidden easing. The US two-year at 4.78 and ten-year at 4.93 already clear funds at 3.875. USDJPY at 161.20 and USDCHF at 0.859 already show the dollar bid. EURUSD at 1.0855 and AUDUSD at 0.6584 are already one-year extremes, so a fresh fade is the crowded catch-up. Brent at 90.18 and VIX at 20.73 leave no gap of their own. Canada CPI on December 14 and US PPI on December 15 are known calendar events."
+    },
+    "perma-bear": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "Receiving the hike strip would fade tightening, which is not this seat's slowdown hedge. The clean defensive expression is the existing EURUSD short, kept at 2.5 million because the one-year z-score is already -2.57.",
+            "selected": "spot",
+            "spot_candidate": {
+              "asset_class": "spot_fx",
+              "instrument": "EURUSD",
+              "rationale": "Hold the existing euro short from 1.0907 with spot at 1.0855. The dollar bid is broad and the euro catalyst is the December 17 ECB and inflation print."
+            }
+          },
+          "instrument": "EURUSD",
+          "notional_usd": 2500000,
+          "position_id": "pos-c6463dda918b",
+          "side": "short"
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "Cover the euro short if spot trades back through the 1.0907 entry, including on the December 17 ECB or inflation reaction. Cover as well if the US front end reprices from three-month SR3 at 4.59 down toward the 3.875 funds rate before that meeting, because the hike premium supporting the dollar would be gone.",
+      "memory_context_sha256": "078db88874b4e30706cd658403db8946a3d4a2521f143ebdb42d714bd69a0780",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "perma-bear",
+      "thesis": "Hold the short EURUSD, 2.5 million notional, through the December 17 ECB and euro-area inflation print. Entry was 1.0907 and spot is 1.0855, with a one-year z-score of -2.57 and RSI 37. Funds at 3.875 and SOFR at 3.91 sit below three-month SR3 at 4.59 and the US two-year at 4.78, so receiving that strip would fade tightening rather than express a slowdown. The defensive expression is the dollar already on the book, with USDCHF at 0.859 on a twenty-session breakout and USDJPY at 161.20. The stretch in the euro says size stays 2.5 million."
+    },
+    "perma-bull": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "The booked AUDUSD long is the cleaner pro-growth line. The US strip and two-year already contain the hikes, so a new front-end pay fails the priced path, and oil at Brent 90.18 is not a scare-zone reason to flip into a commodity-bank pay.",
+            "selected": "spot",
+            "spot_candidate": {
+              "asset_class": "spot_fx",
+              "instrument": "AUDUSD",
+              "rationale": "AUDUSD at 0.6584 is the washed-out cyclical, about 3.5 percent lower over twenty sessions, one-year z-score -2.33, RSI 34, with Australia cash at 4.85 percent still above US funds at 3.875 percent."
+            }
+          },
+          "instrument": "AUDUSD",
+          "notional_usd": 5000000,
+          "position_id": "pos-be3bd26f6984",
+          "side": "long"
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "The long is done if US PPI on December 15 extends the hike path already in three-month SR3 at 4.59 and the US two-year at 4.78, and AUDUSD loses the twenty-session low near 0.657. It is also done if the December 17 ECB outcome lifts the dollar through EURUSD at 1.0855 and USDJPY at 161.20, or if Australia's two-year falls further below 4.55 and the position becomes an easing bet rather than a growth hold.",
+      "memory_context_sha256": "33b218c8a0719b1dce0c440fe8295a7d5d0e97158b11f7d454b5a6beac3c2ce1",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "perma-bull",
+      "thesis": "Hold the 5 million long AUDUSD. From the 0.6641 entry, spot is 0.6584, about 3.5 percent lower over twenty sessions, with a one-year z-score of -2.33 and RSI at 34 near the twenty-session low. Australia cash at 4.85 percent still pays versus funds at 3.875 percent, and the S&P at 7258 with VIX at 20.73 has not confirmed the firm dollar tape. The US strip already prices the hikes, so this is a hold of the existing pro-growth spot, not a new front-end pay."
+    },
+    "positioning-cynic": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "Long dollar at USDJPY 161.20 and the USDCHF 0.859 breakout is the owned trend. The weak euro and Australian dollar are already the other side, and the front-end pay is the public hike story. No unowned side is selected.",
+            "selected": "none",
+            "spot_candidate": null
+          }
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "Leave the flat stance if the long-dollar complex at USDJPY 161.20 and the USDCHF breakout is no longer the owned side, or if the hike pay stops being the public front-end position.",
+      "memory_context_sha256": "882ce1c3949f47dca63c5fca094636cf4be132e3f19a036bd927e32992def375",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "positioning-cynic",
+      "thesis": "The book stays flat. USDJPY at 161.20, near the twenty-session high, is the crowded long-dollar expression, and USDCHF at 0.859 is a fresh breakout already in the trend. EURUSD at 1.0855 and AUDUSD at 0.6584 are already the weak side. The December 10 story is Fed hikes and weaker equities, so the front-end pay is the public hike story and a receive versus cash is the crowded other side. No unowned expression is marked."
+    },
+    "rate-dove": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "No markable receive shows an underpriced easing cycle. The strip and the US and Canada two-year yields already price a higher path, and the cheap euro and Australian dollar are not a cleaner easing expression.",
+            "selected": "none",
+            "spot_candidate": null
+          }
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "The flat stance changes only if a markable receive shows easing still underpriced while the policy path itself is intact. Spot stays sidelined while euro and the Australian dollar remain one-year cheap, and any future receive dies if the strip holds above the fixing while inflation stays firm and Brent holds near 90.",
+      "memory_context_sha256": "fae246b2585c12703997c907fd8ab89ca74d4949a51180955a6593c7ca9c494c",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "rate-dove",
+      "thesis": "The book stays flat. SOFR is 3.91, three-month SR3 is 4.59 and six-month SR3 is 4.75, and the US two-year is 4.78 against funds at 3.875. Canada two-year at 3.23 is above cash at 2.50. Australia's two-year at 4.55 is only modestly below cash at 4.85. EURUSD at 1.0855 and AUDUSD at 0.6584 are already cheap on one-year z-scores, so spot is not a cleaner easing expression. These marks do not show an underpriced easing cycle worth receiving."
+    },
+    "rate-hawk": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "Dollar-yen is the cleaner hold. The US meeting path is not identified, Canada's January step is already priced, and Australia's two-year sits below cash.",
+            "selected": "spot",
+            "spot_candidate": {
+              "asset_class": "spot_fx",
+              "instrument": "USDJPY",
+              "rationale": "Hold the open 2.5 million dollar-yen long from 159.87 with spot at 161.20. The secured-funding strip already prices the hikes, and that supports the dollar."
+            }
+          },
+          "instrument": "USDJPY",
+          "notional_usd": 2500000,
+          "position_id": "pos-99856e5eb30a",
+          "side": "long"
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "The long fails if dollar-yen gives back the move through 160 and authorities lean on the spot rate, or if Japanese yields close the gap with US policy while the US front end gives back the hike premium already in SR3.",
+      "memory_context_sha256": "6ab82c55af4170af23886b2c45e78defcb03896dda61f1877b8ce385f56ace92",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "rate-hawk",
+      "thesis": "Hold long USDJPY, 2.5 million, from 159.87 with spot at 161.20. Funds are 3.875 and SOFR is 3.91, while three-month SR3 at 4.59 and six-month SR3 at 4.75 already price hikes and the meeting-by-meeting US path is not identified. Canada's January 27 step is already about 50 basis points, and Australia's two-year at 4.55 is below cash at 4.85. The front strip is a finished path, so the hike expression that is still live is the dollar-yen long already on the book."
+    },
+    "trend-follower": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "The franc is the trend still making highs. A new higher-yield short is not the continuation, and a front-end receive would stand in front of SR3 at 4.59 versus SOFR at 3.91.",
+            "selected": "spot",
+            "spot_candidate": {
+              "asset_class": "spot_fx",
+              "instrument": "USDCHF",
+              "rationale": "Dollar-franc at 0.859 is the persistent leader, a fresh twenty-session upside breakout with a twenty-day return of about 3.1 percent."
+            }
+          },
+          "instrument": "USDCHF",
+          "notional_usd": 5000000,
+          "position_id": "pos-c4d9560662ec",
+          "side": "long"
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "The long ends if dollar-franc gives back the breakout through the twenty-session average near 0.844, or if the dollar stops making highs against the euro and sterling. The booked trend stop is unmet while spot is still the twenty-session high.",
+      "memory_context_sha256": "251c119390028ef025c5dffc9800084c1fa574b9f8fed6e73cb13c66c204266f",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "trend-follower",
+      "thesis": "Hold the long dollar-franc, 5 million, from the 0.8429 entry. Spot is 0.859, a fresh twenty-session upside breakout and the high of that range, with RSI 73, a one-year z-score of +2.66 and a twenty-day return of about 3.1 percent. The uptrend is still making highs, so the size stays 5 million and the stretch keeps any add on the shelf. Dollar-yen at 161.20 is firm but not a fresh breakout. SOFR at 3.91 against three-month SR3 at 4.59 means a front-end receive would stand in front of a hike path that is still priced."
+    },
+    "value-guy": {
+      "actions": [
+        {
+          "action": "CLOSE",
+          "asset_class": "spot_fx",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "The live risk is the AUDUSD long whose entry level has failed. The two-year cross screens tighter than the cash gap of Australia at 4.85 versus SOFR at 3.91, so the close stays in spot.",
+            "selected": "spot",
+            "spot_candidate": {
+              "asset_class": "spot_fx",
+              "instrument": "AUDUSD",
+              "rationale": "Close the 5 million long. Spot at 0.6584 is through the 0.6649 entry, and the one-year cheapness has not started to converge."
+            }
+          },
+          "instrument": "AUDUSD",
+          "notional_usd": 5000000,
+          "position_id": "pos-26c3f018cb1b"
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "A reopen would need AUDUSD back through 0.6649 with commodities still firm and a rates cross that is cheap versus cash, not merely a cheap currency. The close stands because the entry level has already failed.",
+      "memory_context_sha256": "e7f2ae03c68a2f405b0fe4304479570ed30ab4956b11d2c3cba64d261bc0ef72",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "value-guy",
+      "thesis": "Close the 5 million AUDUSD long. Spot is 0.6584 against the 0.6649 entry, a one-year z-score of -2.33 that has not started back through the entry, with a twenty-day return still about -3.5 percent. Brent at 90.18, WTI at 81.91 and copper at 5.47 are firm, so the commodity sponsor has not collapsed, but the spot level that defined the ticket has already been lost. The Australian two-year at 4.55 versus the US two-year at 4.78 is far tighter than the cash gap of 4.85 versus SOFR at 3.91, so the rates cross is not the cheap expression."
+    },
+    "vol-convexity": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "No option premium, strike, or implied volatility is marked, so convexity cannot be priced. The spot stretches in dollar-franc, euro and the Australian dollar are not a reason to chase spot while the option expression is unpriceable.",
+            "selected": "none",
+            "spot_candidate": null
+          }
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "invalidation": "The flat hold ends when premium, strike, and implied volatility are marked on a named structure. Until then there is no open convexity and no booked stop.",
+      "memory_context_sha256": "8fff59bd2fc4632b8210022bd988beb27b6c128db043c861d61b559b9978b870",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "review_id": "review-001",
+      "seat": "vol-convexity",
+      "thesis": "The book stays flat. VIX is 20.73 as of December 9, USDCHF RSI is 73 on a breakout at 0.859, and EURUSD at 1.0855 and AUDUSD at 0.6584 sit near the bottom of their twenty-session ranges. Those stretches are where listed convexity would dominate a spot chase, but no option premium, strike, or implied volatility is marked, so no option can be priced. Spot and rates stay unopened while the option expression is unpriceable."
+    }
+  },
+  "execution": {
+    "allowed_subagent_models": [
+      "composer-2.5",
+      "grok-4.7"
+    ],
+    "auto_used": false,
+    "composer_cap": 2,
+    "declared_composer_calls": 2,
+    "declared_grok_calls": 19,
+    "declared_total_model_calls": 21,
+    "grok_cap": 19,
+    "other_models_calls": 0,
+    "parent_model": "grok-4.7",
+    "total_model_cap": 21
+  },
+  "launch_id": "mwl-20261211T090045Z-a73b320d",
+  "launcher_id": "manual-market-watch-launch-v1",
+  "learning_quality_review": {
+    "assessments": [
+      {
+        "adequate": false,
+        "owner_id": "chatgpt",
+        "owner_type": "pm",
+        "reasons": [
+          "No submission provided"
+        ],
+        "submission_kind": "postmortem",
+        "submission_ref": "pmd-792fc0fb7c9b",
+        "submission_state": "missing"
+      },
+      {
+        "adequate": false,
+        "owner_id": "chatgpt",
+        "owner_type": "pm",
+        "reasons": [
+          "No submission provided"
+        ],
+        "submission_kind": "postmortem",
+        "submission_ref": "pmd-b6d58713e98c",
+        "submission_state": "missing"
+      },
+      {
+        "adequate": true,
+        "owner_id": "catalyst-junkie",
+        "owner_type": "trader",
+        "reasons": [
+          "Names flatten trigger: unchanged first-day mark, not written invalidation",
+          "States divergence: exit violated hold-until-invalidation rules",
+          "Counterfactual is exit-specific: should have held given no hike-path drop or reversal"
+        ],
+        "submission_kind": "postmortem",
+        "submission_ref": "pmd-34c807365b13",
+        "submission_state": "adequate"
+      }
+    ],
+    "call_count": 1,
+    "manifest_sha256": "790f99466b48ba332a4693f7abb1cac2584aa357cff22b9747a4dd8bf5c2b038",
+    "model": "composer-2.5",
+    "role": "learning_quality_examiner"
+  },
+  "overnight_run_id": "overnight-20261211",
+  "pm_decisions": {
+    "grinder": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "No markable spot clears official SOFR at 3.91 percent. Dollar-franc, euro, the Australian dollar and dollar-yen were reviewed and rejected on expected edge.",
+            "selected": "none",
+            "spot_candidate": null
+          }
+        }
+      ],
+      "deployment_hurdle": {
+        "benchmark": "Official NY Fed SOFR at 3.91 percent, ACT/360, effective 2026-12-09, is the zero-alpha hurdle. Three-month SR3 at 4.59 and six-month SR3 at 4.75 are the higher forward-funding path.",
+        "candidate_assessments": [
+          {
+            "asset_class": "spot_fx",
+            "hurdle_result": "does_not_clear",
+            "ignored_unrelated_gaps": [
+              "New Zealand yields are a research gap and do not affect this spot"
+            ],
+            "instrument": "USDCHF",
+            "markable": true,
+            "material_missing_data": [],
+            "rationale": "Spot 0.859 is markable, but the 20-session breakout with RSI 73 is an extended trend the room already holds. Expected remaining alpha is about zero and does not clear SOFR at 3.91 percent. A short would fight the live trend."
+          },
+          {
+            "asset_class": "spot_fx",
+            "hurdle_result": "does_not_clear",
+            "ignored_unrelated_gaps": [
+              "Canada macro coverage is a research warning and does not block this spot"
+            ],
+            "instrument": "EURUSD",
+            "markable": true,
+            "material_missing_data": [],
+            "rationale": "Spot 1.0855 is markable and already one-year cheap. The euro long was just closed and price has not reset to a fresh extreme. Neither a new short nor a reopened long clears SOFR."
+          },
+          {
+            "asset_class": "spot_fx",
+            "hurdle_result": "does_not_clear",
+            "ignored_unrelated_gaps": [
+              "Australia macro coverage is a research warning, not a blocked leg"
+            ],
+            "instrument": "AUDUSD",
+            "markable": true,
+            "material_missing_data": [],
+            "rationale": "Spot 0.6584 is markable and one-year cheap. Value closed the long. Reopening it is not a fresh extreme, and expected alpha does not clear SOFR at 3.91 percent."
+          },
+          {
+            "asset_class": "spot_fx",
+            "hurdle_result": "does_not_clear",
+            "ignored_unrelated_gaps": [
+              "Japan macro coverage is a research warning and does not block dollar-yen spot"
+            ],
+            "instrument": "USDJPY",
+            "markable": true,
+            "material_missing_data": [],
+            "rationale": "Spot 161.20 is markable and near the highs. A new long adds dollar exposure at the top of the range. A short fights the existing dollar bids. Neither clears SOFR."
+          }
+        ],
+        "chosen_action_rationale": "Dollar-franc, euro, the Australian dollar and dollar-yen are markable and fail on remaining edge. The franc breakout is extended, the cheap euro and Australian dollar expressions were just closed, and dollar-yen is near the highs. About-zero alpha does not clear SOFR at 3.91 percent. The flat book holds."
+      },
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "execution": {
+        "principal_model": "grok-4.7",
+        "subagent_count": 0,
+        "subagent_models": []
+      },
+      "invalidation": "The flat book is wrong if dollar-franc fails the breakout back through the 20-session average and a fresh asymmetry clears SOFR, or if euro or the Australian dollar prints a new extreme with a catalyst that reprices the SR3 premium.",
+      "memory_context_sha256": "2ec6b97afc74bdc93d489f22e56df38f25197a8d6367836e6f06074886c60e2a",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "pm_id": "grinder",
+      "principal_model": "grok-4.7",
+      "review_id": "review-001",
+      "thesis": "The book is flat and stays flat. Official SOFR at 3.91 percent is the zero-alpha hurdle, and three-month SR3 at 4.59 with six-month SR3 at 4.75 already prices richer forward funding. Dollar-franc at 0.859 is an extended breakout the room already holds. Euro at 1.0855 and the Australian dollar at 0.6584 are one-year cheap, and the seats that owned those longs are closing them. Dollar-yen at 161.20 is near the highs. None of that clears a fresh edge over SOFR."
+    },
+    "pragmatist": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "No handoff open, and every markable spot either duplicates extended dollar beta, reopens a residual being closed, or revives the finished Canada funding anchor. Cash at SOFR is the position through the December data.",
+            "selected": "none",
+            "spot_candidate": null
+          }
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "execution": {
+        "principal_model": "grok-4.7",
+        "subagent_count": 0,
+        "subagent_models": []
+      },
+      "invalidation": "Staying flat is wrong if dollar strength offers a fresh markable entry after the December 14 to 17 data from a reset level, rather than from RSI 73 on dollar-franc or a reopening of the closed euro and Australian dollar residuals.",
+      "memory_context_sha256": "31e31cdfea2de8ff093b3f6ee82ab53b7ac9fa33a97a343f25f03a8c9ed2ef04",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "pm_id": "pragmatist",
+      "portfolio_construction": {
+        "adverse_scenario": "The live cost of cash is a further dollar grind through the December 14 to 17 data while the flat book earns only SOFR. That opportunity cost is acceptable because the entry points are already extended and the same events can reverse them.",
+        "candidate_interactions": [
+          {
+            "instrument": "USDCHF",
+            "interaction": "unrelated",
+            "rationale": "No open line. A long at 0.859 would be a new dollar position on an extended breakout, not a complement to a flat book."
+          },
+          {
+            "instrument": "EURUSD",
+            "interaction": "unrelated",
+            "rationale": "No open line. A short sells a one-year cheap euro, and a long reopens a residual that is being closed."
+          }
+        ],
+        "chosen_actions_rationale": "One hold in cash. There is no new trader open to join. Adding dollar-franc, dollar-yen or a euro short would be the same firm-dollar beta at extended levels into a three-event week. Reopening the Australian dollar or euro longs would restart residuals those seats are closing. The Canada two-year versus cash stays a finished anchor.",
+        "existing_book_summary": "The book is flat. No open risk. Cash earns SOFR at 3.91, which is the zero benchmark. Traders handed over holds and two closes, and no new open.",
+        "independent_handoff_opportunities": [],
+        "rejected_complements": [
+          {
+            "instrument": "USDCHF",
+            "reason": "The breakout is real, but RSI 73 into next week's inflation prints is a late entry versus cash at SOFR."
+          },
+          {
+            "instrument": "USDJPY",
+            "reason": "161.20 is already the room's dollar long. A flat book does not need a new position at that level."
+          },
+          {
+            "instrument": "EURUSD",
+            "reason": "1.0855 is one-year cheap, and the mean-reversion long is being closed. Neither side is a clean new expression into the ECB."
+          },
+          {
+            "instrument": "Canada 2y",
+            "reason": "The funding anchor is finished. The two-year versus cash stays untouched until a new anchor is written."
+          }
+        ]
+      },
+      "principal_model": "grok-4.7",
+      "review_id": "review-001",
+      "thesis": "The book stays in cash. The dollar tape is already confirmed by the room's holds in dollar-yen, dollar-franc and the euro short, while value and mean-reversion are closing the Australian dollar and euro longs. USDCHF at 0.859 has RSI 73, USDJPY is 161.20, and the next prints are Canada CPI on December 14, US PPI on December 15 and the ECB on December 17. The Canada two-year at 3.23 versus cash at 2.50 is a finished funding anchor and stays untouched."
+    },
+    "swinger": {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "expression_memo": {
+            "options_candidate": null,
+            "rates_candidate": null,
+            "rationale": "The edge is directional dollar continuation in spot. The front end already prices the hawkish gap, so no new rates ticket is opened. Hold the existing euro short.",
+            "selected": "spot",
+            "spot_candidate": {
+              "asset_class": "spot_fx",
+              "instrument": "EURUSD",
+              "rationale": "Short EURUSD at 1.0855 in the existing 150 million. The break extended from 1.0968, and USDCHF at 0.859 is a fresh 20-session upside breakout on the same dollar bid."
+            }
+          },
+          "harvest_review": {
+            "position_id": "pm-swinger-cca5e82a9a1e",
+            "remaining_edge": true,
+            "remaining_edge_reason": "From 1.0855 the short still has edge: USDCHF at 0.859 is a fresh 20-session upside breakout, AUDUSD is soft at 0.6584, USDJPY is 161.20, and the US two-year at 4.78 with three-month SR3 at 4.59 sits above SOFR at 3.91. The extension is confirmed by a live dollar breakout, so a flat book would still initiate the short here.",
+            "reunderwrite": {
+              "catalyst_logic": "The live catalyst is the fresh dollar-franc 20-session upside breakout at 0.859, with US front-end yields still above SOFR and Brent near 90 weighing on the euro.",
+              "framing": "swing",
+              "horizon_days": 10,
+              "realization_logic": "Over the next 10 days the short is paid by further euro downside while dollar-franc holds the 20-session breakout."
+            },
+            "thesis_still_valid": true,
+            "would_initiate_flat": "yes"
+          },
+          "instrument": "EURUSD",
+          "notional_usd": 150000000,
+          "position_id": "pm-swinger-cca5e82a9a1e",
+          "side": "short"
+        }
+      ],
+      "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+      "execution": {
+        "principal_model": "grok-4.7",
+        "subagent_count": 0,
+        "subagent_models": []
+      },
+      "invalidation": "Cover the entire euro short if spot trades back through 1.0968, or if USDCHF loses the 20-session breakout at 0.859 and the broad dollar impulse fails. If neither further downside nor that invalidation prints inside the new 10-day swing, close the position rather than let it become a residual.",
+      "memory_context_sha256": "239101feeca83865d5d4591135de14a28862ab882d433b2d4fc2db96bc1635db",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+      "pm_id": "swinger",
+      "principal_model": "grok-4.7",
+      "review_id": "review-001",
+      "thesis": "Hold the full 150 million EURUSD short. The November swing was invalidated only if the break failed to extend after the hawkish minutes. Spot is 1.0855 versus the 1.0968 entry, so that extension happened. The 15-day horizon and the December 4 catalyst date have passed, but the dollar complex is still breaking: USDCHF at 0.859 is a fresh 20-session upside breakout, AUDUSD is 0.6584, USDJPY is 161.20, and the US two-year at 4.78 with three-month SR3 at 4.59 sits above SOFR at 3.91. A flat book would still initiate the short from 1.0855. Finished receives and the Australia-kiwi short stay closed."
+    }
+  },
+  "review_id": "review-001",
+  "schedule_id": "market-watch-weekday-0205",
+  "schema_version": 1,
+  "type": "OVERNIGHT_SCHEDULED_OUTPUT"
+}

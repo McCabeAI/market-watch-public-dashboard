@@ -2827,6 +2827,62 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "The euro short still stands. Spot at 1.0907 is through the 1.0968 entry and well short of 1.1120, and the one-year picture is still a downtrend. December 9 is priced at 3.727, so that meeting is not a hike, but that is not a policy communication reversing the hawkish lean, and the 2027 path still prices higher rates. Brent at 94.79 leaves the oil tax in place. The 150 million is already the concentrated swing, so the position stays and does not grow."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "EURUSD",
+          "notional_usd": 150000000,
+          "position_id": "pm-swinger-cca5e82a9a1e",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "short"
+        }
+      ],
+      "at": "2026-12-11T06:52:26.213762-05:00",
+      "conviction": null,
+      "decision_fingerprint": "4310ecf341469f71020520cdee9a5e10b2252caa7d55c322ef0b44776df4cbd6",
+      "event_id": "jde-f18deada35b94246",
+      "funding_view": null,
+      "invalidation": "Cover the entire euro short if spot trades back through 1.0968, or if USDCHF loses the 20-session breakout at 0.859 and the broad dollar impulse fails. If neither further downside nor that invalidation prints inside the new 10-day swing, close the position rather than let it become a residual.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [
+        "pm-swinger-cca5e82a9a1e"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "239101feeca83865d5d4591135de14a28862ab882d433b2d4fc2db96bc1635db",
+      "outcome_links": [],
+      "owner_id": "swinger",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "b991c4e2aad485664e9db2cf19fdd08b2e758745d3854fc373b37fdfda05148e"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "574e6f2b3c2f52e23df9cad496f7ef78cb69403d2c8b14d59e77b8f17000834e",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": "prp-swinger-overnight-20261211-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the full 150 million EURUSD short. The November swing was invalidated only if the break failed to extend after the hawkish minutes. Spot is 1.0855 versus the 1.0968 entry, so that extension happened. The 15-day horizon and the December 4 catalyst date have passed, but the dollar complex is still breaking: USDCHF at 0.859 is a fresh 20-session upside breakout, AUDUSD is 0.6584, USDJPY is 161.20, and the US two-year at 4.78 with three-month SR3 at 4.59 sits above SOFR at 3.91. A flat book would still initiate the short from 1.0855. Finished receives and the Australia-kiwi short stay closed.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "Hold the full 150 million EURUSD short. The November swing was invalidated only if the break failed to extend after the hawkish minutes. Spot is 1.0855 versus the 1.0968 entry, so that extension happened. The 15-day horizon and the December 4 catalyst date have passed, but the dollar complex is still breaking: USDCHF at 0.859 is a fresh 20-session upside breakout, AUDUSD is 0.6584, USDJPY is 161.20, and the US two-year at 4.78 with three-month SR3 at 4.59 sits above SOFR at 3.91. A flat book would still initiate the short from 1.0855. Finished receives and the Australia-kiwi short stay closed."
     }
   ],
   "schema_version": 1,

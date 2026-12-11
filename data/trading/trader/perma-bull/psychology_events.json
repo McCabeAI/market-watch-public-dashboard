@@ -1617,6 +1617,61 @@
       "run_id": "overnight-20261202",
       "seq": 65,
       "skipped_reason": null
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          150000.0,
+          50000.0,
+          150000.0,
+          50000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "event_id": "pse-000066",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261211",
+      "seq": 66,
+      "skipped_reason": null
+    },
+    {
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "complacency": -0.0012,
+        "defensiveness": 0.0055,
+        "external_pressure": 0.0016,
+        "frustration": 0.0086,
+        "revenge_pressure": 0.0036,
+        "self_trust": -0.0019,
+        "thesis_attachment": 0.0015
+      },
+      "event_id": "pse-000067",
+      "kind": "session_loss",
+      "magnitude": 0.0979966,
+      "mismatch": false,
+      "owner_id": "perma-bull",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261211",
+      "scale": 1.0,
+      "seq": 67,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "session_pnl_change_usd": -48998.3
+      }
     }
   ],
   "owner_id": "perma-bull",

@@ -2812,6 +2812,62 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "Hold the long dollar-franc, 5 million, marked at 0.84285, the same as entry. The uptrend is intact: trend up, RSI about 63.5, five-day return about 0.62 percent, with euro, sterling, and the kiwi still down against the dollar. There is no reversal close. The one-year extension is a reason not to add, not a reason to exit."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDCHF",
+          "notional_usd": 5000000,
+          "position_id": "pos-c4d9560662ec",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "6734c4a3e11c04ec8b5ee362eacfde735e8bbd0541be59d7f491f624907be183",
+      "event_id": "jde-1e6c2922ae1b4517",
+      "funding_view": null,
+      "invalidation": "The long ends if dollar-franc gives back the breakout through the twenty-session average near 0.844, or if the dollar stops making highs against the euro and sterling. The booked trend stop is unmet while spot is still the twenty-session high.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-c4d9560662ec"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "251c119390028ef025c5dffc9800084c1fa574b9f8fed6e73cb13c66c204266f",
+      "outcome_links": [],
+      "owner_id": "trend-follower",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "4cbe6e426135c32a9d761411ad5ff4a7cdfd93a8bef3e1957add32b7a7dd0a99"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the long dollar-franc, 5 million, from the 0.8429 entry. Spot is 0.859, a fresh twenty-session upside breakout and the high of that range, with RSI 73, a one-year z-score of +2.66 and a twenty-day return of about 3.1 percent. The uptrend is still making highs, so the size stays 5 million and the stretch keeps any add on the shelf. Dollar-yen at 161.20 is firm but not a fresh breakout. SOFR at 3.91 against three-month SR3 at 4.59 means a front-end receive would stand in front of a hike path that is still priced.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "Hold the long dollar-franc, 5 million, from the 0.8429 entry. Spot is 0.859, a fresh twenty-session upside breakout and the high of that range, with RSI 73, a one-year z-score of +2.66 and a twenty-day return of about 3.1 percent. The uptrend is still making highs, so the size stays 5 million and the stretch keeps any add on the shelf. Dollar-yen at 161.20 is firm but not a fresh breakout. SOFR at 3.91 against three-month SR3 at 4.59 means a front-end receive would stand in front of a hike path that is still priced."
     }
   ],
   "schema_version": 1,

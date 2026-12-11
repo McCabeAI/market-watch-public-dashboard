@@ -2889,6 +2889,62 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "Hold the long dollar-yen, 5 million notional, at 159.87. The yen is a funding currency that is not at a one-year extreme, with Japan's two-year at 1.81 percent against SOFR at 4.03 percent. The December 9 post rate of 3.727 is already easier, so that meeting is not a priced hike. Dollar-franc is not added as a second dollar expression."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": 5000000,
+          "position_id": "pos-c98c8a7a0527",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "10f45f2fe006d75e77910a48f84cd7731fe33377b15123a47433d1b638de1c68",
+      "event_id": "jde-a1721400d4184fe2",
+      "funding_view": null,
+      "invalidation": "The open long breaks on a delivered Bank of Japan hike that lets Japanese funding catch up, on dollar funding converging toward the two-year, or on intervention. Hike rhetoric alone leaves the stop unchanged.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-c98c8a7a0527"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "267053766a24d5c7dfb5b839789c42abfe32ed1ce59dc56e1ca8d6df42d58095",
+      "outcome_links": [],
+      "owner_id": "dollar-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "f8314676d433441ee8c98ac2ea3897276d148fad33960585e2814dc8b99385ed"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold long USDJPY, 5 million, entry 159.87, frozen spot 161.20. Spot is near the twenty-session high with RSI 63, SOFR is 3.91 against the US two-year at 4.78, and dollar funding has not converged. USDCHF at 0.859 is already a one-year extreme with RSI 73, so adding dollar-franc would stack a second dollar long on the live yen bid. Brent at 90.18 is not a three-digit oil harvest signal for Canada.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "Hold long USDJPY, 5 million, entry 159.87, frozen spot 161.20. Spot is near the twenty-session high with RSI 63, SOFR is 3.91 against the US two-year at 4.78, and dollar funding has not converged. USDCHF at 0.859 is already a one-year extreme with RSI 73, so adding dollar-franc would stack a second dollar long on the live yen bid. Brent at 90.18 is not a three-digit oil harvest signal for Canada."
     }
   ],
   "schema_version": 1,

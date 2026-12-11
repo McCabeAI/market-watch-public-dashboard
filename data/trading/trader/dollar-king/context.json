@@ -211,7 +211,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 50000.0,
     "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": 0.0,
+    "session_pnl_change_usd": -41478.55,
     "status": "ok"
   },
   "learning": {
@@ -222,7 +222,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "267053766a24d5c7dfb5b839789c42abfe32ed1ce59dc56e1ca8d6df42d58095",
+  "memory_context_sha256": "ae5eeeecdcfa10587e8abb93c8e8b532626e6867d56b58e72bffbe59fe0f1633",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -239,7 +239,7 @@
         "expected_mark_direction": null,
         "framing": "tactical",
         "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": null,
+        "giveback_usd": 41527.43,
         "holding_seconds": 821328,
         "horizon_elapsed_fraction": 0.6337,
         "horizon_status": "within",
@@ -247,15 +247,15 @@
         "intended_horizon_days": 15,
         "mae_usd": 0.0,
         "mechanical_order": false,
-        "mfe_usd": 0.0,
+        "mfe_usd": 41527.43,
         "move_versus_entry_intent": "unknown",
         "order_policy": "review_only",
         "position_id": "pos-c98c8a7a0527",
         "question": "If flat today, would you initiate this exact trade at this exact size and level?",
         "realization_logic": "Dollar-yen pays if the rate gap and hike wagers carry spot through 160 while Japanese yields stay soft.",
         "realized_pnl_usd": 0.0,
-        "recorded_mfe_usd": 0.0,
-        "retained_mfe_fraction": null,
+        "recorded_mfe_usd": 41527.43,
+        "retained_mfe_fraction": 0.0,
         "review_move_bp": null,
         "review_required": false,
         "review_threshold_usd": 100000.0,
@@ -296,23 +296,23 @@
       },
       "complacency": {
         "band": "calm",
-        "trend": "flat",
-        "value": 0.12
+        "trend": "up",
+        "value": 0.13
       },
       "defensiveness": {
         "band": "calm",
         "trend": "down",
-        "value": 0.25
+        "value": 0.24
       },
       "external_pressure": {
         "band": "calm",
         "trend": "down",
-        "value": 0.15
+        "value": 0.14
       },
       "frustration": {
         "band": "calm",
         "trend": "down",
-        "value": 0.13
+        "value": 0.12
       },
       "revenge_pressure": {
         "band": "calm",
@@ -340,18 +340,18 @@
     "profile_version": 1,
     "recent_events": [
       {
-        "kind": "trade_win_close",
-        "magnitude": 0.18319648000000002,
-        "run_id": "overnight-20261127"
+        "kind": "session_gain",
+        "magnitude": 0.0829571,
+        "run_id": "overnight-20261211"
       }
     ],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "f8314676d433441ee8c98ac2ea3897276d148fad33960585e2814dc8b99385ed",
+    "state_sha256": "f09693a714cb89c245b187961e935ab196ea73e5e0abb67595116a8cddfce68f",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 0,
-      "session_win": 4
+      "session_win": 5
     }
   },
   "recent_closed_trades": [

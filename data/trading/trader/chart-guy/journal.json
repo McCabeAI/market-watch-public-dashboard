@@ -885,6 +885,60 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "Stand aside. Euro-dollar at 1.0907 has a downtrend and soft momentum, but the close is still inside the band and no 20-session bound is printed as an entry with a farther target. Dollar-yen mixes a downtrend label with a positive histogram. Dollar-franc is an uptrend already extended on a one-year look, without a printed range break."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "7b42aaf5b45450f392a144db8e394e6182f1bfd3444590b9d982546ee8be1208",
+      "event_id": "jde-293dc5f2c4df4d22",
+      "funding_view": null,
+      "invalidation": "No daily-close invalidation is live on a flat book. Standing aside changes only on a later fixing that gives one cross an adverse close already on the tape and a favorable close-range target farther than that distance. A USDCHF close back through the twenty-session average at 0.844 would remove the breakout-above-average read.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "6b58c7407dcee8accb6651c9d64744edff0ee6bbf22c6a9afa3d1a4067fbb759",
+      "outcome_links": [],
+      "owner_id": "chart-guy",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "ff15859d5f6ca6a336fdb58e5717ada0eadc34929da8cac5fe4aaf9513b22c32"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. This is not a five-day mark and not a twenty-day mark. USDCHF closed 0.859 as a twenty-session upside breakout with RSI 73, a five-day return of 1.23 percent and a twenty-day return of 3.10 percent, but that RSI is the extension zone and the tape has no cited adverse close against a farther target. EURUSD at 1.0855 flags a failed downside break but remains below the twenty-session average. AUDUSD at 0.6584 has not closed through the twenty-session low at 0.657. USDJPY at 161.20 is near the high at 161.36 and is not a fresh breakout.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "The book stays flat. This is not a five-day mark and not a twenty-day mark. USDCHF closed 0.859 as a twenty-session upside breakout with RSI 73, a five-day return of 1.23 percent and a twenty-day return of 3.10 percent, but that RSI is the extension zone and the tape has no cited adverse close against a farther target. EURUSD at 1.0855 flags a failed downside break but remains below the twenty-session average. AUDUSD at 0.6584 has not closed through the twenty-session low at 0.657. USDJPY at 161.20 is near the high at 161.36 and is not a fresh breakout."
     }
   ],
   "schema_version": 1,

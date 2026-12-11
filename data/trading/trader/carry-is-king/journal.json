@@ -2982,6 +2982,62 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "Hold the long dollar-yen at five million notional. The position still earns the gap between SOFR at 4.03 percent and the Japan two-year at 1.81 percent, and spot at 159.87 remains shy of 160 against an entry near 159.97. The curve still pays to keep the long through the December 9 meeting. Canada two-year at 3.30 versus cash near 2.54 already prices hikes, so a new Canada receive stays off the book."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": 5000000,
+          "position_id": "pos-f9d4174687a1",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "e84f67fce311be332ed152d299cae5c775efdce0148ea4b8755f5c9c4130186c",
+      "event_id": "jde-18586058b67f4ca1",
+      "funding_view": null,
+      "invalidation": "The long is invalidated by a cash-regime change that closes the gap between SOFR at 3.91 and yen overnight near 1.23, or by a large path reprice back through the 159.97 entry. A small backup from the highs is not the invalidation.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-f9d4174687a1"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "16aceeec97be5a21c71d7fdfd9c009be3c73fff9462752f39a676645d0d7d6b6",
+      "outcome_links": [],
+      "owner_id": "carry-is-king",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "ffcb378253d041d6d7627867e0bf86010277ac5e66ab8b703ace920521e54caf"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold long USDJPY, 5 million, from 159.97 with spot at 161.20. SOFR at 3.91 against yen overnight near 1.23, and against the Japan two-year at 1.82, still pays the holder. A US or Canada two-year receive pays through cash, at 4.78 versus funds of 3.875 and at 3.23 versus Canada cash of 2.50. Australia's two-year at 4.55 sits below cash at 4.85, so that receive has no cushion. Spot near the twenty-session high is a reason to keep the size already owned, not to add.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "Hold long USDJPY, 5 million, from 159.97 with spot at 161.20. SOFR at 3.91 against yen overnight near 1.23, and against the Japan two-year at 1.82, still pays the holder. A US or Canada two-year receive pays through cash, at 4.78 versus funds of 3.875 and at 3.23 versus Canada cash of 2.50. Australia's two-year at 4.55 sits below cash at 4.85, so that receive has no cushion. Spot near the twenty-session high is a reason to keep the size already owned, not to add."
     }
   ],
   "schema_version": 1,

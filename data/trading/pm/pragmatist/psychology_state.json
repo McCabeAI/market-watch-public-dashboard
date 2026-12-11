@@ -4,16 +4,16 @@
     "chase_pressure": {
       "band": "calm",
       "baseline": 0.1,
-      "delta_last_cycle": 0.001,
+      "delta_last_cycle": 0.0008,
       "half_life_cycles": 4.0,
-      "value": 0.2148
+      "value": 0.2156
     },
     "complacency": {
       "band": "calm",
       "baseline": 0.1,
-      "delta_last_cycle": -0.0015,
+      "delta_last_cycle": -0.0013,
       "half_life_cycles": 5.0,
-      "value": 0.1103
+      "value": 0.109
     },
     "defensiveness": {
       "band": "calm",
@@ -25,16 +25,16 @@
     "external_pressure": {
       "band": "elevated",
       "baseline": 0.1,
-      "delta_last_cycle": 0.0016,
+      "delta_last_cycle": 0.0014,
       "half_life_cycles": 6.0,
-      "value": 0.4043
+      "value": 0.4057
     },
     "frustration": {
       "band": "calm",
       "baseline": 0.1,
       "delta_last_cycle": 0.0002,
       "half_life_cycles": 3.0,
-      "value": 0.1412
+      "value": 0.1414
     },
     "revenge_pressure": {
       "band": "calm",
@@ -48,7 +48,7 @@
       "baseline": 0.5,
       "delta_last_cycle": 0.0002,
       "half_life_cycles": 12.0,
-      "value": 0.4967
+      "value": 0.4969
     },
     "thesis_attachment": {
       "band": "calm",
@@ -58,21 +58,21 @@
       "value": 0.2494
     }
   },
-  "cycle_count": 43,
+  "cycle_count": 44,
   "engine_version": 1,
   "flags": [],
   "flat_cycles_pending": 0,
   "last_capital_owner_standing": "good_standing",
-  "last_event_seq": 73,
+  "last_event_seq": 75,
   "last_learning_status": "compliant",
   "last_repeated_error_counts": {},
   "last_review_id": "review-001",
-  "last_run_id": "overnight-20261202",
+  "last_run_id": "overnight-20261211",
   "metrics": {
     "conviction_volatility": 0.0,
     "distortion_verdicts": 0,
     "inconclusive_verdicts": 0,
-    "self_report_clean_cycles": 43,
+    "self_report_clean_cycles": 44,
     "self_report_mismatches": 0,
     "sharpened_verdicts": 0
   },
@@ -81,9 +81,9 @@
   "profile_version": 1,
   "provenance": "seeded_baseline_v1",
   "schema_version": 1,
-  "state_sha256": "43f553c6cf8776b234bda0c508408a86316dd62c08494cdfd31473356ed785ff",
+  "state_sha256": "4e33cefc9e0d25ee92b9694c9a475f700756cbb1d3c9f1304132a73c268c8906",
   "streaks": {
-    "flat_cycles": 8,
+    "flat_cycles": 9,
     "session_loss": 0,
     "session_win": 0,
     "trade_loss": 0,

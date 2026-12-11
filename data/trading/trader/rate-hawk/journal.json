@@ -3886,6 +3886,62 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "Hold the 2.5 million dollar-yen long. Japan ten-year at 2.72 and Japan two-year at 1.81 stay low against SOFR at 4.03, and the later US path is the hawkish case: December is 3.727 after about 52 basis points of easing, while March is about 4.41 and September about 4.62. Spot is 159.87 and is not through 160. There is no Treasury to trade and no contract id to pay."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "USDJPY",
+          "notional_usd": 2500000,
+          "position_id": "pos-99856e5eb30a",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "92253eae6d23bdeaa0799225e8617cf332a11434eaf223766c62f2ed3d76ebd9",
+      "event_id": "jde-e4746fa217c549f5",
+      "funding_view": null,
+      "invalidation": "The long fails if dollar-yen gives back the move through 160 and authorities lean on the spot rate, or if Japanese yields close the gap with US policy while the US front end gives back the hike premium already in SR3.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-99856e5eb30a"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "6ab82c55af4170af23886b2c45e78defcb03896dda61f1877b8ce385f56ace92",
+      "outcome_links": [],
+      "owner_id": "rate-hawk",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "5ceb042e74a2692c7ecf458850f689b2479692b58a0c464bffeb523e5fb44bd5"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold long USDJPY, 2.5 million, from 159.87 with spot at 161.20. Funds are 3.875 and SOFR is 3.91, while three-month SR3 at 4.59 and six-month SR3 at 4.75 already price hikes and the meeting-by-meeting US path is not identified. Canada's January 27 step is already about 50 basis points, and Australia's two-year at 4.55 is below cash at 4.85. The front strip is a finished path, so the hike expression that is still live is the dollar-yen long already on the book.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "Hold long USDJPY, 2.5 million, from 159.87 with spot at 161.20. Funds are 3.875 and SOFR is 3.91, while three-month SR3 at 4.59 and six-month SR3 at 4.75 already price hikes and the meeting-by-meeting US path is not identified. Canada's January 27 step is already about 50 basis points, and Australia's two-year at 4.55 is below cash at 4.85. The front strip is a finished path, so the hike expression that is still live is the dollar-yen long already on the book."
     }
   ],
   "schema_version": 1,

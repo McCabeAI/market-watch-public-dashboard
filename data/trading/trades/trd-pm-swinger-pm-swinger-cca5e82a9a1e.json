@@ -74,27 +74,65 @@
   "exit_mark_source": null,
   "exit_rationale": null,
   "exit_reason_category": null,
+  "harvest_reviews": [
+    {
+      "at": "2026-12-11T06:52:26.213762-05:00",
+      "mechanical_order": false,
+      "order_policy": "review_only",
+      "position_id": "pm-swinger-cca5e82a9a1e",
+      "remaining_edge": true,
+      "remaining_edge_reason": "From 1.0855 the short still has edge: USDCHF at 0.859 is a fresh 20-session upside breakout, AUDUSD is soft at 0.6584, USDJPY is 161.20, and the US two-year at 4.78 with three-month SR3 at 4.59 sits above SOFR at 3.91. The extension is confirmed by a live dollar breakout, so a flat book would still initiate the short here.",
+      "reunderwrite": {
+        "anchored_at": "2026-12-11T06:52:26.213762-05:00",
+        "catalyst_by": null,
+        "catalyst_logic": "The live catalyst is the fresh dollar-franc 20-session upside breakout at 0.859, with US front-end yields still above SOFR and Brent near 90 weighing on the euro.",
+        "framing": "swing",
+        "horizon_days": 10,
+        "realization_logic": "Over the next 10 days the short is paid by further euro downside while dollar-franc holds the 20-session breakout.",
+        "source": "reunderwrite"
+      },
+      "run_id": "overnight-20261211",
+      "thesis_still_valid": true,
+      "trade_id": "trd-pm-swinger-pm-swinger-cca5e82a9a1e",
+      "triggers": [
+        "horizon_expired",
+        "catalyst"
+      ],
+      "would_initiate_flat": "yes"
+    }
+  ],
   "hedge_of_position_id": null,
   "hedge_trade_id": null,
   "holding_duration_seconds": null,
   "initial_notional_usd": 1000000000.0,
   "instrument": "EURUSD",
   "invalidation": "Close the euro short if euro trades back through 1.1120, or if the policy communication before December 4 clearly reverses the hawkish lean.",
-  "last_mark": 1.0907,
+  "last_mark": 1.0855,
   "last_mark_as_of": "2026-11-18",
-  "last_unrealized_pnl_usd": 834245.08,
+  "last_unrealized_pnl_usd": 1545404.81,
   "lifecycle": {
-    "anchored_at": "2026-11-19T06:43:46.211967-05:00",
-    "catalyst_by": "2026-12-04",
-    "catalyst_logic": "The catalyst is the hawkish minutes and the half-point remark. If the break cannot extend after that communication, the catalyst has been spent.",
+    "anchored_at": "2026-12-11T06:52:26.213762-05:00",
+    "catalyst_by": null,
+    "catalyst_logic": "The live catalyst is the fresh dollar-franc 20-session upside breakout at 0.859, with US front-end yields still above SOFR and Brent near 90 weighing on the euro.",
     "framing": "swing",
-    "horizon_days": 15,
-    "realization_logic": "The short pays if the 20-day downside break extends while dollar-franc and the Australian dollar keep the dollar bid.",
-    "source": "entry"
+    "horizon_days": 10,
+    "realization_logic": "Over the next 10 days the short is paid by further euro downside while dollar-franc holds the 20-session breakout.",
+    "source": "reunderwrite"
   },
+  "lifecycle_reunderwrites": [
+    {
+      "anchored_at": "2026-12-11T06:52:26.213762-05:00",
+      "catalyst_by": null,
+      "catalyst_logic": "The live catalyst is the fresh dollar-franc 20-session upside breakout at 0.859, with US front-end yields still above SOFR and Brent near 90 weighing on the euro.",
+      "framing": "swing",
+      "horizon_days": 10,
+      "realization_logic": "Over the next 10 days the short is paid by further euro downside while dollar-franc holds the 20-session breakout.",
+      "source": "reunderwrite"
+    }
+  ],
   "locked_expression_family": "spot_fx",
   "mae_usd": -2188183.81,
-  "mfe_usd": 834245.08,
+  "mfe_usd": 1545404.81,
   "opened_at": "2026-11-19T06:43:46.211967-05:00",
   "opened_run_id": "overnight-20261119",
   "owner_id": "swinger",

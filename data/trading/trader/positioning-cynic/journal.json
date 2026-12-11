@@ -2869,6 +2869,60 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "Stay flat through the December 9 meeting. The crowded consensus is the dollar long: euro at 1.0907 and dollar-franc at 0.8429 are one-year extremes, and dollar-yen at 159.87 is bid with traders watching 160. That dollar is not this seat's to chase while December pricing, which eased about 52 basis points over the week, still disagrees with the headlines."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "cbab4eb1b1aac86ebd51d91e8cebec33104a4094fdfb9ef99b5445f28f45b8b1",
+      "event_id": "jde-3e611e059a9a4b6b",
+      "funding_view": null,
+      "invalidation": "Leave the flat stance if the long-dollar complex at USDJPY 161.20 and the USDCHF breakout is no longer the owned side, or if the hike pay stops being the public front-end position.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "882ce1c3949f47dca63c5fca094636cf4be132e3f19a036bd927e32992def375",
+      "outcome_links": [],
+      "owner_id": "positioning-cynic",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "8bb37f30dc359d86785b3016c33fc4c5260031054d81613ca322a9ebc53b7097"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays flat. USDJPY at 161.20, near the twenty-session high, is the crowded long-dollar expression, and USDCHF at 0.859 is a fresh breakout already in the trend. EURUSD at 1.0855 and AUDUSD at 0.6584 are already the weak side. The December 10 story is Fed hikes and weaker equities, so the front-end pay is the public hike story and a receive versus cash is the crowded other side. No unowned expression is marked.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "The book stays flat. USDJPY at 161.20, near the twenty-session high, is the crowded long-dollar expression, and USDCHF at 0.859 is a fresh breakout already in the trend. EURUSD at 1.0855 and AUDUSD at 0.6584 are already the weak side. The December 10 story is Fed hikes and weaker equities, so the front-end pay is the public hike story and a receive versus cash is the crowded other side. No unowned expression is marked."
     }
   ],
   "schema_version": 1,

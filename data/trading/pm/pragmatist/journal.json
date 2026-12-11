@@ -3077,6 +3077,60 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "The book stays flat. US cash yields did not print and the December meeting mark disagrees with the headline hike story. Dollar-yen at 159.87 is already held across the room and is still short of 160. The euro is split at 1.0907. Dollar-franc is a one-year extreme. The Australian dollar at 0.6649 is already a value-and-growth consensus. The finished Canadian anchor stays closed."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": null,
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": null,
+          "notional_usd": null,
+          "position_id": null,
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": null
+        }
+      ],
+      "at": "2026-12-11T06:52:26.435120-05:00",
+      "conviction": null,
+      "decision_fingerprint": "dae7dd4d482c95dd1698f75d5a77987e0a584f073293ee5519a7aa040371b696",
+      "event_id": "jde-f428918b7e33420c",
+      "funding_view": null,
+      "invalidation": "Staying flat is wrong if dollar strength offers a fresh markable entry after the December 14 to 17 data from a reset level, rather than from RSI 73 on dollar-franc or a reopening of the closed euro and Australian dollar residuals.",
+      "kind": "PM_DECISION",
+      "linked_position_ids": [],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "31e31cdfea2de8ff093b3f6ee82ab53b7ac9fa33a97a343f25f03a8c9ed2ef04",
+      "outcome_links": [],
+      "owner_id": "pragmatist",
+      "owner_type": "pm",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "43f553c6cf8776b234bda0c508408a86316dd62c08494cdfd31473356ed785ff"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "2ff34dc961866351fa7ff13e987c11a2a15dcbcf7822c6ad7c540a7e9a94a1d3",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": "prp-pragmatist-overnight-20261211-review-001",
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "The book stays in cash. The dollar tape is already confirmed by the room's holds in dollar-yen, dollar-franc and the euro short, while value and mean-reversion are closing the Australian dollar and euro longs. USDCHF at 0.859 has RSI 73, USDJPY is 161.20, and the next prints are Canada CPI on December 14, US PPI on December 15 and the ECB on December 17. The Canada two-year at 3.23 versus cash at 2.50 is a finished funding anchor and stays untouched.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "The book stays in cash. The dollar tape is already confirmed by the room's holds in dollar-yen, dollar-franc and the euro short, while value and mean-reversion are closing the Australian dollar and euro longs. USDCHF at 0.859 has RSI 73, USDJPY is 161.20, and the next prints are Canada CPI on December 14, US PPI on December 15 and the ECB on December 17. The Canada two-year at 3.23 versus cash at 2.50 is a finished funding anchor and stays untouched."
     }
   ],
   "schema_version": 1,

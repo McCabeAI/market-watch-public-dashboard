@@ -185,7 +185,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 60000.0,
     "risk_capital_utilization": 0.006,
-    "session_pnl_change_usd": 0.0,
+    "session_pnl_change_usd": -20880.76,
     "status": "ok"
   },
   "learning": {
@@ -196,7 +196,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "157e690d7c6bf356a99fb946d554b7b772b486164418353ec6a6896f7dad1aa0",
+  "memory_context_sha256": "6537b830356a6e813c90b6ba995e38e3971b631a23d75272648f772c022e9db9",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -213,7 +213,7 @@
         "expected_mark_direction": null,
         "framing": "swing",
         "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": 15103.84,
+        "giveback_usd": 20939.41,
         "holding_seconds": 1198565,
         "horizon_elapsed_fraction": 0.6936,
         "horizon_status": "within",
@@ -221,15 +221,15 @@
         "intended_horizon_days": 20,
         "mae_usd": -14417.3,
         "mechanical_order": false,
-        "mfe_usd": 686.54,
+        "mfe_usd": 6522.11,
         "move_versus_entry_intent": "unknown",
         "order_policy": "review_only",
         "position_id": "pos-070a1e04a209",
         "question": "If flat today, would you initiate this exact trade at this exact size and level?",
         "realization_logic": "The long pays if EURJPY lifts off the one-year z-score of -2.38 while the ECB holds its line and Japan's ten-year stays down after the 21bp decline.",
         "realized_pnl_usd": 0.0,
-        "recorded_mfe_usd": 686.54,
-        "retained_mfe_fraction": -20.9999,
+        "recorded_mfe_usd": 6522.11,
+        "retained_mfe_fraction": -2.2105,
         "review_move_bp": null,
         "review_required": false,
         "review_threshold_usd": 100000.0,
@@ -270,8 +270,8 @@
       },
       "complacency": {
         "band": "calm",
-        "trend": "down",
-        "value": 0.14
+        "trend": "flat",
+        "value": 0.13
       },
       "defensiveness": {
         "band": "calm",
@@ -296,7 +296,7 @@
       "self_trust": {
         "band": "steady",
         "trend": "flat",
-        "value": 0.53
+        "value": 0.52
       },
       "thesis_attachment": {
         "band": "calm",
@@ -315,7 +315,7 @@
     "recent_events": [],
     "required_checks": {},
     "schema_version": 1,
-    "state_sha256": "0677335d5522239f3bc726517f33c497dc575479db7b78707e184a1c549a256e",
+    "state_sha256": "8e81feb7bf6292f200fc3d774b19925877e468e7cd72c85edc531fe9b6e71251",
     "streaks": {
       "flat_cycles": 0,
       "session_loss": 0,

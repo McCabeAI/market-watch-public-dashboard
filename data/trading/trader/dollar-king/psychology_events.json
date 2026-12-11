@@ -1899,6 +1899,61 @@
       "run_id": "overnight-20261202",
       "seq": 77,
       "skipped_reason": null
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          200000.0,
+          100000.0,
+          100000.0,
+          50000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "event_id": "pse-000078",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "dollar-king",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261211",
+      "seq": 78,
+      "skipped_reason": null
+    },
+    {
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "chase_pressure": -0.0002,
+        "complacency": 0.0114,
+        "defensiveness": -0.0005,
+        "external_pressure": -0.0002,
+        "frustration": -0.0006,
+        "revenge_pressure": -0.0002,
+        "self_trust": 0.0014
+      },
+      "event_id": "pse-000079",
+      "kind": "session_gain",
+      "magnitude": 0.0829571,
+      "mismatch": false,
+      "owner_id": "dollar-king",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261211",
+      "scale": 1.0,
+      "seq": 79,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "session_pnl_change_usd": 41478.55
+      }
     }
   ],
   "owner_id": "dollar-king",

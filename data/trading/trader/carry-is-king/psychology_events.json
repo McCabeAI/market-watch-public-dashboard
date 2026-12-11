@@ -1150,6 +1150,61 @@
       "run_id": "overnight-20261202",
       "seq": 48,
       "skipped_reason": null
+    },
+    {
+      "annotations": {
+        "flat_cycles": 0,
+        "hold_through_pain": {},
+        "learning_status": "compliant",
+        "open_risk": [
+          250000.0,
+          250000.0,
+          250000.0,
+          100000.0
+        ],
+        "repeated_counts": {},
+        "standing": null
+      },
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "event_id": "pse-000049",
+      "flat_cycles": 0,
+      "kind": "decay_tick",
+      "owner_id": "carry-is-king",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261211",
+      "seq": 49,
+      "skipped_reason": null
+    },
+    {
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "cap_applied": false,
+      "deltas_applied": {
+        "chase_pressure": -0.0002,
+        "complacency": 0.0054,
+        "defensiveness": -0.0004,
+        "external_pressure": -0.0002,
+        "frustration": -0.0005,
+        "revenge_pressure": -0.0002,
+        "self_trust": 0.0017
+      },
+      "event_id": "pse-000050",
+      "kind": "session_gain",
+      "magnitude": 0.08290462,
+      "mismatch": false,
+      "owner_id": "carry-is-king",
+      "provenance": "live",
+      "review_id": "review-001",
+      "run_id": "overnight-20261211",
+      "scale": 1.0,
+      "seq": 50,
+      "soften": false,
+      "source": {
+        "layer": "L1"
+      },
+      "subject": {
+        "session_pnl_change_usd": 41452.31
+      }
     }
   ],
   "owner_id": "carry-is-king",

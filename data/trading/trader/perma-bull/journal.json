@@ -3519,6 +3519,62 @@
       "run_id": "overnight-20261202",
       "schema_version": 1,
       "thesis": "Hold the 5 million Australian dollar long. Spot is 0.6649, entry near 0.6641, and the five-day change is only about a tenth of a percent, with the trend still down. The one-year score is about -1.99, so it is cheap. Copper at 5.50 is above the old 5.36 level, and Nasdaq at 24800 and the Dow at 50935 are not a growth crash. December 4 labor and the December 9 meeting are why size is not increased."
+    },
+    {
+      "actions": [
+        {
+          "action": "HOLD",
+          "asset_class": "spot_fx",
+          "blocked_reason": null,
+          "exit_reason_category": null,
+          "hedge_of": null,
+          "instrument": "AUDUSD",
+          "notional_usd": 5000000,
+          "position_id": "pos-be3bd26f6984",
+          "rationale": null,
+          "rationale_status": "present",
+          "result": "applied",
+          "side": "long"
+        }
+      ],
+      "at": "2026-12-11T04:00:45.181682-05:00",
+      "conviction": null,
+      "decision_fingerprint": "79363836b368a5044421fb1f039a4616306f8bc5f27d9360b2023b9c76669437",
+      "event_id": "jde-4a9dd84f942f4ead",
+      "funding_view": null,
+      "invalidation": "The long is done if US PPI on December 15 extends the hike path already in three-month SR3 at 4.59 and the US two-year at 4.78, and AUDUSD loses the twenty-session low near 0.657. It is also done if the December 17 ECB outcome lifts the dollar through EURUSD at 1.0855 and USDJPY at 161.20, or if Australia's two-year falls further below 4.55 and the position becomes an easing bet rather than a growth hold.",
+      "kind": "OVERNIGHT_DECISION",
+      "linked_position_ids": [
+        "pos-be3bd26f6984"
+      ],
+      "linked_trade_ids": [],
+      "memory_context_sha256": "33b218c8a0719b1dce0c440fe8295a7d5d0e97158b11f7d454b5a6beac3c2ce1",
+      "outcome_links": [],
+      "owner_id": "perma-bull",
+      "owner_type": "trader",
+      "payload": {
+        "psychology": {
+          "active_flags": [],
+          "check": null,
+          "check_status": "not_required",
+          "pressure_assessment": null,
+          "state_sha256": "bbeadb75b4c2cedaf1728fc62730e6f4f72cf21f299fa717e7183d722d35579f"
+        }
+      },
+      "postmortem_links": [],
+      "provenance": {
+        "evidence_cutoff": "2026-12-11T04:00:45.181682-05:00",
+        "evidence_hash": "6b211da4a979e48aad054c94b1bac71297e4b6788601755135c48ee0f9f48f23",
+        "overnight_run_id": "overnight-20261211",
+        "review_id": "review-001",
+        "review_packet_id": null,
+        "source_ref": null,
+        "trader_room_run_id": null
+      },
+      "rationale": "Hold the 5 million long AUDUSD. From the 0.6641 entry, spot is 0.6584, about 3.5 percent lower over twenty sessions, with a one-year z-score of -2.33 and RSI at 34 near the twenty-session low. Australia cash at 4.85 percent still pays versus funds at 3.875 percent, and the S&P at 7258 with VIX at 20.73 has not confirmed the firm dollar tape. The US strip already prices the hikes, so this is a hold of the existing pro-growth spot, not a new front-end pay.",
+      "run_id": "overnight-20261211",
+      "schema_version": 1,
+      "thesis": "Hold the 5 million long AUDUSD. From the 0.6641 entry, spot is 0.6584, about 3.5 percent lower over twenty sessions, with a one-year z-score of -2.33 and RSI at 34 near the twenty-session low. Australia cash at 4.85 percent still pays versus funds at 3.875 percent, and the S&P at 7258 with VIX at 20.73 has not confirmed the firm dollar tape. The US strip already prices the hikes, so this is a hold of the existing pro-growth spot, not a new front-end pay."
     }
   ],
   "schema_version": 1,
