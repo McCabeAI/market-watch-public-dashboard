@@ -4,7 +4,7 @@
     "start": "2025-09-21",
     "end": "2026-09-21"
   },
-  "retrieved_at": "2026-12-01T20:51:56Z",
+  "retrieved_at": "2026-12-11T09:00:45Z",
   "notes": "Trailing-12-month observation backfill for US temperature components. FRED graph CSV downloads saved under data/temperature_history/raw/us/. ISM PMI and mapped-bridge history are partial by design. Cross-check: official FRED retail Aug 2026 m/m ~+1.24% vs ledger +1.2%; core PCE Jul m/m ~+0.25% vs ledger +0.2%; personal income Jul m/m ~+0.53% vs ledger +0.4%; UMCSENT on FRED ends 2026-07 (55.2) while ledger cites Aug decline and Sep preliminary 47.8.",
   "components": {
     "Inflation.core_pce": {
@@ -1262,6 +1262,18 @@
           "retrieved_at": "2026-11-09T10:37:50Z",
           "revision_status": "final",
           "series_id": "UNRATE"
+        },
+        {
+          "reference_period": "2026-11",
+          "value": 4.0,
+          "units": "percent",
+          "transformation": "percent",
+          "publisher": "BLS",
+          "source_url": "https://data.bls.gov/timeseries/LNS14000000",
+          "vintage": "latest_available",
+          "retrieved_at": "2026-12-11T09:00:45Z",
+          "revision_status": "final",
+          "series_id": "UNRATE"
         }
       ],
       "gaps": [
@@ -1820,6 +1832,18 @@
           "retrieved_at": "2026-11-09T10:37:50Z",
           "revision_status": "preliminary",
           "series_id": "CES0500000003"
+        },
+        {
+          "reference_period": "2026-11",
+          "value": 2.972972972972987,
+          "units": "percent",
+          "transformation": "yoy_pct",
+          "publisher": "BLS",
+          "source_url": "https://data.bls.gov/timeseries/CES0500000003",
+          "vintage": "latest_available",
+          "retrieved_at": "2026-12-11T09:00:45Z",
+          "revision_status": "preliminary",
+          "series_id": "CES0500000003"
         }
       ],
       "gaps": [
@@ -2207,6 +2231,18 @@
           "source_url": "https://data.bls.gov/timeseries/CES0000000001",
           "vintage": "latest_available",
           "retrieved_at": "2026-11-09T10:37:50Z",
+          "revision_status": "preliminary",
+          "series_id": "PAYEMS"
+        },
+        {
+          "reference_period": "2026-11",
+          "value": -6.0,
+          "units": "thousands",
+          "transformation": "mm_change_thousands_sa",
+          "publisher": "BLS",
+          "source_url": "https://data.bls.gov/timeseries/CES0000000001",
+          "vintage": "latest_available",
+          "retrieved_at": "2026-12-11T09:00:45Z",
           "revision_status": "preliminary",
           "series_id": "PAYEMS"
         }
@@ -2835,6 +2871,19 @@
           "revision_status": "final",
           "series_id": "NMFBAI",
           "release_date": "2026-11-04"
+        },
+        {
+          "reference_period": "2026-11",
+          "value": 55.8,
+          "units": "diffusion_index",
+          "transformation": "diffusion_index",
+          "publisher": "ISM",
+          "source_url": "https://www.prnewswire.com/news-releases/services-pmi-at-55-8-november-2026-ism-services-pmi-report-302955892.html",
+          "vintage": "latest_available",
+          "retrieved_at": "2026-12-11T09:00:45Z",
+          "revision_status": "final",
+          "series_id": "NMFBAI",
+          "release_date": "2026-12-03"
         }
       ],
       "gaps": [
@@ -4552,6 +4601,18 @@
           "vintage": "latest_available",
           "retrieved_at": "2026-11-23T12:00:05Z",
           "revision_status": "final",
+          "series_id": "UMCSENT"
+        },
+        {
+          "reference_period": "2026-12",
+          "value": 55.7,
+          "units": "index",
+          "transformation": "index_level",
+          "publisher": "University of Michigan Surveys of Consumers",
+          "source_url": "https://www.sca.isr.umich.edu/files/tbcics.csv",
+          "vintage": "latest_available",
+          "retrieved_at": "2026-12-11T09:00:45Z",
+          "revision_status": "preliminary",
           "series_id": "UMCSENT"
         }
       ],

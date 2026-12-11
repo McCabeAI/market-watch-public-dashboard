@@ -4,7 +4,7 @@
     "start": "2025-09-21",
     "end": "2026-09-21"
   },
-  "retrieved_at": "2026-12-01T20:51:56Z",
+  "retrieved_at": "2026-12-11T09:00:45Z",
   "notes": "Canada G0 temperature source backfill via StatCan WDS vectors; headline CPI y/y and wage y/y derived from official levels; retail via table 20-10-0056.",
   "live_ledger_cross_check": {
     "source": "data/temperature_scores.json",
@@ -798,6 +798,19 @@
           "series_id": "LFS_unemployment_rate_v2062815",
           "revision_status": "final",
           "source_series_id": "v2062815"
+        },
+        {
+          "reference_period": "2026-11",
+          "value": 6.4,
+          "units": "percent",
+          "transformation": "percent",
+          "publisher": "Statistics Canada",
+          "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
+          "vintage": "latest_available:a488e331d9de",
+          "retrieved_at": "2026-12-11T09:00:45Z",
+          "series_id": "LFS_unemployment_rate_v2062815",
+          "revision_status": "final",
+          "source_series_id": "v2062815"
         }
       ],
       "gaps": [
@@ -1032,6 +1045,19 @@
           "series_id": "LFS_avg_hourly_wage_v105812645",
           "revision_status": "final",
           "source_series_id": "v105812645_derived_yoy"
+        },
+        {
+          "reference_period": "2026-11",
+          "value": 2.3783783783783763,
+          "units": "percent",
+          "transformation": "yoy_pct",
+          "publisher": "Statistics Canada",
+          "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410032001",
+          "vintage": "latest_available:955eeba56233",
+          "retrieved_at": "2026-12-11T09:00:45Z",
+          "series_id": "LFS_avg_hourly_wage_v105812645",
+          "revision_status": "final",
+          "source_series_id": "v105812645_derived_yoy"
         }
       ],
       "gaps": [
@@ -1252,6 +1278,19 @@
           "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
           "vintage": "latest_available:bf0c07c5f396",
           "retrieved_at": "2026-11-09T10:37:50Z",
+          "series_id": "LFS_employment_level_v2062811",
+          "revision_status": "final",
+          "source_series_id": "v2062811_derived_mom_change"
+        },
+        {
+          "reference_period": "2026-11",
+          "value": 23.900000000001455,
+          "units": "thousands of persons, seasonally adjusted",
+          "transformation": "mom_sa_change_thousands",
+          "publisher": "Statistics Canada",
+          "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
+          "vintage": "latest_available:7b9e35240091",
+          "retrieved_at": "2026-12-11T09:00:45Z",
           "series_id": "LFS_employment_level_v2062811",
           "revision_status": "final",
           "source_series_id": "v2062811_derived_mom_change"
