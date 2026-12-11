@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 from typing import Any, Mapping
 
@@ -1313,7 +1314,10 @@ _TX_CHANNEL_LABELS = {
 
 
 def _tx_signed_num(value: float, *, places: int = 2) -> str:
-    rounded = round(value, places)
+    rounded = round(float(value), places)
+    # A step that should land on zero can be -0.0; format() would print "-0.00".
+    if rounded == 0:
+        rounded = 0.0
     if rounded < 0:
         return f"−{abs(rounded):.{places}f}"
     return f"{rounded:.{places}f}"
@@ -1331,6 +1335,29 @@ def _tx_pp_display(value: float | None) -> str:
     return f"{_tx_signed_num(value, places=2)} pp"
 
 
+def _tx_energy_h1(tx: Mapping[str, Any]) -> Mapping[str, Any]:
+    channels = tx.get("channels") if isinstance(tx.get("channels"), Mapping) else {}
+    energy = channels.get(TRANSMISSION_CHANNEL_ENERGY)
+    if not isinstance(energy, Mapping):
+        return {}
+    remaining = energy.get("remaining") if isinstance(energy.get("remaining"), Mapping) else {}
+    h1 = remaining.get("h1_3m")
+    return h1 if isinstance(h1, Mapping) else {}
+
+
+def _tx_uses_cost_share_range(tx: Mapping[str, Any]) -> bool:
+    """True when the displayed 1–3m number is a crude-cost-share range.
+
+    A live-observed snapshot can still fall back to that range when the pump
+    series is missing. Provenance stays live; the caption must follow the basis.
+    """
+    h1 = _tx_energy_h1(tx)
+    range_basis = str(h1.get("range_basis") or "")
+    if "crude_cost_share" in range_basis:
+        return True
+    return str(h1.get("basis") or "") == "range" and bool(range_basis)
+
+
 def _tx_assumption_lines(ch: Mapping[str, Any], tx: Mapping[str, Any]) -> list[str]:
     if str(ch.get("id") or "") != TRANSMISSION_CHANNEL_ENERGY:
         return []
@@ -1339,7 +1366,7 @@ def _tx_assumption_lines(ch: Mapping[str, Any], tx: Mapping[str, Any]) -> list[s
         f"CPI weights {WEIGHT_GASOLINE_PCT:.2f}% gasoline + {WEIGHT_FUEL_OIL_PCT:.2f}% fuel oil "
         f"({WEIGHT_BASIS})"
     )
-    if prov == TRANSMISSION_PROVENANCE_LIVE:
+    if prov == TRANSMISSION_PROVENANCE_LIVE and not _tx_uses_cost_share_range(tx):
         return [
             "Ad-valorem tax 1.10 on cost change (GST/HST/QST approx.)",
             "Full cost pass-through within ~1 month",
@@ -1399,6 +1426,743 @@ def _tx_provenance_badge(provenance: str) -> str:
     if provenance == "unavailable":
         return "Unavailable"
     return provenance.replace("_", " ")
+
+
+def _tx_real_number(value: Any) -> float | None:
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    return None
+
+
+def fuel_scale_domain(values: list[float]) -> dict[str, Any]:
+    peak = max((abs(v) for v in values), default=0.0)
+    padded = 0.05 if peak == 0 else peak * 1.15
+    nice_steps = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1.0, 2.0, 5.0, 10.0]
+    step: float | None = None
+    for candidate in nice_steps:
+        if padded / candidate <= 5:
+            step = candidate
+            break
+    if step is None:
+        step = 10 ** math.ceil(math.log10(max(padded / 5, 1e-12)))
+    half = step * math.ceil(padded / step)
+    for v in values:
+        half = max(half, step * math.ceil(abs(v) / step))
+    lo, hi = -half, half
+    ticks: list[float] = []
+    tick = lo
+    while tick <= hi + step * 1e-6:
+        snapped = round(tick, 6)
+        ticks.append(0.0 if snapped == 0 else snapped)
+        tick += step
+    return {"lo": lo, "hi": hi, "step": step, "ticks": ticks}
+
+
+def _tx_horizon_is_numeric(h: Mapping[str, Any] | None) -> bool:
+    if not isinstance(h, Mapping):
+        return False
+    basis = str(h.get("basis") or "")
+    if basis not in ("numerical", "range"):
+        return False
+    return _tx_real_number(h.get("pp_mid")) is not None
+
+
+def _tx_horizon_has_range(h: Mapping[str, Any]) -> bool:
+    if str(h.get("basis") or "") != "range":
+        return False
+    lo = _tx_real_number(h.get("pp_low"))
+    hi = _tx_real_number(h.get("pp_high"))
+    mid = _tx_real_number(h.get("pp_mid"))
+    if lo is None or hi is None or mid is None:
+        return False
+    if abs(lo - hi) <= 0.0005:
+        return False
+    return True
+
+
+def _tx_fuel_tone(direction: str) -> tuple[str, str]:
+    d = str(direction or "unavailable").lower()
+    if d == "down":
+        return ("prima-fuel-tone-down", "downward · disinflationary")
+    if d == "up":
+        return ("prima-fuel-tone-up", "upward · inflationary")
+    if d == "mixed":
+        return ("prima-fuel-tone-mixed", "mixed")
+    if d == "neutral":
+        return ("prima-fuel-tone-neutral", "neutral")
+    return ("prima-fuel-tone-unavailable", "unavailable")
+
+
+def _tx_matrix_dir_word(direction: str) -> str:
+    d = str(direction or "unavailable").lower()
+    if d == "neutral":
+        return "stable"
+    if d in _TX_DIR_WORD:
+        return _TX_DIR_WORD[d]
+    return d if d else "unavailable"
+
+
+def _tx_acceptance_block(current: Mapping[str, Any], esc: Any) -> str:
+    acceptance_state = str(current.get("acceptance_state") or "").strip()
+    parts: list[str] = []
+    if acceptance_state == "pending_trader_acceptance":
+        parts.append(
+            '<p class="prima-acceptance" data-prima-acceptance="pending_trader_acceptance">'
+            "Verified Stage 04 / pending trader acceptance</p>"
+        )
+    elif acceptance_state == "accepted":
+        parts.append(
+            '<p class="prima-acceptance" data-prima-acceptance="accepted">'
+            "Accepted overnight review</p>"
+        )
+    excluded_code = current.get("preview_excluded")
+    excluded_reason = current.get("preview_excluded_reason")
+    if excluded_code and excluded_reason:
+        parts.append(
+            f'<p class="prima-preview-note" data-prima-preview-excluded="{esc(str(excluded_code))}">'
+            f"{esc(str(excluded_reason))}</p>"
+        )
+    return "".join(parts)
+
+
+def _tx_fuel_meta_lines(h1: Mapping[str, Any], tx: Mapping[str, Any], esc: Any) -> str:
+    lines: list[str] = []
+    if h1.get("coverage") == "partial":
+        partial = "partial coverage"
+        uncovered = h1.get("uncovered_interval")
+        if uncovered:
+            partial += f" · uncovered {uncovered}"
+        lines.append(partial)
+    energy = (tx.get("channels") or {}).get(TRANSMISSION_CHANNEL_ENERGY)
+    flags: list[str] = []
+    notes_text = ""
+    if isinstance(energy, Mapping):
+        obs = energy.get("observed_change") if isinstance(energy.get("observed_change"), Mapping) else {}
+        flags = obs.get("flags") if isinstance(obs.get("flags"), list) else []
+        note_list = energy.get("notes") if isinstance(energy.get("notes"), list) else []
+        notes_text = " ".join(str(n) for n in note_list)
+    if "fuel_oil_leg_unavailable" in flags or "Fuel oil leg unavailable" in notes_text:
+        lines.append("fuel oil leg omitted")
+    missing = tx.get("missing_inputs") if isinstance(tx.get("missing_inputs"), list) else []
+    miss_bits: list[str] = []
+    for m in missing:
+        if not isinstance(m, Mapping):
+            continue
+        inp = str(m.get("input") or "").strip()
+        if inp and inp not in ("transmission",):
+            miss_bits.append(inp)
+    if miss_bits:
+        lines.append("partial inputs: " + ", ".join(miss_bits[:4]))
+    if not lines:
+        return ""
+    return "".join(f'<p class="prima-fuel-meta">{esc(line)}</p>' for line in lines)
+
+
+def _tx_fuel_scale_svg(
+    mid: float,
+    *,
+    lo: float | None,
+    hi: float | None,
+    esc: Any,
+) -> str:
+    values = [mid]
+    if lo is not None and hi is not None:
+        values.extend([lo, hi])
+    domain = fuel_scale_domain(values)
+    d_lo = float(domain["lo"])
+    d_hi = float(domain["hi"])
+    w, h = 320, 56
+    pad_l, pad_r, pad_t, pad_b = 28, 12, 8, 22
+    plot_w = w - pad_l - pad_r
+    span = d_hi - d_lo if d_hi != d_lo else 1.0
+
+    def x_for(v: float) -> float:
+        return pad_l + plot_w * (v - d_lo) / span
+
+    zero_x = x_for(0.0)
+    axis_y = h - pad_b
+    ticks_svg = [
+        f'<line class="prima-fuel-scale-axis" x1="{pad_l}" y1="{axis_y}" '
+        f'x2="{w - pad_r}" y2="{axis_y}" stroke="currentColor" stroke-width="1" opacity="0.45"/>'
+    ]
+    for i, t in enumerate(domain["ticks"]):
+        tx = x_for(float(t))
+        minor = ""
+        if len(domain["ticks"]) > 7 and i % 2 == 1 and float(t) != 0:
+            minor = " prima-fuel-scale-label-minor"
+        ticks_svg.append(
+            f'<line class="prima-fuel-scale-tick" x1="{tx:.2f}" y1="{h - pad_b}" '
+            f'x2="{tx:.2f}" y2="{h - pad_b + 4}" stroke="currentColor" stroke-width="1"/>'
+            f'<text class="prima-fuel-scale-label{minor}" x="{tx:.2f}" y="{h - 4}" text-anchor="middle" '
+            f'font-size="9">{esc(_tx_signed_num(float(t), places=2))}</text>'
+        )
+    range_svg = ""
+    if lo is not None and hi is not None and abs(lo - hi) > 0.0005:
+        x1, x2 = x_for(lo), x_for(hi)
+        left, width = min(x1, x2), abs(x2 - x1)
+        range_svg = (
+            f'<rect class="prima-fuel-range" x="{left:.2f}" y="{pad_t + 10:.2f}" '
+            f'width="{width:.2f}" height="12" rx="2" fill="currentColor" opacity="0.35"/>'
+        )
+    mid_x = x_for(mid)
+    aria = (
+        f"{_tx_pp_display(mid)} remaining direct fuel CPI 1–3m. "
+        "Zero is no remaining direct-fuel CPI effect, not the 2 percent inflation target."
+    )
+    if lo is not None and hi is not None and abs(lo - hi) > 0.0005:
+        aria += f" Assumption range {_tx_pp_display(lo)} to {_tx_pp_display(hi)}."
+    return (
+        f'<svg class="prima-fuel-scale" viewBox="0 0 {w} {h}" width="100%" '
+        f'role="img" aria-label="{esc(aria)}">'
+        f'<title>{esc(aria)}</title>'
+        f'<line class="prima-fuel-scale-zero" x1="{zero_x:.2f}" y1="{pad_t}" '
+        f'x2="{zero_x:.2f}" y2="{h - pad_b}" stroke="currentColor" stroke-width="1" '
+        f'stroke-dasharray="3 2" opacity="0.6"/>'
+        f'{range_svg}'
+        f'<circle class="prima-fuel-scale-point" cx="{mid_x:.2f}" cy="{pad_t + 16:.2f}" r="5" '
+        f'fill="currentColor"/>'
+        f'{"".join(ticks_svg)}</svg>'
+    )
+
+
+def _render_fuel_hero(h1: Mapping[str, Any] | None, tx: Mapping[str, Any], esc: Any) -> str:
+    if not isinstance(h1, Mapping):
+        h1 = {}
+    basis = str(h1.get("basis") or "unavailable")
+    direction = str(h1.get("direction") or "unavailable")
+    tone_class, tone_label = _tx_fuel_tone(direction)
+    prov = _tx_provenance_badge(str(tx.get("provenance") or ""))
+    as_of = str(tx.get("as_of") or "").strip()
+    cpi_ref = str(tx.get("cpi_reference_period") or "").strip()
+    caption = _tx_caption(tx)
+    parts: list[str] = [
+        '<div class="prima-tx-fuel">',
+        '<p class="prima-fuel-hero-label">Remaining direct fuel CPI effect · 1–3 months · fuel only</p>',
+    ]
+    if _tx_horizon_is_numeric(h1):
+        mid = _tx_real_number(h1.get("pp_mid"))
+        assert mid is not None
+        if direction == "mixed":
+            tone_class, tone_label = _tx_fuel_tone("mixed")
+        parts[0] = f'<div class="prima-tx-fuel {tone_class}">'
+        parts.append(f'<p class="prima-fuel-hero-value">{esc(_tx_pp_display(mid))}</p>')
+        parts.append(f'<p class="prima-fuel-tone-label">{esc(tone_label)}</p>')
+        roll = h1.get("roll_narrative")
+        if direction == "mixed" and isinstance(roll, str) and roll.strip():
+            parts.append(f'<p class="prima-fuel-narrative">{esc(roll.strip())}</p>')
+        has_range = _tx_horizon_has_range(h1)
+        lo = _tx_real_number(h1.get("pp_low")) if has_range else None
+        hi = _tx_real_number(h1.get("pp_high")) if has_range else None
+        if has_range and lo is not None and hi is not None:
+            parts.append(
+                '<p class="prima-fuel-range-text">'
+                f'model assumption range {esc(_tx_pp_display(lo))} to {esc(_tx_pp_display(hi))}'
+                "</p>"
+            )
+            parts.append(_tx_fuel_scale_svg(mid, lo=lo, hi=hi, esc=esc))
+        else:
+            parts.append(
+                '<p class="prima-fuel-range-text">Point estimate. No separate assumption range.</p>'
+            )
+            parts.append(_tx_fuel_scale_svg(mid, lo=None, hi=None, esc=esc))
+        parts.append(
+            '<p class="prima-fuel-zero-note">Zero is no remaining direct-fuel CPI effect, '
+            "not the 2 percent inflation target.</p>"
+        )
+    elif basis == "directional":
+        parts[0] = f'<div class="prima-tx-fuel prima-fuel-directional {tone_class}">'
+        parts.append(f'<p class="prima-fuel-tone-label">{esc(_TX_DIR_WORD.get(direction, direction))}</p>')
+        narrative = h1.get("roll_narrative")
+        ref = str(h1.get("reference_baseline") or "").strip()
+        if isinstance(narrative, str) and narrative.strip():
+            parts.append(f'<p class="prima-fuel-narrative">{esc(narrative.strip())}</p>')
+        elif ref:
+            parts.append(f'<p class="prima-fuel-narrative">{esc(ref)}</p>')
+    elif (
+        basis == "unavailable"
+        or str(h1.get("direction") or "") == "unavailable"
+        or str(tx.get("status") or "") == "unavailable"
+        or (basis in ("numerical", "range") and _tx_real_number(h1.get("pp_mid")) is None)
+    ):
+        parts[0] = f'<div class="prima-tx-fuel prima-fuel-tone-unavailable">'
+        parts.append('<p class="prima-fuel-tone-label">Direct fuel 1–3m unavailable</p>')
+    else:
+        parts[0] = f'<div class="prima-tx-fuel prima-fuel-directional {tone_class}">'
+        parts.append(f'<p class="prima-fuel-tone-label">{esc(_TX_DIR_WORD.get(direction, direction))}</p>')
+    parts.append(_tx_fuel_meta_lines(h1, tx, esc))
+    prov_bits = [f'<span class="prima-tx-prov-badge">{esc(prov)}</span>']
+    if as_of:
+        prov_bits.append(f" · as of {esc(as_of)}")
+    if cpi_ref:
+        prov_bits.append(f" · CPI ref {esc(cpi_ref)}")
+    parts.append(f'<p class="prima-fuel-provenance">{"".join(prov_bits)}</p>')
+    parts.append(f'<p class="prima-tx-caption">{esc(caption)}</p>')
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def _render_fuel_h3_line(h3: Mapping[str, Any] | None, esc: Any) -> str:
+    if not isinstance(h3, Mapping):
+        return '<p class="prima-tx-fuel-h3">Direct fuel 3–6m unavailable</p>'
+    basis = str(h3.get("basis") or "unavailable")
+    ref = str(h3.get("reference_baseline") or "").strip()
+    if _tx_horizon_is_numeric(h3):
+        mid = _tx_real_number(h3.get("pp_mid"))
+        text = f"3–6m { _tx_pp_display(mid)}"
+        if ref:
+            text += f" · {ref}"
+        text += " · not added to 1–3m"
+    elif basis == "directional":
+        word = _TX_DIR_WORD.get(str(h3.get("direction") or ""), "unavailable")
+        text = f"3–6m {word}"
+        if ref:
+            rest = ref
+            if rest.lower().startswith(word.lower()):
+                rest = rest[len(word):].lstrip(" ·:-")
+            if rest:
+                text += f" · {rest}"
+        text += " · not added to 1–3m"
+    else:
+        text = "Direct fuel 3–6m unavailable"
+    return f'<p class="prima-tx-fuel-h3">{esc(text)}</p>'
+
+
+def _fuel_cell_qualifier(ref: str) -> str:
+    low = ref.lower()
+    if not ref:
+        return ""
+    if "3m/6m" in low or "contracts missing" in low:
+        return " · 3m/6m contracts missing"
+    if "curve" in low or "realised" in low or "realized" in low or "futures-implied" in low:
+        return " · if the curve is realised"
+    if len(ref) <= 72:
+        return f" · {ref}"
+    return ""
+
+
+def _matrix_cell_fuel(h: Mapping[str, Any] | None, esc: Any) -> str:
+    if not isinstance(h, Mapping):
+        return esc("unavailable")
+    ref = str(h.get("reference_baseline") or "").strip()
+    qualifier = _fuel_cell_qualifier(ref)
+    if _tx_horizon_is_numeric(h):
+        text = _tx_pp_display(_tx_real_number(h.get("pp_mid")))
+        if _tx_horizon_has_range(h):
+            lo = _tx_real_number(h.get("pp_low"))
+            hi = _tx_real_number(h.get("pp_high"))
+            text += f" · range {_tx_pp_display(lo)} to {_tx_pp_display(hi)}"
+        return esc(text + qualifier)
+    basis = str(h.get("basis") or "")
+    if basis == "directional":
+        word = _TX_DIR_WORD.get(str(h.get("direction") or ""), "unavailable")
+        return esc(word + qualifier)
+    return esc("unavailable")
+
+
+def _matrix_cell_direction(direction: str | None, esc: Any) -> str:
+    return esc(_tx_matrix_dir_word(str(direction or "unavailable")))
+
+
+def _render_horizon_matrix(tx: Mapping[str, Any], esc: Any) -> str:
+    summary = tx.get("summary") if isinstance(tx.get("summary"), Mapping) else {}
+    df = summary.get("direct_fuel") if isinstance(summary.get("direct_fuel"), Mapping) else {}
+    h1 = df.get("h1_3m") if isinstance(df.get("h1_3m"), Mapping) else {}
+    h3 = df.get("h3_6m") if isinstance(df.get("h3_6m"), Mapping) else {}
+    channels = tx.get("channels") if isinstance(tx.get("channels"), Mapping) else {}
+    imp = channels.get(TRANSMISSION_CHANNEL_IMPORTED) if isinstance(channels.get(TRANSMISSION_CHANNEL_IMPORTED), Mapping) else {}
+    food = channels.get(TRANSMISSION_CHANNEL_FOOD) if isinstance(channels.get(TRANSMISSION_CHANNEL_FOOD), Mapping) else {}
+    imp_rem = imp.get("remaining") if isinstance(imp.get("remaining"), Mapping) else {}
+    food_rem = food.get("remaining") if isinstance(food.get("remaining"), Mapping) else {}
+    core = summary.get("underlying_core") if isinstance(summary.get("underlying_core"), Mapping) else {}
+    imp_h1 = (imp_rem.get("h1_3m") or {}).get("direction") if isinstance(imp_rem.get("h1_3m"), Mapping) else None
+    imp_h3 = (imp_rem.get("h3_6m") or {}).get("direction") if isinstance(imp_rem.get("h3_6m"), Mapping) else None
+    food_h1 = (food_rem.get("h1_3m") or {}).get("direction") if isinstance(food_rem.get("h1_3m"), Mapping) else None
+    food_h3 = (food_rem.get("h3_6m") or {}).get("direction") if isinstance(food_rem.get("h3_6m"), Mapping) else None
+    return (
+        '<table class="prima-tx-horizon-matrix" data-prima-horizon-matrix>'
+        "<thead><tr><th scope=\"col\"></th><th scope=\"col\">1–3m</th><th scope=\"col\">3–6m</th></tr></thead><tbody>"
+        f"<tr><th scope=\"row\">Direct fuel</th>"
+        f"<td>{_matrix_cell_fuel(h1, esc)}</td><td>{_matrix_cell_fuel(h3, esc)}</td></tr>"
+        f"<tr><th scope=\"row\">Imported non-energy goods</th>"
+        f"<td>{_matrix_cell_direction(imp_h1, esc)}</td><td>{_matrix_cell_direction(imp_h3, esc)}</td></tr>"
+        f"<tr><th scope=\"row\">Food and other non-energy inputs</th>"
+        f"<td>{_matrix_cell_direction(food_h1, esc)}</td><td>{_matrix_cell_direction(food_h3, esc)}</td></tr>"
+        '<tr><th scope="row">Underlying core <span class="prima-matrix-core-note">'
+        '(not an additive component)</span></th>'
+        f"<td>{_matrix_cell_direction(core.get('direction_h1_3m'), esc)}</td>"
+        f"<td>{_matrix_cell_direction(core.get('direction_h3_6m'), esc)}</td></tr>"
+        "</tbody></table>"
+    )
+
+
+def _tx_find_seen_row(tx: Mapping[str, Any], series_id: str) -> Mapping[str, Any] | None:
+    channels = tx.get("channels") if isinstance(tx.get("channels"), Mapping) else {}
+    for cid in TRANSMISSION_CHANNELS:
+        ch = channels.get(cid)
+        if not isinstance(ch, Mapping):
+            continue
+        rows = ch.get("transmission_seen")
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if isinstance(row, Mapping) and str(row.get("series_id") or "") == series_id:
+                return row
+    return None
+
+
+def _render_tx_drivers(tx: Mapping[str, Any], esc: Any) -> str:
+    channels = tx.get("channels") if isinstance(tx.get("channels"), Mapping) else {}
+    energy = channels.get(TRANSMISSION_CHANNEL_ENERGY) if isinstance(channels.get(TRANSMISSION_CHANNEL_ENERGY), Mapping) else {}
+    imported = channels.get(TRANSMISSION_CHANNEL_IMPORTED) if isinstance(channels.get(TRANSMISSION_CHANNEL_IMPORTED), Mapping) else {}
+    food = channels.get(TRANSMISSION_CHANNEL_FOOD) if isinstance(channels.get(TRANSMISSION_CHANNEL_FOOD), Mapping) else {}
+    rows_html: list[str] = []
+    e_obs = energy.get("observed_change") if isinstance(energy.get("observed_change"), Mapping) else {}
+    decomp = e_obs.get("decomposition") if isinstance(e_obs.get("decomposition"), Mapping) else {}
+    e_win = e_obs.get("window") if isinstance(e_obs.get("window"), Mapping) else {}
+    combined = _tx_real_number(decomp.get("combined"))
+    if combined is not None:
+        win_s = ""
+        if e_win.get("start") and e_win.get("end"):
+            win_s = f" · {e_win['start']}→{e_win['end']}"
+        rows_html.append(
+            "<tr><th scope=\"row\">Brent in CAD, 1 month</th>"
+            f"<td>{esc(_tx_signed_num(combined * 100, places=1))}% input change{esc(win_s)}</td>"
+            '<td class="prima-driver-channel">—</td></tr>'
+        )
+    else:
+        rows_html.append(
+            '<tr><th scope="row">Brent in CAD, 1 month</th><td>unavailable</td><td>—</td></tr>'
+        )
+    i_obs = imported.get("observed_change") if isinstance(imported.get("observed_change"), Mapping) else {}
+    i_val = i_obs.get("value") if isinstance(i_obs.get("value"), Mapping) else {}
+    i_win = i_obs.get("window") if isinstance(i_obs.get("window"), Mapping) else {}
+    ret_3m = _tx_real_number(i_val.get("ret_3m"))
+    imp_dir = ""
+    imp_rem = imported.get("remaining") if isinstance(imported.get("remaining"), Mapping) else {}
+    imp_h1 = imp_rem.get("h1_3m") if isinstance(imp_rem.get("h1_3m"), Mapping) else {}
+    imp_dir = _TX_DIR_WORD.get(str(imp_h1.get("direction") or ""), "unavailable")
+    if ret_3m is not None:
+        end = str(i_win.get("end") or "")
+        end_s = f" · {end}" if end else ""
+        rows_html.append(
+            "<tr><th scope=\"row\">USD/CAD, 3 month</th>"
+            f"<td>{esc(_tx_signed_num(ret_3m, places=2))}% input change · "
+            "CAD per USD; a rise means more Canadian dollars per US dollar"
+            f"{esc(end_s)}</td>"
+            f'<td class="prima-driver-channel">{esc(imp_dir)} (imported goods)</td></tr>'
+        )
+    else:
+        rows_html.append(
+            '<tr><th scope="row">USD/CAD, 3 month</th><td>unavailable</td>'
+            f'<td class="prima-driver-channel">{esc(imp_dir)}</td></tr>'
+        )
+    f_obs = food.get("observed_change") if isinstance(food.get("observed_change"), Mapping) else {}
+    f_val = f_obs.get("value") if isinstance(f_obs.get("value"), Mapping) else {}
+    ippi = _tx_real_number(f_val.get("ippi_ex_energy"))
+    ippi_row = _tx_find_seen_row(tx, "ippi_ex_energy")
+    ippi_period = str((ippi_row or {}).get("period") or "")
+    ippi_rel = str((ippi_row or {}).get("release_date") or (ippi_row or {}).get("release_time") or "")[:10]
+    ippi_date = ippi_rel if ippi_rel else "release date not stored"
+    if ippi is not None:
+        rows_html.append(
+            "<tr><th scope=\"row\">IPPI ex-energy m/m</th>"
+            f"<td>{esc(_tx_signed_num(ippi * 100, places=2))}% input change · {esc(ippi_period)} · "
+            f"release {esc(ippi_date)}</td><td>—</td></tr>"
+        )
+    else:
+        rows_html.append('<tr><th scope="row">IPPI ex-energy m/m</th><td>unavailable</td><td>—</td></tr>')
+    rmpi = _tx_real_number(f_val.get("rmpi_ex_crude_energy"))
+    rmpi_row = _tx_find_seen_row(tx, "rmpi_ex_crude_energy")
+    rmpi_period = str((rmpi_row or {}).get("period") or "")
+    rmpi_rel = str((rmpi_row or {}).get("release_date") or (rmpi_row or {}).get("release_time") or "")[:10]
+    rmpi_date = rmpi_rel if rmpi_rel else "release date not stored"
+    if rmpi is not None:
+        rows_html.append(
+            "<tr><th scope=\"row\">RMPI ex-crude m/m</th>"
+            f"<td>{esc(_tx_signed_num(rmpi * 100, places=2))}% input change · {esc(rmpi_period)} · "
+            f"release {esc(rmpi_date)}</td><td>—</td></tr>"
+        )
+    else:
+        rows_html.append('<tr><th scope="row">RMPI ex-crude m/m</th><td>unavailable</td><td>—</td></tr>')
+    return (
+        '<table class="prima-tx-drivers" data-prima-drivers>'
+        "<thead><tr><th scope=\"col\">Driver</th><th scope=\"col\">Input change</th>"
+        '<th scope="col">Channel direction</th></tr></thead>'
+        f"<tbody>{''.join(rows_html)}</tbody></table>"
+    )
+
+
+def _tx_fuel_hist_normalize(row: Mapping[str, Any]) -> dict[str, Any]:
+    pp_mid = _tx_real_number(row.get("fuel_h1_3m_pp_mid"))
+    basis = str(row.get("fuel_h1_3m_basis") or "")
+    direction = str(row.get("fuel_h1_3m_direction") or "")
+    plot = row.get("fuel_h1_3m_plot")
+    gap_reason = row.get("fuel_h1_3m_gap_reason")
+    if plot is None:
+        plot = "numeric" if pp_mid is not None else "gap"
+    if plot == "gap" and not gap_reason:
+        if basis == "directional":
+            gap_reason = "directional-only"
+        elif basis == "unavailable":
+            gap_reason = "missing"
+        else:
+            gap_reason = direction or "missing"
+    return {
+        "observed_at": str(row.get("observed_at") or "")[:10],
+        "source_id": str(row.get("source_id") or ""),
+        "provenance": str(row.get("provenance") or ""),
+        "pp_mid": pp_mid,
+        "pp_low": _tx_real_number(row.get("fuel_h1_3m_pp_low")),
+        "pp_high": _tx_real_number(row.get("fuel_h1_3m_pp_high")),
+        "plot": str(plot),
+        "gap_reason": str(gap_reason or ""),
+        "direction": direction,
+        "imported_h1_3m_direction": str(row.get("imported_h1_3m_direction") or "unavailable"),
+        "food_h1_3m_direction": str(row.get("food_h1_3m_direction") or "unavailable"),
+        "fuel_h3_6m_direction": str(row.get("fuel_h3_6m_direction") or ""),
+    }
+
+
+def _strip_dir_class(direction: str) -> str:
+    d = str(direction or "unavailable").lower()
+    if d == "neutral":
+        return "stable"
+    if d in ("up", "down", "mixed", "unavailable"):
+        return d
+    return "unavailable"
+
+
+def _tx_table_provenance(provenance: str) -> str:
+    """Short history-table label. The chart legend keeps the full method name."""
+    if provenance == TRANSMISSION_PROVENANCE_LIVE:
+        return "Live-observed"
+    if provenance == TRANSMISSION_PROVENANCE_RECON:
+        return "Reconstructed"
+    if provenance == "unavailable":
+        return "Unavailable"
+    text = str(provenance or "").replace("_", " ").strip()
+    return text or "—"
+
+
+def _tx_table_dir(direction: str) -> str:
+    """Stored ``neutral`` is shown as stable, matching the strip legend."""
+    d = str(direction or "").strip().lower()
+    if not d:
+        return "—"
+    if d == "neutral":
+        return "stable"
+    return d
+
+
+def _render_fuel_history(
+    history: list[Mapping[str, Any]],
+    current: Mapping[str, Any],
+    esc: Any,
+) -> str:
+    if not history:
+        return '<p class="prima-fuel-history-empty">No accepted fuel history yet.</p>'
+    total = len(history)
+    window = history[-30:]
+    truncated = total > len(window)
+    labels = (
+        "Accepted reviews only"
+        + (f" · last {len(window)} of {total}" if truncated else "")
+    )
+    pts = [_tx_fuel_hist_normalize(r) for r in window if isinstance(r, Mapping)]
+    pending = str(current.get("acceptance_state") or "") == "pending_trader_acceptance"
+    preview_source = str(current.get("source_id") or "")
+
+    def _is_preview_point(point: Mapping[str, Any]) -> bool:
+        return bool(pending and preview_source and point.get("source_id") == preview_source)
+
+    whisker_vals: list[float] = []
+    for p in pts:
+        if p["plot"] == "numeric" and p["pp_mid"] is not None:
+            whisker_vals.append(p["pp_mid"])
+            if p["pp_low"] is not None and p["pp_high"] is not None and abs(p["pp_low"] - p["pp_high"]) > 0.0005:
+                whisker_vals.extend([p["pp_low"], p["pp_high"]])
+    domain = fuel_scale_domain(whisker_vals or [0.0])
+    d_lo, d_hi = float(domain["lo"]), float(domain["hi"])
+    n = len(pts)
+    w, h = 360, 168
+    pad_l, pad_r, pad_t, pad_b = 40, 12, 16, 46
+    plot_w = w - pad_l - pad_r
+    plot_h = 78
+    span = d_hi - d_lo if d_hi != d_lo else 1.0
+
+    def x_at(i: int) -> float:
+        return pad_l + (plot_w * i / (n - 1) if n > 1 else plot_w / 2)
+
+    def y_for(v: float) -> float:
+        return pad_t + plot_h * (1 - (v - d_lo) / span)
+
+    zero_y = y_for(0.0)
+    y_labels = []
+    for tick in (d_lo, 0.0, d_hi):
+        y_labels.append(
+            f'<text class="prima-fuel-history-ylabel" x="2" y="{y_for(tick) + 3:.2f}" '
+            f'font-size="9">{esc(_tx_signed_num(tick, places=2))}</text>'
+        )
+    svg_parts: list[str] = [
+        f'<line class="prima-fuel-history-zero" x1="{pad_l}" y1="{zero_y:.2f}" '
+        f'x2="{w - pad_r}" y2="{zero_y:.2f}" stroke="currentColor" stroke-width="1" '
+        f'stroke-dasharray="4 3" opacity="0.55"/>',
+        *y_labels,
+    ]
+    for i in range(n - 1):
+        a, b = pts[i], pts[i + 1]
+        if a["plot"] != "numeric" or b["plot"] != "numeric":
+            continue
+        if a["pp_mid"] is None or b["pp_mid"] is None:
+            continue
+        if a["provenance"] != b["provenance"]:
+            continue
+        if _is_preview_point(a) or _is_preview_point(b):
+            continue
+        prov = a["provenance"]
+        stroke_class = (
+            "prima-fuel-history-seg-live"
+            if prov == TRANSMISSION_PROVENANCE_LIVE
+            else "prima-fuel-history-seg-recon"
+            if prov == TRANSMISSION_PROVENANCE_RECON
+            else "prima-fuel-history-seg-other"
+        )
+        x1, y1 = x_at(i), y_for(a["pp_mid"])
+        x2, y2 = x_at(i + 1), y_for(b["pp_mid"])
+        dash = "" if prov == TRANSMISSION_PROVENANCE_LIVE else ' stroke-dasharray="5 4"'
+        svg_parts.append(
+            f'<line class="prima-fuel-history-seg {stroke_class}" x1="{x1:.2f}" y1="{y1:.2f}" '
+            f'x2="{x2:.2f}" y2="{y2:.2f}" stroke="currentColor" stroke-width="2"{dash}/>'
+        )
+    for i, p in enumerate(pts):
+        x = x_at(i)
+        date = p["observed_at"]
+        src = p["source_id"]
+        if p["plot"] == "numeric" and p["pp_mid"] is not None:
+            if _is_preview_point(p):
+                continue
+            y = y_for(p["pp_mid"])
+            prov = p["provenance"]
+            marker_class = (
+                "prima-fuel-history-marker-live"
+                if prov == TRANSMISSION_PROVENANCE_LIVE
+                else "prima-fuel-history-marker-recon"
+                if prov == TRANSMISSION_PROVENANCE_RECON
+                else "prima-fuel-history-marker-other"
+            )
+            open_attr = ' fill="none" stroke="currentColor" stroke-width="2"' if prov != TRANSMISSION_PROVENANCE_LIVE else ' fill="currentColor"'
+            title = f"{date}: {_tx_pp_display(p['pp_mid'])}"
+            if p["pp_low"] is not None and p["pp_high"] is not None and abs(p["pp_low"] - p["pp_high"]) > 0.0005:
+                y_lo, y_hi = y_for(p["pp_low"]), y_for(p["pp_high"])
+                svg_parts.append(
+                    f'<line class="prima-fuel-history-whisker" x1="{x:.2f}" y1="{y_lo:.2f}" '
+                    f'x2="{x:.2f}" y2="{y_hi:.2f}" stroke="currentColor" stroke-width="2"/>'
+                )
+            svg_parts.append(
+                f'<circle class="prima-fuel-history-marker {marker_class}" data-prima-fuel-point="{esc(date)}" '
+                f'data-prima-fuel-source="{esc(src)}" cx="{x:.2f}" cy="{y:.2f}" r="4"{open_attr}>'
+                f"<title>{esc(title)}</title></circle>"
+            )
+        else:
+            reason = p["gap_reason"] or "gap"
+            svg_parts.append(
+                f'<g class="prima-fuel-history-gap" data-prima-fuel-gap="{esc(date)}">'
+                f'<text x="{x:.2f}" y="{zero_y - 6:.2f}" text-anchor="middle" font-size="11">×</text>'
+                f"<title>{esc(date)}: {esc(reason)}</title></g>"
+            )
+    if n >= 1:
+        for idx in dict.fromkeys((0, n // 2, n - 1)):
+            anchor = "start" if idx == 0 else "end" if idx == n - 1 else "middle"
+            x_pos = pad_l if idx == 0 else (w - pad_r if idx == n - 1 else x_at(idx))
+            period = pts[idx]["observed_at"]
+            short = period[5:] if len(period) >= 10 else period
+            svg_parts.append(
+                f'<text class="prima-fuel-history-xlabel" x="{x_pos:.2f}" '
+                f'y="{pad_t + plot_h + 12:.2f}" text-anchor="{anchor}" font-size="9">'
+                f"{esc(short)}</text>"
+            )
+    strip_top = pad_t + plot_h + 20
+    cell_w = min(8.0, (plot_w / max(n - 1, 1)) * 0.62)
+    for i, p in enumerate(pts):
+        x = x_at(i)
+        for offset, key, prefix in (
+            (0, "imported_h1_3m_direction", "imported"),
+            (14, "food_h1_3m_direction", "food"),
+        ):
+            word = _strip_dir_class(p[key])
+            cls = f"prima-fuel-history-strip-{prefix}-dir-{word}"
+            stored = p[key]
+            shown = "stable" if stored == "neutral" else stored
+            tip = f"{p['observed_at']} {prefix}: {shown}"
+            svg_parts.append(
+                f'<rect class="prima-fuel-history-strip {cls}" '
+                f'x="{x - cell_w / 2:.2f}" y="{strip_top + offset:.2f}" '
+                f'width="{cell_w:.2f}" height="8" rx="1">'
+                f"<title>{esc(tip)}</title></rect>"
+            )
+    chart_svg = (
+        f'<figure class="prima-fuel-history-chart" aria-label="{esc(labels)}">'
+        f'<svg class="prima-fuel-history-svg" viewBox="0 0 {w} {h}" width="100%" role="img">'
+        f'<title>{esc(labels)}. Direct fuel CPI 1–3m only. 3–6m is not plotted.</title>'
+        f'{"".join(svg_parts)}</svg>'
+        f'<figcaption class="prima-fuel-history-cap">Equal spacing by accepted review, not calendar days. '
+        f"3–6m is not on this chart. "
+        f"Live-observed is a solid line and filled marker. "
+        f"Reconstructed from frozen v1 is a dashed line and open marker. "
+        f"The two methods are not one continuous series. "
+        f"Gaps (×) are directional-only, missing, or invalid results, not zeros. "
+        f"Strips, top then bottom: imported goods 1–3m, then food and non-energy inputs. "
+        f"Blue down, muted red up, amber mixed, light stable, grey unavailable."
+        f"</figcaption></figure>"
+    )
+    table_rows = []
+    for p in reversed(pts):
+        range_s = ""
+        numeric = p["plot"] == "numeric" and p["pp_mid"] is not None
+        if (
+            numeric
+            and p["pp_low"] is not None
+            and p["pp_high"] is not None
+            and abs(p["pp_low"] - p["pp_high"]) > 0.0005
+        ):
+            range_s = f"{_tx_pp_display(p['pp_low'])} – {_tx_pp_display(p['pp_high'])}"
+        fuel_s = _tx_pp_display(p["pp_mid"]) if numeric else "—"
+        gap_s = (p["gap_reason"] or "").replace("_", " ") if p["plot"] != "numeric" else ""
+        h3_dir = _tx_table_dir(str(p.get("fuel_h3_6m_direction") or ""))
+        table_rows.append(
+            "<tr>"
+            f"<td>{esc(p['observed_at'])}</td>"
+            f"<td title=\"{esc(_tx_provenance_badge(p['provenance']))}\">"
+            f"{esc(_tx_table_provenance(p['provenance']))}</td>"
+            f"<td>{esc(fuel_s)}</td>"
+            f"<td>{esc(range_s)}</td>"
+            f"<td>{esc(_tx_table_dir(str(p['direction'] or '')))}</td>"
+            f"<td>{esc(gap_s)}</td>"
+            f"<td>{esc(_strip_dir_class(p['imported_h1_3m_direction']))}</td>"
+            f"<td>{esc(_strip_dir_class(p['food_h1_3m_direction']))}</td>"
+            f"<td>{esc(h3_dir)}</td>"
+            "</tr>"
+        )
+    table = (
+        '<div class="prima-fuel-history-table-wrap"><table class="prima-fuel-history-table">'
+        "<thead><tr><th>Date</th><th>Provenance</th><th>Fuel 1–3m</th><th>Range</th>"
+        "<th>Direction</th><th>Gap</th><th>Imported 1–3m</th><th>Food 1–3m</th>"
+        "<th>Fuel 3–6m dir</th></tr></thead>"
+        f"<tbody>{''.join(table_rows)}</tbody></table></div>"
+    )
+    preview_note = ""
+    if pending:
+        preview_note = (
+            '<p class="prima-fuel-history-preview-note">The hero is a verified Stage 04 preview '
+            "and is not a point on the accepted chart.</p>"
+        )
+    return (
+        f'<div class="prima-fuel-history" data-prima-fuel-history>'
+        f'<p class="prima-fuel-history-label">{esc(labels)}</p>'
+        f"{preview_note}{chart_svg}{table}</div>"
+    )
 
 
 def _tx_sparkline_svg(
@@ -1473,7 +2237,7 @@ def _tx_caption(tx: Mapping[str, Any]) -> str:
     baseline_s = str(baseline_s or "Brent-in-CAD listed front, same-contract 1m")
     weight = WEIGHT_GASOLINE_PCT + WEIGHT_FUEL_OIL_PCT
     prov = str(tx.get("provenance") or "")
-    if prov == TRANSMISSION_PROVENANCE_LIVE:
+    if prov == TRANSMISSION_PROVENANCE_LIVE and not _tx_uses_cost_share_range(tx):
         method = "cost change × 1.10 ad-valorem tax / pump price, ~1 month pass-through"
     else:
         method = (
@@ -1656,7 +2420,7 @@ def _render_transmission_method(tx: Mapping[str, Any], esc: Any) -> str:
     ] + miss_lines
     return (
         f'<details class="prima-raw" data-prima-raw="tx-method">'
-        f'<summary class="prima-raw-summary">Transmission method and sources</summary>'
+        f'<summary class="prima-raw-summary">Inflation input-cost transmission · method and sources</summary>'
         f'<div class="prima-raw-body">{"".join(body)}</div></details>'
     )
 
@@ -1866,11 +2630,12 @@ def _render_transmission_section(
     esc: Any,
 ) -> str:
     tx = block.get("transmission")
+    current = block.get("current") if isinstance(block.get("current"), Mapping) else {}
     if not isinstance(tx, Mapping):
         return (
             f'<section class="prima-tx prima-tx-unavailable" data-prima-tx="unavailable">'
-            f'<h3 class="prima-tx-title">Inflation input-cost transmission (PRiMA-inspired proxy, v2)</h3>'
-            f"<p>Transmission view unavailable — no accepted snapshot could be reconstructed.</p>"
+            f'<h3 class="prima-tx-title">Canada Inflation Transmission</h3>'
+            f"<p>Transmission unavailable — no accepted snapshot could be reconstructed.</p>"
             f"</section>"
         )
     tx_unavailable = str(tx.get("status") or "") == "unavailable"
@@ -1878,29 +2643,39 @@ def _render_transmission_section(
     history = block.get("transmission_history") if isinstance(block.get("transmission_history"), list) else []
     headlines = tx.get("headline") if isinstance(tx.get("headline"), Mapping) else {}
     summary = tx.get("summary") if isinstance(tx.get("summary"), Mapping) else {}
-    fuel_line, core_line = _tx_direct_fuel_overview(summary)
+    df = summary.get("direct_fuel") if isinstance(summary.get("direct_fuel"), Mapping) else {}
+    h1 = df.get("h1_3m") if isinstance(df.get("h1_3m"), Mapping) else {}
+    h3 = df.get("h3_6m") if isinstance(df.get("h3_6m"), Mapping) else {}
     status = str(tx.get("status_line") or "")
-    badge = _tx_provenance_badge(str(tx.get("provenance") or ""))
     channel_html = "".join(
         _render_transmission_channel(cid, tx, history, esc) for cid in TRANSMISSION_CHANNELS
     )
-    return (
-        f'<section class="{section_class}" data-prima-tx="v2" data-prima-tx-provenance="{esc(str(tx.get("provenance") or ""))}">'
-        f'<h3 class="prima-tx-title">Inflation input-cost transmission (PRiMA-inspired proxy, v2)</h3>'
+    diagnostics = (
+        f'<details class="prima-tx-diagnostics">'
+        f'<summary class="prima-tx-diagnostics-summary">Channel diagnostics, context, and method</summary>'
+        f'<div class="prima-tx-diagnostics-body">'
         f'<p class="prima-tx-row"><span class="prima-tx-row-label">What changed</span> '
         f'{esc(str(headlines.get("what_changed") or "Input moves unavailable"))}</p>'
         f'<p class="prima-tx-row"><span class="prima-tx-row-label">Where it is transmitting</span> '
         f'{esc(str(headlines.get("where_transmitting") or ""))}</p>'
         f'<p class="prima-tx-row"><span class="prima-tx-row-label">What remains · 1–3m · 3–6m</span> '
         f'{esc(str(headlines.get("what_remains") or ""))}</p>'
-        f'<p class="prima-tx-fuel">{esc(fuel_line)}</p>'
-        f'<p class="prima-tx-core">{esc(core_line)}</p>'
-        f'<p class="prima-tx-caption">'
-        f'{esc(_tx_caption(tx))} · <span class="prima-tx-prov-badge">{esc(badge)}</span></p>'
         f'<div class="prima-tx-channels">{channel_html}</div>'
         f"{_render_transmission_context(tx, esc)}"
-        f'<p class="prima-tx-status">{esc(status)}</p>'
         f"{_render_transmission_method(tx, esc)}"
+        f"</div></details>"
+    )
+    return (
+        f'<section class="{section_class}" data-prima-tx="v2" data-prima-tx-provenance="{esc(str(tx.get("provenance") or ""))}">'
+        f'<h3 class="prima-tx-title">Canada Inflation Transmission</h3>'
+        f"{_tx_acceptance_block(current, esc)}"
+        f"{_render_fuel_hero(h1, tx, esc)}"
+        f"{_render_fuel_h3_line(h3, esc)}"
+        f"{_render_horizon_matrix(tx, esc)}"
+        f"{_render_tx_drivers(tx, esc)}"
+        f"{_render_fuel_history(history, current, esc)}"
+        f'<p class="prima-tx-status">{esc(status)}</p>'
+        f"{diagnostics}"
         f"</section>"
     )
 
@@ -1979,7 +2754,6 @@ def render_prima_pressure_block(block: Mapping[str, Any] | None, esc: Any) -> st
 
     net, vote_coverage = _channel_vote_summary(subs)
     is_preview = bool(current.get("preview"))
-    acceptance_state = str(current.get("acceptance_state") or "").strip()
     headline_change = _prima_headline_change(direction, trend, preview=is_preview)
     history_gap = current.get("futures_history_gap")
     mpr_line = _prima_mpr_oil_line(str(current.get("change_since_last_mpr") or ""))
@@ -2037,30 +2811,9 @@ def render_prima_pressure_block(block: Mapping[str, Any] | None, esc: Any) -> st
         f"Broader inflation-pressure vote: <b>{esc(direction)}</b></p>"
     )
     vote_text = _vote_text(direction, net, vote_coverage, subs, channel_evidence, shock_dir)
-    acceptance_html = ""
-    if acceptance_state == "pending_trader_acceptance":
-        acceptance_html = (
-            '<p class="prima-acceptance" data-prima-acceptance="pending_trader_acceptance">'
-            "Verified Stage 04 / pending trader acceptance</p>"
-        )
-    elif acceptance_state == "accepted":
-        acceptance_html = (
-            '<p class="prima-acceptance" data-prima-acceptance="accepted">'
-            "Accepted overnight review</p>"
-        )
-    preview_note_html = ""
-    excluded_code = current.get("preview_excluded")
-    excluded_reason = current.get("preview_excluded_reason")
-    if excluded_code and excluded_reason:
-        preview_note_html = (
-            f'<p class="prima-preview-note" data-prima-preview-excluded="{esc(str(excluded_code))}">'
-            f"{esc(str(excluded_reason))}</p>"
-        )
     panel_parts = [
         '<section class="prima-panel" data-prima-panel>',
         '<p class="prima-panel-kicker">Canada · Inflation pressure</p>',
-        acceptance_html,
-        preview_note_html,
         f'<p class="prima-oil-headline" data-prima-oil-headline data-prima-oil-direction="{esc(shock_dir)}">{esc(oil_headline)}</p>',
     ]
     if oil_line:
@@ -2367,7 +3120,7 @@ def render_prima_pressure_block(block: Mapping[str, Any] | None, esc: Any) -> st
     )
     transmission_html = _render_transmission_section(block, esc)
     legacy_label = (
-        "Legacy comparison · historic five-vote benchmark (v1 method, includes CORRA vote) "
+        "Legacy comparison · historic five-vote benchmark (v1, includes the CORRA vote) "
         "— not the current estimate"
     )
     legacy_inner = (
@@ -2389,10 +3142,10 @@ def render_prima_pressure_block(block: Mapping[str, Any] | None, esc: Any) -> st
     return (
         f'<div class="evidence-block prima-pressure" {root_attrs}>'
         f"{transmission_html}"
-        f'<div class="prima-legacy-wrap" data-prima-legacy="v1">'
-        f'<p class="prima-legacy-kicker">{esc(legacy_label)}</p>'
-        f"{legacy_inner}"
-        f"</div>"
+        f'<details class="prima-legacy-details" data-prima-legacy="v1">'
+        f'<summary class="prima-legacy-summary">{esc(legacy_label)}</summary>'
+        f'<div class="prima-legacy-body">{legacy_inner}</div>'
+        f"</details>"
         f"</div>"
     )
 

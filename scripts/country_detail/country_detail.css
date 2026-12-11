@@ -2058,3 +2058,208 @@
 @media (min-width:700px){
   .country-detail .temp-multiples{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Canada PRiMA transmission v2 card (hero, history, matrix) */
+.country-detail .prima-tx-fuel,
+.country-detail .prima-tx-horizon-matrix,
+.country-detail .prima-tx-drivers,
+.country-detail .prima-fuel-history,
+.country-detail .prima-fuel-scale,
+.country-detail .prima-fuel-history-svg {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.country-detail .prima-fuel-hero-value {
+  margin: 0.25rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.country-detail .prima-fuel-tone-down .prima-fuel-hero-value,
+.country-detail .prima-fuel-tone-down .prima-fuel-tone-label,
+.country-detail .prima-fuel-tone-down .prima-fuel-scale {
+  color: var(--mw-accent, #5ea8e4);
+}
+
+.country-detail .prima-fuel-tone-up .prima-fuel-hero-value,
+.country-detail .prima-fuel-tone-up .prima-fuel-tone-label,
+.country-detail .prima-fuel-tone-up .prima-fuel-scale {
+  color: #c47b76;
+}
+
+.country-detail .prima-fuel-tone-mixed .prima-fuel-hero-value,
+.country-detail .prima-fuel-tone-mixed .prima-fuel-tone-label,
+.country-detail .prima-fuel-tone-mixed .prima-fuel-scale {
+  color: var(--mw-warm, #e39d3e);
+}
+
+.country-detail .prima-fuel-tone-neutral .prima-fuel-hero-value,
+.country-detail .prima-fuel-tone-neutral .prima-fuel-tone-label,
+.country-detail .prima-fuel-tone-unavailable .prima-fuel-hero-value,
+.country-detail .prima-fuel-tone-unavailable .prima-fuel-tone-label,
+.country-detail .prima-fuel-tone-neutral .prima-fuel-scale,
+.country-detail .prima-fuel-tone-unavailable .prima-fuel-scale {
+  color: var(--mw-muted, #93a5b6);
+}
+
+.country-detail .prima-fuel-scale text,
+.country-detail .prima-fuel-scale-label {
+  fill: currentColor;
+}
+
+.country-detail .prima-fuel-scale {
+  display: block;
+  height: auto;
+  margin: 0.35rem 0 0;
+}
+
+.country-detail .prima-tx-horizon-matrix {
+  border-collapse: collapse;
+  margin: 0.5rem 0 0;
+  font-size: var(--mw-fs-meta, 12.5px);
+}
+
+.country-detail .prima-tx-horizon-matrix th,
+.country-detail .prima-tx-horizon-matrix td,
+.country-detail .prima-tx-drivers th,
+.country-detail .prima-tx-drivers td {
+  border: 1px solid var(--mw-line, #233140);
+  padding: 0.35rem 0.4rem;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.country-detail .prima-tx-drivers {
+  border-collapse: collapse;
+  margin: 0.5rem 0 0;
+  font-size: var(--mw-fs-meta, 12.5px);
+}
+
+.country-detail .prima-fuel-history-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: var(--mw-fs-meta, 12.5px);
+}
+
+.country-detail .prima-fuel-history-table th,
+.country-detail .prima-fuel-history-table td {
+  border: 1px solid var(--mw-line, #233140);
+  padding: 0.3rem 0.45rem;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-align: left;
+}
+
+.country-detail .prima-fuel-history-table-wrap {
+  overflow-x: auto;
+  margin: 0.45rem 0 0;
+  max-width: 100%;
+}
+
+.country-detail .prima-fuel-history-svg {
+  color: var(--mw-ink-2, #c4d0db);
+}
+
+.country-detail .prima-fuel-history-svg text,
+.country-detail .prima-fuel-history-ylabel,
+.country-detail .prima-fuel-history-gap text {
+  fill: currentColor;
+}
+
+.country-detail .prima-fuel-history-cap {
+  margin: 0.35rem 0 0;
+  font-size: var(--mw-fs-meta, 12.5px);
+  color: var(--mw-muted, #93a5b6);
+  line-height: 1.45;
+}
+
+.country-detail .prima-fuel-history-seg-live {
+  stroke: var(--mw-accent, #5ea8e4);
+}
+
+.country-detail .prima-fuel-history-seg-recon {
+  stroke: var(--mw-muted, #93a5b6);
+}
+
+.country-detail .prima-fuel-history-marker-live {
+  fill: var(--mw-accent, #5ea8e4);
+}
+
+.country-detail .prima-fuel-history-strip-imported-dir-up,
+.country-detail .prima-fuel-history-strip-food-dir-up {
+  fill: #c47b76;
+}
+
+.country-detail .prima-fuel-history-strip-imported-dir-down,
+.country-detail .prima-fuel-history-strip-food-dir-down {
+  fill: var(--mw-accent, #5ea8e4);
+}
+
+.country-detail .prima-fuel-history-strip-imported-dir-mixed,
+.country-detail .prima-fuel-history-strip-food-dir-mixed {
+  fill: var(--mw-warm, #e39d3e);
+}
+
+.country-detail .prima-fuel-history-strip-imported-dir-unavailable,
+.country-detail .prima-fuel-history-strip-food-dir-unavailable {
+  fill: var(--mw-muted, #93a5b6);
+}
+
+.country-detail .prima-fuel-history-strip-imported-dir-stable,
+.country-detail .prima-fuel-history-strip-food-dir-stable {
+  fill: var(--mw-ink, #e7edf3);
+}
+
+.country-detail details.prima-legacy-details {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 2px solid var(--mw-line, #233140);
+  min-width: 0;
+}
+
+.country-detail .prima-legacy-summary {
+  cursor: pointer;
+  font-size: var(--mw-fs-meta, 12.5px);
+  font-weight: 700;
+  color: var(--mw-warm, #e39d3e);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.country-detail .prima-legacy-body {
+  margin-top: 0.55rem;
+  min-width: 0;
+}
+
+.country-detail details.prima-tx-diagnostics {
+  margin-top: 0.55rem;
+  border: 1px solid var(--mw-line, #233140);
+  border-radius: 0.4rem;
+  min-width: 0;
+}
+
+.country-detail .prima-tx-diagnostics-summary {
+  cursor: pointer;
+  padding: 0.45rem 0.6rem;
+  font-size: var(--mw-fs-meta, 12.5px);
+  font-weight: 600;
+}
+
+@media (max-width: 420px) {
+  .country-detail .prima-fuel-scale-label-minor {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .country-detail .prima-fuel-hero-value {
+    font-size: 1.15rem;
+  }
+}
