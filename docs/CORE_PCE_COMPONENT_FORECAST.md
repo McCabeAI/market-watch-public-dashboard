@@ -1,5 +1,7 @@
 # Core PCE component carry-rule research
 
+For the frozen unavailable-input forecast wired into corrected admission, see [CORE_PCE_UNAVAILABLE_INPUT_FORECAST.md](CORE_PCE_UNAVAILABLE_INPUT_FORECAST.md).
+
 Isolated backtest module: `scripts/core_pce_release/component_forecast.py`. **`selected_rule()` and `predict_carried_mom()` are not wired** into `prepare_model.py` or the production calculator.
 
 ## Data sources and vintage

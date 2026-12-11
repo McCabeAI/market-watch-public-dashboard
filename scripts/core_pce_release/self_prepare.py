@@ -38,6 +38,7 @@ from scripts.core_pce_release.history import shift_month
 from scripts.core_pce_release.oneshot import run_oneshot
 from scripts.core_pce_release.packet import prepare
 from scripts.core_pce_release.preflight import assess_release
+from scripts.core_pce_release.forecast_policy import CARRY_REFERENCE_RELEASES, POLICY_VERSION
 from scripts.core_pce_release.prepare_model import (
     build_baseline,
     load_component_history,
@@ -544,6 +545,13 @@ def _baseline_call_kwargs(
         kwargs["nsa_identity_moms_by_line"] = maps.get("nsa_identity_moms_by_line") or {}
     if "nsa_target_moms_by_line" in params:
         kwargs["nsa_target_moms_by_line"] = maps.get("nsa_target_moms_by_line") or {}
+    if (
+        admission == "corrected"
+        and release not in LOCKED_BASELINE_RELEASES
+        and release not in CARRY_REFERENCE_RELEASES
+        and "forecast_policy" in params
+    ):
+        kwargs["forecast_policy"] = POLICY_VERSION
     return kwargs
 
 
@@ -959,7 +967,7 @@ def build_cpi_packet(release: str, sources: OfficialSources, dest: Path) -> dict
     history_periods = set()
     lines_history: dict[str, dict] = {}
     parents_history: dict[str, dict] = {}
-    history_start = shift_month(anchor, -15)
+    history_start = shift_month(anchor, -48)
     for row in template:
         line = int(row["line"])
         monthly_row = monthly.get(line)

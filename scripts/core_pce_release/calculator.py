@@ -197,6 +197,12 @@ def calculate(
             if not any(item.get("reason") == "cpi_context_only" for item in rejected):
                 rejected.append({"reason": "cpi_context_only", "series_id": row.get("series_id")})
 
+    result_extra: dict = {}
+    if bundle.get("forecast_policy") is not None:
+        result_extra["forecast_policy"] = bundle["forecast_policy"]
+    if bundle.get("group_contributions") is not None:
+        result_extra["group_contributions"] = bundle["group_contributions"]
+
     return {
         "headline": headline,
         "low_headline": low_headline,
@@ -223,4 +229,5 @@ def calculate(
         "approximation": "first_order_signed_expenditure_share",
         "not_official_pce": True,
         "scenario_range_is_confidence_interval": False,
+        **result_extra,
     }

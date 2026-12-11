@@ -99,6 +99,31 @@ def _reliability_lines(result: dict) -> list[str]:
     ]
 
 
+def _forecast_policy_lines(result: dict) -> list[str]:
+    policy = result.get("forecast_policy")
+    if not policy:
+        return []
+    lines = [
+        "Unavailable-input forecast policy (estimate, not released BEA data; latest-vintage policy, not real-time validation)",
+        f"  policy version: {policy.get('version')}",
+    ]
+    if policy.get("forecast_signed_weight") is not None:
+        lines.append(f"  forecast signed weight: {_display(policy.get('forecast_signed_weight'))}")
+    if policy.get("carried_signed_weight") is not None:
+        lines.append(f"  still-carried signed weight: {_display(policy.get('carried_signed_weight'))}")
+    groups = result.get("group_contributions") or {}
+    if groups:
+        lines.append("  group contributions (keyword diagnostics):")
+        for name in sorted(groups):
+            block = groups[name]
+            lines.append(
+                f"    {name}: observed {_signed(block['observed']['signed_contribution'])}% "
+                f"forecast {_signed(block['forecast']['signed_contribution'])}% "
+                f"carried {_signed(block['carried']['signed_contribution'])}%"
+            )
+    return lines
+
+
 def _cpi_context_lines(result: dict) -> list[str]:
     context = result.get("cpi_context")
     if not context:
@@ -155,6 +180,10 @@ def render_flash(result: dict, *, component_limit: int = 15) -> str:
     lines.extend(_scenario_line(result))
     lines.append("")
     lines.extend(_reliability_lines(result))
+    forecast_lines = _forecast_policy_lines(result)
+    if forecast_lines:
+        lines.append("")
+        lines.extend(forecast_lines)
     context = _cpi_context_lines(result)
     if context:
         lines.append("")
@@ -192,6 +221,10 @@ def render_detailed(result: dict) -> str:
     lines.extend(_scenario_line(result))
     lines.append("")
     lines.extend(_reliability_lines(result))
+    forecast_lines = _forecast_policy_lines(result)
+    if forecast_lines:
+        lines.append("")
+        lines.extend(forecast_lines)
     context = _cpi_context_lines(result)
     if context:
         lines.append("")

@@ -208,6 +208,22 @@ _METHOD_COVERAGE = {
 _ROUNDING_BOUND_PP = Decimal("0.05")
 
 
+_FORECAST_ROW_KEYS = (
+    "input_status",
+    "forecast_rule",
+    "carry_mom_percent",
+    "forecast_prior_mom_count",
+)
+
+
+def _copy_forecast_metadata(primary: dict, offset: dict) -> None:
+    for key in _FORECAST_ROW_KEYS:
+        if key in primary:
+            offset[key] = primary[key]
+        elif key in offset:
+            del offset[key]
+
+
 def build_baseline(
     components: list[dict],
     history: dict,
@@ -220,6 +236,7 @@ def build_baseline(
     rounded_sa_moms: dict[str, str] | None = None,
     nsa_identity_moms_by_line: dict[int, dict[str, str]] | None = None,
     nsa_target_moms_by_line: dict[int, str] | None = None,
+    forecast_policy: str | None = None,
 ) -> dict:
     prior_period = shift_month(anchor_period, -1)
     prior2 = shift_month(anchor_period, -2)
@@ -374,6 +391,54 @@ def build_baseline(
             entry["input_basis"] = input_basis
         draft[line] = entry
 
+    components_by_line = {int(row["line"]): row for row in components}
+    apply_policy = corrected and forecast_policy is not None
+    if apply_policy:
+        from scripts.core_pce_release.forecast_policy import (
+            FROZEN_RULES,
+            POLICY_VERSION,
+            population_for_source_family,
+            predict_full_window,
+            prior_mom_count,
+            build_group_contributions,
+            forecast_policy_summary,
+        )
+
+        if forecast_policy != POLICY_VERSION:
+            raise ValueError(f"unknown forecast_policy: {forecast_policy}")
+
+        for line, entry in draft.items():
+            if line in OFFSET_PRIMARY:
+                continue
+            method = str(entry.get("method", ""))
+            if method.startswith("observed_bls"):
+                continue
+            if entry.get("reliability") != "carried":
+                continue
+            component = components_by_line[line]
+            population = population_for_source_family(component.get("source_family"))
+            rule = FROZEN_RULES[population]
+            carry_mom = entry["_central_dec"]
+            if rule == "last_published_mom":
+                if population == "cpi_acquisition_gap":
+                    entry["input_status"] = "carried_acquisition_gap"
+                elif population == "mixed_composite":
+                    entry["input_status"] = "carried_insufficient_evidence"
+                continue
+            bucket = _bea_line_bucket(history, line)
+            indexes = (bucket or {}).get("indexes") or {}
+            predicted = predict_full_window(indexes, target_period=target_period, rule=rule)
+            if predicted is None:
+                entry["input_status"] = "carried_insufficient_history"
+                continue
+            entry["carry_mom_percent"] = _mom_string(carry_mom)
+            entry["forecast_rule"] = rule
+            entry["forecast_prior_mom_count"] = prior_mom_count(indexes, target_period=target_period)
+            entry["input_status"] = "forecast"
+            entry["method"] = f"forecast_{rule}"
+            entry["_central_dec"] = predicted
+            entry["mom_percent"] = _mom_string(predicted)
+
     for offset_line, primary_line in OFFSET_PRIMARY.items():
         if offset_line not in draft or primary_line not in draft:
             continue
@@ -388,12 +453,20 @@ def build_baseline(
         off["_central_dec"] = primary["_central_dec"]
         off["_last"] = primary["_last"]
         off["_geo"] = primary["_geo"]
+        if apply_policy:
+            _copy_forecast_metadata(primary, off)
 
     for line, entry in draft.items():
         if line in OFFSET_PRIMARY:
             continue
         weight = entry["_weight"]
-        if entry["method"] in {
+        if entry.get("input_status") == "forecast":
+            candidates = [entry["_central_dec"], Decimal(entry["carry_mom_percent"])]
+            if entry["_geo"] is not None:
+                candidates.append(entry["_geo"])
+            low_mom = min(candidates)
+            high_mom = max(candidates)
+        elif entry["method"] in {
             "observed_bls_sa",
             "observed_bls_nsa_direct",
         }:
@@ -458,8 +531,11 @@ def build_baseline(
         "integrity": {"blocked": blocked, "reasons": integrity_reasons},
     }
     if corrected:
-        coverage_signed = {key: Decimal(0) for key in _COVERAGE_KEYS}
-        coverage_counts = {key: 0 for key in _COVERAGE_KEYS}
+        coverage_keys = list(_COVERAGE_KEYS)
+        if apply_policy:
+            coverage_keys = list(_COVERAGE_KEYS) + ["forecast"]
+        coverage_signed = {key: Decimal(0) for key in coverage_keys}
+        coverage_counts = {key: 0 for key in coverage_keys}
         rounding_sensitivity = Decimal(0)
         for entry in draft.values():
             bucket = _METHOD_COVERAGE.get(entry["method"])
@@ -468,12 +544,18 @@ def build_baseline(
                 coverage_counts[bucket] += 1
                 if entry.get("input_basis") == "approximate_rounded_mom":
                     rounding_sensitivity += abs(entry["_weight"]) * _ROUNDING_BOUND_PP
+            elif apply_policy and entry.get("input_status") == "forecast":
+                coverage_signed["forecast"] += entry["_weight"]
+                coverage_counts["forecast"] += 1
             elif entry["reliability"] == "carried":
                 coverage_signed["carried"] += entry["_weight"]
                 coverage_counts["carried"] += 1
         result["source_coverage"] = {
-            "signed_weight": {key: _fmt(coverage_signed[key]) for key in _COVERAGE_KEYS},
+            "signed_weight": {key: _fmt(coverage_signed[key]) for key in coverage_keys},
             "line_counts": coverage_counts,
         }
         result["rounding_sensitivity_abs_pp"] = _fmt(rounding_sensitivity)
+    if apply_policy:
+        result["forecast_policy"] = forecast_policy_summary(draft, components_by_line)
+        result["group_contributions"] = build_group_contributions(draft, components_by_line)
     return result
