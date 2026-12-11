@@ -50,11 +50,11 @@ Policy version: `unavailable_input_forecast_v1` in `scripts/core_pce_release/for
 
 | Measure | Central MoM (%) |
 | --- | --- |
-| Corrected carry-only (production reference for 2026-11) | `0.1624811522629703612679170135` |
-| Policy estimate (long history overlay, same corrected admission) | `0.2291808128823447408519867739` |
-| Policy minus carry | `0.0666996606193743795840697604` percentage points (**6.67 bp**) |
+| **Production corrected central (2026-11 and later)** | `0.2291808128823447408519867739` (policy estimate) |
+| Named audit comparator (`carry_only_comparator_mom_percent`; `CARRY_REFERENCE_RELEASES` / `2026-11`) | `0.1624811522629703612679170135` |
+| Policy minus carry comparator | `0.0666996606193743795840697604` percentage points (**6.67 bp**) |
 
-The policy central is an **estimate**. It does not replace the carry reference on `CARRY_REFERENCE_RELEASES` (`2026-11`).
+The production central for corrected releases from November 2026 onward is the **policy estimate**, not the carry-only comparator. The carry-only number is stored for audit (`carry_only_comparator_mom_percent`) and matches builds of `build_baseline` without `forecast_policy` on the same admission bundle. The policy central is still an **estimate**, not released BEA data.
 
 On that same frozen November baseline, signed weight splits as:
 
@@ -86,9 +86,20 @@ Combined post-CPI holdout (PPI median-36, implicit/other median-12, mixed left o
 
 ## Wiring behavior
 
-- `build_baseline(..., forecast_policy=POLICY_VERSION)` applies only when `admission=="corrected"`. Observed BLS rows are never rewritten.
-- `self_prepare` extends packet history from anchor−15 to anchor−48 months so a 36-month median can be computed when indexes exist; short history still falls back to carry.
-- September and October 2026 remain legacy locked baselines; November 2026 corrected central stays carry-only in production (`_baseline_call_kwargs` omits `forecast_policy` for 2026-11).
+- `build_baseline(..., forecast_policy=POLICY_VERSION)` applies when `admission=="corrected"` for every non-locked release (including `2026-11`). Observed BLS rows are never rewritten.
+- `self_prepare` extends packet history from anchor−15 to anchor−48 months so a 36-month median can be computed when indexes exist; short history still falls back to carry per frozen window rules (`robust_median_36` needs 36 prior MoMs).
+- September and October 2026 remain **legacy** locked baselines (`LOCKED_BASELINE_RELEASES`); they do not receive the forecast policy.
 - `OFFSET_PRIMARY` lines copy forecast metadata from primaries after the policy pass.
+- `frozen_cpi_packet.json` records `forecast_policy_version` and `carry_only_comparator_mom_percent` when present. Rebuilding over a pre-policy packet archives the prior file once to `frozen_cpi_packet_pre_policy.json` and records supersession metadata.
+- PPI restores the frozen `cpi_time_baseline.json` and refuses a corrected baseline whose `forecast_policy.version` is not current (`pre_policy_cpi_packet`). PPI does not refit history or reforecast CPI time.
+
+### Staging November before PPI
+
+1. Re-run authorized manual CPI preparation (`run-cpi` / `build_cpi_packet`) for `2026-11` so component history includes the long BEA window (anchor−48, already `history_start`) or the committed long-history fixture overlay at staging time.
+2. Confirm `frozen_cpi_packet.json`: `central_mom_percent` is the policy estimate (`0.2291808128823447408519867739`), `carry_only_comparator_mom_percent` is `0.1624811522629703612679170135`, and `forecast_policy_version` is `unavailable_input_forecast_v1`.
+3. If upgrading from a pre-policy packet, confirm the prior file was archived to `frozen_cpi_packet_pre_policy.json` and the new packet records `supersedes_pre_policy_*` fields.
+4. Only then run PPI. PPI applies source observations on the frozen baseline; it does not reforecast.
+
+**Limitations:** latest-vintage policy, not real-time validation; raw PPI inputs are not official BEA seasonally adjusted series; a transformed bridge is not a BEA SA observation either. Short history falls back to carry under frozen window rules. Reproducing the policy reference central at CPI time requires the long history window (fixture overlay or extended live history) before PPI; PPI does not rebuild it. After a PPI replacement, `source_coverage` on the revised bundle is the current status split (observed, forecast, carried, proxy, transformed). The frozen `cpi_time_baseline.json` keeps the CPI admission split. Keyword group subtotals use the default 28-digit Decimal precision, so the printed group pieces can differ from the reported central by a few units in the last place. The sum of line weight times revised mom reconciles to the reported central at that same precision.
 
 No claim of real-time skill or official BEA endorsement.

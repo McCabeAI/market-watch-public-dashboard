@@ -23,6 +23,7 @@ FROZEN_RULES = {
 }
 FULL_WINDOW = {"robust_median_36": 36, "trailing_median_12": 12}
 CARRY_REFERENCE_RELEASES = frozenset({"2026-11"})
+NOVEMBER_2026_CARRY_ONLY_COMPARATOR_MOM = Decimal("0.1624811522629703612679170135")
 
 WORKBOOK_SHA256 = "a72e24ff67513b77fec38fcb1ce947e8b65c9f79d7d9c8fb81c95621ae84b4e3"
 WORKBOOK_URL = "https://apps.bea.gov/national/Release/XLS/Underlying/Section2All_xls.xlsx"
@@ -160,7 +161,16 @@ def build_group_contributions(
     from scripts.core_pce_release.component_forecast import GROUP_NAMES
 
     empty = lambda: {"signed_contribution": Decimal(0), "abs_weight": Decimal(0)}
-    groups: dict[str, dict[str, dict]] = {name: {"observed": empty(), "forecast": empty(), "carried": empty()} for name in GROUP_NAMES}
+    groups: dict[str, dict[str, dict]] = {
+        name: {
+            "observed": empty(),
+            "forecast": empty(),
+            "carried": empty(),
+            "proxy": empty(),
+            "transformed": empty(),
+        }
+        for name in GROUP_NAMES
+    }
 
     for line, entry in draft.items():
         component = components_by_line.get(line)
@@ -177,6 +187,14 @@ def build_group_contributions(
             bucket = groups[group_name]["observed"]
         elif entry.get("input_status") == "forecast":
             bucket = groups[group_name]["forecast"]
+        elif method == "source_news_bridge" or entry.get("reliability") == "transformed":
+            bucket = groups[group_name]["transformed"]
+        elif method == "current_raw_proxy_not_bea_sa" or entry.get("reliability") == "proxy":
+            bucket = groups[group_name]["proxy"]
+        elif entry.get("input_status") == "proxy":
+            bucket = groups[group_name]["proxy"]
+        elif entry.get("input_status") == "transformed":
+            bucket = groups[group_name]["transformed"]
         elif entry.get("reliability") == "carried":
             bucket = groups[group_name]["carried"]
         else:

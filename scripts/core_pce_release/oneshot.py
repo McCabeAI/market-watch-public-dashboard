@@ -1026,6 +1026,11 @@ def run_oneshot(
             baseline_candidates.append(cpi_packet_dir)
         cpi_time_baseline = load_cpi_time_baseline(baseline_candidates)
         if cpi_time_baseline is not None:
+            from scripts.core_pce_release.self_prepare import LOCKED_BASELINE_RELEASES, _cpi_time_baseline_policy_failure
+
+            policy_failure = _cpi_time_baseline_policy_failure(release, cpi_time_baseline)
+            if policy_failure is not None:
+                return _not_published(out_dir, release, policy_failure)
             calc_kwargs["baseline"] = cpi_time_baseline
         elif has_cpi_packet_dir:
             return _not_published(out_dir, release, "corrected_baseline_missing")

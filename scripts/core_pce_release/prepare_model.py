@@ -456,6 +456,16 @@ def build_baseline(
         if apply_policy:
             _copy_forecast_metadata(primary, off)
 
+    carry_only_comparator_sum: Decimal | None = None
+    if apply_policy:
+        carry_only_comparator_sum = Decimal(0)
+        for entry in draft.values():
+            weight = entry["_weight"]
+            if entry.get("input_status") == "forecast" and entry.get("carry_mom_percent"):
+                carry_only_comparator_sum += weight * Decimal(entry["carry_mom_percent"])
+            else:
+                carry_only_comparator_sum += weight * entry["_central_dec"]
+
     for line, entry in draft.items():
         if line in OFFSET_PRIMARY:
             continue
@@ -558,4 +568,6 @@ def build_baseline(
     if apply_policy:
         result["forecast_policy"] = forecast_policy_summary(draft, components_by_line)
         result["group_contributions"] = build_group_contributions(draft, components_by_line)
+        if carry_only_comparator_sum is not None:
+            result["carry_only_comparator_mom_percent"] = _fmt(carry_only_comparator_sum)
     return result

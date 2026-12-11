@@ -38,7 +38,7 @@ from scripts.core_pce_release.history import shift_month
 from scripts.core_pce_release.oneshot import run_oneshot
 from scripts.core_pce_release.packet import prepare
 from scripts.core_pce_release.preflight import assess_release
-from scripts.core_pce_release.forecast_policy import CARRY_REFERENCE_RELEASES, POLICY_VERSION
+from scripts.core_pce_release.forecast_policy import POLICY_VERSION
 from scripts.core_pce_release.prepare_model import (
     build_baseline,
     load_component_history,
@@ -548,7 +548,6 @@ def _baseline_call_kwargs(
     if (
         admission == "corrected"
         and release not in LOCKED_BASELINE_RELEASES
-        and release not in CARRY_REFERENCE_RELEASES
         and "forecast_policy" in params
     ):
         kwargs["forecast_policy"] = POLICY_VERSION
@@ -697,6 +696,44 @@ def build_from_recorded_extract(
         "problems": [],
     }
     return bundle
+
+
+def _cpi_time_baseline_policy_failure(release: str, baseline: dict | None) -> str | None:
+    if release in LOCKED_BASELINE_RELEASES:
+        return None
+    if baseline is None:
+        return "corrected_baseline_missing"
+    if baseline.get("source_coverage") is None:
+        return None
+    version = (baseline.get("forecast_policy") or {}).get("version")
+    if version != POLICY_VERSION:
+        return "pre_policy_cpi_packet"
+    return None
+
+
+def _write_live_frozen_cpi_packet(dest: Path, frozen: dict, *, baseline: dict) -> None:
+    frozen_path = dest / "frozen_cpi_packet.json"
+    policy = baseline.get("forecast_policy") or {}
+    if policy.get("version"):
+        frozen["forecast_policy_version"] = policy["version"]
+    comparator = baseline.get("carry_only_comparator_mom_percent")
+    if comparator:
+        frozen["carry_only_comparator_mom_percent"] = comparator
+    if frozen_path.is_file():
+        prior_bytes = frozen_path.read_bytes()
+        try:
+            prior = json.loads(prior_bytes.decode("utf-8"))
+        except json.JSONDecodeError:
+            prior = {}
+        if prior.get("forecast_policy_version") != POLICY_VERSION:
+            archive_path = dest / "frozen_cpi_packet_pre_policy.json"
+            if not archive_path.is_file():
+                archive_path.write_bytes(prior_bytes)
+            frozen["supersedes_pre_policy_central"] = prior.get("central_mom_percent")
+            frozen["supersedes_pre_policy_sha256"] = hashlib.sha256(prior_bytes).hexdigest()
+            frozen["supersedes_pre_policy_status"] = prior.get("status")
+            frozen["supersedes_pre_policy_origin"] = prior.get("origin")
+    frozen_path.write_text(json.dumps(frozen, indent=2) + "\n", encoding="utf-8")
 
 
 def build_cpi_packet(release: str, sources: OfficialSources, dest: Path) -> dict:
@@ -1255,7 +1292,8 @@ def build_cpi_packet(release: str, sources: OfficialSources, dest: Path) -> dict
         "status": packet_cpi_status,
         "source_audit_sha256": hashlib.sha256(json.dumps(audit, sort_keys=True).encode()).hexdigest(),
     }
-    (dest / "frozen_cpi_packet.json").write_text(json.dumps(frozen, indent=2) + "\n", encoding="utf-8")
+    baseline_doc = json.loads((dest / "cpi_time_baseline.json").read_text(encoding="utf-8"))
+    _write_live_frozen_cpi_packet(dest, frozen, baseline=baseline_doc)
     (dest / "detailed.json").write_text(json.dumps(calculated, indent=2) + "\n", encoding="utf-8")
     (dest / "flash.txt").write_text(render_flash(calculated), encoding="utf-8")
     bundle["status"] = packet_cpi_status
@@ -1459,6 +1497,9 @@ def _seed_ppi_out_from_cpi_packet(
     cache = load_cpi_cache(bundle["cpi_cache"])
     registry = load_registry(bundle["registry"])
     baseline = load_cpi_time_baseline(packet_dir)
+    policy_failure = _cpi_time_baseline_policy_failure(release, baseline)
+    if policy_failure is not None:
+        raise ValueError(policy_failure)
     if baseline is not None:
         calculated = calculate(
             snapshot["components"],
@@ -1472,7 +1513,7 @@ def _seed_ppi_out_from_cpi_packet(
         detailed_path = packet_dir / "detailed.json"
         if detailed_path.is_file():
             calculated = json.loads(detailed_path.read_text(encoding="utf-8"))
-        else:
+        elif release in LOCKED_BASELINE_RELEASES:
             tables = None
             tables_path = packet_dir / "official_cpi_tables.json"
             if tables_path.is_file():
@@ -1485,6 +1526,8 @@ def _seed_ppi_out_from_cpi_packet(
                 release,
                 official_tables=tables,
             )
+        else:
+            raise ValueError("corrected_baseline_missing")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "detailed.json").write_text(json.dumps(calculated, indent=2) + "\n", encoding="utf-8")
     (out_dir / "flash.txt").write_text(render_flash(calculated), encoding="utf-8")
@@ -1643,6 +1686,15 @@ def run_ppi_trigger(
 
         _not_published(out_dir, release, "release_bundle_missing")
         return 0
+
+    if frozen is not None and frozen.get("packet_dir") is not None:
+        baseline_check = load_cpi_time_baseline(frozen["packet_dir"])
+        policy_failure = _cpi_time_baseline_policy_failure(release, baseline_check)
+        if policy_failure is not None:
+            from scripts.core_pce_release.oneshot import _not_published
+
+            _not_published(out_dir, release, policy_failure)
+            return 0
 
     seeded_ppi = False
     if frozen is not None and frozen.get("packet_dir") is not None:

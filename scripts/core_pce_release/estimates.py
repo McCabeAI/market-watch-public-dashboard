@@ -8,7 +8,6 @@ from decimal import Decimal
 from scripts.core_pce_release.history import shift_month
 from scripts.core_pce_release.observations import accept_observation, raw_source_mom
 from scripts.core_pce_release.prepare_model import IMPLICIT_LINES, OFFSET_PRIMARY
-from scripts.core_pce_release.snapshot import REPO_ROOT
 from scripts.core_pce_release.uncertainty import scenario_bounds
 
 MOM_AGREE = Decimal("0.0000001")
@@ -17,9 +16,24 @@ HOSPITAL_LINES = (184, 185, 186)
 PHYSICIAN_LINE = 174
 PHYSICIAN_SERIES = frozenset({"PCU6211--6211--", "PCU62111-62111-"})
 
+_POST_COVERAGE_KEYS = ("observed", "forecast", "carried", "proxy", "transformed")
+_FORECAST_ROW_COPY_KEYS = (
+    "input_status",
+    "cpi_time_mom_percent",
+    "cpi_time_method",
+    "cpi_time_input_status",
+    "carry_mom_percent",
+    "forecast_rule",
+    "forecast_prior_mom_count",
+)
+
 
 def _fmt(value: Decimal) -> str:
     return format(value, "f")
+
+
+def _is_observed_bls(method: str) -> bool:
+    return str(method).startswith("observed_bls")
 
 
 def _scenario_pair(weight: Decimal, baseline_mom: Decimal, other_mom: Decimal) -> tuple[Decimal, Decimal]:
@@ -37,6 +51,15 @@ def _refresh_contributions(row: dict) -> None:
     row["contribution_percent"] = _fmt(weight * Decimal(row["mom_percent"]))
 
 
+def _preserve_cpi_time_provenance(row: dict) -> None:
+    if row.get("cpi_time_mom_percent") not in (None, ""):
+        return
+    row["cpi_time_mom_percent"] = row["mom_percent"]
+    row["cpi_time_method"] = row.get("method")
+    if row.get("input_status") is not None:
+        row["cpi_time_input_status"] = row["input_status"]
+
+
 def _copy_offset_moms(rows_by_line: dict[int, dict]) -> None:
     for offset, primary in OFFSET_PRIMARY.items():
         if offset not in rows_by_line or primary not in rows_by_line:
@@ -50,6 +73,11 @@ def _copy_offset_moms(rows_by_line: dict[int, dict]) -> None:
         offset_row["reliability"] = primary_row["reliability"]
         offset_row["seasonal_status_output"] = primary_row["seasonal_status_output"]
         offset_row["replaced_by_observation"] = primary_row["replaced_by_observation"]
+        for key in _FORECAST_ROW_COPY_KEYS:
+            if key in primary_row:
+                offset_row[key] = primary_row[key]
+            elif key in offset_row:
+                del offset_row[key]
         _refresh_contributions(offset_row)
 
 
@@ -73,6 +101,85 @@ def _extract_mom(
         return accept_observation(component, observation)
     mom = raw_source_mom(observation)
     return (mom, None if mom is not None else "invalid_mom")
+
+
+def _draft_from_rows(rows_by_line: dict[int, dict]) -> dict[int, dict]:
+    draft: dict[int, dict] = {}
+    for line, row in rows_by_line.items():
+        draft[line] = {
+            **row,
+            "_weight": Decimal(row["weight_share"]),
+            "_central_dec": Decimal(row["mom_percent"]),
+        }
+    return draft
+
+
+def _post_ppi_source_coverage(rows_by_line: dict[int, dict]) -> dict:
+    signed = {key: Decimal(0) for key in _POST_COVERAGE_KEYS}
+    counts = {key: 0 for key in _POST_COVERAGE_KEYS}
+    for row in rows_by_line.values():
+        method = str(row.get("method", ""))
+        weight = Decimal(row["weight_share"])
+        if _is_observed_bls(method):
+            bucket = "observed"
+        elif row.get("input_status") == "forecast":
+            bucket = "forecast"
+        elif method == "source_news_bridge" or row.get("input_status") == "transformed":
+            bucket = "transformed"
+        elif method == "current_raw_proxy_not_bea_sa" or row.get("input_status") == "proxy":
+            bucket = "proxy"
+        elif row.get("reliability") == "carried":
+            bucket = "carried"
+        else:
+            continue
+        signed[bucket] += weight
+        counts[bucket] += 1
+    return {
+        "signed_weight": {key: _fmt(signed[key]) for key in _POST_COVERAGE_KEYS},
+        "line_counts": counts,
+    }
+
+
+def _enrich_policy_summary(policy: dict, rows_by_line: dict[int, dict]) -> dict:
+    proxy_signed = Decimal(0)
+    transformed_signed = Decimal(0)
+    offset_signed = Decimal(0)
+    offset_abs = Decimal(0)
+    for line, row in rows_by_line.items():
+        weight = Decimal(row["weight_share"])
+        reliability = row.get("reliability")
+        if reliability == "proxy" or row.get("input_status") == "proxy":
+            proxy_signed += weight
+        if reliability == "transformed" or row.get("input_status") == "transformed":
+            transformed_signed += weight
+        if line in OFFSET_PRIMARY:
+            offset_signed += weight
+            offset_abs += abs(weight)
+    policy = dict(policy)
+    policy["proxy_signed_weight"] = _fmt(proxy_signed)
+    policy["transformed_signed_weight"] = _fmt(transformed_signed)
+    policy["offset_signed_weight"] = _fmt(offset_signed)
+    policy["offset_abs_weight"] = _fmt(offset_abs)
+    return policy
+
+
+def _refresh_post_ppi_metadata(bundle: dict, rows_by_line: dict[int, dict], components_by_line: dict[int, dict]) -> None:
+    if bundle.get("source_coverage") is not None:
+        bundle["source_coverage"] = _post_ppi_source_coverage(rows_by_line)
+    if bundle.get("forecast_policy") is None and bundle.get("cpi_time_forecast_policy") is None:
+        return
+    from scripts.core_pce_release.forecast_policy import build_group_contributions, forecast_policy_summary
+
+    if bundle.get("cpi_time_forecast_policy") is None and bundle.get("forecast_policy") is not None:
+        bundle["cpi_time_forecast_policy"] = copy.deepcopy(bundle["forecast_policy"])
+    if bundle.get("cpi_time_group_contributions") is None and bundle.get("group_contributions") is not None:
+        bundle["cpi_time_group_contributions"] = copy.deepcopy(bundle["group_contributions"])
+    draft = _draft_from_rows(rows_by_line)
+    current_policy = _enrich_policy_summary(forecast_policy_summary(draft, components_by_line), rows_by_line)
+    current_groups = build_group_contributions(draft, components_by_line)
+    bundle["forecast_policy"] = current_policy
+    bundle["group_contributions"] = current_groups
+    bundle["current_group_contributions"] = current_groups
 
 
 def apply_observations(
@@ -129,13 +236,17 @@ def apply_observations(
     def apply_bridge(line: int, series_id: str, target_mom: Decimal, anchor_mom: Decimal) -> None:
         row = rows_by_line[line]
         baseline_mom = original_baseline_mom[line]
-        updated = baseline_mom + (target_mom - anchor_mom)
+        carry = row.get("carry_mom_percent")
+        bea_anchor = Decimal(str(carry)) if carry not in (None, "") else baseline_mom
+        updated = bea_anchor + (target_mom - anchor_mom)
+        _preserve_cpi_time_provenance(row)
         row["mom_percent"] = _fmt(updated)
         row["low_mom_percent"] = _fmt(updated)
         row["high_mom_percent"] = _fmt(updated)
         row["method"] = "source_news_bridge"
         row["reliability"] = "transformed"
         row["seasonal_status_output"] = "modeled_not_bea_sa"
+        row["input_status"] = "transformed"
         row["replaced_by_observation"] = True
         _refresh_contributions(row)
         record_attribution(line, series_id, target_period, baseline_mom, updated, "source_news_bridge")
@@ -145,12 +256,14 @@ def apply_observations(
         row = rows_by_line[line]
         baseline_mom = original_baseline_mom[line]
         low_mom, high_mom = _scenario_pair(Decimal(row["weight_share"]), baseline_mom, target_mom)
+        _preserve_cpi_time_provenance(row)
         row["mom_percent"] = _fmt(target_mom)
         row["low_mom_percent"] = _fmt(low_mom)
         row["high_mom_percent"] = _fmt(high_mom)
         row["method"] = "current_raw_proxy_not_bea_sa"
         row["reliability"] = "proxy"
         row["seasonal_status_output"] = "modeled_not_bea_sa"
+        row["input_status"] = "proxy"
         row["replaced_by_observation"] = True
         _refresh_contributions(row)
         record_attribution(line, series_id, target_period, baseline_mom, target_mom, "current_raw_proxy_not_bea_sa")
@@ -235,7 +348,7 @@ def apply_observations(
                 continue
             seen_mom[fingerprint] = mom_text
 
-            if row["method"] == "observed_bls_sa":
+            if _is_observed_bls(str(row["method"])):
                 if observation.get("role") == "raw_bls_reference" or observation.get("source_family") == "PPI":
                     reject(
                         {
@@ -281,7 +394,7 @@ def apply_observations(
             if line in OFFSET_PRIMARY:
                 continue
             row = rows_by_line.get(line)
-            if row is None or row["method"] == "observed_bls_sa":
+            if row is None or _is_observed_bls(str(row["method"])):
                 continue
             if row["replaced_by_observation"]:
                 continue
@@ -303,18 +416,18 @@ def apply_observations(
             reject({"line": PHYSICIAN_LINE, "reason": "ambiguous_physician_conflict"})
         else:
             row = rows_by_line[PHYSICIAN_LINE]
-            if row["method"] != "observed_bls_sa" and not row["replaced_by_observation"]:
+            if not _is_observed_bls(str(row["method"])) and not row["replaced_by_observation"]:
                 apply_bridge(PHYSICIAN_LINE, "PCU6211--6211--", tvals[0], avals[0])
     elif len(tmap) == 1 and len(amap) == 1:
         sid = next(iter(tmap))
         if sid in amap:
             row = rows_by_line[PHYSICIAN_LINE]
-            if row["method"] != "observed_bls_sa" and not row["replaced_by_observation"]:
+            if not _is_observed_bls(str(row["method"])) and not row["replaced_by_observation"]:
                 apply_bridge(PHYSICIAN_LINE, sid, tmap[sid], amap[sid])
     elif len(tmap) == 1 and not amap:
         sid, mom = next(iter(tmap.items()))
         row = rows_by_line[PHYSICIAN_LINE]
-        if row["method"] != "observed_bls_sa" and not row["replaced_by_observation"]:
+        if not _is_observed_bls(str(row["method"])) and not row["replaced_by_observation"]:
             apply_proxy(PHYSICIAN_LINE, sid, mom)
 
     _copy_offset_moms(rows_by_line)
@@ -328,4 +441,6 @@ def apply_observations(
     bundle["attribution"] = attribution
     bundle["rejected_observations"] = rejected
     bundle["information_stage"] = "ppi_partial" if ppi_touched else "post_cpi_pre_ppi"
+    if ppi_touched:
+        _refresh_post_ppi_metadata(bundle, rows_by_line, components_by_line)
     return bundle

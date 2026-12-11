@@ -99,28 +99,52 @@ def _reliability_lines(result: dict) -> list[str]:
     ]
 
 
+def _group_contribution_line(name: str, block: dict) -> str:
+    parts = [
+        f"observed {_signed(block['observed']['signed_contribution'])}%",
+        f"forecast {_signed(block['forecast']['signed_contribution'])}%",
+        f"carried {_signed(block['carried']['signed_contribution'])}%",
+    ]
+    if block.get("proxy") and Decimal(str(block["proxy"]["abs_weight"])) != 0:
+        parts.append(f"proxy {_signed(block['proxy']['signed_contribution'])}%")
+    if block.get("transformed") and Decimal(str(block["transformed"]["abs_weight"])) != 0:
+        parts.append(f"transformed {_signed(block['transformed']['signed_contribution'])}%")
+    return f"    {name}: " + " ".join(parts)
+
+
 def _forecast_policy_lines(result: dict) -> list[str]:
     policy = result.get("forecast_policy")
-    if not policy:
+    frozen_policy = result.get("cpi_time_forecast_policy")
+    if not policy and not frozen_policy:
         return []
     lines = [
         "Unavailable-input forecast policy (estimate, not released BEA data; latest-vintage policy, not real-time validation)",
-        f"  policy version: {policy.get('version')}",
     ]
-    if policy.get("forecast_signed_weight") is not None:
-        lines.append(f"  forecast signed weight: {_display(policy.get('forecast_signed_weight'))}")
-    if policy.get("carried_signed_weight") is not None:
+    active = policy or frozen_policy
+    lines.append(f"  policy version: {active.get('version')}")
+    if frozen_policy and frozen_policy is not policy:
+        if frozen_policy.get("forecast_signed_weight") is not None:
+            lines.append(
+                f"  CPI-time forecast signed weight: {_display(frozen_policy.get('forecast_signed_weight'))}"
+            )
+    if policy and policy.get("forecast_signed_weight") is not None:
+        label = "current forecast signed weight" if frozen_policy and frozen_policy is not policy else "forecast signed weight"
+        lines.append(f"  {label}: {_display(policy.get('forecast_signed_weight'))}")
+    if policy and policy.get("carried_signed_weight") is not None:
         lines.append(f"  still-carried signed weight: {_display(policy.get('carried_signed_weight'))}")
-    groups = result.get("group_contributions") or {}
+    if policy and policy.get("proxy_signed_weight") is not None:
+        proxy_w = Decimal(str(policy.get("proxy_signed_weight")))
+        if proxy_w != 0:
+            lines.append(f"  current proxy signed weight: {_display(policy.get('proxy_signed_weight'))}")
+    if policy and policy.get("transformed_signed_weight") is not None:
+        transformed_w = Decimal(str(policy.get("transformed_signed_weight")))
+        if transformed_w != 0:
+            lines.append(f"  current transformed signed weight: {_display(policy.get('transformed_signed_weight'))}")
+    groups = result.get("current_group_contributions") or result.get("group_contributions") or {}
     if groups:
         lines.append("  group contributions (keyword diagnostics):")
         for name in sorted(groups):
-            block = groups[name]
-            lines.append(
-                f"    {name}: observed {_signed(block['observed']['signed_contribution'])}% "
-                f"forecast {_signed(block['forecast']['signed_contribution'])}% "
-                f"carried {_signed(block['carried']['signed_contribution'])}%"
-            )
+            lines.append(_group_contribution_line(name, groups[name]))
     return lines
 
 

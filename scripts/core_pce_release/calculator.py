@@ -198,10 +198,17 @@ def calculate(
                 rejected.append({"reason": "cpi_context_only", "series_id": row.get("series_id")})
 
     result_extra: dict = {}
-    if bundle.get("forecast_policy") is not None:
-        result_extra["forecast_policy"] = bundle["forecast_policy"]
-    if bundle.get("group_contributions") is not None:
-        result_extra["group_contributions"] = bundle["group_contributions"]
+    for key in (
+        "forecast_policy",
+        "group_contributions",
+        "source_coverage",
+        "cpi_time_forecast_policy",
+        "cpi_time_group_contributions",
+        "current_group_contributions",
+        "carry_only_comparator_mom_percent",
+    ):
+        if bundle.get(key) is not None:
+            result_extra[key] = bundle[key]
 
     return {
         "headline": headline,

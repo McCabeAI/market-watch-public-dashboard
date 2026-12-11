@@ -296,7 +296,7 @@ class UnavailableInputForecastTests(unittest.TestCase):
             cpi_points=nov_cpi,
         )
         self.assertEqual(nov_kwargs.get("admission"), "corrected")
-        self.assertNotIn("forecast_policy", nov_kwargs)
+        self.assertEqual(nov_kwargs.get("forecast_policy"), POLICY_VERSION)
 
         # Anchor for 2027-01 is 2026-12; depth looks at 2026-11 and 2026-10.
         future_cpi = {"CUUR0000SA0": {"2026-10": "100", "2026-11": "100", "2026-12": "101"}}
@@ -340,8 +340,14 @@ class UnavailableInputForecastTests(unittest.TestCase):
         )
         row207 = next(r for r in baseline["rows"] if int(r["line"]) == 207)
         self.assertEqual(row207.get("input_status"), "forecast")
-        forecast_mom = Decimal(row207["mom_percent"])
-        weight = Decimal(row207["weight_share"])
+        forecast_mom = Decimal("0.3726873044156825")
+        carry_mom = Decimal("-3.504335260115606936416184970")
+        weight = Decimal("0.01134974577658338843557812524")
+        self.assertEqual(Decimal(row207["mom_percent"]), forecast_mom)
+        self.assertEqual(Decimal(row207["carry_mom_percent"]), carry_mom)
+        self.assertEqual(Decimal(row207["weight_share"]), weight)
+        initial_forecast_weight = Decimal("0.2210093047274983708336375468")
+        self.assertEqual(Decimal(baseline["forecast_policy"]["forecast_signed_weight"]), initial_forecast_weight)
         updated_mom = Decimal("1.5")
         obs = {
             "series_id": "PCUTEST207",
@@ -351,14 +357,73 @@ class UnavailableInputForecastTests(unittest.TestCase):
             "source_family": "PPI",
         }
         first = apply_observations(baseline, components, [obs], target_period="2026-11")
+        self.assertEqual(Decimal(first["central_mom_percent"]), Decimal("0.2419755253879416834393389483"))
         attr = first["attribution"][0]
         self.assertEqual(Decimal(attr["baseline_mom_percent"]), forecast_mom)
         self.assertEqual(Decimal(attr["contribution_delta_percent"]), weight * (updated_mom - forecast_mom))
         row207_after = next(r for r in first["rows"] if int(r["line"]) == 207)
         self.assertTrue(row207_after["replaced_by_observation"])
+        self.assertEqual(row207_after["input_status"], "proxy")
+        self.assertEqual(row207_after["method"], "current_raw_proxy_not_bea_sa")
+        self.assertEqual(row207_after["reliability"], "proxy")
+        self.assertEqual(Decimal(row207_after["cpi_time_mom_percent"]), forecast_mom)
+        self.assertEqual(Decimal(row207_after["carry_mom_percent"]), carry_mom)
+        line207_signed = weight
+        self.assertEqual(
+            Decimal(first["forecast_policy"]["forecast_signed_weight"]),
+            initial_forecast_weight - line207_signed,
+        )
+        contrib_sum = sum(Decimal(r["weight_share"]) * Decimal(r["mom_percent"]) for r in first["rows"])
+        self.assertEqual(contrib_sum, Decimal(first["central_mom_percent"]))
+        levels = {shift_month("2026-11", -i): Decimal("100") for i in range(1, 13)}
+        flash_result = calculate(components, levels, "2026-11", [obs], baseline=first)
+        flash = render_flash(flash_result)
+        self.assertIn("CPI-time forecast signed weight", flash)
+        self.assertIn("current forecast signed weight", flash)
+        rounded_row = next(r for r in baseline["rows"] if r.get("method") == "observed_bls_sa_rounded")
+        rounded_obs = {
+            "series_id": "CUSR0000ROUNDED",
+            "line": int(rounded_row["line"]),
+            "period": "2026-11",
+            "mom_percent": "9.9",
+            "source_family": "PPI",
+        }
+        rounded_guard = apply_observations(first, components, [rounded_obs], target_period="2026-11")
+        guarded = next(r for r in rounded_guard["rows"] if int(r["line"]) == int(rounded_row["line"]))
+        self.assertEqual(guarded["mom_percent"], rounded_row["mom_percent"])
         second = apply_observations(first, components, [obs], target_period="2026-11")
         self.assertEqual(second["central_mom_percent"], first["central_mom_percent"])
         self.assertEqual(len(second["attribution"]), 0)
+        bridge_obs = [
+            {
+                "series_id": "PCUTEST207",
+                "line": 207,
+                "period": "2026-11",
+                "mom_percent": "1.5",
+                "source_family": "PPI",
+            },
+            {
+                "series_id": "PCUTEST207",
+                "line": 207,
+                "period": "2026-10",
+                "mom_percent": "-2.5",
+                "source_family": "PPI",
+            },
+        ]
+        bridged = apply_observations(baseline, components, bridge_obs, target_period="2026-11")
+        bridged207 = next(r for r in bridged["rows"] if int(r["line"]) == 207)
+        updated_line = carry_mom + (Decimal("1.5") - Decimal("-2.5"))
+        self.assertEqual(Decimal(bridged207["mom_percent"]), updated_line)
+        self.assertNotEqual(updated_line, forecast_mom + (Decimal("1.5") - Decimal("-2.5")))
+        self.assertEqual(bridged207["input_status"], "transformed")
+        self.assertEqual(bridged207["method"], "source_news_bridge")
+        self.assertEqual(bridged207["seasonal_status_output"], "modeled_not_bea_sa")
+        bridge_attr = bridged["attribution"][0]
+        self.assertEqual(Decimal(bridge_attr["baseline_mom_percent"]), forecast_mom)
+        self.assertEqual(
+            Decimal(bridge_attr["contribution_delta_percent"]),
+            weight * (updated_line - forecast_mom),
+        )
 
     def test_calculate_and_render_flash_surface_policy(self):
         baseline = {
