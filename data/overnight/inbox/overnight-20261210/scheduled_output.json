@@ -1,0 +1,1839 @@
+{
+  "schema_version": 1,
+  "type": "OVERNIGHT_SCHEDULED_OUTPUT",
+  "schedule_id": "market-watch-weekday-0205",
+  "launch_id": "mwl-20261210T090116Z-188c1fdc",
+  "launcher_id": "manual-market-watch-launch-v1",
+  "overnight_run_id": "overnight-20261210",
+  "review_id": "review-001",
+  "base_packet_sha256": "4a5c7e5ec012f51b256975b3193b11f139f6e4c631c15a0bbe41b21580793f03",
+  "agent_packet": {
+    "schema_version": 1,
+    "type": "OVERNIGHT_AGENT_EVIDENCE_PACKET",
+    "overnight_run_id": "overnight-20261210",
+    "review_id": "review-001",
+    "base_packet_sha256": "4a5c7e5ec012f51b256975b3193b11f139f6e4c631c15a0bbe41b21580793f03",
+    "base_evidence_cutoff": "2026-12-10T04:01:16.875583-05:00",
+    "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00",
+    "competition": {
+      "flat_book_pnl": "A flat seat has zero net financing/competition P&L: paper NAV earning SOFR is benchmarked at SOFR, so those flows cancel, and shocked-risk financing is zero.",
+      "funding_basis": "Official NY Fed SOFR ACT/360 is the zero-return competition benchmark, not free alpha. Every seat has $100m paper NAV that may be described as earning SOFR, but that capital is equally funded/benchmarked at SOFR so those flows cancel. Deployed shocked-risk capital pays the same official SOFR on trusted standard-shock risk capital: the absolute MTM loss from a 1% adverse spot move, a 100bp (1 percentage point) adverse outright rate move, or a 100bp adverse curve/RV spread move. Supported STIR contracts use exchange DV01 and currency conversion; historical rows without that stamp keep the legacy duration-one vintage and are not silently restated. Equal risk capital receives equal financing treatment across asset classes. Notional is descriptive, not the funding base. A completely flat book \u2014 including no-trade-skeptic \u2014 therefore has zero net financing/competition P&L from SOFR cash or funding economics. Positive financing/carry alpha requires an explicit markable strategy that earns above SOFR or funds below SOFR. Weekends and holidays carry the last applicable published fixing until the next fixing. If official fixing history cannot be established, new funding accrual fails closed and prior canonical balances are preserved.",
+      "funding_convention": "ACT/360",
+      "funding_day_count": 360,
+      "funding_observation_date": "2026-12-08",
+      "funding_rate_annual": 0.0391,
+      "funding_source": "NY_FED",
+      "funding_source_url": "https://www.newyorkfed.org/markets/reference-rates/sofr",
+      "instruction": "Do not optimize for gross notional or fill available capacity. Size risk from plausible adverse paths and historical excursions while staying inside the trusted risk-capital and drawdown limits. Flat cash at SOFR is the zero benchmark, not a source of alpha. The no-trade-skeptic must include a structured funding_view on every new risk or NO_TRADE thesis: the frozen official SOFR fixing, the relevant SR3 forward-curve view, its own assessment of whether realized funding will print higher, lower, or about the same as the curve, and the implication for remaining at the zero SOFR benchmark versus paying SOFR on shocked-risk capital.",
+      "metric": "net_pnl_after_funding",
+      "no_trade_allowed": true,
+      "objective": "Finish with the highest cumulative net paper P&L across the 14 standing seats.",
+      "risk_limits": {
+        "max_drawdown_usd": 5000000,
+        "paper_nav_usd": 100000000,
+        "risk_capital_limit_usd": 10000000,
+        "risk_capital_method": "mtm_standard_1pct_move"
+      }
+    },
+    "trade_permissions": {
+      "block_why": null,
+      "blocked_expressions": [],
+      "blocked_legs": [],
+      "blocked_sources": [],
+      "countries": {
+        "AU": {
+          "eligible": true,
+          "gaps": [
+            "AU.Activity.business_surveys",
+            "AU.Consumer.confidence",
+            "AU.Consumer.retail"
+          ],
+          "scored_status": "partial"
+        },
+        "CA": {
+          "eligible": true,
+          "gaps": [
+            "CA.Consumer.confidence",
+            "CA.Consumer.retail",
+            "CA.Activity.business_surveys"
+          ],
+          "scored_status": "partial"
+        },
+        "EA": {
+          "eligible": true,
+          "gaps": [
+            "EA.Consumer.income",
+            "EA.Activity.business_surveys",
+            "EA.Labor.employment"
+          ],
+          "scored_status": "partial"
+        },
+        "JP": {
+          "eligible": true,
+          "gaps": [
+            "JP.Activity.gdp_domestic_demand",
+            "JP.Activity.business_surveys",
+            "JP.Consumer.confidence",
+            "JP.Consumer.income",
+            "JP.Consumer.spending",
+            "JP.Inflation.headline",
+            "JP.Inflation.underlying",
+            "JP.Labor.employment",
+            "JP.Labor.unemployment",
+            "JP.Labor.wages"
+          ],
+          "scored_status": "blocked"
+        },
+        "NZ": {
+          "eligible": true,
+          "gaps": [
+            "NZ.Consumer.confidence",
+            "NZ.Consumer.income"
+          ],
+          "scored_status": "blocked",
+          "sovereign_admission": "research_only"
+        },
+        "US": {
+          "eligible": true,
+          "gaps": [],
+          "scored_status": "ok"
+        }
+      },
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "expansion_rule": "country_and_expression_specific",
+      "hold_decisions_emitted": 0,
+      "partial_expressions": [
+        "activity:US",
+        "activity:CA",
+        "activity:AU",
+        "activity:NZ",
+        "activity:EA",
+        "activity:JP",
+        "macro:CA",
+        "macro:AU",
+        "macro:NZ"
+      ],
+      "partial_legs": [],
+      "quarantine_mode": null,
+      "quarantine_reason": null,
+      "quarantined_positions": [],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Consumer.retail",
+        "AU.Consumer.retail",
+        "EA.Consumer.income",
+        "EA.Activity.business_surveys",
+        "EA.Labor.employment",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.confidence",
+        "JP.Consumer.income",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "restricted_seats": [],
+      "seat_risk": {},
+      "source_health": [],
+      "synthetic_holds": false,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_eligible": true,
+      "trader_execution": "allowed"
+    },
+    "economic_calendar": {
+      "allow_network": false,
+      "as_of": "2026-12-10T04:01:16.875583-05:00",
+      "content_hash": "7ac89f137bba27531050b4760c857abf14005d7cedad44ee11a8f7f9628ab39a",
+      "coverage_gaps": [
+        {
+          "country": "AU",
+          "kind": "policy_calendar",
+          "reason": "policy calendar status='unavailable'",
+          "source_url": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html"
+        },
+        {
+          "country": "NZ",
+          "kind": "policy_calendar",
+          "reason": "policy calendar status='unavailable'",
+          "source_url": "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028"
+        },
+        {
+          "country": "AU",
+          "kind": "release_schedule",
+          "reason": "no official release rows in the 30-day window"
+        },
+        {
+          "country": "JP",
+          "kind": "release_schedule",
+          "reason": "no official release rows in the 30-day window"
+        },
+        {
+          "country": "NZ",
+          "kind": "release_schedule",
+          "reason": "no official release rows in the 30-day window"
+        }
+      ],
+      "events": [
+        {
+          "clock": "verified",
+          "country": "US",
+          "event_family": "us_cpi",
+          "event_id": "US:us_cpi:2026-12-10:2026-11",
+          "local_date": "2026-12-10",
+          "locale": "US",
+          "provenance": "November 2026 -> 2026-12-10 08:30 (BLS schedule table). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "Bureau of Labor Statistics",
+          "reference_period": "2026-11",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "US.Inflation.cpi_core",
+            "US.Inflation.cpi_headline"
+          ],
+          "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+          "time": "08:30",
+          "timezone": "America/New_York",
+          "title": "Consumer Price Index"
+        },
+        {
+          "clock": "standing",
+          "country": "CA",
+          "event_family": "ca_cpi",
+          "event_id": "CA:ca_cpi:2026-12-14:2026-11",
+          "local_date": "2026-12-14",
+          "locale": "CA",
+          "provenance": "Consumer Price Index \u2014 release date 2026-12-14, reference period 'November 2026' (Statistics Canada 2026\u20132027 major economic releases table). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "Statistics Canada",
+          "reference_period": "2026-11",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "CA.Inflation.headline",
+            "CA.Inflation.underlying"
+          ],
+          "source_url": "https://www150.statcan.gc.ca/n1/release-diffusion/2026-eng.pdf",
+          "time": "08:30",
+          "timezone": "America/Toronto",
+          "title": "Consumer Price Index"
+        },
+        {
+          "clock": "verified",
+          "country": "US",
+          "event_family": "us_ppi",
+          "event_id": "US:us_ppi:2026-12-15:2026-11",
+          "local_date": "2026-12-15",
+          "locale": "US",
+          "provenance": "November 2026 -> 2026-12-15 08:30 (BLS schedule table). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "Bureau of Labor Statistics",
+          "reference_period": "2026-11",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "US.Inflation.ppi_final_demand"
+          ],
+          "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+          "time": "08:30",
+          "timezone": "America/New_York",
+          "title": "Producer Price Index"
+        },
+        {
+          "clock": "tba",
+          "country": "EA",
+          "event_family": "ea_ecb_mp",
+          "event_id": "EA:ea_ecb_mp:2026-12-17:2026-12-17",
+          "local_date": "2026-12-17",
+          "locale": "EA",
+          "provenance": "ECB Governing Council calendar: monetary policy meeting in Frankfurt (Day 2), followed by press conference; the excerpt does not print a release clock. Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "European Central Bank",
+          "reference_period": "2026-12-17",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [],
+          "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+          "time": "",
+          "timezone": "Europe/Luxembourg",
+          "title": "ECB Governing Council monetary policy meeting"
+        },
+        {
+          "clock": "tba",
+          "country": "EA",
+          "event_family": "ea_hicp",
+          "event_id": "EA:ea_hicp:2026-12-17:2026-11",
+          "local_date": "2026-12-17",
+          "locale": "EA",
+          "provenance": "ECB HICP statistical calendar row: Euro area seasonally adjusted HICP (Dataset: HICP) Reference period: Nov-2026 \u2014 page prints 12:00 without a timezone (excerpt does not name CET/CEST/Central European Time or Frankfurt time). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "European Central Bank",
+          "reference_period": "2026-11",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "EA.Inflation.headline",
+            "EA.Inflation.underlying"
+          ],
+          "source_url": "https://www.ecb.europa.eu/press/calendars/statscal/ges/html/sthicp.en.html",
+          "time": "",
+          "timezone": "Europe/Luxembourg",
+          "title": "Euro area HICP"
+        },
+        {
+          "clock": "standing",
+          "country": "CA",
+          "event_family": "ca_retail",
+          "event_id": "CA:ca_retail:2026-12-18:2026-10",
+          "local_date": "2026-12-18",
+          "locale": "CA",
+          "provenance": "Retail trade \u2014 release date 2026-12-18, reference period 'October 2026' (Statistics Canada 2026\u20132027 major economic releases table). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "Statistics Canada",
+          "reference_period": "2026-10",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "CA.Consumer.retail",
+            "CA.Consumer.retail_sales_volume"
+          ],
+          "source_url": "https://www150.statcan.gc.ca/n1/release-diffusion/2026-eng.pdf",
+          "time": "08:30",
+          "timezone": "America/Toronto",
+          "title": "Retail trade"
+        },
+        {
+          "clock": "standing",
+          "country": "CA",
+          "event_family": "ca_gdp_industry",
+          "event_id": "CA:ca_gdp_industry:2026-12-23:2026-10",
+          "local_date": "2026-12-23",
+          "locale": "CA",
+          "provenance": "Gross domestic product by industry \u2014 release date 2026-12-23, reference period 'October 2026' (Statistics Canada 2026\u20132027 major economic releases table). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "Statistics Canada",
+          "reference_period": "2026-10",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "CA.Activity.gdp_domestic_demand"
+          ],
+          "source_url": "https://www150.statcan.gc.ca/n1/release-diffusion/2026-eng.pdf",
+          "time": "08:30",
+          "timezone": "America/Toronto",
+          "title": "Gross domestic product by industry"
+        },
+        {
+          "clock": "verified",
+          "country": "US",
+          "event_family": "us_gdp",
+          "event_id": "US:us_gdp:2026-12-23:2026-Q3",
+          "local_date": "2026-12-23",
+          "locale": "US",
+          "provenance": "2026-12-23 8:30 AM \u2014 GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026 Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "U.S. Bureau of Economic Analysis",
+          "reference_period": "2026-Q3",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "US.Activity.gdp_domestic_demand",
+            "US.Activity.gdp_level"
+          ],
+          "source_url": "https://www.bea.gov/news/schedule",
+          "time": "08:30",
+          "timezone": "America/New_York",
+          "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026"
+        },
+        {
+          "clock": "verified",
+          "country": "US",
+          "event_family": "us_pce",
+          "event_id": "US:us_pce:2026-12-23:2026-11",
+          "local_date": "2026-12-23",
+          "locale": "US",
+          "provenance": "2026-12-23 8:30 AM \u2014 Personal Income and Outlays, November 2026 Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "U.S. Bureau of Economic Analysis",
+          "reference_period": "2026-11",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "US.Consumer.income",
+            "US.Consumer.spending",
+            "US.Inflation.core_pce",
+            "US.Inflation.pce_headline"
+          ],
+          "source_url": "https://www.bea.gov/news/schedule",
+          "time": "08:30",
+          "timezone": "America/New_York",
+          "title": "Personal Income and Outlays, November 2026"
+        },
+        {
+          "clock": "tba",
+          "country": "EA",
+          "event_family": "ea_hicp_flash",
+          "event_id": "EA:ea_hicp_flash:2027-01-06:2026-12",
+          "local_date": "2027-01-06",
+          "locale": "EA",
+          "provenance": "ECB HICP statistical calendar row: Euro area seasonally adjusted HICP flash estimate (Dataset: HICP) Reference period: Dec-2026 \u2014 page prints 15:00 without a timezone (excerpt does not name CET/CEST/Central European Time or Frankfurt time). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "European Central Bank",
+          "reference_period": "2026-12",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "EA.Inflation.headline",
+            "EA.Inflation.hicp_flash"
+          ],
+          "source_url": "https://www.ecb.europa.eu/press/calendars/statscal/ges/html/sthicp.en.html",
+          "time": "",
+          "timezone": "Europe/Luxembourg",
+          "title": "Euro area HICP flash estimate"
+        },
+        {
+          "clock": "standing",
+          "country": "CA",
+          "event_family": "ca_lfs",
+          "event_id": "CA:ca_lfs:2027-01-08:2026-12",
+          "local_date": "2027-01-08",
+          "locale": "CA",
+          "provenance": "Labour Force Survey \u2014 release date 2027-01-08, reference period 'December 2026' (Statistics Canada 2026\u20132027 major economic releases table). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "Statistics Canada",
+          "reference_period": "2026-12",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "CA.Labor.employment",
+            "CA.Labor.participation",
+            "CA.Labor.unemployment",
+            "CA.Labor.wages"
+          ],
+          "source_url": "https://www150.statcan.gc.ca/n1/release-diffusion/2026-eng.pdf",
+          "time": "08:30",
+          "timezone": "America/Toronto",
+          "title": "Labour Force Survey"
+        },
+        {
+          "clock": "verified",
+          "country": "US",
+          "event_family": "us_empsit",
+          "event_id": "US:us_empsit:2027-01-08:2026-12",
+          "local_date": "2027-01-08",
+          "locale": "US",
+          "provenance": "December 2026 -> 2027-01-08 08:30 (BLS schedule table). Retained from committed cache fetched 2026-11-06T18:00:00Z because the live fetch failed or returned no dates.",
+          "publisher": "Bureau of Labor Statistics",
+          "reference_period": "2026-12",
+          "release_validity": "confirmed",
+          "retrieved_at": "2026-11-06T18:00:00Z",
+          "series_ids": [
+            "US.Labor.participation",
+            "US.Labor.payrolls",
+            "US.Labor.unemployment",
+            "US.Labor.wages"
+          ],
+          "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+          "time": "08:30",
+          "timezone": "America/New_York",
+          "title": "Employment Situation"
+        }
+      ],
+      "policy_decisions": {
+        "AU": {
+          "clock": "verified",
+          "count": 0,
+          "decisions": [],
+          "retrieved_at": null,
+          "source_url": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html",
+          "timezone": "Australia/Sydney"
+        },
+        "CA": {
+          "count": 5,
+          "decisions": [
+            {
+              "clock": "verified",
+              "decision_date": "2027-01-27",
+              "effective_date": "2027-01-28",
+              "local_time": "09:45",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+              "timezone": "America/Toronto"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-03-03",
+              "effective_date": "2027-03-04",
+              "local_time": "09:45",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+              "timezone": "America/Toronto"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-04-28",
+              "effective_date": "2027-04-29",
+              "local_time": "09:45",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+              "timezone": "America/Toronto"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-06-02",
+              "effective_date": "2027-06-03",
+              "local_time": "09:45",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+              "timezone": "America/Toronto"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-07-21",
+              "effective_date": "2027-07-22",
+              "local_time": "09:45",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+              "timezone": "America/Toronto"
+            }
+          ],
+          "retrieved_at": "2026-12-10T09:13:30Z",
+          "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+          "timezone": "America/Toronto"
+        },
+        "EA": {
+          "count": 5,
+          "decisions": [
+            {
+              "clock": "verified",
+              "decision_date": "2026-12-17",
+              "effective_date": "2026-12-23",
+              "local_time": "14:15",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+              "timezone": "Europe/Berlin"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-02-04",
+              "effective_date": "2027-02-10",
+              "local_time": "14:15",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+              "timezone": "Europe/Berlin"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-03-18",
+              "effective_date": "2027-03-24",
+              "local_time": "14:15",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+              "timezone": "Europe/Berlin"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-04-29",
+              "effective_date": "2027-05-05",
+              "local_time": "14:15",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+              "timezone": "Europe/Berlin"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-06-10",
+              "effective_date": "2027-06-16",
+              "local_time": "14:15",
+              "meeting_start": null,
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+              "timezone": "Europe/Berlin"
+            }
+          ],
+          "retrieved_at": "2026-12-10T09:13:30Z",
+          "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+          "timezone": "Europe/Berlin"
+        },
+        "JP": {
+          "count": 5,
+          "decisions": [
+            {
+              "clock": "tba",
+              "decision_date": "2026-12-18",
+              "effective_date": "2026-12-21",
+              "local_time": null,
+              "meeting_start": "2026-12-17",
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
+              "timezone": "Asia/Tokyo"
+            },
+            {
+              "clock": "tba",
+              "decision_date": "2027-01-22",
+              "effective_date": "2027-01-25",
+              "local_time": null,
+              "meeting_start": "2027-01-21",
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
+              "timezone": "Asia/Tokyo"
+            },
+            {
+              "clock": "tba",
+              "decision_date": "2027-03-18",
+              "effective_date": "2027-03-19",
+              "local_time": null,
+              "meeting_start": "2027-03-17",
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
+              "timezone": "Asia/Tokyo"
+            },
+            {
+              "clock": "tba",
+              "decision_date": "2027-04-28",
+              "effective_date": "2027-04-29",
+              "local_time": null,
+              "meeting_start": "2027-04-27",
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
+              "timezone": "Asia/Tokyo"
+            },
+            {
+              "clock": "tba",
+              "decision_date": "2027-06-11",
+              "effective_date": "2027-06-14",
+              "local_time": null,
+              "meeting_start": "2027-06-10",
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
+              "timezone": "Asia/Tokyo"
+            }
+          ],
+          "retrieved_at": "2026-12-10T09:13:30Z",
+          "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
+          "timezone": "Asia/Tokyo"
+        },
+        "NZ": {
+          "clock": "verified",
+          "count": 0,
+          "decisions": [],
+          "retrieved_at": null,
+          "source_url": "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028",
+          "timezone": "Pacific/Auckland"
+        },
+        "US": {
+          "count": 5,
+          "decisions": [
+            {
+              "clock": "verified",
+              "decision_date": "2027-01-27",
+              "effective_date": "2027-01-28",
+              "local_time": "14:00",
+              "meeting_start": "2027-01-26",
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+              "timezone": "America/New_York"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-03-17",
+              "effective_date": "2027-03-18",
+              "local_time": "14:00",
+              "meeting_start": "2027-03-16",
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+              "timezone": "America/New_York"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-04-28",
+              "effective_date": "2027-04-29",
+              "local_time": "14:00",
+              "meeting_start": "2027-04-27",
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+              "timezone": "America/New_York"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-06-09",
+              "effective_date": "2027-06-10",
+              "local_time": "14:00",
+              "meeting_start": "2027-06-08",
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+              "timezone": "America/New_York"
+            },
+            {
+              "clock": "verified",
+              "decision_date": "2027-07-28",
+              "effective_date": "2027-07-29",
+              "local_time": "14:00",
+              "meeting_start": "2027-07-27",
+              "retrieved_at": "2026-12-10T09:13:30Z",
+              "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+              "timezone": "America/New_York"
+            }
+          ],
+          "retrieved_at": "2026-12-10T09:13:30Z",
+          "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "timezone": "America/New_York"
+        }
+      },
+      "schedule_sources": {
+        "cache_path": "data/dashboard_repair/official_release_cache.json",
+        "countries_attempted": [
+          "US",
+          "CA",
+          "EA",
+          "AU",
+          "NZ",
+          "JP"
+        ],
+        "policy_calendar_path": "data/policy_meetings.json"
+      },
+      "window_end_exclusive": "2027-01-09",
+      "window_start": "2026-12-10"
+    },
+    "cross_assets": {
+      "generated_at": null,
+      "marks": [
+        {
+          "as_of": "2026-12-09",
+          "id": "WTI",
+          "label": "WTI futures",
+          "source": "Yahoo Finance",
+          "status": "ok",
+          "symbol": "CL=F",
+          "unit": "USD/bbl",
+          "value": 82.01000213623047
+        },
+        {
+          "as_of": "2026-12-09",
+          "id": "BRENT",
+          "label": "Brent futures",
+          "source": "Yahoo Finance",
+          "status": "ok",
+          "symbol": "BZ=F",
+          "unit": "USD/bbl",
+          "value": 89.69999694824219
+        },
+        {
+          "as_of": "2026-12-09",
+          "id": "GOLD",
+          "label": "Gold futures",
+          "source": "Yahoo Finance",
+          "status": "ok",
+          "symbol": "GC=F",
+          "unit": "USD/oz",
+          "value": 3801.800048828125
+        },
+        {
+          "as_of": "2026-12-08",
+          "id": "SP500",
+          "label": "S&P 500",
+          "source": "FRED / original series publisher",
+          "status": "ok",
+          "symbol": "SP500",
+          "unit": "index",
+          "value": 7257.08
+        },
+        {
+          "as_of": "2026-12-09",
+          "id": "NASDAQ",
+          "label": "Nasdaq Composite",
+          "source": "FRED / original series publisher",
+          "status": "ok",
+          "symbol": "NASDAQCOM",
+          "unit": "index",
+          "value": 24063.38
+        },
+        {
+          "as_of": "2026-12-09",
+          "id": "DOW",
+          "label": "Dow Jones",
+          "source": "FRED / original series publisher",
+          "status": "ok",
+          "symbol": "DJIA",
+          "unit": "index",
+          "value": 50735.17
+        },
+        {
+          "as_of": "2026-12-09",
+          "id": "RUSSELL",
+          "label": "Russell 2000",
+          "source": "Yahoo Finance",
+          "status": "ok",
+          "symbol": "^RUT",
+          "unit": "index",
+          "value": 2734.860107421875
+        },
+        {
+          "as_of": "2026-12-09",
+          "id": "COPPER",
+          "label": "Copper futures",
+          "source": "Yahoo Finance",
+          "status": "ok",
+          "symbol": "HG=F",
+          "unit": "USD/lb",
+          "value": 5.578499794006348
+        },
+        {
+          "as_of": "2026-12-08",
+          "id": "VIX",
+          "label": "VIX",
+          "source": "FRED / original series publisher",
+          "status": "ok",
+          "symbol": "VIXCLS",
+          "unit": "points",
+          "value": 21.83
+        }
+      ],
+      "provenance": "frozen_market_state",
+      "status": "ok"
+    },
+    "learning_obligations": {
+      "manifest_sha256": "0687b52cc07a5b1589d55dc6eb77341c77b153677a4027e718dff0ff0bb449b8",
+      "obligation_count": 3
+    },
+    "research_supplement": {
+      "summary": "Overnight markets are digesting a December Fed hike and a signal of more increases, with Treasuries already easier rather than still selling off. The US two-year is 4.78 percent and the ten-year is 4.92 percent as of December 9, both lower over five sessions, while SOFR is 3.91 percent. Dollar-yen holds at 161.19 and dollar-franc at 0.855, with the euro at 1.088 and the Australian dollar at 0.659 still stretched on the weak side of the past month. WTI is near 82 dollars and Brent near 90, gold is about 3,802, and the S&P 500 is 7,257. Tankers are avoiding cargoes near Hormuz, and a Sinopec researcher described a record drop in Chinese oil demand, but those headlines do not replace the frozen oil marks. The Swiss National Bank held at zero and said it is watching inflation more closely. Le Pen's bloc will not back a French no-confidence vote. US consumer prices are due at 08:30 New York and are not in this evidence, with Canadian prices on December 14 and the ECB on December 17.",
+      "news": [
+        {
+          "headline": "Federal Reserve issues FOMC statement",
+          "summary": "Federal Reserve issues FOMC statement",
+          "published_at": "2026-12-09T14:00:00-05:00",
+          "source_name": "Federal Reserve"
+        },
+        {
+          "headline": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+          "summary": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+          "published_at": "2026-12-09T14:00:00-05:00",
+          "source_name": "Federal Reserve"
+        },
+        {
+          "headline": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
+          "summary": "The Fed's December rate hike will impact a range of consumer borrowing and savings costs, including mortgages, credit cards, car loans and deposit rates.",
+          "published_at": "2026-12-09T06:01:00-05:00",
+          "source_name": "CNBC"
+        },
+        {
+          "headline": "SNB Keeps Rate at Zero While Stepping Up Inflation Vigilance",
+          "summary": "The Swiss National Bank kept borrowing costs unchanged, holding off on an increase for now while intensifying its focus on inflation risks.",
+          "published_at": "2026-12-09T19:41:00-05:00",
+          "source_name": "Bloomberg"
+        },
+        {
+          "headline": "More Oil Tankers Appear Reluctant to Pick Up Cargoes Near Hormuz",
+          "summary": "More tankers planning to pick up oil just outside the Strait of Hormuz are staying away from the area, a sign that an uptick in attacks on ships may be rattling owners and disrupting the shuttle trade ...",
+          "published_at": "2026-12-09T19:04:00-05:00",
+          "source_name": "Bloomberg"
+        },
+        {
+          "headline": "Sinopec Sees Record Drop in Chinese Oil Demand After Iran War",
+          "summary": "China has seen its biggest-ever drop in oil demand, after the Iran war disrupted imports and the economy accelerated its shift to alternative fuel sources, according to a researcher at the country\u2019s ...",
+          "published_at": "2026-12-09T15:19:00-05:00",
+          "source_name": "Bloomberg"
+        },
+        {
+          "headline": "Bitcoin\u2019s Rebound to $50,000 Falters as Fed Signals More Hikes",
+          "summary": "Bitcoin slipped on Thursday as investors weighed the Federal Reserve\u2019s signal that more rate increases could be ahead, cooling a modest rebound that had spurred renewed inflows into exchange-traded ...",
+          "published_at": "2026-12-09T19:53:00-05:00",
+          "source_name": "Bloomberg"
+        }
+      ],
+      "central_bank_research": [
+        {
+          "headline": "Fed Chairman Kevin Warsh stresses importance of AI to the economy, but says it could disappoint",
+          "summary": "Fed Chair Kevin Warsh emphasized AI\u2019s economic importance while warning that its payoff could disappoint.",
+          "published_at": "2026-11-16T12:46:07-05:00"
+        },
+        {
+          "headline": "ECB's Vujcic warns AI and high debt threaten financial stability",
+          "summary": "ECB Vice President Boris Vujcic cited AI expansion and elevated public debt as the main threats to financial stability.",
+          "published_at": "2026-11-15T19:30:00-05:00"
+        }
+      ],
+      "sources": [
+        "Federal Reserve",
+        "CNBC",
+        "Bloomberg"
+      ]
+    },
+    "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b"
+  },
+  "decisions": {
+    "carry-is-king": {
+      "seat": "carry-is-king",
+      "memory_context_sha256": "7895fa07d1757ce8569623142a3bd967ddb8b457765dd096688c2cd9eeb06613",
+      "thesis": "Hold the five million long dollar-yen. Carry versus funding stays positive: SOFR at 3.91 percent against the Japan two-year at 1.822 percent, and the US two-year at 4.78 percent holds a wide premium to Japan. The December hike and guidance for more hikes support keeping the yen-funded dollar, and spot at 161.19 is still above the November entry near 159.97.",
+      "invalidation": "The hold fails if dollar-yen trades back through the November entry and the mark gain is gone, or if the Fed walks away from further hikes, or if the Japan two-year rises enough to shut the gap with the US two-year at 4.78 percent.",
+      "actions": [
+        {
+          "action": "HOLD",
+          "position_id": "pos-f9d4174687a1",
+          "instrument": "USDJPY",
+          "asset_class": "spot_fx",
+          "side": "long",
+          "notional_usd": 5000000,
+          "expected_mark_direction": "higher",
+          "expression_memo": {
+            "rates_candidate": {
+              "instrument": "US 2Y",
+              "asset_class": "rates",
+              "rationale": "The US two-year at 4.78 was compared and does not replace the booked spot."
+            },
+            "spot_candidate": {
+              "instrument": "USDJPY",
+              "asset_class": "spot_fx",
+              "rationale": "Hold dollar-yen. The funding gap versus Japan still pays, and spot at 161.19 is above the November entry."
+            },
+            "options_candidate": null,
+            "selected": "spot",
+            "rationale": "Hold dollar-yen. The funding gap versus Japan still pays, and spot at 161.19 is above the November entry."
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "catalyst-junkie": {
+      "seat": "catalyst-junkie",
+      "memory_context_sha256": "b9e1dfcf87d628fed43a26ce2f677e8431069dbadf9b3f1f51da8fa0dcbfd1cc",
+      "thesis": "No trade. The December 9 hike and the guidance toward more hikes are already in the market: the US two-year is 4.78 percent and the ten-year is 4.92 percent, both lower over five sessions, and the euro at 1.088 is only about 20 pips under 1.09. The ECB meets December 17 with the euro-area two-year at 3.00, but nothing in the evidence shows that meeting is mispriced, so there is no gap to trade.",
+      "invalidation": "The flat stance breaks if the December 17 ECB outcome conflicts with the euro-area two-year at 3.00 by enough to reprice that yield or the euro at 1.088, or if a later US release challenges the decline in the US two-year and ten-year.",
+      "actions": [
+        {
+          "action": "HOLD",
+          "expression_memo": {
+            "rates_candidate": null,
+            "spot_candidate": null,
+            "options_candidate": null,
+            "selected": "none",
+            "rationale": "No dated gap is large enough to trade, including the December 17 ECB meeting against a euro-area two-year at 3.00."
+          }
+        }
+      ],
+      "postmortems": [
+        {
+          "postmortem_id": "pmd-34c807365b13",
+          "trade_id": "trd-trader-catalyst-junkie-pos-2b921ef7116b",
+          "what_worked": "The December 2 exit at an unchanged 1.09, taken because the meeting path had eased, kept the tactical short from sitting through a December 9 hike that did not reprice the euro. Spot is now 1.088.",
+          "what_failed": "The December 1 entry required the meeting to confirm hike chatter strong enough to extend an already extreme euro, but the ticket was closed the next session at the same price. The path was already easing at entry, so the confirmation hurdle was impaired on day one.",
+          "thesis_assessment": "An extreme euro that would not extend without fresh confirmation matches the later evidence: a delivered hike, guidance toward more hikes, lower US yields, and only about 20 pips of euro decline. The entry still did not name a live mispricing.",
+          "expression_assessment": "The euro was a direct expression of not extending the move, and the scratch shows the pair was not the defect. Once the path had eased, spot had little left to discount.",
+          "timing_assessment": "The exit was the right clock: flatten when the priced path eases rather than wait for the statement. The entry was late, into a path that had already eased on the week.",
+          "sizing_assessment": "At 2.5 million notional the one-day scratch did not compound. Size fit a tactical probe that was then removed.",
+          "lesson": "Delivery of a hike is not a reason to have held, or to reopen, a tactical euro short when that hike was already priced and US yields fell through it. The path easing before the meeting was the repricing.",
+          "future_rule": "Flatten a tactical FX position when the policy path eases before its meeting, and do not reopen that expression after a hike that was already priced and is followed by lower yields, unless a new dated gap versus the current price is visible.",
+          "causal": {
+            "original_belief": "The December meeting had to confirm hike chatter strong enough to extend an already extreme euro, so a tactical euro short into that meeting would be paid if the path held.",
+            "observed_reality": "The short was closed the next session at the same 1.09 because the priced path had eased, and after the December 9 hike spot is only about 20 pips lower while US yields fell.",
+            "assumptions_right": "An extreme euro would not extend without fresh confirmation. A delivered hike, more-hike guidance, lower US yields, and a 20-pip drift match that caution.",
+            "assumptions_wrong_or_underweighted": "The path was already easing when the short was opened, so the confirmation hurdle was impaired on day one and the ticket never ran from a mispricing to a repricing.",
+            "causal_divergence": "The repricing was the policy path easing before the meeting. The later statement was not a new repricing of the euro.",
+            "same_information_counterfactual": "With the path already easier on the week, the short should not have been opened, or it should have been flattened as soon as that easing was visible, which is what the next session did.",
+            "future_implication": "Flatten a tactical FX position when the policy path eases before its meeting, and do not reopen it after a hike that was already priced and is followed by lower yields unless a new dated gap versus the current price is visible.",
+            "decision_quality_attribution": "catalyst"
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "chart-guy": {
+      "seat": "chart-guy",
+      "memory_context_sha256": "6b58c7407dcee8accb6651c9d64744edff0ee6bbf22c6a9afa3d1a4067fbb759",
+      "thesis": "Stand aside. Euro-dollar closed at 1.088 inside the 20-day band from 1.0801 to 1.1081 after a failed downside break, with the oscillator still soft. Dollar-yen closed at 161.19 inside 158.64 to 161.36, near the top of that band, without a fresh 20-day breakout. Neither pair has a printed break whose next range target sits farther than the adverse bound.",
+      "invalidation": "This flat call ends when a daily close breaks 1.0801 or 1.1081 in the euro, or 158.64 or 161.36 in dollar-yen, and the next range target is farther than the bound just broken.",
+      "actions": [
+        {
+          "action": "HOLD",
+          "expression_memo": {
+            "rates_candidate": null,
+            "spot_candidate": null,
+            "options_candidate": null,
+            "selected": "none",
+            "rationale": "No 20-day break has a next range target farther than the adverse bound."
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "cross-merchant": {
+      "seat": "cross-merchant",
+      "memory_context_sha256": "5582079ee4a798b66b62af0b253e6eaf3f451111b7eca450a4f8917a7a6c341c",
+      "thesis": "Hold the booked euro-yen long of 6 million, entered at 174.79 and marked at 175.38. Euro-area two-year yields at 3.00 still sit about 118 basis points over Japan's two-year at 1.822 into the December 17 ECB meeting. The cross isolates that gap, while euro-dollar and dollar-yen still carry the December 9 Fed hike together with lower five-day Treasury yields.",
+      "invalidation": "The long is invalidated by a sustained break back through 174.79, or by the euro-area two-year premium over Japan's 1.822 percent two-year disappearing, including an ECB outcome that removes the euro yield wedge.",
+      "actions": [
+        {
+          "action": "HOLD",
+          "position_id": "pos-070a1e04a209",
+          "instrument": "EURJPY",
+          "asset_class": "spot_fx",
+          "side": "long",
+          "notional_usd": 6000000,
+          "expected_mark_direction": "higher",
+          "expression_memo": {
+            "rates_candidate": null,
+            "spot_candidate": {
+              "instrument": "EURJPY",
+              "asset_class": "spot_fx",
+              "rationale": "Hold euro-yen. The euro-area two-year still sits well above Japan's two-year into the December 17 meeting."
+            },
+            "options_candidate": null,
+            "selected": "spot",
+            "rationale": "Hold euro-yen. The euro-area two-year still sits well above Japan's two-year into the December 17 meeting."
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "dollar-king": {
+      "seat": "dollar-king",
+      "memory_context_sha256": "85bee05552bf7808a3a123a5ac4772710f74324fefe68277b5ea14f375feb3aa",
+      "thesis": "Hold the 5 million long dollar-yen, entered near 159.87 and marked at 161.19. The December 9 hike and guidance for further hikes leave the US two-year at 4.78 against Japan's two-year at 1.822, and the dollar is also firm in the euro at 1.088, the franc, and the Australian dollar. Five sessions of lower US yields are a reason to keep this size rather than add a second dollar leg.",
+      "invalidation": "The hold breaks if dollar-yen trades back through the 159.87 entry, or if the Fed walks back further hikes and the US-Japan two-year gap compresses from 4.78 versus 1.822.",
+      "actions": [
+        {
+          "action": "HOLD",
+          "position_id": "pos-c98c8a7a0527",
+          "instrument": "USDJPY",
+          "asset_class": "spot_fx",
+          "side": "long",
+          "notional_usd": 5000000,
+          "expected_mark_direction": "higher",
+          "expression_memo": {
+            "rates_candidate": null,
+            "spot_candidate": {
+              "instrument": "USDJPY",
+              "asset_class": "spot_fx",
+              "rationale": "Hold dollar-yen. The US two-year at 4.78 versus Japan at 1.822 is the dollar expression, and spot is 161.19."
+            },
+            "options_candidate": null,
+            "selected": "spot",
+            "rationale": "Hold dollar-yen. The US two-year at 4.78 versus Japan at 1.822 is the dollar expression, and spot is 161.19."
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "mean-reverter": {
+      "seat": "mean-reverter",
+      "memory_context_sha256": "5015f9c10f23ca46beb3d7f60c3b71c639b9fc9dad39f22a50f3da1fba111c2c",
+      "thesis": "Hold the existing long euro of 2.5 million, entered at 1.0907 and marked at 1.088. The stretch is a one-year z-score near -2.5 and a one-month decline of about 3 percent, and the reversal condition is the failed break of the 20-day low at 1.0801, with spot still inside 1.0801 to 1.1081. The US two-year and five-year are both 4.78, so the booked euro long remains the expression rather than a new rates fade.",
+      "invalidation": "Close the long if the euro accepts below 1.0801, because that completes the downside break and marks the dollar move as a trend rather than an overshoot. The working horizon is about 20 days.",
+      "actions": [
+        {
+          "action": "HOLD",
+          "position_id": "pos-d6837d6ec3b5",
+          "instrument": "EURUSD",
+          "asset_class": "spot_fx",
+          "side": "long",
+          "notional_usd": 2500000,
+          "expected_mark_direction": "higher",
+          "expression_memo": {
+            "rates_candidate": {
+              "instrument": "US 2Y",
+              "asset_class": "rates",
+              "rationale": "The US two-year at 4.78 was compared and does not replace the booked spot."
+            },
+            "spot_candidate": {
+              "instrument": "EURUSD",
+              "asset_class": "spot_fx",
+              "rationale": "Hold the euro long. The failed break of 1.0801 is the reversion condition, and spot is 1.088."
+            },
+            "options_candidate": null,
+            "selected": "spot",
+            "rationale": "Hold the euro long. The failed break of 1.0801 is the reversion condition, and spot is 1.088."
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "no-trade-skeptic": {
+      "seat": "no-trade-skeptic",
+      "memory_context_sha256": "33d184c99dfe944862a528d7dd57c6fe047b4cba395d132ccd58974782df767a",
+      "thesis": "Stay flat. The December 9 hike is already in the price: the US two-year at 4.78 percent sits well above the 3.91 percent SOFR fixing, and the far terminal near 4.62 percent is a stall under that two-year rather than a fresh tightening step. Five-day Treasury yields fell after the hike, so the tape has already traded the catalyst.",
+      "invalidation": "A trade becomes actionable if yields reverse the post-hike decline and the two-year cheapens while the far terminal lifts clearly above the two-year. Until that gap opens in the same evidence, there is nothing to put on.",
+      "funding_view": {
+        "current_sofr": {
+          "rate": 3.91,
+          "observation_date": "2026-12-08"
+        },
+        "sr3_forward_view": "The front of the curve is priced above the 3.91 percent fixing, with the US two-year at 4.78 and the long terminal near 4.62, a stall under that two-year rather than a large further step.",
+        "forward_funding_assessment": "about_the_same",
+        "implication": "Paying the 3.91 percent fixing to finance new risk buys a path the curve has already marked. Staying flat avoids funding a post-hike bet whose yields have already moved the other way."
+      },
+      "actions": [
+        {
+          "action": "HOLD",
+          "expression_memo": {
+            "rates_candidate": null,
+            "spot_candidate": null,
+            "options_candidate": null,
+            "selected": "none",
+            "rationale": "The hike is already in the two-year at 4.78 and the far terminal near 4.62, so nothing clears the bar to leave flat."
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "perma-bear": {
+      "seat": "perma-bear",
+      "memory_context_sha256": "2fceefcd12b2f89e34b8d0a10dd619eed9de90a0812f9f39ec2d299c828c9e49",
+      "thesis": "Hold the existing 2.5 million short euro. The December 9 hike and the signal of more hikes leave US two-year yields at 4.78 against euro-area two-year yields at 3.00, and the dollar is also firm against the Australian dollar, the New Zealand dollar, and sterling. Brent at 89.70 with hesitant Hormuz loadings and a report of weaker Chinese oil demand is the stress backdrop, while VIX is 21.83, so the short stays at current size.",
+      "invalidation": "Cover the short if the euro sustains back above the 1.0907 entry, or if the Fed withdraws the further-hike signal and the US two-year falls toward the euro-area two-year at 3.00.",
+      "actions": [
+        {
+          "action": "HOLD",
+          "position_id": "pos-c6463dda918b",
+          "instrument": "EURUSD",
+          "asset_class": "spot_fx",
+          "side": "short",
+          "notional_usd": 2500000,
+          "expected_mark_direction": "lower",
+          "expression_memo": {
+            "rates_candidate": {
+              "instrument": "US 2Y",
+              "asset_class": "rates",
+              "rationale": "The US two-year at 4.78 was compared and does not replace the booked spot."
+            },
+            "spot_candidate": {
+              "instrument": "EURUSD",
+              "asset_class": "spot_fx",
+              "rationale": "Hold the euro short. The US two-year at 4.78 versus the euro-area two-year at 3.00 keeps the dollar bid."
+            },
+            "options_candidate": null,
+            "selected": "spot",
+            "rationale": "Hold the euro short. The US two-year at 4.78 versus the euro-area two-year at 3.00 keeps the dollar bid."
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "perma-bull": {
+      "seat": "perma-bull",
+      "memory_context_sha256": "19d7e5332ebaf46effe26a78394c003a17b5818ba7b31faf35111c1682783cee",
+      "thesis": "Hold the existing 5 million long Australian dollar. The currency has fallen about 4.5 percent in a month to a one-year z-score near -2.3, while copper at 5.58, Brent at 89.70, and the S&P 500 at 7257 still show growth and risk appetite intact. US yields are already lower over five sessions after the December 9 hike, and the Australian yield marks are older than the spot, so the live expression remains the currency.",
+      "invalidation": "Close the long if copper and crude break down with equities, confirming that the cheapness was an early growth warning. A further Fed hiking signal that lifts the US front end and pushes the Australian dollar lower without a commodity bid would also end the hold.",
+      "actions": [
+        {
+          "action": "HOLD",
+          "position_id": "pos-be3bd26f6984",
+          "instrument": "AUDUSD",
+          "asset_class": "spot_fx",
+          "side": "long",
+          "notional_usd": 5000000,
+          "expected_mark_direction": "higher",
+          "expression_memo": {
+            "rates_candidate": {
+              "instrument": "US 2Y",
+              "asset_class": "rates",
+              "rationale": "The US two-year at 4.78 was compared and does not replace the booked spot."
+            },
+            "spot_candidate": {
+              "instrument": "AUDUSD",
+              "asset_class": "spot_fx",
+              "rationale": "Hold the Australian dollar long. Spot has overshot firm copper, oil, and equities, and the Australian yield marks are older than the currency."
+            },
+            "options_candidate": null,
+            "selected": "spot",
+            "rationale": "Hold the Australian dollar long. Spot has overshot firm copper, oil, and equities, and the Australian yield marks are older than the currency."
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "positioning-cynic": {
+      "seat": "positioning-cynic",
+      "memory_context_sha256": "882ce1c3949f47dca63c5fca094636cf4be132e3f19a036bd927e32992def375",
+      "thesis": "Open a 3 million short in dollar-yen, fading the crowded post-hike dollar long with spot at 161.19, just under the 20-day high of 161.36. The euro, the Australian dollar, the New Zealand dollar, and dollar-franc already show the same dollar length across the G10. The position pays if yen shorts cover from this high.",
+      "invalidation": "The fade is over on a daily close above 161.36, or if the euro and the commodity dollars make fresh lows together. If dollar-yen is still pinned at the high after fifteen days without a covering move, the extension is a trend and the position comes off.",
+      "actions": [
+        {
+          "action": "OPEN",
+          "instrument": "USDJPY",
+          "asset_class": "spot_fx",
+          "side": "short",
+          "notional_usd": 3000000,
+          "expected_mark_direction": "lower",
+          "lifecycle": {
+            "framing": "tactical",
+            "horizon_days": 15,
+            "realization_logic": "The short is paid if dollar-yen slips away from 161.36 as crowded yen shorts cover.",
+            "catalyst_logic": "Spot is just under the 20-day high, so a stall there is the covering trigger.",
+            "catalyst_by": "2026-12-24"
+          },
+          "expression_memo": {
+            "rates_candidate": {
+              "instrument": "US 2Y",
+              "asset_class": "rates",
+              "rationale": "The US two-year at 4.78 is the policy leg behind the dollar, and receiving it is the crowded post-hike side rather than the fade."
+            },
+            "spot_candidate": {
+              "instrument": "USDJPY",
+              "asset_class": "spot_fx",
+              "rationale": "Dollar-yen at 161.19 is pressed against the 20-day high of 161.36."
+            },
+            "options_candidate": null,
+            "selected": "spot",
+            "rationale": "The crowded expression is long dollars and short yen at 161.19, just under the 20-day high. Receiving the US two-year would join the post-hike rally rather than fade that ownership.",
+            "rates_tenor_scan": {
+              "stir_policy_path": {
+                "status": "unavailable",
+                "rationale": "No listed policy-path contract is marked beyond the 3.91 percent SOFR fixing."
+              },
+              "two_year": {
+                "status": "not_compelling",
+                "rationale": "The US two-year at 4.78 already prices the December hike, so it is not a fresh rates expression."
+              },
+              "five_year": {
+                "status": "not_compelling",
+                "rationale": "The US five-year at 4.78 is level with the two-year and does not improve on the spot decision."
+              },
+              "ten_year": {
+                "status": "not_compelling",
+                "rationale": "The US ten-year at 4.92 has already rallied about 15 basis points over five sessions."
+              },
+              "curve": {
+                "status": "not_compelling",
+                "rationale": "The US two-year to ten-year spread near 14 basis points is too flat to be the expression."
+              },
+              "cross_market_rv": {
+                "status": "not_compelling",
+                "rationale": "Cross-market yield gaps are not cleaner than the spot decision in front of this seat."
+              },
+              "selected_bucket": "none",
+              "selection_rationale": "No rates bucket fades the crowded dollar-yen long more cleanly than the spot itself."
+            }
+          },
+          "setup_fingerprint": {
+            "instruments": [
+              "USDJPY"
+            ],
+            "asset_class": "spot_fx",
+            "currencies": [
+              "USD",
+              "JPY"
+            ],
+            "setup_type": "crowded_high_fade",
+            "market_drivers": [
+              "post_hike_dollar_length"
+            ]
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00",
+      "lesson_considerations": [
+        {
+          "lesson_id": "les-5d2f8db65ad4",
+          "disposition": "DOES_NOT_APPLY",
+          "rationale": "That rule is about not stacking another Canada-bull spot trade on existing Canada receives. This book is flat and the expression is dollar-yen at the 20-day high, not dollar-Canada."
+        }
+      ]
+    },
+    "rate-dove": {
+      "seat": "rate-dove",
+      "memory_context_sha256": "fae246b2585c12703997c907fd8ab89ca74d4949a51180955a6593c7ca9c494c",
+      "thesis": "Receive 3 million of the US five-year. The yield is 4.78, the same as the two-year, so the belly still prices a restrictive plateau and gives back none of the path after the December 9 hike and the signal of more hikes. About 13 basis points have come out over five sessions, beside about 15 in the ten-year, while SOFR effective was 3.91, so later easing is still the underpriced leg in this tenor.",
+      "invalidation": "Close the receive if the five-year retraces that decline and holds higher, or if the two-year and five-year rise together while the curve stays near 14 basis points. Oil at these levels is the inflation test still ahead, which is why the notional stays at 3 million.",
+      "actions": [
+        {
+          "action": "OPEN",
+          "instrument": "US 5Y",
+          "asset_class": "rates",
+          "side": "long",
+          "notional_usd": 3000000,
+          "expected_mark_direction": "lower",
+          "lifecycle": {
+            "framing": "swing",
+            "horizon_days": 30,
+            "realization_logic": "The receive is realized if the US five-year yield falls as the restrictive plateau is repriced and the forward starts to embed easing.",
+            "catalyst_logic": "Growth evidence that the post-hike stance is biting demand, or a failure to deliver the additional hikes signaled on December 9.",
+            "catalyst_by": "2027-01-09"
+          },
+          "expression_memo": {
+            "rates_candidate": {
+              "instrument": "US 5Y",
+              "asset_class": "rates",
+              "rationale": "Receive the US five-year at 4.78, where the forward still prices a restrictive plateau."
+            },
+            "spot_candidate": {
+              "instrument": "EURUSD",
+              "asset_class": "spot_fx",
+              "rationale": "Long euro at 1.088 is the currency analogue and also carries the ECB meeting and oil."
+            },
+            "options_candidate": null,
+            "selected": "rates",
+            "rationale": "The US five-year at 4.78 is level with the two-year, so later easing is still missing from the belly. Long euro mixes that view with the December 17 ECB meeting.",
+            "rates_tenor_scan": {
+              "stir_policy_path": {
+                "status": "unavailable",
+                "rationale": "No policy-path futures strip is marked, only the 3.91 percent SOFR fixing."
+              },
+              "two_year": {
+                "status": "not_compelling",
+                "rationale": "The US two-year at 4.78 is pinned by the fresh hike signal and is not the underpriced easing leg."
+              },
+              "five_year": {
+                "status": "candidate",
+                "rationale": "The five-year is 4.78, equal to the two-year, so the belly is where later cuts are still absent.",
+                "instrument": "US 5Y",
+                "asset_class": "rates"
+              },
+              "ten_year": {
+                "status": "not_compelling",
+                "rationale": "The ten-year at 4.92 has already rallied about 15 basis points, more than the belly."
+              },
+              "curve": {
+                "status": "not_compelling",
+                "rationale": "The curve near 14 basis points can still flatten if more hikes are delivered."
+              },
+              "cross_market_rv": {
+                "status": "not_compelling",
+                "rationale": "The euro-area two-year has already rallied about 14 basis points into the ECB meeting."
+              },
+              "selected_bucket": "five_year",
+              "selection_rationale": "The five-year is 4.78, equal to the two-year, so the belly is where later cuts are still absent."
+            }
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "rate-hawk": {
+      "seat": "rate-hawk",
+      "memory_context_sha256": "8d21fa3c8f3dd0547f46e9cb402be3331da14b075e0843a04e2890a2e31e34e4",
+      "thesis": "Pay the euro-area two-year into the December 17 ECB meeting. That yield fell about 14 basis points in five sessions to 3.00, and Brent at 89.70 plus a Fed that hiked and guided toward more hikes leaves the rally too comfortable with easier European policy. Hold the existing 2.5 million dollar-yen long, marked at 161.19 against an entry near 159.87, while the US two-year at 4.78 remains well above Japan's 1.822.",
+      "invalidation": "The euro-area payer fails if the December 17 ECB signals an easier path or if that yield extends its decline after the meeting. The dollar-yen long fails if spot settles back through the entry and the US-Japan two-year gap compresses.",
+      "actions": [
+        {
+          "action": "OPEN",
+          "instrument": "EA 2Y",
+          "asset_class": "rates",
+          "side": "short",
+          "notional_usd": 3000000,
+          "expected_mark_direction": "higher",
+          "lifecycle": {
+            "framing": "tactical",
+            "horizon_days": 12,
+            "realization_logic": "Pay the euro-area two-year into the December 17 meeting and exit once that decision has repriced the front end, or exit if the bank leans easier.",
+            "catalyst_logic": "The December 17 ECB meeting is the catalyst, with Brent near 90 dollars keeping upside inflation pressure in the reaction.",
+            "catalyst_by": "2026-12-17"
+          },
+          "expression_memo": {
+            "rates_candidate": {
+              "instrument": "EA 2Y",
+              "asset_class": "rates",
+              "rationale": "Pay the euro-area two-year at 3.00 after a 14 basis point rally into the ECB meeting."
+            },
+            "spot_candidate": {
+              "instrument": "USDJPY",
+              "asset_class": "spot_fx",
+              "rationale": "The booked dollar-yen long already expresses the US-Japan gap and is not the new risk."
+            },
+            "options_candidate": null,
+            "selected": "rates",
+            "rationale": "Pay the euro-area two-year at 3.00 into the December 17 meeting. The existing dollar-yen long already holds the US-Japan gap, so the new risk is the European front end that just rallied 14 basis points.",
+            "rates_tenor_scan": {
+              "stir_policy_path": {
+                "status": "unavailable",
+                "rationale": "No euro policy-path futures strip is marked."
+              },
+              "two_year": {
+                "status": "candidate",
+                "rationale": "The euro-area two-year at 3.00 is the front end that cheapened into the December 17 meeting while Brent is near 90 dollars.",
+                "instrument": "EA 2Y",
+                "asset_class": "rates"
+              },
+              "five_year": {
+                "status": "not_compelling",
+                "rationale": "No euro-area five-year is the meeting expression; the two-year is the dated leg."
+              },
+              "ten_year": {
+                "status": "not_compelling",
+                "rationale": "The euro-area ten-year is not the meeting-sensitive point being paid."
+              },
+              "curve": {
+                "status": "not_compelling",
+                "rationale": "A curve trade is not the ECB front-end expression."
+              },
+              "cross_market_rv": {
+                "status": "not_compelling",
+                "rationale": "The US two-year gap is already in the booked dollar-yen long."
+              },
+              "selected_bucket": "two_year",
+              "selection_rationale": "The euro-area two-year at 3.00 is the front end that cheapened into the December 17 meeting while Brent is near 90 dollars."
+            }
+          }
+        },
+        {
+          "action": "HOLD",
+          "position_id": "pos-99856e5eb30a",
+          "instrument": "USDJPY",
+          "asset_class": "spot_fx",
+          "side": "long",
+          "notional_usd": 2500000,
+          "expected_mark_direction": "higher",
+          "expression_memo": {
+            "rates_candidate": null,
+            "spot_candidate": {
+              "instrument": "USDJPY",
+              "asset_class": "spot_fx",
+              "rationale": "Dollar-yen at 161.19 remains above the entry near 159.87."
+            },
+            "options_candidate": null,
+            "selected": "spot",
+            "rationale": "Keep the booked dollar-yen long while the new risk is the euro-area two-year."
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "trend-follower": {
+      "seat": "trend-follower",
+      "memory_context_sha256": "e8ea1b0689f18b5de070af16977d7a32688d918010cbbc154cf6855125d66cd9",
+      "thesis": "Hold the 5 million long dollar-franc, entered at 0.84285 with the pair at 0.855. Dollar-franc is about 4.2 percent higher over the past month, and the same dollar bid is intact in a lower euro, Australian dollar, and New Zealand dollar, and in dollar-yen at 161.19 near the 20-day high. The Swiss National Bank remains at zero while the December 9 hike still leaves the policy gap pointed toward a stronger dollar.",
+      "invalidation": "The long is over if dollar-franc trades back through 0.84285, or if the euro, the Australian dollar, and the New Zealand dollar turn higher together while dollar-yen loses the 161 area. A Swiss move away from the zero-rate hold would also end the policy support.",
+      "actions": [
+        {
+          "action": "HOLD",
+          "position_id": "pos-c4d9560662ec",
+          "instrument": "USDCHF",
+          "asset_class": "spot_fx",
+          "side": "long",
+          "notional_usd": 5000000,
+          "expected_mark_direction": "higher",
+          "expression_memo": {
+            "rates_candidate": {
+              "instrument": "US 2Y",
+              "asset_class": "rates",
+              "rationale": "The US two-year at 4.78 was compared and does not replace the booked spot."
+            },
+            "spot_candidate": {
+              "instrument": "USDCHF",
+              "asset_class": "spot_fx",
+              "rationale": "Hold dollar-franc. The pair is about 4 percent higher on the month and the dollar bid is still aligned across the G10."
+            },
+            "options_candidate": null,
+            "selected": "spot",
+            "rationale": "Hold dollar-franc. The pair is about 4 percent higher on the month and the dollar bid is still aligned across the G10."
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "value-guy": {
+      "seat": "value-guy",
+      "memory_context_sha256": "7f8bd7e688f4f0d7d039800873a9ea14d12b9ffa0e22bc1c04c5d77f0eff9bc4",
+      "thesis": "The Australian dollar at 0.659 is about 2.3 one-year standard deviations below its own history after a 4.5 percent decline over one month. Copper at 5.58 and Brent at 89.70 keep the terms-of-trade support in place, and the Australian two-year at 4.668 and ten-year at 4.917 are December 2 marks, older than spot, so the live expression is the existing 5 million long from 0.66494.",
+      "invalidation": "The long fails if copper and crude break down from 5.58 and 89.70 while the Australian dollar remains at or below 0.659, which would mark a terms-of-trade regime change. It also fails if a newer Australian ten-year settles far enough below the US ten-year at 4.92 to explain the spot discount.",
+      "actions": [
+        {
+          "action": "HOLD",
+          "position_id": "pos-26c3f018cb1b",
+          "instrument": "AUDUSD",
+          "asset_class": "spot_fx",
+          "side": "long",
+          "notional_usd": 5000000,
+          "expected_mark_direction": "higher",
+          "expression_memo": {
+            "rates_candidate": {
+              "instrument": "US 2Y",
+              "asset_class": "rates",
+              "rationale": "The US two-year at 4.78 was compared and does not replace the booked spot."
+            },
+            "spot_candidate": {
+              "instrument": "AUDUSD",
+              "asset_class": "spot_fx",
+              "rationale": "Hold the Australian dollar long. Spot is about 2.3 standard deviations cheap while copper and Brent are still firm."
+            },
+            "options_candidate": null,
+            "selected": "spot",
+            "rationale": "Hold the Australian dollar long. Spot is about 2.3 standard deviations cheap while copper and Brent are still firm."
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "vol-convexity": {
+      "seat": "vol-convexity",
+      "memory_context_sha256": "8fff59bd2fc4632b8210022bd988beb27b6c128db043c861d61b559b9978b870",
+      "thesis": "No trade. Option prices are not in the evidence: volatility is marked at 21.83 and the evidence has spot returns only, with no premium, strike, or implied-vol surface, so no option is opened. With US consumer prices still only a calendar item, the euro at 1.088, dollar-yen at 161.19, and the US ten-year at 4.92 do not carry a bounded asymmetry a flat book can mark.",
+      "invalidation": "This stand-aside ends when a quoted premium and strike for a dated euro or dollar-yen option are in the evidence and the debit is small relative to the 1.0801 to 1.1081 euro range or a clean hold above the 161.36 dollar-yen high.",
+      "actions": [
+        {
+          "action": "HOLD",
+          "expression_memo": {
+            "rates_candidate": null,
+            "spot_candidate": null,
+            "options_candidate": null,
+            "selected": "none",
+            "rationale": "No option premium or strike is marked, so there is no convex expression to book."
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    }
+  },
+  "pm_decisions": {
+    "swinger": {
+      "pm_id": "swinger",
+      "memory_context_sha256": "51fa6a9d44fb63ae77fc9ffa56147a47233c4843d2d8deb0a381f5d5bdadb477",
+      "principal_model": "grok-4.7",
+      "execution": {
+        "principal_model": "grok-4.7",
+        "subagent_count": 0,
+        "subagent_models": []
+      },
+      "thesis": "The 15-day short from 1.0968 into the early-December minutes is past its horizon, and the move to 1.088 has already banked that swing. I would not initiate 150 million again at this level. The December 9 hike and US two-year yields at 4.78 against euro-area yields at 3.00 still support a smaller euro short, so the position is cut to 40 million.",
+      "invalidation": "The residual short is done if the euro trades back through 1.100, or if the US two-year falls enough to show the hike path was a one-meeting event, or if the euro-area two-year rises and closes most of the gap.",
+      "opportunity_scan": [
+        {
+          "instrument": "EURUSD",
+          "rationale": "Cut the expired 150 million short toward 40 million. From 1.088 the hike and the front-end gap still justify a tactical short.",
+          "asset_class": "spot_fx",
+          "side": "short"
+        },
+        {
+          "instrument": "USDJPY",
+          "rationale": "161.19 is stretched. A tactical short fights the rate gap, so no dollar-yen is added.",
+          "asset_class": "spot_fx"
+        },
+        {
+          "instrument": "US 5Y",
+          "rationale": "Receiving right after a hike and a pledge of more hikes is early, and consumer prices are not in the evidence.",
+          "asset_class": "rates"
+        }
+      ],
+      "actions": [
+        {
+          "action": "REDUCE",
+          "position_id": "pm-swinger-cca5e82a9a1e",
+          "instrument": "EURUSD",
+          "asset_class": "spot_fx",
+          "side": "short",
+          "notional_usd": 110000000,
+          "expected_mark_direction": "lower"
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    },
+    "pragmatist": {
+      "pm_id": "pragmatist",
+      "memory_context_sha256": "31e31cdfea2de8ff093b3f6ee82ab53b7ac9fa33a97a343f25f03a8c9ed2ef04",
+      "principal_model": "grok-4.7",
+      "execution": {
+        "principal_model": "grok-4.7",
+        "subagent_count": 0,
+        "subagent_models": []
+      },
+      "thesis": "The Fed hiked on December 9 and signaled further hikes, which is a fresh dollar-positive impulse against the euro while the ECB does not meet until December 17. The US two-year at 4.78 versus the euro-area two-year at 3.00 already embeds a wide front-end gap, so the clean expression is a modest tactical short in the euro rather than a yen trade at 161.19 or a duration bet with no inflation print in hand.",
+      "invalidation": "The short is invalidated if the ECB matches or exceeds the Fed on December 17, or if the euro rallies through the post-hike range anyway. It is also invalidated if the next inflation print forces the market to fade the extra-hike signal and the dollar gives the move back.",
+      "opportunity_scan": [
+        {
+          "instrument": "EURUSD",
+          "rationale": "The hike-and-more signal versus an ECB still a week away is the cleanest dollar expression at 1.088.",
+          "asset_class": "spot_fx",
+          "side": "short"
+        },
+        {
+          "instrument": "USDJPY",
+          "rationale": "Carry favors the dollar, but 161.19 sits where intervention risk is obvious, so it is not a standalone add.",
+          "asset_class": "spot_fx"
+        },
+        {
+          "instrument": "US 5Y",
+          "rationale": "Receiving fights a Fed that just promised more hikes, with the two-year and five-year both at 4.78.",
+          "asset_class": "rates"
+        }
+      ],
+      "portfolio_construction": {
+        "existing_book_summary": "The book is flat. There is no rates or FX exposure and no embedded beta to defend.",
+        "adverse_scenario": "While flat, the costly path is a further dollar rally led by the extra-hike signal, concentrated in the euro if the ECB stays easy on December 17. After a small euro short, the costly path is a hawkish ECB or a fast dollar fade that marks the euro higher before the tactical horizon ends.",
+        "chosen_actions_rationale": "One tactical euro short matches the newest information without taking intervention risk in the yen or duration risk with no inflation print. Short dollar-yen offsets the dollar the position is trying to own, receiving the US five-year fights the hike signal, and paying the euro-area two-year can firm the euro and work against the FX leg.",
+        "independent_handoff_opportunities": [
+          {
+            "instrument": "USDJPY",
+            "rationale": "A proposed short in dollar-yen is markable at 161.19. It fades the yen into a Fed that just hiked, against a Japan two-year at 1.822 versus a US two-year at 4.78, so carry and the policy impulse both punish the short unless intervention arrives.",
+            "markable": true,
+            "asset_class": "spot_fx"
+          },
+          {
+            "instrument": "US 5Y",
+            "rationale": "A proposed receive in the US five-year is markable at 4.78. It needs yields lower right after the Fed promised more hikes, with the two-year and five-year already equal.",
+            "markable": true,
+            "asset_class": "rates"
+          },
+          {
+            "instrument": "EA 2Y",
+            "rationale": "A proposed pay in the euro-area two-year is markable at 3.00. It needs European yields higher into the December 17 meeting, which is a one-meeting bet rather than a confirmed gap versus the US at 4.78.",
+            "markable": true,
+            "asset_class": "rates"
+          }
+        ],
+        "candidate_interactions": [
+          {
+            "instrument": "USDJPY",
+            "interaction": "offset",
+            "rationale": "Short dollar-yen is short the dollar, so it would cut the dollar long that a euro short is meant to hold, and it adds intervention risk at 161.19."
+          },
+          {
+            "instrument": "US 5Y",
+            "interaction": "offset",
+            "rationale": "Receiving the US five-year needs yields lower, which undercuts the hike impulse behind a tactical euro short."
+          },
+          {
+            "instrument": "EA 2Y",
+            "interaction": "unrelated",
+            "rationale": "Paying the euro-area front end is an ECB-meeting rates bet that can work against a euro short if a hawkish ECB firms the currency."
+          }
+        ],
+        "rejected_complements": [
+          {
+            "instrument": "USDJPY",
+            "reason": "The proposed short offsets the dollar exposure and fights carry plus the fresh hike signal."
+          },
+          {
+            "instrument": "US 5Y",
+            "reason": "Receiving fights the extra-hike signal, and the two-year and five-year are both at 4.78."
+          },
+          {
+            "instrument": "EA 2Y",
+            "reason": "Paying into the December 17 meeting can lift the euro and damage the euro short."
+          },
+          {
+            "instrument": "USDCHF",
+            "reason": "Long dollar-franc only duplicates the dollar beta of a euro short."
+          }
+        ]
+      },
+      "actions": [
+        {
+          "action": "OPEN",
+          "instrument": "EURUSD",
+          "asset_class": "spot_fx",
+          "side": "short",
+          "notional_usd": 40000000,
+          "expected_mark_direction": "lower",
+          "lifecycle": {
+            "framing": "tactical",
+            "horizon_days": 14,
+            "realization_logic": "The euro declines if the US front end stays pinned near 4.78 and the December 17 ECB does not close the gap, so spot at 1.088 marks lower over the next two weeks.",
+            "catalyst_logic": "The December 9 hike and the signal of more hikes are already public; the December 17 ECB meeting either confirms the divergence or kills the trade.",
+            "catalyst_by": "2026-12-17"
+          }
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00",
+      "pressure_assessment": {
+        "judgment_effect": "neither",
+        "junior_vs_self": "style",
+        "chase_temptation": "no",
+        "protecting_gains": "yes",
+        "heater_risk": "no",
+        "allocator_vs_noise": "short_horizon_noise"
+      }
+    },
+    "grinder": {
+      "pm_id": "grinder",
+      "memory_context_sha256": "2ec6b97afc74bdc93d489f22e56df38f25197a8d6367836e6f06074886c60e2a",
+      "principal_model": "grok-4.7",
+      "execution": {
+        "principal_model": "grok-4.7",
+        "subagent_count": 0,
+        "subagent_models": []
+      },
+      "thesis": "The book stays flat. A short dollar-yen at 161.19 gives up the gap between US two-year yields at 4.78 and Japanese two-year yields at 1.822, and the December 9 hike is already in the price. Receiving the US five-year at 4.78 chases five sessions of lower yields with no rolldown versus the two-year, and paying the euro-area two-year at 3.00 has no catalyst that would cover funding on the risk.",
+      "invalidation": "The flat stance fails if dollar-yen falls by more than the US-Japan carry over the next few weeks, or if the US five-year falls further while the euro-area two-year rises on a named policy surprise. Without one of those moves, new risk does not earn its funding.",
+      "opportunity_scan": [
+        {
+          "instrument": "USDJPY",
+          "rationale": "Spot is markable at 161.19, but a short pays away the front-end carry and the hike is already priced.",
+          "asset_class": "spot_fx"
+        },
+        {
+          "instrument": "US 5Y",
+          "rationale": "Receiving 4.78 after five days of lower yields has no rolldown, since the two-year is also 4.78.",
+          "asset_class": "rates"
+        },
+        {
+          "instrument": "EA 2Y",
+          "rationale": "Paying 3.00 is markable, but nothing says euro-area yields rise enough to beat funding.",
+          "asset_class": "rates"
+        }
+      ],
+      "deployment_hurdle": {
+        "benchmark": "The hurdle is official NY Fed SOFR at 3.91 percent ACT/360, effective 2026-12-08, charged on shocked risk capital.",
+        "chosen_action_rationale": "None of the three markable challenge trades has expected excess, after carry, that clears 3.91 percent SOFR on shocked risk capital by enough to leave a flat book.",
+        "candidate_assessments": [
+          {
+            "instrument": "USDJPY",
+            "asset_class": "spot_fx",
+            "markable": true,
+            "hurdle_result": "does_not_clear",
+            "rationale": "Short dollar-yen at 161.19 is markable, and the adverse carry is the US two-year at 4.78 versus Japan at 1.822. That drag plus funding on shocked risk is larger than any further spot decline implied by a hike that is already priced.",
+            "ignored_unrelated_gaps": [
+              "New Zealand yields are unavailable",
+              "No inflation print is in the evidence",
+              "No option surface is marked"
+            ]
+          },
+          {
+            "instrument": "US 5Y",
+            "asset_class": "rates",
+            "markable": true,
+            "hurdle_result": "does_not_clear",
+            "rationale": "Receiving the US five-year at 4.78 is markable long duration. The hike is in the price, five-day yields are already lower, and the two-year is also 4.78 so rolldown is absent.",
+            "ignored_unrelated_gaps": [
+              "New Zealand yields are unavailable",
+              "No inflation print is in the evidence"
+            ]
+          },
+          {
+            "instrument": "EA 2Y",
+            "asset_class": "rates",
+            "markable": true,
+            "hurdle_result": "does_not_clear",
+            "rationale": "Paying the euro-area two-year at 3.00 is markable short duration. No European policy surprise in the evidence supports higher yields enough to clear funding on the shocked risk.",
+            "ignored_unrelated_gaps": [
+              "New Zealand yields are unavailable",
+              "No inflation print is in the evidence"
+            ]
+          }
+        ]
+      },
+      "actions": [
+        {
+          "action": "NO_TRADE"
+        }
+      ],
+      "overnight_run_id": "overnight-20261210",
+      "review_id": "review-001",
+      "packet_sha256": "b26b55035802e7f0e704577f75ee42dabf3a2cdd5918b7e3c519e26316c1312b",
+      "evidence_cutoff": "2026-12-10T04:01:16.875583-05:00"
+    }
+  },
+  "learning_quality_review": {
+    "role": "learning_quality_examiner",
+    "model": "composer-2.5",
+    "call_count": 1,
+    "manifest_sha256": "0687b52cc07a5b1589d55dc6eb77341c77b153677a4027e718dff0ff0bb449b8",
+    "assessments": [
+      {
+        "owner_type": "pm",
+        "owner_id": "chatgpt",
+        "submission_kind": "postmortem",
+        "submission_ref": "pmd-792fc0fb7c9b",
+        "submission_state": "missing",
+        "adequate": false,
+        "reasons": [
+          "No postmortem submission was present for this obligation."
+        ]
+      },
+      {
+        "owner_type": "pm",
+        "owner_id": "chatgpt",
+        "submission_kind": "postmortem",
+        "submission_ref": "pmd-b6d58713e98c",
+        "submission_state": "missing",
+        "adequate": false,
+        "reasons": [
+          "No postmortem submission was present for this obligation."
+        ]
+      },
+      {
+        "owner_type": "trader",
+        "owner_id": "catalyst-junkie",
+        "submission_kind": "postmortem",
+        "submission_ref": "pmd-34c807365b13",
+        "submission_state": "adequate",
+        "adequate": true,
+        "reasons": [
+          "The account contrasts the expected repricing path with a flat close and a post-hike spot that barely moved.",
+          "It separates the idea, the euro expression, the timing of the early exit, and the small size.",
+          "The future rule is to flatten when the policy path eases before the meeting and not to reopen after a priced hike followed by lower yields."
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "allowed_subagent_models": [
+      "composer-2.5",
+      "grok-4.7"
+    ],
+    "auto_used": false,
+    "composer_cap": 2,
+    "declared_composer_calls": 2,
+    "declared_grok_calls": 19,
+    "declared_total_model_calls": 21,
+    "grok_cap": 19,
+    "other_models_calls": 0,
+    "parent_model": "grok-4.7",
+    "total_model_cap": 21
+  }
+}
