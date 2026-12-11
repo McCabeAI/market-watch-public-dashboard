@@ -5335,19 +5335,8 @@
     "08_pages": {
       "artifact": null,
       "details": {
-        "dispatch_confirmed": true,
-        "dispatch_receipt": {
-          "event": "workflow_dispatch",
-          "head_sha": "adc0043fe960fcda3fdf3a24efa83d78a0ecac2e",
-          "launch_id": "mwl-20261211T090045Z-a73b320d",
-          "ref": "main",
-          "run_id": "48777707003",
-          "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/48777707003",
-          "workflow": "deploy-pages.yml"
-        },
-        "dispatched": true,
         "dry_run": false,
-        "executed": false,
+        "executed": true,
         "plan": {
           "event": "workflow_dispatch",
           "launch_id": "mwl-20261211T090045Z-a73b320d",
@@ -5355,22 +5344,33 @@
           "review_id": "review-001",
           "workflow": "deploy-pages.yml"
         },
-        "production_published": false,
-        "publication_state": "dispatch_confirmed"
+        "production_published": true,
+        "publication_evidence": {
+          "conclusion": "success",
+          "event": "workflow_dispatch",
+          "evidence_source": "in_run_deploy_job",
+          "head_sha": "adc0043fe960fcda3fdf3a24efa83d78a0ecac2e",
+          "launch_id": "mwl-20261211T090045Z-a73b320d",
+          "ref": "main",
+          "run_id": "48777707003",
+          "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/48777707003",
+          "workflow": "deploy-pages.yml"
+        },
+        "reconciled": true
       },
       "finished_at": null,
       "input_sha256": "b142e4dbe4a2ec85a9658ee934c0dc7b06bf7bb84ed165328738fb92ce9f9550",
-      "output_sha256": null,
-      "reason": "pages_dispatch_requested",
+      "output_sha256": "30337702eb5b525e52637998e3d02a7a8f5d2d05dde46c95fe243ca6e046e8d7",
+      "reason": "pages_publication_reconciled",
       "source_run_url": null,
       "stage": "08_pages",
       "started_at": null,
-      "status": "pending"
+      "status": "succeeded"
     }
   },
   "starting_pm_books_sha256": "b14eab32d52f76c301692b1b25dd6ab357d8b3494d23d414ef229fbaad31f9f3",
   "starting_trader_books_sha256": "26987cd34beef47d781364cfeb9d8299a31a15bd913fd725828d8ebf70e1226c",
-  "status": "running",
+  "status": "succeeded",
   "supersedes": [
     "mwl-20261210T090116Z-188c1fdc"
   ],
