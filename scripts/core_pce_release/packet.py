@@ -9,7 +9,12 @@ from pathlib import Path
 from scripts.core_pce_release.acquire import fetch_plan, load_registry
 from scripts.core_pce_release.calculator import calculate
 from scripts.core_pce_release.preflight import assess_release, render_preflight
-from scripts.core_pce_release.prepare_model import load_component_history, load_cpi_cache
+from scripts.core_pce_release.prepare_model import (
+    load_component_history,
+    load_cpi_cache,
+    load_cpi_time_baseline,
+    write_cpi_time_baseline,
+)
 from scripts.core_pce_release.release_bundle import resolve_release
 from scripts.core_pce_release.report import render_detailed, render_flash
 from scripts.core_pce_release.snapshot import load_snapshot, residual_weight, validate_snapshot
@@ -100,8 +105,12 @@ def _prepare_monthly(
     report = assess_release(release, bundle=bundle)
     if bundle is None:
         bundle = resolve_release(release)
-    if bundle is None or report["status"] != "READY":
-        problems = list(report["blocking_gaps"]) or ["release_bundle_missing"]
+    bundle_status = (bundle or {}).get("status")
+    blocking_gaps = list(report.get("blocking_gaps") or [])
+    allowed = {"ppi_not_yet_applied", "target_cpi_missing"}
+    hard_blocking = [gap for gap in blocking_gaps if gap not in allowed]
+    if bundle is None or hard_blocking:
+        problems = hard_blocking or ["release_bundle_missing"]
         code, text = _write_not_ready(
             out_dir,
             release,
@@ -127,16 +136,29 @@ def _prepare_monthly(
     cache = load_cpi_cache(bundle["cpi_cache"])
     registry = load_registry(bundle["registry"])
     out_dir.mkdir(parents=True, exist_ok=True)
-    calculated = calculate(
-        snapshot["components"],
-        snapshot["levels"],
-        release,
-        [],
-        residual_weight=residual_weight(snapshot),
-        history=history,
-        cpi_points=cache["points"],
-        registry=registry,
-    )
+    packet_dir = Path(bundle["cpi_cache"]).parent
+    cpi_time_baseline = load_cpi_time_baseline(packet_dir)
+    if cpi_time_baseline is not None:
+        calculated = calculate(
+            snapshot["components"],
+            snapshot["levels"],
+            release,
+            [],
+            residual_weight=residual_weight(snapshot),
+            baseline=cpi_time_baseline,
+        )
+        write_cpi_time_baseline(out_dir / "cpi_time_baseline.json", cpi_time_baseline)
+    else:
+        calculated = calculate(
+            snapshot["components"],
+            snapshot["levels"],
+            release,
+            [],
+            residual_weight=residual_weight(snapshot),
+            history=history,
+            cpi_points=cache["points"],
+            registry=registry,
+        )
     if calculated.get("headline_reason") in {"stale_default_inputs", "incomplete_inputs"} or calculated.get("central_mom_percent") in (None, ""):
         return _write_not_ready(out_dir, release, kind, [str(calculated.get("headline_reason") or "no_central")])
     context = _cpi_context_from_points(cache, release)
@@ -145,12 +167,14 @@ def _prepare_monthly(
     flash = render_flash(calculated)
     detailed = render_detailed(calculated)
     planned = fetch_plan(registry, kind)
+    published_status = "PROVISIONAL" if bundle_status == "PROVISIONAL" else "READY"
     state = {
         "schema": "core_pce_pre_release_v1",
-        "status": "READY",
+        "status": published_status,
         "problems": [],
         "kind": kind,
         "release": release,
+        "cpi_packet_status": bundle_status or report.get("status") or "READY",
         "anchor_period": bundle["anchor_period"],
         "snapshot_dir": str(snapshot["root"]),
         "cpi_cache": str(bundle["cpi_cache"]),

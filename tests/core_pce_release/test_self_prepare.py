@@ -1031,6 +1031,8 @@ class PcepilfeFallbackTests(unittest.TestCase):
                 return b"survey-called", None
             if "FAQ521" in url or "crosswalk" in url:
                 return None, "http_404"
+            if "cpi.t01.htm" in url or "cpi.t02.htm" in url:
+                return b"", "transport_error"
             raise AssertionError(url)
 
         sources = fetch_official_sources("2027-01", transport=transport)
@@ -1050,6 +1052,8 @@ class PcepilfeFallbackTests(unittest.TestCase):
                 return b"survey", None
             if "FAQ521" in url or "crosswalk" in url:
                 return None, "http_404"
+            if "cpi.t01.htm" in url or "cpi.t02.htm" in url:
+                return b"", "transport_error"
             raise AssertionError(url)
 
         sources2 = fetch_official_sources("2027-01", transport=transport2)

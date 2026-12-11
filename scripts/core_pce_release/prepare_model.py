@@ -30,6 +30,23 @@ def load_cpi_cache(path: Path | None = None) -> dict:
     return json.loads(target.read_text(encoding="utf-8"))
 
 
+def write_cpi_time_baseline(dest: Path, baseline: dict) -> None:
+    dest.write_text(json.dumps(baseline, indent=2) + "\n", encoding="utf-8")
+
+
+def load_cpi_time_baseline(locations: Path | list[Path]) -> dict | None:
+    paths = [locations] if isinstance(locations, Path) else list(locations)
+    for base in paths:
+        candidate = base if str(base).endswith(".json") else Path(base) / "cpi_time_baseline.json"
+        if not candidate.is_file():
+            continue
+        try:
+            return json.loads(candidate.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+    return None
+
+
 def _fmt(value: Decimal) -> str:
     return format(value, "f")
 
@@ -149,6 +166,48 @@ def _observed_assumption(target_period: str, anchor_period: str) -> str:
     )
 
 
+def _rounded_sa_assumption(target_period: str) -> str:
+    return (
+        f"Official BLS rounded seasonally adjusted month-over-month percent for {target_period}; "
+        "not an exact CPI index level. One-decimal rounding may differ from an index ratio by "
+        "up to 0.05 percentage points."
+    )
+
+
+def _rounded_nsa_assumption(target_period: str) -> str:
+    return (
+        f"Official BLS rounded not seasonally adjusted month-over-month percent for {target_period}; "
+        "BEA uses this CPI series in NSA form. Not an exact index level; one-decimal rounding "
+        "may differ from an index ratio by up to 0.05 percentage points."
+    )
+
+
+def _nsa_exact_assumption(target_period: str, anchor_period: str) -> str:
+    return (
+        f"BLS not seasonally adjusted CPI index ratio for {target_period} versus {anchor_period}; "
+        "BEA applies this NSA print directly, not as BEA-seasonally-adjusted."
+    )
+
+
+_COVERAGE_KEYS = (
+    "exact_cpi_sa",
+    "approximate_rounded_cpi_sa",
+    "exact_nsa_direct",
+    "approximate_rounded_nsa_direct",
+    "transformed",
+    "carried",
+)
+
+_METHOD_COVERAGE = {
+    "observed_bls_sa": "exact_cpi_sa",
+    "observed_bls_sa_rounded": "approximate_rounded_cpi_sa",
+    "observed_bls_nsa_direct": "exact_nsa_direct",
+    "observed_bls_nsa_direct_rounded": "approximate_rounded_nsa_direct",
+}
+
+_ROUNDING_BOUND_PP = Decimal("0.05")
+
+
 def build_baseline(
     components: list[dict],
     history: dict,
@@ -157,11 +216,27 @@ def build_baseline(
     *,
     target_period: str,
     anchor_period: str,
+    admission: str = "legacy",
+    rounded_sa_moms: dict[str, str] | None = None,
+    nsa_identity_moms_by_line: dict[int, dict[str, str]] | None = None,
+    nsa_target_moms_by_line: dict[int, str] | None = None,
 ) -> dict:
     prior_period = shift_month(anchor_period, -1)
     prior2 = shift_month(anchor_period, -2)
     prior3 = shift_month(anchor_period, -3)
     line_to_series = _line_series_map(registry)
+    corrected = admission == "corrected"
+    nsa_admitted: dict[int, dict] = {}
+    if corrected:
+        from scripts.core_pce_release.source_treatment import admit_nsa_lines
+
+        nsa_admitted = admit_nsa_lines(
+            components,
+            history,
+            registry,
+            nsa_identity_moms_by_line or {},
+            target_period=target_period,
+        )
 
     shared_codes: dict[int, str | None] = {}
     for row in components:
@@ -197,6 +272,7 @@ def build_baseline(
         assumption = _not_september_assumption(target_period)
 
         series_id = None
+        input_basis: str | None = None
         if line not in IMPLICIT_LINES and row.get("policy") == "bls_sa_direct":
             series_id = line_to_series.get(line)
             if series_id is not None:
@@ -207,12 +283,48 @@ def build_baseline(
                     seasonal_status_output = "bls_sa"
                     central = observed_mom
                     assumption = _observed_assumption(target_period, anchor_period)
+                    if corrected:
+                        input_basis = "exact_index"
                     source_identity = _history_source_identity(
                         history,
                         period=anchor_period,
                         prior_period=prior_period,
                         indexes=indexes,
                     )
+
+        if central is None and corrected and row.get("policy") == "bls_sa_direct":
+            series_id = line_to_series.get(line)
+            if series_id is not None and rounded_sa_moms and series_id in rounded_sa_moms:
+                method = "observed_bls_sa_rounded"
+                reliability = "observed"
+                seasonal_status_output = "bls_sa"
+                central = Decimal(str(rounded_sa_moms[series_id]))
+                input_basis = "approximate_rounded_mom"
+                assumption = _rounded_sa_assumption(target_period)
+
+        if central is None and corrected:
+            admit_info = nsa_admitted.get(line)
+            if (
+                admit_info
+                and admit_info.get("admitted")
+                and row.get("policy") != "bls_sa_direct"
+            ):
+                series_id = str(admit_info["series_id"])
+                observed_nsa = _cpi_mom(cpi_points, series_id, target_period, anchor_period)
+                if observed_nsa is not None:
+                    method = "observed_bls_nsa_direct"
+                    reliability = "observed"
+                    seasonal_status_output = "bls_nsa_direct"
+                    central = observed_nsa
+                    input_basis = "exact_index"
+                    assumption = _nsa_exact_assumption(target_period, anchor_period)
+                elif nsa_target_moms_by_line and line in nsa_target_moms_by_line:
+                    method = "observed_bls_nsa_direct_rounded"
+                    reliability = "observed"
+                    seasonal_status_output = "bls_nsa_direct"
+                    central = Decimal(str(nsa_target_moms_by_line[line]))
+                    input_basis = "approximate_rounded_mom"
+                    assumption = _rounded_nsa_assumption(target_period)
 
         if central is None:
             if last is not None:
@@ -238,7 +350,7 @@ def build_baseline(
         assert central is not None
         mom_percent_s = _mom_string(central)
 
-        draft[line] = {
+        entry = {
             "line": line,
             "name": row["name"],
             "weight_share": _fmt(weight),
@@ -258,6 +370,9 @@ def build_baseline(
             "_geo": geo,
             "_central_dec": central,
         }
+        if corrected and input_basis is not None:
+            entry["input_basis"] = input_basis
+        draft[line] = entry
 
     for offset_line, primary_line in OFFSET_PRIMARY.items():
         if offset_line not in draft or primary_line not in draft:
@@ -278,9 +393,19 @@ def build_baseline(
         if line in OFFSET_PRIMARY:
             continue
         weight = entry["_weight"]
-        if entry["method"] == "observed_bls_sa":
+        if entry["method"] in {
+            "observed_bls_sa",
+            "observed_bls_nsa_direct",
+        }:
             mom = entry["_central_dec"]
             low_mom = high_mom = mom
+        elif entry["method"] in {
+            "observed_bls_sa_rounded",
+            "observed_bls_nsa_direct_rounded",
+        }:
+            mom = entry["_central_dec"]
+            low_mom = mom - _ROUNDING_BOUND_PP
+            high_mom = mom + _ROUNDING_BOUND_PP
         elif entry["_last"] is not None and entry["_geo"] is not None:
             last = entry["_last"]
             geo = entry["_geo"]
@@ -323,7 +448,7 @@ def build_baseline(
         rows.append(clean)
 
     blocked = bool(integrity_reasons)
-    return {
+    result = {
         "method_version": METHOD_VERSION,
         "rows": rows,
         "central_mom_percent": _fmt(central_sum),
@@ -332,3 +457,23 @@ def build_baseline(
         "reliability_abs_weight": {key: _fmt(reliability_abs_weight[key]) for key in RELIABILITY_KEYS},
         "integrity": {"blocked": blocked, "reasons": integrity_reasons},
     }
+    if corrected:
+        coverage_signed = {key: Decimal(0) for key in _COVERAGE_KEYS}
+        coverage_counts = {key: 0 for key in _COVERAGE_KEYS}
+        rounding_sensitivity = Decimal(0)
+        for entry in draft.values():
+            bucket = _METHOD_COVERAGE.get(entry["method"])
+            if bucket is not None:
+                coverage_signed[bucket] += entry["_weight"]
+                coverage_counts[bucket] += 1
+                if entry.get("input_basis") == "approximate_rounded_mom":
+                    rounding_sensitivity += abs(entry["_weight"]) * _ROUNDING_BOUND_PP
+            elif entry["reliability"] == "carried":
+                coverage_signed["carried"] += entry["_weight"]
+                coverage_counts["carried"] += 1
+        result["source_coverage"] = {
+            "signed_weight": {key: _fmt(coverage_signed[key]) for key in _COVERAGE_KEYS},
+            "line_counts": coverage_counts,
+        }
+        result["rounding_sensitivity_abs_pp"] = _fmt(rounding_sensitivity)
+    return result

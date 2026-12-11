@@ -33,7 +33,7 @@ from scripts.core_pce_release.self_prepare import (
     run_cpi_trigger,
     run_ppi_trigger,
 )
-from scripts.core_pce_release.preflight import assess_release, render_preflight
+from scripts.core_pce_release.preflight import assess_pre_release, assess_release, render_preflight
 from scripts.core_pce_release.release_bundle import parse_issue_title, parse_release_month
 from scripts.core_pce_release.report import render_detailed, render_flash
 from scripts.core_pce_release.snapshot import DEFAULT_SNAPSHOT, load_snapshot, residual_weight
@@ -143,6 +143,12 @@ def main(
     preflight_parser = sub.add_parser("preflight")
     preflight_parser.add_argument("--release", required=True)
 
+    readiness_parser = sub.add_parser("readiness")
+    readiness_parser.add_argument("--release", required=True)
+
+    replay_parser = sub.add_parser("replay-november")
+    replay_parser.add_argument("--out", type=Path, required=True)
+
     dispatch_parser = sub.add_parser("dispatch-issue")
     dispatch_parser.add_argument("--out", type=Path, required=True)
 
@@ -185,6 +191,33 @@ def main(
         report = assess_release(args.release)
         print(render_preflight(report), end="", flush=True)
         return 0 if report["status"] == "READY" else 2
+    if args.command == "readiness":
+        report = assess_pre_release(args.release)
+        print(json.dumps(report, indent=2) + "\n", flush=True)
+        return 0 if report["status"] == "READY" else 2
+    if args.command == "replay-november":
+        from scripts.core_pce_release.source_treatment import replay_november_2026
+
+        report = replay_november_2026()
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / "november_2026_replay.json").write_text(
+            json.dumps(report, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print(
+            "legacy_plus_rounded_sa "
+            + str(report["legacy_plus_rounded_sa_central"])
+            + "\ncorrected "
+            + str(report["corrected_central"])
+            + "\nsensitivity_51 "
+            + str(report["sensitivity_51_central"])
+            + "\nflat_airfare_assumption "
+            + str(report["flat_airfare_on_51_sensitivity"])
+            + "\n",
+            end="",
+            flush=True,
+        )
+        return 0
     if args.command == "restore-cpi-packet":
         return restore_cpi_packet(args.out, env=os.environ)
     if args.command == "dispatch-issue":

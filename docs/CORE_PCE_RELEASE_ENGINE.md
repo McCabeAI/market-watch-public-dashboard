@@ -88,6 +88,18 @@ Information stages:
 
 BEA Table 2.4.4U dated 2026-09-30 and Q2 2026 weights anchor the component map. BLS series ids come from the committed `data/core_pce_release/series_registry.json`. Core CPI `CUSR0000SA0L1E` in the CPI cache is context only, not a core PCE MoM.
 
+## November 2026 CPI coverage
+
+The December 10, 2026 partial BLS fetch is replayed offline by `python -m scripts.core_pce_release replay-november --out <dir>`. Source admission rules are in `docs/CORE_PCE_CPI_SOURCE_COVERAGE.md`. Release-day fetch bounds, provisional packets, and the pre-release check are in `docs/CORE_PCE_RELEASE_ACQUISITION.md`. September and October locked centrals stay on the previous method.
+
+Pre-release, without expecting the unpublished CPI month:
+
+```bash
+python -m scripts.core_pce_release readiness --release YYYY-MM
+```
+
+`live_bls_endpoint` is `unverified` until a release issue actually calls BLS.
+
 ## Tests
 
 ```bash
