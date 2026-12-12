@@ -1,0 +1,46 @@
+{
+  "identities": "standing_traders_and_automated_pms",
+  "manifest_sha256": "8c85f015c7693e6fc3b8b2856e6a8437404b7f13032c4185e90a6ecd837c43e9",
+  "obligations": [
+    {
+      "kind": "postmortem",
+      "memory_context_sha256": "ef66b509cca9d3bb31c77a17e7a335e2d6334c44274abb5ee6a04104d87088f0",
+      "obligation_id": "pmd-792fc0fb7c9b",
+      "owner_id": "chatgpt",
+      "owner_type": "pm",
+      "reference": "trd-pm-chatgpt-pm-chatgpt-595561a1b90f",
+      "source_run_id": "overnight-20261109"
+    },
+    {
+      "kind": "postmortem",
+      "memory_context_sha256": "ef66b509cca9d3bb31c77a17e7a335e2d6334c44274abb5ee6a04104d87088f0",
+      "obligation_id": "pmd-b6d58713e98c",
+      "owner_id": "chatgpt",
+      "owner_type": "pm",
+      "reference": "trd-pm-chatgpt-pm-chatgpt-aef5bacd43d3",
+      "source_run_id": "overnight-20261109"
+    },
+    {
+      "kind": "postmortem",
+      "memory_context_sha256": "c865820c25e7f074a0aae970e74931950cc004efce138a15a305327fe3a85269",
+      "obligation_id": "pmd-661875f34805",
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "reference": "trd-trader-mean-reverter-pos-d6837d6ec3b5",
+      "source_run_id": "overnight-20261211"
+    },
+    {
+      "kind": "postmortem",
+      "memory_context_sha256": "baf82b72387fc6dae89293f1bf758225193369514137bd55295aa7d516c225d5",
+      "obligation_id": "pmd-8a1a2e7353c2",
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "reference": "trd-trader-value-guy-pos-26c3f018cb1b",
+      "source_run_id": "overnight-20261211"
+    }
+  ],
+  "overnight_run_id": "overnight-20261212",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "type": "LEARNING_OBLIGATION_MANIFEST"
+}

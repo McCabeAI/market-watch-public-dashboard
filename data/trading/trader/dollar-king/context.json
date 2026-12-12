@@ -157,7 +157,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-11T04:00:45.181682-05:00",
+  "as_of": "2026-12-12T03:56:45.869465-05:00",
   "calibration": {
     "average_holding_seconds": 1671178,
     "average_realized_pnl_usd": 111607.76,
@@ -197,12 +197,12 @@
     "competition_eligible": true,
     "competition_rank": 1,
     "competitive_rank": 1,
-    "drawdown_usd": 508633.12,
-    "giveback_usd": 508633.12,
+    "drawdown_usd": 467154.57,
+    "giveback_usd": 467154.57,
     "high_water_nav_usd": 100952555.22,
     "material_threshold_usd": 2000000.0,
-    "nav_usd": 100443922.1,
-    "net_pnl_usd": 443922.1,
+    "nav_usd": 100485400.65,
+    "net_pnl_usd": 485400.65,
     "pressure_flags": [],
     "prior_competition_rank": 1,
     "rank_change": 0,
@@ -211,7 +211,7 @@
     "risk_capital_limit_usd": 10000000.0,
     "risk_capital_usd": 50000.0,
     "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": -41478.55,
+    "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
   "learning": {
@@ -222,7 +222,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "ae5eeeecdcfa10587e8abb93c8e8b532626e6867d56b58e72bffbe59fe0f1633",
+  "memory_context_sha256": "6c88f084b3b2b1fdce6f869cc4b093d96399a05bfa50c314195d2afa0ef4d4aa",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -233,15 +233,15 @@
         "asset_class": "spot_fx",
         "catalyst_by": null,
         "catalyst_logic": "The December meeting confirms or kills hike chatter, and a test of 160 either extends the move or invites intervention.",
-        "current_mark": 159.86980837993949,
+        "current_mark": 161.19760479041918,
         "current_notional_usd": 5000000.0,
         "entry_mark": 159.86980837993949,
         "expected_mark_direction": null,
         "framing": "tactical",
         "full_size_hold_requires_reunderwrite": false,
-        "giveback_usd": 41527.43,
-        "holding_seconds": 821328,
-        "horizon_elapsed_fraction": 0.6337,
+        "giveback_usd": 0.0,
+        "holding_seconds": 907489,
+        "horizon_elapsed_fraction": 0.7002,
         "horizon_status": "within",
         "instrument": "USDJPY",
         "intended_horizon_days": 15,
@@ -255,16 +255,16 @@
         "realization_logic": "Dollar-yen pays if the rate gap and hike wagers carry spot through 160 while Japanese yields stay soft.",
         "realized_pnl_usd": 0.0,
         "recorded_mfe_usd": 41527.43,
-        "retained_mfe_fraction": 0.0,
+        "retained_mfe_fraction": 1.0,
         "review_move_bp": null,
         "review_required": false,
         "review_threshold_usd": 100000.0,
         "review_triggers": [],
         "risk_context": "legacy_or_spot",
         "side": "long",
-        "total_pnl_usd": 0.0,
+        "total_pnl_usd": 41527.43,
         "trade_id": "trd-trader-dollar-king-pos-c98c8a7a0527",
-        "unrealized_pnl_usd": 0.0
+        "unrealized_pnl_usd": 41527.43
       },
       "instrument": "USDJPY",
       "opened_at": "2026-12-01T15:51:56.673142-05:00",

@@ -128,7 +128,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-11T04:00:45.181682-05:00",
+  "as_of": "2026-12-12T03:56:45.869465-05:00",
   "calibration": {
     "average_holding_seconds": 535954,
     "average_realized_pnl_usd": 29732.86,
@@ -172,21 +172,21 @@
     "competition_eligible": true,
     "competition_rank": 4,
     "competitive_rank": 4,
-    "drawdown_usd": 29365.39,
-    "giveback_usd": 29365.39,
+    "drawdown_usd": 78305.03,
+    "giveback_usd": 78305.03,
     "high_water_nav_usd": 100285315.77,
     "material_threshold_usd": 2000000.0,
-    "nav_usd": 100255950.38,
-    "net_pnl_usd": 255950.38,
+    "nav_usd": 100207010.74,
+    "net_pnl_usd": 207010.74,
     "pressure_flags": [],
     "prior_competition_rank": 4,
     "rank_change": 0,
     "raw_pnl_rank": 4,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
-    "risk_capital_usd": 50000.0,
-    "risk_capital_utilization": 0.005,
-    "session_pnl_change_usd": 48939.64,
+    "risk_capital_usd": 0.0,
+    "risk_capital_utilization": 0.0,
+    "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
   "learning": {
@@ -196,12 +196,45 @@
     "learning_status": "compliant",
     "repeated_error_escalations": []
   },
-  "learning_obligations": [],
-  "memory_context_sha256": "820a8f6acfcbb109b774272faf066396c6a6c2b2215f5e4fd7531d8cdc6f9607",
+  "learning_obligations": [
+    {
+      "kind": "postmortem",
+      "obligation_id": "pmd-8a1a2e7353c2",
+      "owner_id": "value-guy",
+      "owner_type": "trader",
+      "reference": "trd-trader-value-guy-pos-26c3f018cb1b",
+      "source_run_id": "overnight-20261211"
+    }
+  ],
+  "memory_context_sha256": "baf82b72387fc6dae89293f1bf758225193369514137bd55295aa7d516c225d5",
   "open_positions": [],
   "owner_id": "value-guy",
   "owner_type": "trader",
-  "postmortems_due": [],
+  "postmortems_due": [
+    {
+      "created_at": "2026-12-11T04:00:45.181682-05:00",
+      "created_run_id": "overnight-20261211",
+      "facts": {
+        "asset_class": "spot_fx",
+        "closed_at": "2026-12-11T04:00:45.181682-05:00",
+        "conviction": 60,
+        "entry_mark": 0.66,
+        "exit_mark": 0.66,
+        "exit_reason_category": null,
+        "expression": null,
+        "holding_duration_seconds": 821328,
+        "instrument": "AUDUSD",
+        "invalidation": "The long is wrong if AUDUSD trades back through 0.6649 and the five-day gain is gone, if WTI and copper are no longer firm, or if a current Australian two-year is no longer above the 4.03 percent SOFR fixing.",
+        "opened_at": "2026-12-01T15:51:56.673142-05:00",
+        "rationale_status": "present",
+        "realized_pnl_usd": -48890.76,
+        "side": "long",
+        "thesis": null
+      },
+      "postmortem_id": "pmd-8a1a2e7353c2",
+      "trade_id": "trd-trader-value-guy-pos-26c3f018cb1b"
+    }
+  ],
   "profit_harvest": {
     "mechanical_orders": false,
     "note": "Thresholds trigger a harvest review. They are not take-profit or stop orders. An intact thesis does not by itself justify holding full size.",

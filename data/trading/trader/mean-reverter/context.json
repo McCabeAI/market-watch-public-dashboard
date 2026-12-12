@@ -31,7 +31,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-11T04:00:45.181682-05:00",
+  "as_of": "2026-12-12T03:56:45.869465-05:00",
   "calibration": {
     "average_holding_seconds": 1398820,
     "average_realized_pnl_usd": 29752.92,
@@ -75,21 +75,21 @@
     "competition_eligible": true,
     "competition_rank": 5,
     "competitive_rank": 5,
-    "drawdown_usd": 7709.5,
-    "giveback_usd": 7709.5,
+    "drawdown_usd": 19652.89,
+    "giveback_usd": 19652.89,
     "high_water_nav_usd": 100137730.97,
     "material_threshold_usd": 2000000.0,
-    "nav_usd": 100130021.47,
-    "net_pnl_usd": 130021.47,
+    "nav_usd": 100118078.08,
+    "net_pnl_usd": 118078.08,
     "pressure_flags": [],
     "prior_competition_rank": 5,
     "rank_change": 0,
     "raw_pnl_rank": 5,
     "recent_pattern": "mixed",
     "risk_capital_limit_usd": 10000000.0,
-    "risk_capital_usd": 25000.0,
-    "risk_capital_utilization": 0.0025,
-    "session_pnl_change_usd": 11943.39,
+    "risk_capital_usd": 0.0,
+    "risk_capital_utilization": 0.0,
+    "session_pnl_change_usd": 0.0,
     "status": "ok"
   },
   "learning": {
@@ -99,12 +99,45 @@
     "learning_status": "compliant",
     "repeated_error_escalations": []
   },
-  "learning_obligations": [],
-  "memory_context_sha256": "d0f751e8b510a30da00ffdc892f04110e79ceef19c3bc6a88ab9364a831e68d2",
+  "learning_obligations": [
+    {
+      "kind": "postmortem",
+      "obligation_id": "pmd-661875f34805",
+      "owner_id": "mean-reverter",
+      "owner_type": "trader",
+      "reference": "trd-trader-mean-reverter-pos-d6837d6ec3b5",
+      "source_run_id": "overnight-20261211"
+    }
+  ],
+  "memory_context_sha256": "c865820c25e7f074a0aae970e74931950cc004efce138a15a305327fe3a85269",
   "open_positions": [],
   "owner_id": "mean-reverter",
   "owner_type": "trader",
-  "postmortems_due": [],
+  "postmortems_due": [
+    {
+      "created_at": "2026-12-11T04:00:45.181682-05:00",
+      "created_run_id": "overnight-20261211",
+      "facts": {
+        "asset_class": "spot_fx",
+        "closed_at": "2026-12-11T04:00:45.181682-05:00",
+        "conviction": 56,
+        "entry_mark": 1.09,
+        "exit_mark": 1.09,
+        "exit_reason_category": null,
+        "expression": null,
+        "holding_duration_seconds": 821328,
+        "instrument": "EURUSD",
+        "invalidation": "Dollar-yen trading through 160, or the German 10-year rising above 3.28, means the euro extreme is a confirmed dollar or European-rate move rather than an overshoot to fade.",
+        "opened_at": "2026-12-01T15:51:56.673142-05:00",
+        "rationale_status": "present",
+        "realized_pnl_usd": -11918.95,
+        "side": "long",
+        "thesis": null
+      },
+      "postmortem_id": "pmd-661875f34805",
+      "trade_id": "trd-trader-mean-reverter-pos-d6837d6ec3b5"
+    }
+  ],
   "profit_harvest": {
     "mechanical_orders": false,
     "note": "Thresholds trigger a harvest review. They are not take-profit or stop orders. An intact thesis does not by itself justify holding full size.",
