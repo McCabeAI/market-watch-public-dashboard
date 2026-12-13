@@ -1,0 +1,261 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-13T09:24:26+00:00",
+      "release_sha256": "8b000493ba362edd29929e3c3af51fd268f32b31e5d46703cfb970bd951ab6ff",
+      "run_attempt": "1",
+      "run_id": "49090485238",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/49090485238",
+      "site_sha256": "e77b33ae311f7279f6682fe9571df6daf37743f06af2fd1182b52e02eb9be7bf"
+    }
+  ],
+  "launch_id": "mwl-20261213T090505Z-e6f47e00",
+  "launch_terminal": false,
+  "packet_sha256": "0f367f1f3bef2463ec0bc2b3cf56b6c8ad05af9b11b1c34e3e90cdc2cde94550",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-11T06:56:12.015590-05:00",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "books_run_id": "overnight-20261211",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "b142e4dbe4a2ec85a9658ee934c0dc7b06bf7bb84ed165328738fb92ce9f9550"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-13T04:05:05.871966-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 15,
+        "partial": true
+      },
+      "as_of": "2026-12-13T04:05:05.871966-05:00",
+      "counts": {
+        "considered": 18,
+        "eligible": 2,
+        "rejected": {
+          "unattributed": 16
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "Brent",
+            "USD",
+            "WTI",
+            "CAD",
+            "UST"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Tanker Hit in Hormuz Had 19 Indian Sailors Aboard, Ministry Says",
+          "id": "news:fec4b2de48761db6",
+          "published_at": "2026-12-12T16:47:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-13/tanker-hit-in-hormuz-had-19-indian-sailors-aboard-ministry-says",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST",
+            "EUR",
+            "GBP",
+            "JPY"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "ECB, BOE, BOJ Rate Hikes to Complete G7 Sweep in Finale of 2026",
+          "id": "news:f1524cb6af8dcbb6",
+          "published_at": "2026-12-12T08:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-12/ecb-boe-boj-rate-hikes-to-complete-g-7-sweep-in-finale-of-2026",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-12-13T04:05:05.871966-05:00",
+      "news_family_digest": "38cf9251d3f159f1a59efbebdff953ce339fa1c1dc60cdf0d5e880d0fd56bd50",
+      "packet_sha256": "0f367f1f3bef2463ec0bc2b3cf56b6c8ad05af9b11b1c34e3e90cdc2cde94550",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-13T04:05:05.871966-05:00",
+        "start": "2026-12-12T04:05:05.871966-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/freeze_binding.json",
+        "sha256": "4b1d099816bcce9cc9cb34f147e67e01789bb51ecfb6937c757f0b2f2eb8750e"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/remote_freeze.json",
+        "sha256": "613254028d77d4715cff6cac001baff26a6f6651d933f2a87554775d553d93ce"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/artifacts/00_authenticate.json",
+        "sha256": "b13710e58bc98ffd9377df450c4f6ab851ce62693099bb87114daed6776492aa"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/artifacts/01_ingest.json",
+        "sha256": "2ecd5375063c6a8c8eeda23ea6440b8ba6bc3c563cd90748897cb8da9501dc50"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/artifacts/02_acquire.json",
+        "sha256": "f4606d3dfba5f270fd30fb66ca0de835c5726eec11b1f138e186f2095d824f9a"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/artifacts/03_quality_gate.json",
+        "sha256": "1335a1af3874013b05c9ac6fdcde94534866d594386221d7f47436116da4995e"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/artifacts/04_freeze.json",
+        "sha256": "80ef532008a8553188ae2716d70624a82b174230f01a07021a27eef74e639a6e"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/lineage/temperature_scores.json",
+        "sha256": "cf333061a1dfd813ce6fb540f6f31748015bc80ba583a44e2e702eb89aa8594d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/lineage/history/au.json",
+        "sha256": "92170c6604c1e733cad64f384109dde27744ec16dd4fe6121a572f8ecbc486f6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/lineage/history/ca.json",
+        "sha256": "17df67f3219ec137f51c28ebab5e8560539ed82f89c32395a4f73c9dad2cbd15"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/lineage/history/ea.json",
+        "sha256": "4fd449fbf225f21c1ed833b79e54e6e41e12af696f452ff7ae177de6d507f880"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/lineage/history/jp.json",
+        "sha256": "bb1544ca08afd1e49a5fd9ea59245a6401a455cfd58dc7b29723357083cd1e5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261213T090505Z-e6f47e00/lineage/history/us.json",
+        "sha256": "0c4fd6e18490ef41b4054704738500604c1b64bc138baa0ed1391e5fc1ad82bb"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261213/reviews/review-001/evidence_snapshot.json",
+        "sha256": "dbcbf1f29edf0922a2196172e359f343f8aa6c8c9bc0454545ea3f3b99a02a94"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "c065d376d6110bce6ddc4d16dc5bf1e699a0ceb9b7e1a6d1781207cbb91088e9"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261211/assembled_dataset.json",
+        "sha256": "7e3bfb4352deceff6db8c997a6faf76d3e0ad1dfefebf180654d703a8ebc595f"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "423e38259fe03c1b137f474fa8458c53c3c15aceb9926330378bfea45830a1b3"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "df467cacc15db8e8dca421cf4c580df3ff436f50f0e3169f85c05de1759d23c9"
+      }
+    ],
+    "launch_id": "mwl-20261213T090505Z-e6f47e00",
+    "market_state": {
+      "as_of": "2026-12-13T09:22:53Z",
+      "digest": "54e0fb9618e1aae314229ce39611f1af1cb77c78466138c8d6903416d6ec5c98",
+      "generated_at": "2026-12-13T09:22:53Z"
+    },
+    "news": {
+      "age_label": "48 h before this freeze",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261211",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261213",
+    "packet_sha256": "0f367f1f3bef2463ec0bc2b3cf56b6c8ad05af9b11b1c34e3e90cdc2cde94550",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "CA.Activity.business_surveys",
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Consumer.retail",
+        "AU.Consumer.retail",
+        "EA.Consumer.income",
+        "EA.Activity.business_surveys",
+        "JP.Consumer.income",
+        "JP.Consumer.spending",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Inflation.headline",
+        "JP.Consumer.confidence",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "9bc28fe5cb03e5ff87e5d70ffc67e81bdccb6980",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 0,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-13T09:05:05Z",
+      "inputs_last_ingested_at": "2026-12-11T09:00:45Z",
+      "score_state_sha256": "cf333061a1dfd813ce6fb540f6f31748015bc80ba583a44e2e702eb89aa8594d"
+    },
+    "session_date": "2026-12-13",
+    "site_sha256": "e77b33ae311f7279f6682fe9571df6daf37743f06af2fd1182b52e02eb9be7bf",
+    "source_commit": "c1195f32fe367ea51e69d5c314d0e903ff0a9197",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261213",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "8b000493ba362edd29929e3c3af51fd268f32b31e5d46703cfb970bd951ab6ff",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-13",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
