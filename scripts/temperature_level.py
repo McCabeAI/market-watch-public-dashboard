@@ -483,6 +483,7 @@ def compute_state(
     cal: dict[str, Any] | None = None,
     histories: dict[str, dict[str, Any]] | None = None,
     cutoff: str | None = None,
+    with_change: bool = True,
 ) -> dict[str, Any]:
     cal = cal or load_calibration()
     histories = histories or load_history()
@@ -533,7 +534,152 @@ def compute_state(
                 "component_state": component_state,
             }
 
+    if with_change:
+        _attach_six_month_change(cal, histories, cutoff, countries)
+
     return {"cutoff": cutoff, "countries": countries}
+
+
+CHANGE_MONTHS = 6
+
+
+def months_before(period: str, months: int) -> str | None:
+    """Step a monthly ``YYYY-MM`` period back by ``months`` calendar months."""
+    cursor: str | None = period
+    for _ in range(months):
+        if cursor is None:
+            return None
+        cursor = month_before(cursor)
+    return cursor
+
+
+def change_direction(change: float | None, cal: dict[str, Any]) -> str | None:
+    """Classify a six-month LEVEL change. ``None`` when the change is not observable."""
+    if change is None:
+        return None
+    warming = float(cal.get("change_6m_warming_threshold", 5.0))
+    cooling = float(cal.get("change_6m_cooling_threshold", -5.0))
+    if change >= warming:
+        return "warming"
+    if change <= cooling:
+        return "cooling"
+    return "static"
+
+
+def _attach_six_month_change(
+    cal: dict[str, Any],
+    histories: dict[str, dict[str, Any]],
+    cutoff: str,
+    countries: dict[str, Any],
+) -> None:
+    """Add the rate of change beside each LEVEL.
+
+    ``change_6m`` is the dimension LEVEL at the scoring cutoff minus the same
+    LEVEL replayed with the cutoff six months earlier: same anchors, same
+    scales, same weights, no new judgment. It is pure description and never
+    feeds LEVEL, IMPULSE or ``direction``. It is ``None`` when either LEVEL is
+    missing or when the two replays do not share the same component coverage.
+    """
+    prior_cutoff = months_before(cutoff, CHANGE_MONTHS)
+    prior = (
+        compute_state(cal, histories, prior_cutoff, with_change=False)["countries"]
+        if prior_cutoff
+        else {}
+    )
+    for country, dims in countries.items():
+        for dimension, dim in dims.items():
+            before = (prior.get(country) or {}).get(dimension) or {}
+            change: float | None = None
+            level, level_before = dim.get("level"), before.get("level")
+            if (
+                level is not None
+                and level_before is not None
+                and dim.get("coverage") == before.get("coverage")
+            ):
+                change = _r(float(level) - float(level_before))
+            dim["change_6m"] = change
+            dim["direction_6m"] = change_direction(change, cal)
+            dim["change_6m_from"] = prior_cutoff if change is not None else None
+        if "Labor" in dims:
+            dims["Labor"]["unemployment_turn"] = unemployment_turn(cal, histories[country], country, cutoff)
+
+
+TURN_AVERAGE_MONTHS = 3
+TURN_LOOKBACK_MONTHS = 12
+TURN_THRESHOLD = 0.2
+SAHM_TRIGGER = 0.5
+
+
+def unemployment_turn(
+    cal: dict[str, Any], history: dict[str, Any], country: str, cutoff: str
+) -> dict[str, Any] | None:
+    """Two-sided Sahm-style reading of the unemployment rate. Descriptive only.
+
+    ``gap`` is the latest three-month average of the unemployment rate minus the
+    average of the twelve monthly prints before the latest one. ``state`` is
+    ``worsening`` at +0.2 points or more, ``improving`` at -0.2 or less,
+    otherwise ``steady``. ``sahm_gap`` is the classic Sahm reading (three-month
+    average minus the lowest three-month average of the prior twelve months)
+    when enough history is on file, else ``None``.
+
+    Returns ``None`` when the country has no monthly unemployment component or
+    more than one of the twelve months before the latest print is missing. One
+    missing month is tolerated and listed in ``missing_months``; the three-month
+    average then uses the three most recent prints within four months.
+    It never feeds LEVEL, IMPULSE or ``direction``.
+    """
+    try:
+        spec = _component_spec(cal, country, "Labor", "unemployment")
+    except KeyError:
+        return None
+    if not spec.get("history_key") or spec.get("observed") is False:
+        return None
+    values = raw_values_by_period(history, spec, cutoff)
+    monthly = {p: v for p, v in values.items() if MONTH_RE.match(p)}
+    if not monthly:
+        return None
+    latest = max(monthly, key=period_sort_key)
+    # The twelve calendar months before the latest print, oldest first. One
+    # missing month is tolerated and reported; more than that returns None.
+    window: list[str] = []
+    cursor: str | None = latest
+    for _ in range(TURN_LOOKBACK_MONTHS):
+        cursor = month_before(cursor) if cursor else None
+        if cursor is None:
+            break
+        window.append(cursor)
+    window.reverse()
+    missing = [p for p in window if p not in monthly]
+    if len(window) < TURN_LOOKBACK_MONTHS or len(missing) > 1:
+        return None
+    prior12 = [monthly[p] for p in window if p in monthly]
+    recent_periods = [p for p in ([latest] + window[::-1][: TURN_AVERAGE_MONTHS]) if p in monthly][:TURN_AVERAGE_MONTHS]
+    if len(recent_periods) < TURN_AVERAGE_MONTHS:
+        return None
+    avg3 = sum(monthly[p] for p in recent_periods) / TURN_AVERAGE_MONTHS
+    gap = avg3 - sum(prior12) / len(prior12)
+    chain = consecutive_tail(monthly, latest, 2 * TURN_LOOKBACK_MONTHS + TURN_AVERAGE_MONTHS)
+    series = [v for _p, v in chain]
+    threshold = float(cal.get("unemployment_turn_threshold", TURN_THRESHOLD))
+    state = "worsening" if gap >= threshold else "improving" if gap <= -threshold else "steady"
+
+    sahm_gap: float | None = None
+    averages = [
+        sum(series[i - TURN_AVERAGE_MONTHS + 1 : i + 1]) / TURN_AVERAGE_MONTHS
+        for i in range(TURN_AVERAGE_MONTHS - 1, len(series))
+    ]
+    if len(averages) >= TURN_LOOKBACK_MONTHS + 1:
+        sahm_gap = averages[-1] - min(averages[-(TURN_LOOKBACK_MONTHS + 1) : -1])
+    return {
+        "as_of": latest,
+        "gap": _r(gap),
+        "state": state,
+        "threshold": threshold,
+        "sahm_gap": _r(sahm_gap),
+        "sahm_triggered": None if sahm_gap is None else bool(sahm_gap >= SAHM_TRIGGER),
+        "months_used": len(prior12) + 1,
+        "missing_months": missing,
+    }
 
 
 def all_levels(state: dict[str, Any]) -> dict[str, dict[str, float | None]]:
@@ -614,6 +760,12 @@ def build_score_state(
                 "component_state": dim["component_state"],
                 "lineage": build_lineage(cal),
             }
+            if "change_6m" in dim:
+                entry["change_6m"] = dim["change_6m"]
+                entry["direction_6m"] = dim["direction_6m"]
+                entry["change_6m_from"] = dim["change_6m_from"]
+            if "unemployment_turn" in dim:
+                entry["unemployment_turn"] = dim["unemployment_turn"]
             ev = events_by_dimension.get(country, {}).get(dimension)
             if ev:
                 entry["events"] = ev
@@ -724,8 +876,36 @@ def _normalize_legacy_global_cutoff_staged(staged: dict[str, Any], recomputed: d
     return normalized
 
 
+OPTIONAL_READING_KEYS = ("change_6m", "direction_6m", "change_6m_from", "unemployment_turn")
+
+
+def _drop_readings_absent_from_staged(staged: dict[str, Any], recomputed: dict[str, Any]) -> dict[str, Any]:
+    """Compare a state staged before the rate-of-change readings existed on its own terms.
+
+    A reading that the staged dimension carries is still compared strictly. Only
+    a reading the staged dimension does not have at all is left out of the
+    recomputed side, so frozen launches from before 2026-12-14 keep matching.
+    """
+    staged_countries = staged.get("countries")
+    if not isinstance(staged_countries, dict) or not isinstance(recomputed.get("countries"), dict):
+        return recomputed
+    out = copy.deepcopy(recomputed)
+    for country, dims in out["countries"].items():
+        if not isinstance(dims, dict):
+            continue
+        for dimension, entry in dims.items():
+            staged_entry = (staged_countries.get(country) or {}).get(dimension)
+            if not isinstance(entry, dict) or not isinstance(staged_entry, dict):
+                continue
+            for key in OPTIONAL_READING_KEYS:
+                if key not in staged_entry:
+                    entry.pop(key, None)
+    return out
+
+
 def scores_match_staged(staged: dict[str, Any], recomputed: dict[str, Any]) -> str | None:
     """Return None when staged and recomputed match under versioned as_of rules."""
+    recomputed = _drop_readings_absent_from_staged(staged, recomputed)
     representation = staged.get("as_of_representation")
     if representation == "component_period":
         return _score_state_first_mismatch(staged, recomputed)
@@ -807,7 +987,7 @@ def build_paths(
     }
 
     for cutoff in cutoffs:
-        computed = compute_state(cal, histories, cutoff=cutoff)
+        computed = compute_state(cal, histories, cutoff=cutoff, with_change=False)
         for country in COUNTRY_CODES:
             for dimension in DIMENSIONS:
                 dim = computed["countries"][country][dimension]

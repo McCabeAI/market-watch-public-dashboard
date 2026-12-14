@@ -250,3 +250,41 @@ I2 (dashboard + Trader Room) must:
 - **Activity GDP LEVEL uses a two-quarter mean SAAR** (per-quarter SAAR then average). **GDP IMPULSE** remains the latest single-quarter SAAR mapped to LEVEL minus the prior quarter’s single-quarter SAAR (release shocks stay visible: e.g. CA ~+28, NZ ~−28 on the GDP component). Survey LEVEL uses a 3-month mean; missing survey months are gapped rather than imputed.
 - **Japan Consumer LEVEL** uses a 3-month trailing mean on the three monthly nominal flow y/y series and a Cabinet Office current-methodology-era CCI SA mean of 38.1. That is a Japan calibration exception inside the existing V1 transform split, not a new scoring engine. FIES remains a noisy NSA household sample; smoothing reduces single-print flooring, it does not convert FIES into national-accounts consumption.
 - **No automatic staleness decay.** A component that stops updating keeps its last LEVEL and full weight until it is marked unobserved. NZ Consumer income is 2026-Q1 while peers are 2026-Q2; CA retail is 2026-06. Coverage does not currently fall with age.
+
+## Rate-of-change readings (added 2026-12-14, descriptive only)
+
+LEVEL says where an economy is. These two readings say whether it has started moving. Neither feeds LEVEL, IMPULSE or `direction`, and neither is rendered on the scoreboard by this change: they are data only.
+
+### `change_6m` on every dimension
+
+- `change_6m`: the dimension LEVEL at the scoring cutoff minus the same LEVEL replayed with the cutoff six calendar months earlier. Same anchors, same scales, same weights.
+- `direction_6m`: `warming` at +5 points or more, `cooling` at -5 or less, otherwise `static` (`change_6m_warming_threshold` / `change_6m_cooling_threshold` in the calibration file override the defaults).
+- `change_6m_from`: the earlier cutoff month used.
+
+All three are `null` when either LEVEL is missing or the two replays do not share the same component coverage, so a change is never reported across a coverage break.
+
+### `unemployment_turn` on Labor
+
+A two-sided Sahm-style reading of the unemployment rate:
+
+- `gap`: the average of the latest three monthly prints minus the average of the twelve months before the latest print.
+- `state`: `worsening` at +0.2 points or more, `improving` at -0.2 or less, otherwise `steady` (`unemployment_turn_threshold` overrides 0.2).
+- `sahm_gap` / `sahm_triggered`: the classic Sahm reading (three-month average minus the lowest three-month average of the prior twelve months, trigger 0.5), reported only when an unbroken run of monthly prints long enough is on file.
+- `missing_months`: one missing month in the twelve is tolerated and listed; with more than one the whole reading is `null`. Quarterly unemployment (New Zealand) gives `null`.
+
+### Why these, and why not IMPULSE
+
+IMPULSE compares the latest print with the one before it. That is a one-release reading and cannot say whether a labour market has been loosening for half a year.
+
+The choice was tested as a description, not a forecast: for every month from 1988 in the US, Canada and Australia, what the state turned out to be is known afterwards (official recession dates; unemployment up 0.4 points or more across the year centred on the month counts as a worsening labour market). Each reading was then scored on how often, using only data published by that month, it ranked a month in the state above a month that was not (50% is a coin). From 2006 onward:
+
+| Reading | Worsening | Recession | Improving |
+|---|---|---|---|
+| Unemployment level against neutral (the LEVEL input) | 58% | 69% | n/a |
+| One-month change (what IMPULSE measures) | 67% | 85% | 65% |
+| Classic Sahm rule | 84% | 82% | 74% |
+| Three-month average against its own twelve-month average | 89% | 87% | 85% |
+
+The LEVEL inputs themselves scored over 90% on calling hot inflation and a tight labour market, so LEVEL is left exactly as it is. The classic Sahm rule measures from the low, so it stays on through the recovery; the two-sided version switches off as well as on.
+
+Limits of that test: revised data was used as if it were what was published at the time, and only the recession dates are official.
