@@ -261,7 +261,11 @@ LEVEL says where an economy is. These two readings say whether it has started mo
 - `direction_6m`: `warming` at +5 points or more, `cooling` at -5 or less, otherwise `static` (`change_6m_warming_threshold` / `change_6m_cooling_threshold` in the calibration file override the defaults).
 - `change_6m_from`: the earlier cutoff month used.
 
-All three are `null` when either LEVEL is missing or the two replays do not share the same component coverage, so a change is never reported across a coverage break.
+- `change_6m_status`: why the change is or is not reported. `ok`; `no_new_observation` (every scored component still shows the same print it showed six months ago, so the comparison would be a print against itself); `stale_inputs` (the dimension's latest print is more than three months before the scoring cutoff); `coverage_changed`; `level_unavailable`.
+
+`change_6m`, `direction_6m` and `change_6m_from` are `null` unless the status is `ok`. A dimension with no fresh data is never reported as `static`.
+
+What `change_6m` is not: it is the movement in the score, and published growth data arrives late. In the tests in `research/state_calling/` no activity reading's six-month change called acceleration as it was happening. Read it as "the score has moved", not "the economy is accelerating now".
 
 ### `unemployment_turn` on Labor
 
@@ -270,6 +274,7 @@ A two-sided Sahm-style reading of the unemployment rate:
 - `gap`: the average of the latest three monthly prints minus the average of the twelve months before the latest print.
 - `state`: `worsening` at +0.2 points or more, `improving` at -0.2 or less, otherwise `steady` (`unemployment_turn_threshold` overrides 0.2).
 - `sahm_gap` / `sahm_triggered`: the classic Sahm reading (three-month average minus the lowest three-month average of the prior twelve months, trigger 0.5), reported only when an unbroken run of monthly prints long enough is on file.
+- `months_stale`: months from the latest print to the scoring cutoff. When it is more than three, `state` is `stale` and `sahm_triggered` is `null`.
 - `missing_months`: one missing month in the twelve is tolerated and listed; with more than one the whole reading is `null`. Quarterly unemployment (New Zealand) gives `null`.
 
 ### Why these, and why not IMPULSE
@@ -286,5 +291,7 @@ The choice was tested as a description, not a forecast: for every month from 198
 | Three-month average against its own twelve-month average | 89% | 87% | 85% |
 
 The LEVEL inputs themselves scored over 90% on calling hot inflation and a tight labour market, so LEVEL is left exactly as it is. The classic Sahm rule measures from the low, so it stays on through the recovery; the two-sided version switches off as well as on.
+
+The 0.2 trigger is an early flag, not an optimum. Against months that were worsening or in recession (three countries, 2006 on) it caught 48% and 55% of its flags were right; 0.3 caught 38% with 68% right. The full trade-off, the Activity and Consumer tests and the code are in `research/state_calling/`.
 
 Limits of that test: revised data was used as if it were what was published at the time, and only the recession dates are official.

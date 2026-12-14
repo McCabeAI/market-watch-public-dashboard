@@ -14,13 +14,15 @@ from scripts.temperature_level import (
     load_calibration,
     load_history,
     load_state,
+    _change_status,
     months_before,
+    months_between,
     scores_match_staged,
     unemployment_turn,
     validate_state,
 )
 
-_NEW_KEYS = ("change_6m", "direction_6m", "change_6m_from", "unemployment_turn")
+_NEW_KEYS = ("change_6m", "direction_6m", "change_6m_from", "change_6m_status", "unemployment_turn")
 
 
 def _history(values: dict[str, float]) -> dict:
@@ -195,6 +197,67 @@ class UnemploymentTurnTests(unittest.TestCase):
         out = unemployment_turn(self.cal, hist, "US", "2026-01")
         self.assertEqual(out["as_of"], "2026-01")
         self.assertEqual(out["state"], "steady")
+
+
+class FreshnessGuardTests(unittest.TestCase):
+    """A change is only reported when the inputs actually moved on."""
+
+    @staticmethod
+    def _dim(level, as_of, comp_as_of, coverage=1.0):
+        return {
+            "level": level,
+            "coverage": coverage,
+            "as_of": as_of,
+            "component_state": {"a": {"level": level, "as_of": comp_as_of}},
+        }
+
+    def test_months_between_counts_a_quarter_as_its_last_month(self) -> None:
+        self.assertEqual(months_between("2026-06", "2026-12"), 6)
+        self.assertEqual(months_between("2026-Q2", "2026-12"), 6)
+        self.assertEqual(months_between("2025-11", "2026-02"), 3)
+        self.assertIsNone(months_between("not-a-period", "2026-02"))
+
+    def test_same_print_six_months_apart_is_not_a_static_reading(self) -> None:
+        now = self._dim(60.0, "2026-Q2", "2026-Q2")
+        then = self._dim(60.0, "2026-Q2", "2026-Q2")
+        self.assertEqual(_change_status(now, then, "2026-12"), "no_new_observation")
+
+    def test_old_inputs_are_stale_even_if_they_moved(self) -> None:
+        now = self._dim(60.0, "2026-08", "2026-08")
+        then = self._dim(55.0, "2026-05", "2026-05")
+        self.assertEqual(_change_status(now, then, "2026-12"), "stale_inputs")
+        self.assertEqual(_change_status(now, then, "2026-11"), "ok")
+
+    def test_coverage_and_missing_levels(self) -> None:
+        now = self._dim(60.0, "2026-11", "2026-11")
+        self.assertEqual(_change_status(now, self._dim(55.0, "2026-05", "2026-05", coverage=0.6), "2026-12"), "coverage_changed")
+        self.assertEqual(_change_status(now, self._dim(None, None, None), "2026-12"), "level_unavailable")
+
+    def test_committed_state_never_reports_a_change_without_ok_status(self) -> None:
+        state = load_state()
+        for country, dims in state["countries"].items():
+            for name, dim in dims.items():
+                status = dim.get("change_6m_status")
+                self.assertIn(
+                    status,
+                    {"ok", "no_new_observation", "stale_inputs", "coverage_changed", "level_unavailable"},
+                    f"{country} {name}",
+                )
+                if status != "ok":
+                    self.assertIsNone(dim.get("change_6m"), f"{country} {name}")
+                    self.assertIsNone(dim.get("direction_6m"), f"{country} {name}")
+
+    def test_unemployment_turn_on_an_old_print_is_stale(self) -> None:
+        cal = load_calibration()
+        values = {f"2025-{m:02d}": 4.0 for m in range(1, 13)}
+        values.update({"2026-01": 4.6, "2026-02": 4.8, "2026-03": 5.0})
+        fresh = unemployment_turn(cal, _history(values), "US", "2026-05")
+        self.assertEqual(fresh["state"], "worsening")
+        self.assertEqual(fresh["months_stale"], 2)
+        old = unemployment_turn(cal, _history(values), "US", "2026-09")
+        self.assertEqual(old["state"], "stale")
+        self.assertIsNone(old["sahm_triggered"])
+        self.assertEqual(old["months_stale"], 6)
 
 
 if __name__ == "__main__":

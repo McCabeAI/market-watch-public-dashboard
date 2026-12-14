@@ -566,6 +566,44 @@ def change_direction(change: float | None, cal: dict[str, Any]) -> str | None:
     return "static"
 
 
+CHANGE_MAX_STALE_MONTHS = 3
+
+
+def months_between(earlier: str, later: str) -> int | None:
+    """Whole calendar months from ``earlier`` to ``later``; a quarter counts as its last month."""
+    try:
+        _k1, y1, m1 = parse_period(earlier)
+        _k2, y2, m2 = parse_period(later)
+    except ValueError:
+        return None
+    return (y2 - y1) * 12 + (m2 - m1)
+
+
+def _change_status(dim: dict[str, Any], before: dict[str, Any], cutoff: str) -> str:
+    """Why a six-month change is, or is not, reported.
+
+    A change is only a change if the inputs moved on. Without this guard a
+    dimension whose latest print is the same one that was on file six months
+    ago compares that print with itself and reads as a confident "static".
+    """
+    if dim.get("level") is None or before.get("level") is None:
+        return "level_unavailable"
+    if dim.get("coverage") != before.get("coverage"):
+        return "coverage_changed"
+    now_states = dim.get("component_state") or {}
+    then_states = before.get("component_state") or {}
+    scored = [name for name, st in now_states.items() if isinstance(st, dict) and st.get("level") is not None]
+    if scored and all(
+        now_states[name].get("as_of") == (then_states.get(name) or {}).get("as_of") for name in scored
+    ):
+        return "no_new_observation"
+    as_of = dim.get("as_of")
+    age = months_between(str(as_of), cutoff) if as_of else None
+    if age is None or age > CHANGE_MAX_STALE_MONTHS:
+        return "stale_inputs"
+    return "ok"
+
+
 def _attach_six_month_change(
     cal: dict[str, Any],
     histories: dict[str, dict[str, Any]],
@@ -591,15 +629,13 @@ def _attach_six_month_change(
             before = (prior.get(country) or {}).get(dimension) or {}
             change: float | None = None
             level, level_before = dim.get("level"), before.get("level")
-            if (
-                level is not None
-                and level_before is not None
-                and dim.get("coverage") == before.get("coverage")
-            ):
+            status = _change_status(dim, before, cutoff)
+            if status == "ok":
                 change = _r(float(level) - float(level_before))
             dim["change_6m"] = change
             dim["direction_6m"] = change_direction(change, cal)
             dim["change_6m_from"] = prior_cutoff if change is not None else None
+            dim["change_6m_status"] = status
         if "Labor" in dims:
             dims["Labor"]["unemployment_turn"] = unemployment_turn(cal, histories[country], country, cutoff)
 
@@ -608,6 +644,7 @@ TURN_AVERAGE_MONTHS = 3
 TURN_LOOKBACK_MONTHS = 12
 TURN_THRESHOLD = 0.2
 SAHM_TRIGGER = 0.5
+TURN_MAX_STALE_MONTHS = 3
 
 
 def unemployment_turn(
@@ -662,6 +699,11 @@ def unemployment_turn(
     series = [v for _p, v in chain]
     threshold = float(cal.get("unemployment_turn_threshold", TURN_THRESHOLD))
     state = "worsening" if gap >= threshold else "improving" if gap <= -threshold else "steady"
+    # A reading on a print more than three months old is not a current reading.
+    age = months_between(latest, cutoff)
+    stale = age is None or age > TURN_MAX_STALE_MONTHS
+    if stale:
+        state = "stale"
 
     sahm_gap: float | None = None
     averages = [
@@ -676,9 +718,10 @@ def unemployment_turn(
         "state": state,
         "threshold": threshold,
         "sahm_gap": _r(sahm_gap),
-        "sahm_triggered": None if sahm_gap is None else bool(sahm_gap >= SAHM_TRIGGER),
+        "sahm_triggered": None if sahm_gap is None or stale else bool(sahm_gap >= SAHM_TRIGGER),
         "months_used": len(prior12) + 1,
         "missing_months": missing,
+        "months_stale": age,
     }
 
 
@@ -764,6 +807,7 @@ def build_score_state(
                 entry["change_6m"] = dim["change_6m"]
                 entry["direction_6m"] = dim["direction_6m"]
                 entry["change_6m_from"] = dim["change_6m_from"]
+                entry["change_6m_status"] = dim.get("change_6m_status")
             if "unemployment_turn" in dim:
                 entry["unemployment_turn"] = dim["unemployment_turn"]
             ev = events_by_dimension.get(country, {}).get(dimension)
@@ -876,7 +920,13 @@ def _normalize_legacy_global_cutoff_staged(staged: dict[str, Any], recomputed: d
     return normalized
 
 
-OPTIONAL_READING_KEYS = ("change_6m", "direction_6m", "change_6m_from", "unemployment_turn")
+OPTIONAL_READING_KEYS = (
+    "change_6m",
+    "direction_6m",
+    "change_6m_from",
+    "change_6m_status",
+    "unemployment_turn",
+)
 
 
 def _drop_readings_absent_from_staged(staged: dict[str, Any], recomputed: dict[str, Any]) -> dict[str, Any]:

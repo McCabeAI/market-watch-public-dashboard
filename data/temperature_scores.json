@@ -51,7 +51,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": 8.53,
         "direction_6m": "warming",
-        "change_6m_from": "2026-06"
+        "change_6m_from": "2026-06",
+        "change_6m_status": "ok"
       },
       "Labor": {
         "level": 53.8,
@@ -111,6 +112,7 @@
         "change_6m": 1.62,
         "direction_6m": "static",
         "change_6m_from": "2026-06",
+        "change_6m_status": "ok",
         "unemployment_turn": {
           "as_of": "2026-11",
           "gap": -0.17,
@@ -119,7 +121,8 @@
           "sahm_gap": null,
           "sahm_triggered": null,
           "months_used": 13,
-          "missing_months": []
+          "missing_months": [],
+          "months_stale": 1
         }
       },
       "Activity": {
@@ -179,7 +182,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": 5.9,
         "direction_6m": "warming",
-        "change_6m_from": "2026-06"
+        "change_6m_from": "2026-06",
+        "change_6m_status": "ok"
       },
       "Consumer": {
         "level": 51.3,
@@ -252,7 +256,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": 4.42,
         "direction_6m": "static",
-        "change_6m_from": "2026-06"
+        "change_6m_from": "2026-06",
+        "change_6m_status": "ok"
       }
     },
     "CA": {
@@ -299,7 +304,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": 1.43,
         "direction_6m": "static",
-        "change_6m_from": "2026-06"
+        "change_6m_from": "2026-06",
+        "change_6m_status": "ok"
       },
       "Labor": {
         "level": 42.33,
@@ -359,6 +365,7 @@
         "change_6m": -1.36,
         "direction_6m": "static",
         "change_6m_from": "2026-06",
+        "change_6m_status": "ok",
         "unemployment_turn": {
           "as_of": "2026-11",
           "gap": -0.07,
@@ -367,7 +374,8 @@
           "sahm_gap": 0.1,
           "sahm_triggered": false,
           "months_used": 13,
-          "missing_months": []
+          "missing_months": [],
+          "months_stale": 1
         }
       },
       "Activity": {
@@ -413,7 +421,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": 4.31,
         "direction_6m": "static",
-        "change_6m_from": "2026-06"
+        "change_6m_from": "2026-06",
+        "change_6m_status": "ok"
       },
       "Consumer": {
         "level": 47.45,
@@ -486,7 +495,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": -14.67,
         "direction_6m": "cooling",
-        "change_6m_from": "2026-06"
+        "change_6m_from": "2026-06",
+        "change_6m_status": "ok"
       }
     },
     "AU": {
@@ -533,7 +543,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": 2.5,
         "direction_6m": "static",
-        "change_6m_from": "2026-06"
+        "change_6m_from": "2026-06",
+        "change_6m_status": "ok"
       },
       "Labor": {
         "level": 43.5,
@@ -593,6 +604,7 @@
         "change_6m": -6.91,
         "direction_6m": "cooling",
         "change_6m_from": "2026-06",
+        "change_6m_status": "ok",
         "unemployment_turn": {
           "as_of": "2026-10",
           "gap": 0.32,
@@ -603,7 +615,8 @@
           "months_used": 12,
           "missing_months": [
             "2026-08"
-          ]
+          ],
+          "months_stale": 2
         }
       },
       "Activity": {
@@ -647,9 +660,10 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": 0.91,
-        "direction_6m": "static",
-        "change_6m_from": "2026-06"
+        "change_6m": null,
+        "direction_6m": null,
+        "change_6m_from": null,
+        "change_6m_status": "stale_inputs"
       },
       "Consumer": {
         "level": 49.1,
@@ -722,7 +736,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": null,
         "direction_6m": null,
-        "change_6m_from": null
+        "change_6m_from": null,
+        "change_6m_status": "coverage_changed"
       }
     },
     "NZ": {
@@ -767,9 +782,10 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": 0.0,
-        "direction_6m": "static",
-        "change_6m_from": "2026-06"
+        "change_6m": null,
+        "direction_6m": null,
+        "change_6m_from": null,
+        "change_6m_status": "no_new_observation"
       },
       "Labor": {
         "level": 36.51,
@@ -826,9 +842,10 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": 0.0,
-        "direction_6m": "static",
-        "change_6m_from": "2026-06",
+        "change_6m": null,
+        "direction_6m": null,
+        "change_6m_from": null,
+        "change_6m_status": "no_new_observation",
         "unemployment_turn": null
       },
       "Activity": {
@@ -874,7 +891,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": 1.1,
         "direction_6m": "static",
-        "change_6m_from": "2026-06"
+        "change_6m_from": "2026-06",
+        "change_6m_status": "ok"
       },
       "Consumer": {
         "level": 48.26,
@@ -947,7 +965,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": null,
         "direction_6m": null,
-        "change_6m_from": null
+        "change_6m_from": null,
+        "change_6m_status": "coverage_changed"
       }
     },
     "EA": {
@@ -994,7 +1013,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": 4.5,
         "direction_6m": "static",
-        "change_6m_from": "2026-06"
+        "change_6m_from": "2026-06",
+        "change_6m_status": "ok"
       },
       "Labor": {
         "level": 45.95,
@@ -1054,6 +1074,7 @@
         "change_6m": -4.25,
         "direction_6m": "static",
         "change_6m_from": "2026-06",
+        "change_6m_status": "ok",
         "unemployment_turn": {
           "as_of": "2026-10",
           "gap": 0.14,
@@ -1062,7 +1083,8 @@
           "sahm_gap": null,
           "sahm_triggered": null,
           "months_used": 13,
-          "missing_months": []
+          "missing_months": [],
+          "months_stale": 2
         }
       },
       "Activity": {
@@ -1108,7 +1130,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": 6.07,
         "direction_6m": "warming",
-        "change_6m_from": "2026-06"
+        "change_6m_from": "2026-06",
+        "change_6m_status": "ok"
       },
       "Consumer": {
         "level": 44.84,
@@ -1181,7 +1204,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": 0.16,
         "direction_6m": "static",
-        "change_6m_from": "2026-06"
+        "change_6m_from": "2026-06",
+        "change_6m_status": "ok"
       }
     },
     "JP": {
@@ -1228,7 +1252,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": 10.0,
         "direction_6m": "warming",
-        "change_6m_from": "2026-06"
+        "change_6m_from": "2026-06",
+        "change_6m_status": "ok"
       },
       "Labor": {
         "level": 54.78,
@@ -1288,6 +1313,7 @@
         "change_6m": 1.9,
         "direction_6m": "static",
         "change_6m_from": "2026-06",
+        "change_6m_status": "ok",
         "unemployment_turn": {
           "as_of": "2026-09",
           "gap": -0.12,
@@ -1298,7 +1324,8 @@
           "months_used": 12,
           "missing_months": [
             "2026-01"
-          ]
+          ],
+          "months_stale": 3
         }
       },
       "Activity": {
@@ -1342,9 +1369,10 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": 0.39,
-        "direction_6m": "static",
-        "change_6m_from": "2026-06"
+        "change_6m": null,
+        "direction_6m": null,
+        "change_6m_from": null,
+        "change_6m_status": "stale_inputs"
       },
       "Consumer": {
         "level": 33.22,
@@ -1417,7 +1445,8 @@
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
         "change_6m": -11.43,
         "direction_6m": "cooling",
-        "change_6m_from": "2026-06"
+        "change_6m_from": "2026-06",
+        "change_6m_status": "ok"
       }
     }
   }
