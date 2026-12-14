@@ -11,6 +11,7 @@ Two defects found in review of PR 411:
 from __future__ import annotations
 
 import copy
+import json
 import unittest
 from pathlib import Path
 
@@ -262,6 +263,121 @@ class CaGdpWindowGateTests(unittest.TestCase):
         for catalog_id, spec in self.cal["components"].items():
             if catalog_id != CATALOG_ID:
                 self.assertNotEqual(spec.get("revision_policy"), "newest_retrieval_wins", catalog_id)
+
+
+class CaGdpLaunchStagingTests(unittest.TestCase):
+    """The four release cases, through the launch's own staging step.
+
+    An incomplete Statistics Canada response must hold the last complete window
+    and let the launch publish; a later complete response must be scored whether
+    or not it revises the month the incomplete one lacked.
+    """
+
+    PRIOR_PERIODS = ("2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09")
+
+    def setUp(self) -> None:
+        import tempfile
+
+        from scripts.macro_ingestion.contract import load_catalog
+
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name)
+        self.url = next(
+            str(r["endpoint"]) for r in load_catalog()["series"] if r["id"] == CATALOG_ID
+        )
+        cal = load_calibration(CALIBRATION_PATH)
+        spec = cal["components"][CATALOG_ID]
+        stored = raw_values_by_period(load_history(HISTORY_DIR)["CA"], spec, CUTOFF)
+        self.assertEqual(max(stored), "2026-09")
+        self.prior = {p: stored[p] for p in self.PRIOR_PERIODS}
+        # The next release, 2026-10, with 2026-08 missing from the payload.
+        self.incomplete = {p: stored[p] for p in ("2026-05", "2026-06", "2026-07", "2026-09")}
+        self.incomplete["2026-10"] = 0.2
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def _stage(self, name: str, responses: list[tuple[dict, str, str]], checked_at: str) -> dict:
+        from scripts.market_watch_launch.lineage import stage_verified_lineage
+
+        obs_dir = self.tmp / name / "observations"
+        obs_dir.mkdir(parents=True)
+        store = {"country": "CA", "observations": []}
+        for values, sha, when in responses:
+            for period, value in values.items():
+                append_observation(
+                    store, series_id=COMBINED, period=period, transformation=COMPOUND_TF,
+                    value=value, raw_sha256=sha, retrieved_at=when,
+                    revision_status="final", source_url=self.url,
+                )
+        save_store(store, obs_dir)
+        launch_dir = self.tmp / name / "launch"
+        launch_dir.mkdir()
+        return stage_verified_lineage(
+            launch_dir=launch_dir,
+            checked_at=checked_at,
+            canonical_history_dir=HISTORY_DIR,
+            observations_dir=obs_dir,
+        )
+
+    def _as_of(self, result: dict) -> str:
+        from scripts.market_watch_launch.lineage import _component_metric
+
+        state = json.loads(Path(result["lineage_dir"], "temperature_scores.json").read_text())
+        return str(_component_metric(state, CATALOG_ID)["as_of"])
+
+    def _prior(self) -> tuple[dict, str, str]:
+        return (self.prior, "0" * 64, "2026-11-30T13:30:00Z")
+
+    def test_complete_release_publishes_new_month(self) -> None:
+        complete = dict(self.incomplete, **{"2026-08": self.prior["2026-08"]})
+        result = self._stage(
+            "complete", [self._prior(), (complete, "1" * 64, "2026-12-23T13:30:00Z")],
+            "2026-12-23T15:00:00Z",
+        )
+        self.assertTrue(result["ok"], result.get("rejections"))
+        self.assertEqual(self._as_of(result), "2026-10")
+
+    def test_incomplete_release_holds_last_window_and_launch_proceeds(self) -> None:
+        result = self._stage(
+            "incomplete", [self._prior(), (self.incomplete, "2" * 64, "2026-12-23T13:30:00Z")],
+            "2026-12-23T15:00:00Z",
+        )
+        self.assertTrue(result["ok"], result.get("rejections"))
+        self.assertEqual(self._as_of(result), "2026-09")
+        held = [w for w in result["availability_warnings"] if w["catalog_id"] == CATALOG_ID]
+        self.assertEqual(len(held), 1)
+        self.assertEqual(held[0]["reason"], "incomplete_window_not_applied")
+        self.assertEqual(held[0]["source_period"], "2026-10")
+
+    def test_complete_retry_with_unchanged_missing_month(self) -> None:
+        """The retry repeats every stored value, so the store holds it only as aliases."""
+        retry = dict(self.incomplete, **{"2026-08": self.prior["2026-08"]})
+        result = self._stage(
+            "retry_same",
+            [
+                self._prior(),
+                (self.incomplete, "2" * 64, "2026-12-23T13:30:00Z"),
+                (retry, "3" * 64, "2026-12-24T13:30:00Z"),
+            ],
+            "2026-12-24T15:00:00Z",
+        )
+        self.assertTrue(result["ok"], result.get("rejections"))
+        self.assertEqual(self._as_of(result), "2026-10")
+
+    def test_complete_retry_with_revised_missing_month(self) -> None:
+        retry = dict(self.incomplete, **{"2026-08": self.prior["2026-08"] + 0.1})
+        result = self._stage(
+            "retry_revised",
+            [
+                self._prior(),
+                (self.incomplete, "2" * 64, "2026-12-23T13:30:00Z"),
+                (retry, "4" * 64, "2026-12-24T13:30:00Z"),
+            ],
+            "2026-12-24T15:00:00Z",
+        )
+        self.assertTrue(result["ok"], result.get("rejections"))
+        self.assertEqual(self._as_of(result), "2026-10")
 
 
 if __name__ == "__main__":

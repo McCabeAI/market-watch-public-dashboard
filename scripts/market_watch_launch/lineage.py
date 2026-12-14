@@ -65,6 +65,13 @@ _NON_BLOCKING_SKIP_REASONS = frozenset(
     }
 )
 
+# Skip reasons that mean "history deliberately keeps the last complete source
+# response". A newer print held back for one of these is reported as an
+# availability warning; it is not a print the launch failed to score.
+_HELD_WINDOW_SKIP_REASONS = frozenset(
+    {"older_vintage_not_applied", "incomplete_window_not_applied"}
+)
+
 _SCORE_RECONCILE_COUNTRIES = frozenset({"US", "CA", "AU", "NZ", "EA", "JP"})
 
 
@@ -508,7 +515,19 @@ def _weighted_reconciliation_issues(
                 rejection["series_id"],
                 rejection["transformation"],
             )
-            if skip_by_key.get(skip_key) == "methodology_break_guard":
+            skip_reason = skip_by_key.get(skip_key)
+            if skip_reason == "methodology_break_guard":
+                continue
+            if skip_reason in _HELD_WINDOW_SKIP_REASONS:
+                availability_warnings.append(
+                    {
+                        "catalog_id": catalog_id,
+                        "reason": skip_reason,
+                        "scored_period": row.get("scored_period"),
+                        "history_period": row.get("history_period"),
+                        "source_period": rejection["period"],
+                    }
+                )
                 continue
             rejections.append(rejection)
         elif gap == "source_not_in_store":
@@ -616,6 +635,21 @@ def _scored_component_stale_rejections(
             ]
             reason = "scored_component_stale"
         stale_points.sort(key=lambda pt: period_sort_key(str(pt["period"])), reverse=True)
+        if reason == "scored_component_stale" and all(
+            skip_by_key.get(
+                (
+                    catalog_id,
+                    str(pt.get("period") or ""),
+                    str(pt.get("series_id") or ""),
+                    str(pt.get("transformation") or ""),
+                )
+            )
+            in _HELD_WINDOW_SKIP_REASONS
+            for pt in stale_points
+        ):
+            # Every newer print belongs to a response the one-response rule held
+            # back; the score stays on the last complete window by design.
+            continue
         for pt in stale_points:
             key = (
                 catalog_id,

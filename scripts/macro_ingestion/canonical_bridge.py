@@ -546,6 +546,50 @@ def _approved_identity(
     return (series_id, transformation) in pairs
 
 
+def _newest_response_id(points: list[dict[str, Any]]) -> str | None:
+    """The raw-payload hash of the most recently retrieved source response.
+
+    A response that repeats every stored value creates no row of its own: the
+    store only adds its hash as an alias on the rows it repeats, and aliases
+    carry no retrieval time. So a payload's time is bounded below by the
+    retrieval time of every row that names it (its own rows and the rows it is
+    an alias on), and ties are broken by order of sight: an alias was seen
+    after the row's own payload and after every alias listed before it. Only a
+    later response can beat an earlier one this way, never the reverse.
+    """
+    bound: dict[str, str] = {}
+    later: set[tuple[str, str]] = set()  # (a, b): a was seen after b
+    for point in points:
+        stamp = str(point.get("retrieved_at") or "")
+        chain: list[str] = []
+        sha = point.get("raw_sha256")
+        if isinstance(sha, str) and sha:
+            chain.append(sha)
+        for alias in point.get("raw_sha256_aliases") or []:
+            if isinstance(alias, str) and alias and alias not in chain:
+                chain.append(alias)
+        for i, rid in enumerate(chain):
+            if stamp > bound.get(rid, ""):
+                bound[rid] = stamp
+            else:
+                bound.setdefault(rid, stamp)
+            for earlier in chain[:i]:
+                later.add((rid, earlier))
+    if not bound:
+        return None
+    top = max(bound.values())
+    tied = sorted(rid for rid, stamp in bound.items() if stamp == top)
+    unbeaten = [rid for rid in tied if not any((other, rid) in later for other in tied)]
+    if len(unbeaten) == 1:
+        return unbeaten[0]
+    # Undecidable from the store alone: keep the newest row's own payload.
+    newest = max(
+        enumerate(points), key=lambda item: (str(item[1].get("retrieved_at") or ""), item[0])
+    )[1]
+    sha = newest.get("raw_sha256")
+    return str(sha) if isinstance(sha, str) and sha else None
+
+
 def _complete_window_gate(
     points: list[dict[str, Any]], calibration: dict[str, Any]
 ) -> dict[int, str]:
@@ -603,8 +647,10 @@ def _complete_window_gate(
         _, newest = max(
             indexed, key=lambda item: (str(item[1].get("retrieved_at") or ""), item[0])
         )
-        if newest.get("raw_sha256"):
-            response_id = str(newest["raw_sha256"])
+        response_id = (
+            _newest_response_id([p for _, p in indexed]) if newest.get("raw_sha256") else None
+        )
+        if response_id is not None:
             members = [p for _, p in indexed if response_id in _response_ids(p)]
         else:
             stamp = str(newest.get("retrieved_at") or "")
