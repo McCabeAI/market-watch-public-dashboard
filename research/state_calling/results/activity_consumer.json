@@ -198,14 +198,14 @@
    "state": "growth weak",
    "name": "Activity score as built today (60% GDP, 40% survey stand-in)",
    "early": 79,
-   "held": 63
+   "held": 67
   },
   {
    "c": "US",
    "fam": "act",
    "state": "growth strong",
    "name": "Activity score as built today (60% GDP, 40% survey stand-in)",
-   "early": 60,
+   "early": 62,
    "held": 61
   },
   {
@@ -214,7 +214,7 @@
    "state": "recession",
    "name": "Activity score as built today (60% GDP, 40% survey stand-in)",
    "early": 92,
-   "held": 80
+   "held": 82
   },
   {
    "c": "US",
@@ -269,16 +269,16 @@
    "fam": "act",
    "state": "growth weak",
    "name": "Market Watch reweighted, inputs it already has: surveys 80%, GDP 20%",
-   "early": 84,
-   "held": 72
+   "early": 83,
+   "held": 79
   },
   {
    "c": "US",
    "fam": "act",
    "state": "growth strong",
    "name": "Market Watch reweighted, inputs it already has: surveys 80%, GDP 20%",
-   "early": 65,
-   "held": 62
+   "early": 66,
+   "held": 61
   },
   {
    "c": "US",
@@ -286,7 +286,7 @@
    "state": "recession",
    "name": "Market Watch reweighted, inputs it already has: surveys 80%, GDP 20%",
    "early": 95,
-   "held": 86
+   "held": 89
   },
   {
    "c": "US",
@@ -340,7 +340,7 @@
    "c": "US",
    "fam": "con",
    "state": "consumer weak",
-   "name": "Real income, 3-month average change (today)",
+   "name": "Real income, 3-month average change",
    "early": 61,
    "held": 50
   },
@@ -348,7 +348,7 @@
    "c": "US",
    "fam": "con",
    "state": "consumer strong",
-   "name": "Real income, 3-month average change (today)",
+   "name": "Real income, 3-month average change",
    "early": 63,
    "held": 60
   },
@@ -356,7 +356,7 @@
    "c": "US",
    "fam": "con",
    "state": "recession",
-   "name": "Real income, 3-month average change (today)",
+   "name": "Real income, 3-month average change",
    "early": 66,
    "held": 56
   },
@@ -556,9 +556,33 @@
    "c": "US",
    "fam": "con",
    "state": "consumer weak",
+   "name": "Nominal income, 3-month average change (today)",
+   "early": 57,
+   "held": 51
+  },
+  {
+   "c": "US",
+   "fam": "con",
+   "state": "consumer strong",
+   "name": "Nominal income, 3-month average change (today)",
+   "early": 56,
+   "held": 55
+  },
+  {
+   "c": "US",
+   "fam": "con",
+   "state": "recession",
+   "name": "Nominal income, 3-month average change (today)",
+   "early": 61,
+   "held": 62
+  },
+  {
+   "c": "US",
+   "fam": "con",
+   "state": "consumer weak",
    "name": "Consumer score as built today (four equal parts)",
    "early": 67,
-   "held": 67
+   "held": 65
   },
   {
    "c": "US",
@@ -566,15 +590,15 @@
    "state": "consumer strong",
    "name": "Consumer score as built today (four equal parts)",
    "early": 76,
-   "held": 76
+   "held": 73
   },
   {
    "c": "US",
    "fam": "con",
    "state": "recession",
    "name": "Consumer score as built today (four equal parts)",
-   "early": 79,
-   "held": 81
+   "early": 80,
+   "held": 79
   },
   {
    "c": "US",
@@ -582,23 +606,23 @@
    "state": "consumer weak",
    "name": "Same score without confidence",
    "early": 69,
-   "held": 66
+   "held": 63
   },
   {
    "c": "US",
    "fam": "con",
    "state": "consumer strong",
    "name": "Same score without confidence",
-   "early": 71,
-   "held": 74
+   "early": 69,
+   "held": 70
   },
   {
    "c": "US",
    "fam": "con",
    "state": "recession",
    "name": "Same score without confidence",
-   "early": 76,
-   "held": 81
+   "early": 77,
+   "held": 77
   },
   {
    "c": "US",
@@ -654,15 +678,15 @@
    "state": "consumer weak",
    "name": "Market Watch reweighted, inputs it already has: retail 35%, spending 35%, confidence 20%, income 10%",
    "early": 67,
-   "held": 68
+   "held": 67
   },
   {
    "c": "US",
    "fam": "con",
    "state": "consumer strong",
    "name": "Market Watch reweighted, inputs it already has: retail 35%, spending 35%, confidence 20%, income 10%",
-   "early": 74,
-   "held": 76
+   "early": 73,
+   "held": 75
   },
   {
    "c": "US",
@@ -670,7 +694,7 @@
    "state": "recession",
    "name": "Market Watch reweighted, inputs it already has: retail 35%, spending 35%, confidence 20%, income 10%",
    "early": 82,
-   "held": 84
+   "held": 83
   },
   {
    "c": "CA",
@@ -1148,7 +1172,7 @@
    "con": [
     "Retail sales, 3-month average change (on the scoreboard today)",
     "Real retail sales, six months annualised",
-    "Real income, 3-month average change (today)",
+    "Real income, 3-month average change",
     "Real income, six months annualised",
     "Real income, year on year",
     "Real spending, 3-month average change (today)",
@@ -1157,6 +1181,7 @@
     "Confidence, level (Michigan; today)",
     "Confidence, six-month change",
     "Confidence, against its own 12-month average",
+    "Nominal income, 3-month average change (today)",
     "Consumer score as built today (four equal parts)",
     "Same score without confidence",
     "NEW consumer score: real retail 35%, real spending 35%, confidence change 20%, real income 10%",

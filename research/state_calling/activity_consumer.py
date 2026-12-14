@@ -34,15 +34,16 @@ if gdp is not None and pce is not None:
               'Chicago Fed activity index, 3-month average (85 monthly indicators)':av(cf,2),'Business survey (OECD confidence index)':av(bci,2),'Payrolls, six months annualised':av(ann(pay,6),1) if pay is not None else None},
        'con':{'Retail sales, 3-month average change (on the scoreboard today)':av(rs.pct_change().rolling(3).mean()*100,2) if rs is not None else None,
               'Real retail sales, six months annualised':av(ann(rrs,6),2) if rrs is not None else None,
-              'Real income, 3-month average change (today)':av(inc.pct_change().rolling(3).mean()*100,2) if inc is not None else None,'Real income, six months annualised':av(ann(inc,6),2) if inc is not None else None,'Real income, year on year':av(ann(inc,12),2) if inc is not None else None,
+              'Real income, 3-month average change':av(inc.pct_change().rolling(3).mean()*100,2) if inc is not None else None,'Real income, six months annualised':av(ann(inc,6),2) if inc is not None else None,'Real income, year on year':av(ann(inc,12),2) if inc is not None else None,
               'Real spending, 3-month average change (today)':av(rpce.pct_change().rolling(3).mean()*100,2),'Real spending, six months annualised':av(ann(rpce,6),2),'Real spending, year on year':av(ann(rpce,12),2),
               'Confidence, level (Michigan; today)':av(um,1),'Confidence, six-month change':av(um-um.shift(6),1) if um is not None else None,'Confidence, against its own 12-month average':av(um.rolling(3).mean()-um.shift(1).rolling(12).mean(),1) if um is not None else None}}
+    ninc=(inc*pi/100).dropna() if inc is not None else None; R['con']['Nominal income, 3-month average change (today)']=av(ninc.pct_change().rolling(3).mean()*100,2) if ninc is not None else None   # production scores nominal income
     if all(x is not None for x in (rs,inc,um)):   # the consumer score as built today: four equal quarters on Market Watch's anchors
         sc=lambda x,a,s: (50+(x-a)*s).clip(1,100)
-        R['con']['Consumer score as built today (four equal parts)']=pd.concat([sc(R['con']['Retail sales, 3-month average change (on the scoreboard today)'],0.3333,40),sc(R['con']['Real income, 3-month average change (today)'],0.3333,40),sc(R['con']['Real spending, 3-month average change (today)'],0.1667,40),sc(R['con']['Confidence, level (Michigan; today)'],80,1)],axis=1).mean(axis=1,skipna=False)
-        R['con']['Same score without confidence']=pd.concat([sc(R['con']['Retail sales, 3-month average change (on the scoreboard today)'],0.3333,40),sc(R['con']['Real income, 3-month average change (today)'],0.3333,40),sc(R['con']['Real spending, 3-month average change (today)'],0.1667,40)],axis=1).mean(axis=1,skipna=False)
+        R['con']['Consumer score as built today (four equal parts)']=pd.concat([sc(R['con']['Retail sales, 3-month average change (on the scoreboard today)'],0.3333,40),sc(R['con']['Nominal income, 3-month average change (today)'],0.3333,40),sc(R['con']['Real spending, 3-month average change (today)'],0.1667,40),sc(R['con']['Confidence, level (Michigan; today)'],80,1)],axis=1).mean(axis=1,skipna=False)
+        R['con']['Same score without confidence']=pd.concat([sc(R['con']['Retail sales, 3-month average change (on the scoreboard today)'],0.3333,40),sc(R['con']['Nominal income, 3-month average change (today)'],0.3333,40),sc(R['con']['Real spending, 3-month average change (today)'],0.1667,40)],axis=1).mean(axis=1,skipna=False)
     if bci is not None or cf is not None:
-        sv=av(cf,2)*10+50 if cf is not None else None
+        sv=(av(bci,2)-100)*5+50 if bci is not None else None   # survey proxy: OECD business confidence on a 50-centred scale (ISM history is not freely published)
         if sv is not None: R['act']['Activity score as built today (60% GDP, 40% survey stand-in)']=0.6*(50+(R['act']['GDP, latest quarter annualised (60% of the activity score today)']-2.0)*10).clip(1,100)+0.4*sv.clip(1,100)
     z=lambda x: None if x is None else (x-x.rolling(120,min_periods=60).mean())/x.rolling(120,min_periods=60).std()
     mix=lambda parts: sum(w*z(R[f][k]) for f,k,w in parts)
@@ -56,10 +57,10 @@ if gdp is not None and pce is not None:
         R['con']['NEW consumer score: real retail 35%, real spending 35%, confidence change 20%, real income 10%']=mix([('con',kR,.35),('con',kSp,.35),('con',kCf,.20),('con',kI,.10)])
         R['con']['NEW without spending (independent of how the states are defined): real retail 60%, confidence change 30%, real income 10%']=mix([('con',kR,.60),('con',kCf,.30),('con',kI,.10)])
     sc2=lambda x,a,s_: (50+(x-a)*s_).clip(1,100)
-    if R['act'].get(kS) is not None and cf is not None:
+    if R['act'].get(kS) is not None and bci is not None:
         R['act']['Market Watch reweighted, inputs it already has: surveys 80%, GDP 20%']=0.8*sv.clip(1,100)+0.2*(50+(R['act']['GDP, last two quarters']-2.0)*10).clip(1,100)
     try:
-        cn=R['con']; R['con']['Market Watch reweighted, inputs it already has: retail 35%, spending 35%, confidence 20%, income 10%']=0.35*sc2(cn['Retail sales, 3-month average change (on the scoreboard today)'],0.3333,40)+0.35*sc2(cn['Real spending, 3-month average change (today)'],0.1667,40)+0.20*sc2(cn['Confidence, level (Michigan; today)'],80,1)+0.10*sc2(cn['Real income, 3-month average change (today)'],0.3333,40)
+        cn=R['con']; R['con']['Market Watch reweighted, inputs it already has: retail 35%, spending 35%, confidence 20%, income 10%']=0.35*sc2(cn['Retail sales, 3-month average change (on the scoreboard today)'],0.3333,40)+0.35*sc2(cn['Real spending, 3-month average change (today)'],0.1667,40)+0.20*sc2(cn['Confidence, level (Michigan; today)'],80,1)+0.10*sc2(cn['Nominal income, 3-month average change (today)'],0.3333,40)
     except Exception: pass
     C['US']=(T,R)
 # ---------------- Canada and Australia: quarterly consumption and GDP, monthly confidence surveys
