@@ -341,20 +341,22 @@ class ActivityTransformTest(unittest.TestCase):
         cls.cal = load_calibration()
         cls.histories = load_history()
 
-    def test_gdp_level_two_quarter_mean_saar_and_impulse_one_quarter(self) -> None:
+    def test_gdp_level_and_impulse_per_country_transform(self) -> None:
         for cc in ("US", "CA", "AU", "NZ", "EA", "JP"):
             spec = self.cal["components"][f"{cc}.Activity.gdp_domestic_demand"]
             res = score_component(self.histories[cc], spec, self.cal, "2026-09", 0.6)
             self.assertTrue(res.observed, cc)
             self.assertIsNotNone(res.level)
             if cc == "CA":
-                # Cutoff 2026-09 includes 2026-Q3 (quarter-end month). The two-quarter
-                # window is 2026-Q2 0.8 and 2026-Q3 0.5 qoq, SAAR mean about 2.63
-                # versus the 1.8 anchor. An older history that stopped at 2026-Q2
-                # scored about 50.2 / impulse 28.4.
-                self.assertAlmostEqual(res.level, 58.268, delta=0.3)
-                self.assertAlmostEqual(res.impulse or 0, -12.236, delta=0.5)
-                self.assertEqual(res.as_of, "2026-Q3")
+                # Canada scores monthly GDP by industry: the 3-month annualized
+                # rate of the Jul, Aug and Sep 2026 m/m prints (about 0.00,
+                # -0.01, -0.28), near -1.17 percent against the 1.8 anchor.
+                # IMPULSE is that reading minus the prior month's.
+                self.assertEqual(spec["scoring_transform"], "mom_sa_compound_annualized_n3")
+                self.assertAlmostEqual(res.transform_value or 0, -1.173, delta=0.01)
+                self.assertAlmostEqual(res.level, 20.27, delta=0.3)
+                self.assertAlmostEqual(res.impulse or 0, -21.72, delta=0.5)
+                self.assertEqual(res.as_of, "2026-09")
             if cc == "NZ":
                 self.assertAlmostEqual(res.level, 52.2, delta=0.3)
                 self.assertAlmostEqual(res.impulse or 0, -28.5, delta=0.5)

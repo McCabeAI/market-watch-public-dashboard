@@ -32,8 +32,8 @@ OBS_DIR_OCT20 = LAUNCH_OCT20 / "ingestion/observations"
 
 GDP_COMBINED = "monthly_v65201210;quarterly_v1594571783"
 GDP_COMPOUND_TF = "mom_sa_pct_and_qoq_sa_pct"
-GDP_SCORING_SERIES = "GDP_real_market_prices_qq_v1594571783"
-GDP_SCORING_TF = "qoq_sa_pct"
+GDP_SCORING_SERIES = "GDP_monthly_all_industries_v65201210"
+GDP_SCORING_TF = "mom_sa_pct"
 
 
 def _ca_base(**overrides: object) -> dict:
@@ -98,28 +98,29 @@ class SeriesIdentityTests(unittest.TestCase):
         self.assertEqual(point["transformation"], "yoy_pct")
         self.assertEqual(point["source_series_id"], "v105812645_derived_yoy")
 
-    def test_oct15_ca_gdp_quarterly_maps_to_score_identity(self) -> None:
-        point = _ca_base(
-            catalog_id="CA.Activity.gdp_domestic_demand",
-            series_id=GDP_COMBINED,
-            transformation=GDP_COMPOUND_TF,
-            period="2026-Q2",
-            value=0.8,
-        )
-        reason = prepare_ca_score_point(point, checked_at=CHECKED_AT)
-        self.assertIsNone(reason)
-        self.assertEqual(point["series_id"], GDP_SCORING_SERIES)
-        self.assertEqual(point["transformation"], GDP_SCORING_TF)
-        self.assertEqual(point["source_series_id"], GDP_COMBINED)
-        self.assertEqual(point["source_transformation"], GDP_COMPOUND_TF)
-
-    def test_oct15_ca_gdp_monthly_combined_stays_context(self) -> None:
+    def test_ca_gdp_monthly_maps_to_score_identity(self) -> None:
         point = _ca_base(
             catalog_id="CA.Activity.gdp_domestic_demand",
             series_id=GDP_COMBINED,
             transformation=GDP_COMPOUND_TF,
             period="2026-07",
             value=-0.00484846236286085,
+        )
+        reason = prepare_ca_score_point(point, checked_at=CHECKED_AT)
+        self.assertIsNone(reason)
+        self.assertEqual(point.get("role"), "scored")
+        self.assertEqual(point["series_id"], GDP_SCORING_SERIES)
+        self.assertEqual(point["transformation"], GDP_SCORING_TF)
+        self.assertEqual(point["source_series_id"], GDP_COMBINED)
+        self.assertEqual(point["source_transformation"], GDP_COMPOUND_TF)
+
+    def test_ca_gdp_quarterly_combined_stays_context(self) -> None:
+        point = _ca_base(
+            catalog_id="CA.Activity.gdp_domestic_demand",
+            series_id=GDP_COMBINED,
+            transformation=GDP_COMPOUND_TF,
+            period="2026-Q2",
+            value=0.8,
         )
         reason = prepare_ca_score_point(point, checked_at=CHECKED_AT)
         self.assertIsNone(reason)
@@ -130,20 +131,21 @@ class SeriesIdentityTests(unittest.TestCase):
         self.assertEqual(point["source_series_id"], GDP_COMBINED)
         self.assertEqual(point["source_transformation"], GDP_COMPOUND_TF)
 
-    def test_gdp_monthly_masquerade_partial_transform_and_classify_frequency(self) -> None:
+    def test_gdp_quarterly_masquerade_partial_transform_and_classify_frequency(self) -> None:
+        # A quarterly print must never enter the score under the monthly label.
         for point in (
             _ca_base(
                 catalog_id="CA.Activity.gdp_domestic_demand",
                 series_id=GDP_SCORING_SERIES,
                 transformation=GDP_SCORING_TF,
-                period="2026-07",
+                period="2026-Q2",
                 value=0.5,
             ),
             _ca_base(
                 catalog_id="CA.Activity.gdp_domestic_demand",
                 series_id=GDP_COMBINED,
                 transformation=GDP_SCORING_TF,
-                period="2026-07",
+                period="2026-Q2",
                 value=0.5,
             ),
         ):

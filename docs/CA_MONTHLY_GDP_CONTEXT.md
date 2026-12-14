@@ -40,7 +40,12 @@ The Activity rows are **stand-ins**, not the production score: the survey leg us
 
 ## Backfill
 
-Before this change each run stored only the latest month, so history had no monthly print for 2026-07. That one month was backfilled from table 36-10-0434-01 on the vintage available 2026-12-14 and carries a note saying so. 2026-08 and 2026-09 are the values already held in the ingestion store, merged by the normal bridge.
+Before this change monthly prints were context, so the bridge never appended them and each run stored only the latest month. History therefore had no monthly print after 2026-06.
+
+- 2026-07 is the print the 2026-10-28 launch collected (`data/market_watch_launches/mwl-20261028T092641Z-4c970004/ingestion/observations/ca.json`). The history row carries a note saying so.
+- 2026-08 and 2026-09 are the values held in the live ingestion store, merged by the normal bridge.
+
+All three are the values Market Watch itself retrieved at the time, not a later vintage.
 
 ## Country Detail
 

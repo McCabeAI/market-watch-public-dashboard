@@ -129,18 +129,19 @@ def _newer_mapped_points(
     return out
 
 
-def _is_ca_gdp_context_split_point(point: dict[str, Any]) -> bool:
+def _is_ca_gdp_context_split_point(point: dict[str, Any], spec: dict[str, Any]) -> bool:
     """True for the frequency of the CA GDP split that is context, not scored.
 
-    The approved projection names the scored frequency. Monthly GDP by
-    industry is scored, so quarterly expenditure GDP prints are context.
+    The calibration spec names the scored frequency. Under the current
+    methodology monthly GDP by industry is scored, so quarterly expenditure
+    GDP prints are context.
     """
     if str(point.get("series_id") or "") != CA_GDP_COMPOUND_SERIES:
         return False
     period = point.get("period")
     if not isinstance(period, str):
         return False
-    projection = projection_for(CA_GDP_CATALOG_ID)
+    projection = projection_for(CA_GDP_CATALOG_ID, {"components": {CA_GDP_CATALOG_ID: spec}})
     scored_kind = _split_scored_kind(projection) if projection is not None else "M"
     is_month = bool(MONTH_RE.match(period))
     return (not is_month) if scored_kind == "M" else is_month
@@ -169,7 +170,7 @@ def _point_eligible_for_scoring_merge(
     ca_gdp_scored_source = (
         catalog_id == CA_GDP_CATALOG_ID
         and series_id == CA_GDP_COMPOUND_SERIES
-        and not _is_ca_gdp_context_split_point(point)
+        and not _is_ca_gdp_context_split_point(point, spec)
     )
     if not ca_gdp_scored_source:
         src_tf = str(spec.get("source_transformation") or "")
@@ -180,7 +181,7 @@ def _point_eligible_for_scoring_merge(
     if catalog_id == NZ_CONFIDENCE_CATALOG_ID:
         if str(point.get("period_binding") or "") != "verified":
             return False
-    if catalog_id == CA_GDP_CATALOG_ID and _is_ca_gdp_context_split_point(point):
+    if catalog_id == CA_GDP_CATALOG_ID and _is_ca_gdp_context_split_point(point, spec):
         return False
     period = point.get("period")
     if not isinstance(period, str) or scored_period is None:
@@ -198,10 +199,10 @@ def _nz_has_unverified_newer(newer: list[dict[str, Any]]) -> bool:
     return False
 
 
-def _ca_frequency_split_only(newer: list[dict[str, Any]]) -> bool:
+def _ca_frequency_split_only(newer: list[dict[str, Any]], spec: dict[str, Any]) -> bool:
     if not newer:
         return False
-    return all(_is_ca_gdp_context_split_point(point) for point in newer)
+    return all(_is_ca_gdp_context_split_point(point, spec) for point in newer)
 
 
 def _gap_reason(
@@ -235,7 +236,7 @@ def _gap_reason(
     if eligible:
         return "newer_source_not_scored"
 
-    if catalog_id == CA_GDP_CATALOG_ID and _ca_frequency_split_only(newer):
+    if catalog_id == CA_GDP_CATALOG_ID and _ca_frequency_split_only(newer, spec):
         return "frequency_split_context"
 
     if (

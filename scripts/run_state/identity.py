@@ -13,7 +13,7 @@ module lists that pair exactly. Similar labels are not treated as equivalent.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Mapping
 
 from scripts.macro_freshness import values_close
@@ -216,8 +216,37 @@ APPROVED_PROJECTIONS: dict[str, SourceProjection] = {
 }
 
 
-def projection_for(concept_id: str) -> SourceProjection | None:
-    return APPROVED_PROJECTIONS.get(concept_id)
+# A frequency split holds two publisher series under one source id. The
+# calibration in force names which one is scored; the other is context. A
+# launch replayed under the calibration it was scored with keeps its own split.
+FREQUENCY_SPLIT_SCORE_SERIES: dict[str, dict[str, str]] = {
+    "CA.Activity.gdp_domestic_demand": {
+        "mom_sa_pct": "GDP_monthly_all_industries_v65201210",
+        "qoq_sa_pct": "GDP_real_market_prices_qq_v1594571783",
+    },
+}
+
+
+def projection_for(
+    concept_id: str, calibration: Mapping[str, Any] | None = None
+) -> SourceProjection | None:
+    """Approved projection for a concept.
+
+    For a frequency split, ``calibration`` selects the scored frequency from
+    the component's ``source_transformation``. Without it the projection is the
+    current methodology.
+    """
+    projection = APPROVED_PROJECTIONS.get(concept_id)
+    if projection is None or projection.kind != "frequency_split" or not calibration:
+        return projection
+    spec = (calibration.get("components") or {}).get(concept_id)
+    if not isinstance(spec, Mapping):
+        return projection
+    score_tf = str(spec.get("source_transformation") or "")
+    score_id = FREQUENCY_SPLIT_SCORE_SERIES.get(concept_id, {}).get(score_tf)
+    if score_id is None or score_tf == projection.score_transformation:
+        return projection
+    return replace(projection, score_series_id=score_id, score_transformation=score_tf)
 
 
 def classify_point_transform(
@@ -431,6 +460,7 @@ def normalize_score_point(
     *,
     checked_at: str,
     scored_gate: tuple[str | None, float | None] | None = None,
+    calibration: Mapping[str, Any] | None = None,
 ) -> str | None:
     """Project an approved source id onto its score id, in place.
 
@@ -440,7 +470,7 @@ def normalize_score_point(
     """
 
     catalog_id = str(point.get("catalog_id") or point.get("id") or "")
-    projection = projection_for(catalog_id)
+    projection = projection_for(catalog_id, calibration)
     if projection is None:
         return None
     if not projection.rewrite:
@@ -468,11 +498,16 @@ def normalize_score_point(
     return None
 
 
-def classify_source_point(point: Mapping[str, Any], *, checked_at: str) -> dict[str, Any]:
+def classify_source_point(
+    point: Mapping[str, Any],
+    *,
+    checked_at: str,
+    calibration: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
     """Non-mutating identity classification with a machine-actionable reason."""
 
     catalog_id = str(point.get("catalog_id") or point.get("id") or "")
-    projection = projection_for(catalog_id)
+    projection = projection_for(catalog_id, calibration)
     series_id = _blank_series_id(point.get("series_id"))
     transformation = str(point.get("transformation") or "")
     period = point.get("period")
@@ -1009,7 +1044,7 @@ def preflight_weighted_series(
                     reason=REASON_HISTORY_MISMATCH,
                 )
             )
-        projection = projection_for(concept_id)
+        projection = projection_for(concept_id, {"components": {concept_id: component}})
         if projection is None:
             mismatches.extend(_check_unprojected_row(row, component, history))
         else:

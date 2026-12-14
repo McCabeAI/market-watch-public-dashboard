@@ -104,6 +104,21 @@ class ScoresMatchStagedUnitTests(unittest.TestCase):
         )
 
 
+CA_GDP_SPEC_BEFORE_20261214 = {
+    "history_key": "Activity.gdp_domestic_demand",
+    "series_id": "GDP_real_market_prices_qq_v1594571783",
+    "source_transformation": "qoq_sa_pct",
+    "scoring_transform": "qoq_to_saar",
+    "level_scoring_transform": "mean_qoq_to_saar_n2",
+    "impulse_scoring_transform": "qoq_to_saar",
+    "anchor": 1.8,
+    "anchor_kind": "structural_policy",
+    "anchor_meaning": "Canadian potential real growth near 1.8 percent SAAR",
+    "hot_direction": 1,
+    "scale_per_unit": 10.0,
+}
+
+
 class FrozenLaunchScoresMatchTests(unittest.TestCase):
     def test_frozen_oct27_launch_scores_recompute(self) -> None:
         staged = json.loads(FROZEN_SCORES.read_text(encoding="utf-8"))
@@ -111,6 +126,10 @@ class FrozenLaunchScoresMatchTests(unittest.TestCase):
             hist_dir = Path(tmp) / "history"
             shutil.copytree(FROZEN_HISTORY, hist_dir)
             cal = load_calibration(CALIBRATION_PATH)
+            # The launch was scored before Canada's Activity GDP moved to
+            # monthly GDP by industry (2026-12-14). Recompute it under the
+            # component spec in force at the time.
+            cal["components"]["CA.Activity.gdp_domestic_demand"] = dict(CA_GDP_SPEC_BEFORE_20261214)
             histories = load_history(hist_dir)
             recomputed = build_score_state(cal, compute_state(cal, histories))
             self.assertIsNone(scores_match_staged(staged, recomputed))

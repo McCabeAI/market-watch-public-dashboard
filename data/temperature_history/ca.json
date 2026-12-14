@@ -1543,19 +1543,18 @@
         },
         {
           "reference_period": "2026-07",
-          "value": 0.0021763842222188856,
+          "value": -0.00484846236286085,
           "units": "percent",
           "transformation": "mom_sa_pct",
           "publisher": "Statistics Canada",
           "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610043401",
-          "vintage": "latest_available",
+          "vintage": "latest_available:4d820f68d653",
           "retrieved_at": "2026-12-14T15:49:00Z",
           "series_id": "GDP_monthly_all_industries_v65201210",
           "revision_status": "final",
           "source_series_id": "monthly_v65201210;quarterly_v1594571783",
           "source_transformation": "mom_sa_pct_and_qoq_sa_pct",
-          "raw_level": 2389336.0,
-          "notes": "Backfilled 2026-12-14 when monthly GDP became the scored reading. Launches before then stored only the latest month, so 2026-07 was never collected. Value is the m/m change of Statistics Canada table 36-10-0434-01, vector v65201210 (all industries, chained 2017 dollars, SAAR), on the vintage available 2026-12-14: 2389336 over 2389284."
+          "notes": "Backfilled 2026-12-14 when monthly GDP became the scored reading. The value is the print the 2026-10-28 launch collected (data/market_watch_launches/mwl-20261028T092641Z-4c970004/ingestion/observations/ca.json, retrieved 2026-10-28T09:26:41Z). It was context then, so the bridge never appended it, and later runs stored only later months."
         },
         {
           "reference_period": "2026-08",
