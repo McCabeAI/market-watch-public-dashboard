@@ -60,11 +60,36 @@ Reweighting the existing inputs does not help outside recessions. The "as built"
 
 **No reading here calls acceleration as it happens.** The six-month change in every activity reading scored under 50% against speeding up or slowing (GDP-based ones 22% to 27%). Published growth arrives late enough that by the time the reading has risen, growth has usually already turned. A six-month change in a score describes where the score has moved; it should not be read as "the economy is accelerating now". The unemployment reading is the exception because unemployment is published within weeks.
 
+## Timely activity test (United States and Canada)
+
+`python3 timely_activity.py data results/timely_activity.json` (about a minute; needs numpy and pandas). It reads only the files in `data/`: FRED series, Bank of Canada Business Outlook Survey balances (`valet_*.csv`) and Statistics Canada extracts (`statcan_*.csv`, monthly GDP by industry from table 36-10-0434-01, pulled 2026-12-14).
+
+Same question as the harder test above: in expansion months, does the reading rank months of slow growth (under 1.5% over the centred year) below months of fast growth (over 2.5%), using only what had been published by that month-end? Publication lags: surveys and jobless claims none; jobs, industrial production, retail and the Chicago Fed index one month; real business sales two; US GDP three; Canadian monthly GDP two; Canadian quarterly GDP four; the Bank of Canada survey three months from the start of its quarter.
+
+Canada, share of slow/fast month pairs ranked correctly (from 1997 / 2006 on / 2006 on without 2020-21):
+
+| Reading | From 1997 | 2006 on | Without 2020-21 |
+| --- | --- | --- | --- |
+| Quarterly GDP, last two quarters (scored until 2026-12-14) | 62% | 64% | 61% |
+| Quarterly GDP, latest quarter | 71% | 67% | 65% |
+| Monthly GDP, three months annualised (scored from 2026-12-14) | 86% | 79% | 78% |
+| Monthly GDP, six months annualised | 80% | 76% | 74% |
+| Stand-in for the Activity score, quarterly GDP in the GDP slot | n/a | 70% | 67% |
+| Stand-in for the Activity score, monthly GDP in the GDP slot | n/a | 82% | 80% |
+
+This is the evidence for scoring `CA.Activity.gdp_domestic_demand` on monthly GDP (see `docs/CA_MONTHLY_GDP_CONTEXT.md`). The stand-in rows are not the production score: the survey leg is the Bank of Canada survey, not the PMI that production scores. There were 74 slow months and 168 slow-or-fast comparisons in the Canadian sample.
+
+United States (to 2005 / 2006 on / without 2020-21): the stand-in for the score as built (GDP 60, survey 40) scores 80% / 49% / 39%; a blend with no GDP (half Chicago Fed index, half an equal mix of the Philadelphia Fed survey, payrolls and hours, jobless claims against last year, industrial production and real business sales) scores 91% / 78% / 70%. Only 23 slow months since 2006, so that sample is thin. Nothing in Market Watch has been changed for the United States yet; the six series would have to be collected first.
+
+A check on first-release data (Philadelphia Fed real-time files, not committed because of their size) gave the same ordering for the United States. There is no first-release file for Canadian monthly GDP or for the Chicago Fed index, so those rows rest on revised data.
+
+Activity acceleration is still not callable by any reading here.
+
 ## Limits
 
 - Revised data stands in for what was published at the time. Publication is approximated by fixed lags (one month for unemployment and payrolls, two for most monthly series, four to five for GDP). No first-release vintages.
 - The business survey is an OECD confidence index standing in for the ISM and PMI series Market Watch scores. It is not the production series. An earlier version of these scripts used the Chicago Fed index as the survey leg of the "as built" proxy and real income where production scores nominal income; both were corrected on 2026-12-14 after review (nominal income is rebuilt as real income times the PCE price index).
-- Activity and Consumer evidence is US only. Canada and Australia have quarterly accounts and thin free monthly history; Canada's monthly GDP by industry is not tested here.
+- The first three scripts test Activity and Consumer on US data only. Canada is covered by `timely_activity.py` (below); Australia is not tested.
 - The later US period holds two recessions.
 - Consumer states are defined from real spending, so spending readings have a head start on that table.
 - Worsening, tight, weak and strong are after-the-fact definitions chosen here. Only the recession dates are official.

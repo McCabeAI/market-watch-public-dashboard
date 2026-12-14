@@ -421,16 +421,17 @@
     },
     "CA.Activity.gdp_domestic_demand": {
       "history_key": "Activity.gdp_domestic_demand",
-      "series_id": "GDP_real_market_prices_qq_v1594571783",
-      "source_transformation": "qoq_sa_pct",
-      "scoring_transform": "qoq_to_saar",
-      "level_scoring_transform": "mean_qoq_to_saar_n2",
-      "impulse_scoring_transform": "qoq_to_saar",
+      "series_id": "GDP_monthly_all_industries_v65201210",
+      "source_transformation": "mom_sa_pct",
+      "scoring_transform": "mom_sa_compound_annualized_n3",
+      "n_periods": 3,
+      "periods_per_year": 12,
       "anchor": 1.8,
       "anchor_kind": "structural_policy",
-      "anchor_meaning": "Canadian potential real growth near 1.8 percent SAAR",
+      "anchor_meaning": "Canadian potential real growth near 1.8 percent, applied to the 3-month annualized rate of monthly GDP by industry (all industries)",
       "hot_direction": 1,
-      "scale_per_unit": 10.0
+      "scale_per_unit": 10.0,
+      "note": "Monthly GDP by industry replaced quarterly expenditure GDP as the scored reading on 2026-12-14; quarterly GDP stays as a context print. Anchor and scale are unchanged. Evidence: research/state_calling/ (timely activity test)."
     },
     "CA.Activity.business_surveys": {
       "history_key": "Activity.business_surveys",

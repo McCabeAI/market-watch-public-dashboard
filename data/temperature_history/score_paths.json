@@ -29,7 +29,35 @@
   },
   "pathology": {
     "max_abs_jump_threshold": 15.0,
-    "findings": []
+    "findings": [
+      {
+        "kind": "large_level_jump",
+        "country": "CA",
+        "dimension": "Activity",
+        "from_period": "2025-09",
+        "to_period": "2025-10",
+        "delta": -15.96,
+        "note": "Inspect component releases; may be legitimate data."
+      },
+      {
+        "kind": "large_level_jump",
+        "country": "CA",
+        "dimension": "Activity",
+        "from_period": "2026-03",
+        "to_period": "2026-04",
+        "delta": 16.21,
+        "note": "Inspect component releases; may be legitimate data."
+      },
+      {
+        "kind": "large_level_jump",
+        "country": "CA",
+        "dimension": "Activity",
+        "from_period": "2026-06",
+        "to_period": "2026-07",
+        "delta": -15.6,
+        "note": "Inspect component releases; may be legitimate data."
+      }
+    ]
   },
   "paths": {
     "US": {
@@ -914,71 +942,71 @@
       "Activity": [
         {
           "period": "2025-09",
-          "level": 50.23,
+          "level": 51.96,
           "impulse": -2.1,
           "direction": "cooling",
           "coverage": 1.0,
-          "source_period": "2025-Q3",
+          "source_period": "2025-09",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-10",
-          "level": 50.62,
-          "impulse": 4.0,
-          "direction": "warming",
+          "level": 36.0,
+          "impulse": -14.76,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2025-10",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-11",
-          "level": 50.16,
-          "impulse": -5.4,
-          "direction": "cooling",
+          "level": 38.29,
+          "impulse": 0.6,
+          "direction": "static",
           "coverage": 1.0,
           "source_period": "2025-11",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-12",
-          "level": 41.77,
-          "impulse": -16.16,
+          "level": 36.43,
+          "impulse": -1.19,
           "direction": "cooling",
           "coverage": 1.0,
-          "source_period": "2025-Q4",
+          "source_period": "2025-12",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-01",
-          "level": 41.25,
-          "impulse": -17.0,
-          "direction": "cooling",
+          "level": 41.69,
+          "impulse": 5.66,
+          "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-01",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-02",
-          "level": 41.55,
-          "impulse": -16.6,
-          "direction": "cooling",
+          "level": 43.92,
+          "impulse": 2.21,
+          "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-02",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-03",
-          "level": 36.82,
-          "impulse": 7.39,
-          "direction": "warming",
+          "level": 37.77,
+          "impulse": -6.07,
+          "direction": "cooling",
           "coverage": 1.0,
-          "source_period": "2026-Q1",
+          "source_period": "2026-03",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-04",
-          "level": 37.29,
-          "impulse": 8.11,
+          "level": 53.98,
+          "impulse": 16.67,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-04",
@@ -986,8 +1014,8 @@
         },
         {
           "period": "2026-05",
-          "level": 37.78,
-          "impulse": 7.55,
+          "level": 58.67,
+          "impulse": 4.55,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-05",
@@ -995,44 +1023,44 @@
         },
         {
           "period": "2026-06",
-          "level": 49.93,
-          "impulse": 15.87,
+          "level": 68.95,
+          "impulse": 9.08,
           "direction": "warming",
           "coverage": 1.0,
-          "source_period": "2026-Q2",
+          "source_period": "2026-06",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-07",
-          "level": 49.9,
-          "impulse": 17.75,
-          "direction": "warming",
+          "level": 53.35,
+          "impulse": -14.85,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-07",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-08",
-          "level": 49.5,
-          "impulse": 16.27,
-          "direction": "warming",
+          "level": 44.75,
+          "impulse": -8.96,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-09",
-          "level": 54.45,
-          "impulse": -6.98,
+          "level": 31.82,
+          "impulse": -12.67,
           "direction": "cooling",
           "coverage": 1.0,
-          "source_period": "2026-Q3",
+          "source_period": "2026-09",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-10",
-          "level": 54.24,
-          "impulse": -7.58,
+          "level": 31.61,
+          "impulse": -13.27,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -1040,8 +1068,8 @@
         },
         {
           "period": "2026-11",
-          "level": 54.24,
-          "impulse": -7.58,
+          "level": 31.61,
+          "impulse": -13.27,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -1049,8 +1077,8 @@
         },
         {
           "period": "2026-12",
-          "level": 54.24,
-          "impulse": -7.58,
+          "level": 31.61,
+          "impulse": -13.27,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -4896,6 +4924,125 @@
           },
           "Activity": {
             "level": 54.24,
+            "as_of": "2026-10"
+          },
+          "Consumer": {
+            "level": 47.45,
+            "as_of": "2026-09"
+          }
+        },
+        "AU": {
+          "Inflation": {
+            "level": 67.25,
+            "as_of": "2026-09"
+          },
+          "Labor": {
+            "level": 43.5,
+            "as_of": "2026-10"
+          },
+          "Activity": {
+            "level": 45.79,
+            "as_of": "2026-08"
+          },
+          "Consumer": {
+            "level": 49.1,
+            "as_of": "2026-09"
+          }
+        },
+        "NZ": {
+          "Inflation": {
+            "level": 64.25,
+            "as_of": "2026-Q2"
+          },
+          "Labor": {
+            "level": 36.51,
+            "as_of": "2026-Q2"
+          },
+          "Activity": {
+            "level": 52.23,
+            "as_of": "2026-10"
+          },
+          "Consumer": {
+            "level": 48.26,
+            "as_of": "2026-08"
+          }
+        },
+        "EA": {
+          "Inflation": {
+            "level": 61.5,
+            "as_of": "2026-11"
+          },
+          "Labor": {
+            "level": 45.95,
+            "as_of": "2026-10"
+          },
+          "Activity": {
+            "level": 55.8,
+            "as_of": "2026-Q3"
+          },
+          "Consumer": {
+            "level": 44.84,
+            "as_of": "2026-11"
+          }
+        },
+        "JP": {
+          "Inflation": {
+            "level": 52.5,
+            "as_of": "2026-09"
+          },
+          "Labor": {
+            "level": 54.78,
+            "as_of": "2026-09"
+          },
+          "Activity": {
+            "level": 57.46,
+            "as_of": "2026-08"
+          },
+          "Consumer": {
+            "level": 33.22,
+            "as_of": "2026-10"
+          }
+        }
+      },
+      "note": "Observed published score state. Not a reconstructed monthly path and not a historical real-time vintage of earlier months."
+    },
+    {
+      "kind": "published",
+      "source": "data/temperature_scores.json",
+      "observed_from": "current_published_state",
+      "scoring_cutoff": "2026-12",
+      "score_inputs_latest_reference_period": "2026-12",
+      "last_refresh_date": "2026-12-14",
+      "countries": {
+        "US": {
+          "Inflation": {
+            "level": 70.32,
+            "as_of": "2026-10"
+          },
+          "Labor": {
+            "level": 53.8,
+            "as_of": "2026-11"
+          },
+          "Activity": {
+            "level": 59.53,
+            "as_of": "2026-11"
+          },
+          "Consumer": {
+            "level": 51.3,
+            "as_of": "2026-12"
+          }
+        },
+        "CA": {
+          "Inflation": {
+            "level": 54.68,
+            "as_of": "2026-10"
+          },
+          "Labor": {
+            "level": 42.33,
+            "as_of": "2026-11"
+          },
+          "Activity": {
+            "level": 31.61,
             "as_of": "2026-10"
           },
           "Consumer": {

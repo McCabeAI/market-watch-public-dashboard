@@ -124,7 +124,7 @@ Wage scale: **10 per percentage point**, `hot_direction = +1`.
 | Country | GDP series | LEVEL transform | IMPULSE transform | Potential SAAR | Scale |
 |---|---|---|---|---:|---:|
 | US | `A191RL1Q225SBEA` | 2Q mean published SAAR (`trailing_mean_n2`) | latest single-quarter SAAR (`identity`) | 2.0 | 10 |
-| CA | `GDP_real_market_prices_qq_v1594571783` | 2Q mean q/q→SAAR (`mean_qoq_to_saar_n2`) | latest q/q→SAAR (`qoq_to_saar`) | 1.8 | 10 |
+| CA | `GDP_monthly_all_industries_v65201210` (monthly GDP by industry; quarterly expenditure GDP is context since 2026-12-14, see `docs/CA_MONTHLY_GDP_CONTEXT.md`) | 3-month compound annualized m/m (`mom_sa_compound_annualized_n3`) | same reading, latest month minus prior month | 1.8 | 10 |
 | AU | `A2304370T` (GDP; DFD is context) | `mean_qoq_to_saar_n2` | `qoq_to_saar` | 2.25 | 10 |
 | NZ | **`SNEQ.SG01RSC01B01PC` production GDP only** | `mean_qoq_to_saar_n2` | `qoq_to_saar` | 2.0 | 10 |
 
@@ -248,6 +248,7 @@ I2 (dashboard + Trader Room) must:
 - NZ production GDP must be pinned; the history file also contains expenditure-GDP rows (including a 2025-Q2 lookback) that must not be used as “latest”.
 - Potential growth / u\* / productivity add-on are judgement-documented constants, frozen in the calibration JSON, not estimated from the one-year sample.
 - **Activity GDP LEVEL uses a two-quarter mean SAAR** (per-quarter SAAR then average). **GDP IMPULSE** remains the latest single-quarter SAAR mapped to LEVEL minus the prior quarter’s single-quarter SAAR (release shocks stay visible: e.g. CA ~+28, NZ ~−28 on the GDP component). Survey LEVEL uses a 3-month mean; missing survey months are gapped rather than imputed.
+- **Canada is the exception from 2026-12-14**: its Activity GDP component is the three-month annualized rate of monthly GDP by industry, for both LEVEL and IMPULSE. Anchor 1.8 and scale 10 are unchanged. Evidence and caveats are in `docs/CA_MONTHLY_GDP_CONTEXT.md` and `research/state_calling/`.
 - **Japan Consumer LEVEL** uses a 3-month trailing mean on the three monthly nominal flow y/y series and a Cabinet Office current-methodology-era CCI SA mean of 38.1. That is a Japan calibration exception inside the existing V1 transform split, not a new scoring engine. FIES remains a noisy NSA household sample; smoothing reduces single-print flooring, it does not convert FIES into national-accounts consumption.
 - **No automatic staleness decay.** A component that stops updating keeps its last LEVEL and full weight until it is marked unobserved. NZ Consumer income is 2026-Q1 while peers are 2026-Q2; CA retail is 2026-06. Coverage does not currently fall with age.
 

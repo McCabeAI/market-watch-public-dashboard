@@ -63,7 +63,7 @@ class SourceProjection:
 
 # Exact allowlist. Same-transform rows are publisher-id versus calibrated-id
 # labels for one series. The GDP row is a frequency split: monthly industry
-# GDP stays context and only a quarterly q/q SA print may score.
+# GDP (m/m SA) is the scored print and quarterly expenditure GDP stays context.
 APPROVED_PROJECTIONS: dict[str, SourceProjection] = {
     "CA.Labor.unemployment": SourceProjection(
         concept_id="CA.Labor.unemployment",
@@ -181,8 +181,8 @@ APPROVED_PROJECTIONS: dict[str, SourceProjection] = {
         concept_id="CA.Activity.gdp_domestic_demand",
         source_series_id="monthly_v65201210;quarterly_v1594571783",
         source_transformation="mom_sa_pct_and_qoq_sa_pct",
-        score_series_id="GDP_real_market_prices_qq_v1594571783",
-        score_transformation="qoq_sa_pct",
+        score_series_id="GDP_monthly_all_industries_v65201210",
+        score_transformation="mom_sa_pct",
         frequency="monthly-and-quarterly",
         units="percent",
         seasonal_adjustment=True,
@@ -372,6 +372,11 @@ def _normalize_equal_mean_components(
     return None
 
 
+def _split_scored_kind(projection: SourceProjection) -> str:
+    """Period kind ("M" or "Q") that a frequency-split projection scores."""
+    return "M" if str(projection.score_transformation).startswith("mom_") else "Q"
+
+
 def _normalize_frequency_split(
     point: dict[str, Any],
     projection: SourceProjection,
@@ -384,16 +389,20 @@ def _normalize_frequency_split(
     source_tf = projection.source_transformation
     score_id = projection.score_series_id or ""
     score_tf = projection.score_transformation
-    monthly = _period_kind(period) == "M"
-    quarterly = _period_kind(period) == "Q"
+    # The split has one scored frequency and one context frequency. Which is
+    # which follows the approved score transformation: a month-on-month score
+    # series means monthly prints are scored and quarterly prints are context.
+    scored_kind = _split_scored_kind(projection)
+    scored = _period_kind(period) == scored_kind
+    context = _period_kind(period) in {"M", "Q"} and not scored
 
-    if series_id == score_id and transformation == score_tf and quarterly:
+    if series_id == score_id and transformation == score_tf and scored:
         return None
 
-    if monthly and (series_id == score_id or transformation == score_tf):
+    if context and (series_id == score_id or transformation == score_tf):
         return MERGE_PARTIAL_TRANSFORM
 
-    if monthly and series_id == source_id and transformation == source_tf:
+    if context and series_id == source_id and transformation == source_tf:
         _preserve_source_fields(
             point,
             source_series_id=source_id,
@@ -402,7 +411,7 @@ def _normalize_frequency_split(
         point["role"] = "context"
         return None
 
-    if quarterly and series_id == source_id and transformation == source_tf:
+    if scored and series_id == source_id and transformation == source_tf:
         if _period_is_future(period, checked_at):
             return MERGE_FUTURE
         _preserve_source_fields(
@@ -539,9 +548,10 @@ def classify_source_point(point: Mapping[str, Any], *, checked_at: str) -> dict[
         base["reason"] = REASON_UNKNOWN_SERIES
         return base
     if projection.kind == "frequency_split":
-        monthly = _period_kind(period) == "M"
-        quarterly = _period_kind(period) == "Q"
-        if monthly and (
+        scored_kind = _split_scored_kind(projection)
+        scored = _period_kind(period) == scored_kind
+        context = _period_kind(period) in {"M", "Q"} and not scored
+        if context and (
             series_id == projection.score_series_id
             or transformation == projection.score_transformation
         ):
@@ -549,14 +559,14 @@ def classify_source_point(point: Mapping[str, Any], *, checked_at: str) -> dict[
             base["reason"] = REASON_FREQUENCY_MISMATCH
             return base
         if (
-            monthly
+            context
             and series_id == projection.source_series_id
             and transformation == projection.source_transformation
         ):
             base["action"] = "context"
             return base
         if (
-            quarterly
+            scored
             and series_id == projection.source_series_id
             and transformation == projection.source_transformation
         ):
@@ -567,7 +577,7 @@ def classify_source_point(point: Mapping[str, Any], *, checked_at: str) -> dict[
             base["action"] = "accept"
             return base
         if (
-            quarterly
+            scored
             and series_id == projection.score_series_id
             and transformation == projection.score_transformation
         ):

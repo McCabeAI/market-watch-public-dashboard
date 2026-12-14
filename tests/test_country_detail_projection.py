@@ -10,11 +10,11 @@ from scripts.country_detail import policy
 try:
     from scripts.country_detail.projection import (
         build_projection,
-        _ca_monthly_industry_gdp_context_observations,
+        _ca_gdp_split_context_observations,
     )
 except ImportError:  # pragma: no cover
     build_projection = None
-    _ca_monthly_industry_gdp_context_observations = None
+    _ca_gdp_split_context_observations = None
 
 try:
     from scripts.country_detail.render import render_country_detail
@@ -180,7 +180,7 @@ class CountryDetailProjectionTest(unittest.TestCase):
             self.assertIn("ZEW", html)
 
     def test_ca_monthly_industry_gdp_is_context_not_score_input(self) -> None:
-        if _ca_monthly_industry_gdp_context_observations is None:
+        if _ca_gdp_split_context_observations is None:
             self.skipTest("projection helper unavailable")
         projection = build_projection()
         observations = projection["countries"]["CA"].get("observations") or []

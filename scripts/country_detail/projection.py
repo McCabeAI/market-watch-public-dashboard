@@ -1182,17 +1182,21 @@ def _observations_from_ca_energy_fixture(
 
 
 CA_GDP_COMBINED_MACRO_SERIES = "monthly_v65201210;quarterly_v1594571783"
-_CA_MONTHLY_REFERENCE_PERIOD_RE = re.compile(r"^\d{4}-\d{2}$")
+_CA_QUARTERLY_REFERENCE_PERIOD_RE = re.compile(r"^\d{4}-Q[1-4]$")
 
 
-def _ca_monthly_industry_gdp_context_observations(
+def _ca_gdp_split_context_observations(
     *,
     root: Path,
     catalog_by_id: dict[str, dict[str, Any]],
     calibration_sources: Mapping[str, str],
     existing_ids: set[tuple[str, str]],
 ) -> list[dict[str, Any]]:
-    """Surface latest monthly industry GDP from macro ingestion as Activity context only."""
+    """Surface the unscored frequency of the CA GDP split as Activity context only.
+
+    Monthly GDP by industry is the scored Activity input. The latest quarterly
+    expenditure GDP print in the ingestion store is shown beside it as context.
+    """
     catalog_id = "CA.Activity.gdp_domestic_demand"
     catalog_row = catalog_by_id.get(catalog_id)
     if catalog_row is None:
@@ -1204,16 +1208,16 @@ def _ca_monthly_industry_gdp_context_observations(
 
     store = _read_json(store_path)
     rows = list(store.get("observations") or [])
-    monthly_rows = [
+    context_rows = [
         row
         for row in rows
         if str(row.get("series_id") or "") == CA_GDP_COMBINED_MACRO_SERIES
-        and _CA_MONTHLY_REFERENCE_PERIOD_RE.fullmatch(str(row.get("period") or ""))
+        and _CA_QUARTERLY_REFERENCE_PERIOD_RE.fullmatch(str(row.get("period") or ""))
     ]
-    if not monthly_rows:
+    if not context_rows:
         return []
 
-    latest_row = max(monthly_rows, key=lambda row: str(row["period"]))
+    latest_row = max(context_rows, key=lambda row: str(row["period"]))
     transformation = str(latest_row.get("transformation") or catalog_row.get("transform") or "")
     if (catalog_id, transformation) in existing_ids:
         return []
@@ -1251,7 +1255,7 @@ def _ca_monthly_industry_gdp_context_observations(
             calibration_sources=calibration_sources,
             score_role_override=("context", 0.0),
             label_override=(
-                "Monthly industry GDP (m/m SA); quarterly expenditure GDP remains the scored Activity input"
+                "Quarterly expenditure GDP (q/q SA), context only; monthly industry GDP is the scored Activity input"
             ),
             retrieved_at_override=latest_row.get("retrieved_at"),
             source_url_override=latest_row.get("source_url"),
@@ -1381,7 +1385,7 @@ def build_projection(
             from scripts.prima_pressure.presentation import build_presentation
 
             country_payload["prima_pressure"] = build_presentation(root)
-            for obs in _ca_monthly_industry_gdp_context_observations(
+            for obs in _ca_gdp_split_context_observations(
                 root=root,
                 catalog_by_id=catalog_by_id,
                 calibration_sources=calibration_sources,
