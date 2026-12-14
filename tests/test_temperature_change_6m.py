@@ -9,7 +9,6 @@ from pathlib import Path
 from scripts.temperature_level import (
     CHANGE_MONTHS,
     build_score_state,
-    calibration_with_staged_weights,
     change_direction,
     compute_state,
     load_calibration,
@@ -135,10 +134,7 @@ class SixMonthChangeTests(unittest.TestCase):
         if shown.returncode != 0:
             self.skipTest("origin/main not available")
         base = json.loads(shown.stdout)
-        # Compare under the weights the base branch recorded, so this holds
-        # across a weights change as well.
-        cal = calibration_with_staged_weights(self.cal, base)
-        state = copy.deepcopy(build_score_state(cal, compute_state(cal, self.histories)))
+        state = copy.deepcopy(build_score_state(self.cal, self.computed))
         for dims in state["countries"].values():
             for entry in dims.values():
                 for key in _NEW_KEYS:

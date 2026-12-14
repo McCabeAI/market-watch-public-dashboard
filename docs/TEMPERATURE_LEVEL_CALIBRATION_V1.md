@@ -47,8 +47,8 @@ No weight change is made. Missing inputs reduce **coverage**; they are omitted f
 - US Inflation: Core PCE 100%. `mapped_bridge` does **not** enter LEVEL (provisional impulse metadata only).
 - CA/AU/NZ Inflation: underlying 60% / headline 40%. CA underlying = **equal average of CPI-trim and CPI-median y/y** for the same month (collapse rule for C5 finding).
 - Labor: unemployment 70% / wages 20% / employment or payrolls 10%.
-- Activity: GDP 20% / surveys 80%. US surveys: services 56% + manufacturing 24% (the 70/30 split is unchanged). Until 2026-12-14 this was GDP 60% / surveys 40%; see "Activity and Consumer weights" below.
-- Consumer: retail 35% / spending 35% / confidence 20% / income 10%. Until 2026-12-14 this was four equal parts; see "Activity and Consumer weights" below.
+- Activity: GDP 60% / surveys 40%. US surveys: services 28% + manufacturing 12%.
+- Consumer: retail 25% / income 25% / spending 25% / confidence 25%.
 
 ## 4. LEVEL formula
 
@@ -136,7 +136,7 @@ US ISM services/manufacturing: 12 months of official press releases (PR Newswire
 
 Monthly nominal series (US retail RSAFS, US DSPI, AU MHSI): 50 = **(inflation target + 2% real) / 12** percent m/m, scored on 3-month mean m/m, scale **40 per pp**.
 
-**Japan monthly nominal Consumer flows** (METI retail y/y, FIES worker-household income y/y, FIES two-or-more-person consumption y/y): 50 = **2.6% y/y** (BOJ 2% inflation target + 0.6% real potential, aligned with `JP.Activity.gdp_domestic_demand`). LEVEL uses `trailing_mean_n3` on the official y/y prints; IMPULSE uses `identity` (latest print versus prior print). Scale **12.5 per pp**. This is the existing V1 `level_scoring_transform` / `impulse_scoring_transform` split, not a Japan-only scorer. Weights were 25/25/25/25 when this was written; since 2026-12-14 they are retail 35 / spending 35 / confidence 20 / income 10.
+**Japan monthly nominal Consumer flows** (METI retail y/y, FIES worker-household income y/y, FIES two-or-more-person consumption y/y): 50 = **2.6% y/y** (BOJ 2% inflation target + 0.6% real potential, aligned with `JP.Activity.gdp_domestic_demand`). LEVEL uses `trailing_mean_n3` on the official y/y prints; IMPULSE uses `identity` (latest print versus prior print). Scale **12.5 per pp**. This is the existing V1 `level_scoring_transform` / `impulse_scoring_transform` split, not a Japan-only scorer. Weights remain 25/25/25/25.
 
 Monthly real series (US PCEC96): 50 = **2%/12** percent m/m, same scale.
 
@@ -239,7 +239,7 @@ I2 (dashboard + Trader Room) must:
 
 - Latest-vintage history, not a real-time first-print archive.
 - Ivey PMI is retained as a Canada **conflict** series and is not scored. Remaining CA/AU/NZ survey months without a retrieved primary PDF/HTML file are explicit gaps (`docs/ACTIVITY_SURVEY_SOURCES.md`). BoC CSCE remains unavailable.
-- AU monthly retail **publication ceased**; Consumer coverage drops by the retail weight (0.25 until 2026-12-14, 0.35 since).
+- AU monthly retail **publication ceased**; Consumer coverage drops by 0.25.
 - AU MHSI is **nominal current-price** spending; LEVEL uses a nominal monthly anchor.
 - US retail RSAFS and DSPI are nominal.
 - US Michigan on FRED ends 2026-07; dashboard ledger Sep 47.8 is **not** an official FRED observation and is not scored.
@@ -288,32 +288,3 @@ The choice was tested as a description, not a forecast: for every month from 198
 The LEVEL inputs themselves scored over 90% on calling hot inflation and a tight labour market, so LEVEL is left exactly as it is. The classic Sahm rule measures from the low, so it stays on through the recovery; the two-sided version switches off as well as on.
 
 Limits of that test: revised data was used as if it were what was published at the time, and only the recession dates are official.
-
-## Activity and Consumer weights (changed 2026-12-14)
-
-The scoreboard describes each economy as it is. It does not forecast. The weights were tested on that footing: using only data published by then, how often did a reading rank a month that was in a state above a month that was not. 50% is a coin. US, 1985 to 2005 and then 2006 on.
-
-| Reading | Growth weak | Recession |
-| --- | --- | --- |
-| GDP, latest quarter | 76% / 59% | 89% / 76% |
-| Activity as it was (GDP 60 / surveys 40) | 79% / 63% | 92% / 80% |
-| Activity now (GDP 20 / surveys 80) | 84% / 72% | 95% / 86% |
-| Business survey alone | 80% / 87% | 96% / 91% |
-| Payroll growth, six months | 82% / 83% | 91% / 91% |
-| Surveys 55 / jobs growth 25 / GDP 20 (not built yet) | 86% / 91% | 96% / 94% |
-
-| Reading | Recession |
-| --- | --- |
-| Consumer as it was (four equal parts) | 79% / 81% |
-| Consumer now (retail 35 / spending 35 / confidence 20 / income 10) | 82% / 84% |
-| Real income alone | 66% / 56% |
-| Real retail 35 / real spending 35 / confidence against its own 12 months 20 / real income 10 (not built yet) | 97% / 96% |
-
-What changed: Activity is GDP 20 / surveys 80 in all six economies (US surveys keep services 70 / manufacturing 30). Consumer is retail 35 / spending 35 / confidence 20 / income 10. Inflation and Labor weights, and every anchor, scale and transform, are unchanged. The weights were set before the test was run and are not fitted to it.
-
-What is not built yet, and why: jobs growth inside Activity, retail after inflation, and confidence against its own last 12 months each need a new scored component, and a scored component has to exist in the ingestion catalog and the reconciliation store. Those rows are the larger gain and are the next step.
-
-Limits: the history test uses revised data as if it were what was published at the time; the survey in the test is a long-history stand-in for the ISM and PMI series scored here; the consumer states are defined from real spending, so only the recession column is an independent check; Canada and Australia have quarterly accounts only and thin free history.
-
-Reproducing a frozen launch: a staged score state records the weights it was built with under `components`. `calibration_with_staged_weights(cal, staged)` scores with those, so launches frozen before this date still recompute exactly.
-

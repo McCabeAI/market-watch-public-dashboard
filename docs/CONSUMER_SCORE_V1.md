@@ -1,7 +1,5 @@
 # Consumer Score V1 — Cross-Country Structure
 
-> **Weights superseded 2026-12-14.** Consumer is now retail 35% / spending 35% / confidence 20% / income 10%. The equal 25% weights below describe the score as first built. Evidence and limits: `docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md`, "Activity and Consumer weights".
-
 Status: ACTIVE
 
 This document governs the **Consumer** input inside the lightweight Market Watch 1–100 temperature interface for the United States, Canada, Australia and New Zealand. It overrides the generic Consumer weights in `docs/DAILY_REFRESH_V0.md` wherever they conflict.

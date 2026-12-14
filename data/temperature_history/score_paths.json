@@ -29,26 +29,7 @@
   },
   "pathology": {
     "max_abs_jump_threshold": 15.0,
-    "findings": [
-      {
-        "kind": "large_level_jump",
-        "country": "AU",
-        "dimension": "Consumer",
-        "from_period": "2026-02",
-        "to_period": "2026-03",
-        "delta": 15.12,
-        "note": "Inspect component releases; may be legitimate data."
-      },
-      {
-        "kind": "large_level_jump",
-        "country": "AU",
-        "dimension": "Consumer",
-        "from_period": "2026-06",
-        "to_period": "2026-07",
-        "delta": 21.78,
-        "note": "Inspect component releases; may be legitimate data."
-      }
-    ]
+    "findings": []
   },
   "paths": {
     "US": {
@@ -347,7 +328,7 @@
       "Activity": [
         {
           "period": "2025-09",
-          "level": 53.58,
+          "level": 61.29,
           "impulse": null,
           "direction": "static",
           "coverage": 1.0,
@@ -356,7 +337,7 @@
         },
         {
           "period": "2025-10",
-          "level": 54.21,
+          "level": 61.6,
           "impulse": 1.56,
           "direction": "warming",
           "coverage": 1.0,
@@ -365,7 +346,7 @@
         },
         {
           "period": "2025-11",
-          "level": 54.41,
+          "level": 61.71,
           "impulse": -0.01,
           "direction": "static",
           "coverage": 1.0,
@@ -374,8 +355,8 @@
         },
         {
           "period": "2025-12",
-          "level": 51.44,
-          "impulse": -6.46,
+          "level": 50.97,
+          "impulse": -21.73,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2025-Q4",
@@ -383,8 +364,8 @@
         },
         {
           "period": "2026-01",
-          "level": 52.01,
-          "impulse": -6.61,
+          "level": 51.26,
+          "impulse": -21.8,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-01",
@@ -392,8 +373,8 @@
         },
         {
           "period": "2026-02",
-          "level": 53.0,
-          "impulse": -6.16,
+          "level": 51.75,
+          "impulse": -21.58,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-02",
@@ -401,8 +382,8 @@
         },
         {
           "period": "2026-03",
-          "level": 51.91,
-          "impulse": 3.5,
+          "level": 47.71,
+          "impulse": 13.25,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-Q1",
@@ -410,8 +391,8 @@
         },
         {
           "period": "2026-04",
-          "level": 51.88,
-          "impulse": 4.38,
+          "level": 47.69,
+          "impulse": 13.69,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-04",
@@ -419,8 +400,8 @@
         },
         {
           "period": "2026-05",
-          "level": 51.71,
-          "impulse": 5.42,
+          "level": 47.61,
+          "impulse": 14.21,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-05",
@@ -428,8 +409,8 @@
         },
         {
           "period": "2026-06",
-          "level": 53.76,
-          "impulse": -1.05,
+          "level": 53.63,
+          "impulse": -2.02,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-Q2",
@@ -437,26 +418,26 @@
         },
         {
           "period": "2026-07",
-          "level": 54.08,
-          "impulse": 0.01,
-          "direction": "static",
+          "level": 53.79,
+          "impulse": -1.5,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-07",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-08",
-          "level": 54.3,
-          "impulse": -0.11,
-          "direction": "static",
+          "level": 53.9,
+          "impulse": -1.56,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-09",
-          "level": 56.36,
-          "impulse": 3.9,
+          "level": 59.43,
+          "impulse": 12.45,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-Q3",
@@ -464,8 +445,8 @@
         },
         {
           "period": "2026-10",
-          "level": 56.43,
-          "impulse": 4.22,
+          "level": 59.47,
+          "impulse": 12.61,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -473,8 +454,8 @@
         },
         {
           "period": "2026-11",
-          "level": 56.57,
-          "impulse": 4.9,
+          "level": 59.53,
+          "impulse": 12.95,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-11",
@@ -482,8 +463,8 @@
         },
         {
           "period": "2026-12",
-          "level": 56.57,
-          "impulse": 4.9,
+          "level": 59.53,
+          "impulse": 12.95,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-11",
@@ -493,7 +474,7 @@
       "Consumer": [
         {
           "period": "2025-09",
-          "level": 41.04,
+          "level": 41.38,
           "impulse": -3.1,
           "direction": "cooling",
           "coverage": 1.0,
@@ -502,8 +483,8 @@
         },
         {
           "period": "2025-10",
-          "level": 39.68,
-          "impulse": -1.36,
+          "level": 38.89,
+          "impulse": -2.5,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2025-10",
@@ -511,8 +492,8 @@
         },
         {
           "period": "2025-11",
-          "level": 42.7,
-          "impulse": 3.02,
+          "level": 41.19,
+          "impulse": 2.3,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2025-11",
@@ -520,8 +501,8 @@
         },
         {
           "period": "2025-12",
-          "level": 42.51,
-          "impulse": -0.19,
+          "level": 41.16,
+          "impulse": -0.02,
           "direction": "static",
           "coverage": 1.0,
           "source_period": "2025-12",
@@ -529,17 +510,17 @@
         },
         {
           "period": "2026-01",
-          "level": 40.41,
-          "impulse": -2.1,
-          "direction": "cooling",
+          "level": 42.22,
+          "impulse": 1.06,
+          "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-01",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-02",
-          "level": 41.02,
-          "impulse": 0.61,
+          "level": 42.11,
+          "impulse": -0.11,
           "direction": "static",
           "coverage": 1.0,
           "source_period": "2026-02",
@@ -547,8 +528,8 @@
         },
         {
           "period": "2026-03",
-          "level": 49.39,
-          "impulse": 8.37,
+          "level": 48.59,
+          "impulse": 6.48,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-03",
@@ -556,8 +537,8 @@
         },
         {
           "period": "2026-04",
-          "level": 54.96,
-          "impulse": 5.57,
+          "level": 49.97,
+          "impulse": 1.38,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-04",
@@ -565,8 +546,8 @@
         },
         {
           "period": "2026-05",
-          "level": 56.15,
-          "impulse": 1.19,
+          "level": 51.68,
+          "impulse": 1.71,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-05",
@@ -574,8 +555,8 @@
         },
         {
           "period": "2026-06",
-          "level": 50.36,
-          "impulse": -5.78,
+          "level": 46.88,
+          "impulse": -4.8,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-06",
@@ -583,8 +564,8 @@
         },
         {
           "period": "2026-07",
-          "level": 46.71,
-          "impulse": -3.65,
+          "level": 45.8,
+          "impulse": -1.08,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-07",
@@ -592,17 +573,17 @@
         },
         {
           "period": "2026-08",
-          "level": 48.81,
-          "impulse": 2.1,
-          "direction": "warming",
+          "level": 46.08,
+          "impulse": 0.28,
+          "direction": "static",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-09",
-          "level": 49.72,
-          "impulse": 0.91,
+          "level": 46.55,
+          "impulse": 0.47,
           "direction": "static",
           "coverage": 1.0,
           "source_period": "2026-09",
@@ -610,8 +591,8 @@
         },
         {
           "period": "2026-10",
-          "level": 52.21,
-          "impulse": 2.48,
+          "level": 49.37,
+          "impulse": 2.82,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -619,8 +600,8 @@
         },
         {
           "period": "2026-11",
-          "level": 52.91,
-          "impulse": 3.2,
+          "level": 50.25,
+          "impulse": 3.72,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-11",
@@ -628,8 +609,8 @@
         },
         {
           "period": "2026-12",
-          "level": 53.75,
-          "impulse": 3.34,
+          "level": 51.3,
+          "impulse": 3.9,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-12",
@@ -933,7 +914,7 @@
       "Activity": [
         {
           "period": "2025-09",
-          "level": 48.31,
+          "level": 50.23,
           "impulse": -2.1,
           "direction": "cooling",
           "coverage": 1.0,
@@ -942,7 +923,7 @@
         },
         {
           "period": "2025-10",
-          "level": 49.1,
+          "level": 50.62,
           "impulse": 4.0,
           "direction": "warming",
           "coverage": 1.0,
@@ -951,7 +932,7 @@
         },
         {
           "period": "2025-11",
-          "level": 48.16,
+          "level": 50.16,
           "impulse": -5.4,
           "direction": "cooling",
           "coverage": 1.0,
@@ -960,8 +941,8 @@
         },
         {
           "period": "2025-12",
-          "level": 45.46,
-          "impulse": -4.19,
+          "level": 41.77,
+          "impulse": -16.16,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2025-Q4",
@@ -969,8 +950,8 @@
         },
         {
           "period": "2026-01",
-          "level": 44.42,
-          "impulse": -5.87,
+          "level": 41.25,
+          "impulse": -17.0,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-01",
@@ -978,8 +959,8 @@
         },
         {
           "period": "2026-02",
-          "level": 45.0,
-          "impulse": -5.07,
+          "level": 41.55,
+          "impulse": -16.6,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-02",
@@ -987,8 +968,8 @@
         },
         {
           "period": "2026-03",
-          "level": 43.63,
-          "impulse": 2.8,
+          "level": 36.82,
+          "impulse": 7.39,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-Q1",
@@ -996,8 +977,8 @@
         },
         {
           "period": "2026-04",
-          "level": 44.56,
-          "impulse": 4.24,
+          "level": 37.29,
+          "impulse": 8.11,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-04",
@@ -1005,8 +986,8 @@
         },
         {
           "period": "2026-05",
-          "level": 45.55,
-          "impulse": 3.12,
+          "level": 37.78,
+          "impulse": 7.55,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-05",
@@ -1014,8 +995,8 @@
         },
         {
           "period": "2026-06",
-          "level": 49.67,
-          "impulse": 3.36,
+          "level": 49.93,
+          "impulse": 15.87,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-Q2",
@@ -1023,8 +1004,8 @@
         },
         {
           "period": "2026-07",
-          "level": 49.61,
-          "impulse": 7.12,
+          "level": 49.9,
+          "impulse": 17.75,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-07",
@@ -1032,8 +1013,8 @@
         },
         {
           "period": "2026-08",
-          "level": 48.81,
-          "impulse": 4.16,
+          "level": 49.5,
+          "impulse": 16.27,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-08",
@@ -1041,8 +1022,8 @@
         },
         {
           "period": "2026-09",
-          "level": 50.64,
-          "impulse": -1.73,
+          "level": 54.45,
+          "impulse": -6.98,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-Q3",
@@ -1050,8 +1031,8 @@
         },
         {
           "period": "2026-10",
-          "level": 50.21,
-          "impulse": -2.93,
+          "level": 54.24,
+          "impulse": -7.58,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -1059,8 +1040,8 @@
         },
         {
           "period": "2026-11",
-          "level": 50.21,
-          "impulse": -2.93,
+          "level": 54.24,
+          "impulse": -7.58,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -1068,8 +1049,8 @@
         },
         {
           "period": "2026-12",
-          "level": 50.21,
-          "impulse": -2.93,
+          "level": 54.24,
+          "impulse": -7.58,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -1079,145 +1060,145 @@
       "Consumer": [
         {
           "period": "2025-09",
-          "level": 23.61,
+          "level": 29.22,
           "impulse": null,
           "direction": "static",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2025-09",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-10",
-          "level": 30.99,
+          "level": 34.84,
           "impulse": 16.87,
           "direction": "warming",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2025-10",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-11",
-          "level": 40.97,
+          "level": 42.44,
           "impulse": 22.8,
           "direction": "warming",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2025-11",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-12",
-          "level": 50.19,
-          "impulse": 9.22,
+          "level": 48.79,
+          "impulse": 6.35,
           "direction": "warming",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2025-12",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-01",
-          "level": 57.48,
-          "impulse": 12.84,
+          "level": 54.34,
+          "impulse": 9.11,
           "direction": "warming",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-01",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-02",
-          "level": 53.52,
-          "impulse": 1.58,
-          "direction": "warming",
-          "coverage": 0.8,
+          "level": 51.32,
+          "impulse": 0.53,
+          "direction": "static",
+          "coverage": 0.75,
           "source_period": "2026-02",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-03",
-          "level": 61.5,
-          "impulse": 7.98,
+          "level": 59.19,
+          "impulse": 7.87,
           "direction": "warming",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-03",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-04",
-          "level": 56.48,
-          "impulse": -4.74,
+          "level": 55.37,
+          "impulse": -1.82,
           "direction": "cooling",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-04",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-05",
-          "level": 59.4,
-          "impulse": 3.2,
+          "level": 57.59,
+          "impulse": 4.22,
           "direction": "warming",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-05",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-06",
-          "level": 60.66,
-          "impulse": 1.26,
+          "level": 62.12,
+          "impulse": 4.53,
           "direction": "warming",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-06",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-07",
-          "level": 53.17,
-          "impulse": -4.31,
-          "direction": "cooling",
-          "coverage": 0.8,
+          "level": 56.41,
+          "impulse": 0.29,
+          "direction": "static",
+          "coverage": 0.75,
           "source_period": "2026-07",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-08",
-          "level": 53.97,
-          "impulse": 3.99,
+          "level": 57.03,
+          "impulse": 6.61,
           "direction": "warming",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-09",
-          "level": 49.8,
-          "impulse": -4.17,
+          "level": 47.45,
+          "impulse": -9.58,
           "direction": "cooling",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-09",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-10",
-          "level": 49.8,
-          "impulse": -4.17,
+          "level": 47.45,
+          "impulse": -9.58,
           "direction": "cooling",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-09",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-11",
-          "level": 49.8,
-          "impulse": -4.17,
+          "level": 47.45,
+          "impulse": -9.58,
           "direction": "cooling",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-09",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-12",
-          "level": 49.8,
-          "impulse": -4.17,
+          "level": 47.45,
+          "impulse": -9.58,
           "direction": "cooling",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-09",
           "provenance": "reconstructed"
         }
@@ -1519,7 +1500,7 @@
       "Activity": [
         {
           "period": "2025-09",
-          "level": 51.45,
+          "level": 49.55,
           "impulse": null,
           "direction": "static",
           "coverage": 1.0,
@@ -1528,7 +1509,7 @@
         },
         {
           "period": "2025-10",
-          "level": 51.33,
+          "level": 49.49,
           "impulse": -0.3,
           "direction": "static",
           "coverage": 1.0,
@@ -1537,7 +1518,7 @@
         },
         {
           "period": "2025-11",
-          "level": 51.42,
+          "level": 49.54,
           "impulse": 0.5,
           "direction": "static",
           "coverage": 1.0,
@@ -1546,8 +1527,8 @@
         },
         {
           "period": "2025-12",
-          "level": 52.68,
-          "impulse": 1.99,
+          "level": 54.25,
+          "impulse": 9.16,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2025-Q4",
@@ -1555,8 +1536,8 @@
         },
         {
           "period": "2026-01",
-          "level": 53.64,
-          "impulse": 7.03,
+          "level": 54.73,
+          "impulse": 11.68,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-01",
@@ -1564,17 +1545,17 @@
         },
         {
           "period": "2026-02",
-          "level": 53.59,
-          "impulse": 0.63,
-          "direction": "static",
+          "level": 54.71,
+          "impulse": 8.48,
+          "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-02",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-03",
-          "level": 51.61,
-          "impulse": -9.53,
+          "level": 51.69,
+          "impulse": -16.98,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-Q1",
@@ -1582,8 +1563,8 @@
         },
         {
           "period": "2026-04",
-          "level": 50.19,
-          "impulse": -1.85,
+          "level": 50.98,
+          "impulse": -13.14,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-04",
@@ -1591,8 +1572,8 @@
         },
         {
           "period": "2026-05",
-          "level": 49.21,
-          "impulse": -6.25,
+          "level": 50.49,
+          "impulse": -15.34,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-05",
@@ -1600,8 +1581,8 @@
         },
         {
           "period": "2026-06",
-          "level": 48.18,
-          "impulse": 2.17,
+          "level": 44.88,
+          "impulse": 3.11,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-Q2",
@@ -1609,8 +1590,8 @@
         },
         {
           "period": "2026-07",
-          "level": 48.93,
-          "impulse": 3.05,
+          "level": 45.25,
+          "impulse": 3.55,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-07",
@@ -1618,45 +1599,45 @@
         },
         {
           "period": "2026-08",
-          "level": 50.0,
-          "impulse": 0.41,
-          "direction": "static",
+          "level": 45.79,
+          "impulse": 2.23,
+          "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-09",
-          "level": 50.0,
-          "impulse": 0.41,
-          "direction": "static",
+          "level": 45.79,
+          "impulse": 2.23,
+          "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-10",
-          "level": 50.0,
-          "impulse": 0.41,
-          "direction": "static",
+          "level": 45.79,
+          "impulse": 2.23,
+          "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-11",
-          "level": 50.0,
-          "impulse": 0.41,
-          "direction": "static",
+          "level": 45.79,
+          "impulse": 2.23,
+          "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-12",
-          "level": 50.0,
-          "impulse": 0.41,
-          "direction": "static",
+          "level": 45.79,
+          "impulse": 2.23,
+          "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
@@ -1665,145 +1646,145 @@
       "Consumer": [
         {
           "period": "2025-09",
-          "level": 46.14,
+          "level": 50.06,
           "impulse": 8.0,
           "direction": "warming",
-          "coverage": 0.45,
+          "coverage": 0.5,
           "source_period": "2025-Q3",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-10",
-          "level": 57.55,
+          "level": 57.4,
           "impulse": 14.67,
           "direction": "warming",
-          "coverage": 0.45,
+          "coverage": 0.5,
           "source_period": "2025-10",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-11",
-          "level": 67.92,
+          "level": 64.06,
           "impulse": 13.33,
           "direction": "warming",
-          "coverage": 0.45,
+          "coverage": 0.5,
           "source_period": "2025-11",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-12",
-          "level": 61.95,
-          "impulse": -5.96,
-          "direction": "cooling",
-          "coverage": 0.45,
+          "level": 63.98,
+          "impulse": -0.08,
+          "direction": "static",
+          "coverage": 0.5,
           "source_period": "2025-Q4",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-01",
-          "level": 51.58,
-          "impulse": -8.04,
+          "level": 57.31,
+          "impulse": -1.42,
           "direction": "cooling",
-          "coverage": 0.45,
+          "coverage": 0.5,
           "source_period": "2026-01",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-02",
-          "level": 44.32,
-          "impulse": -4.93,
-          "direction": "cooling",
-          "coverage": 0.45,
+          "level": 52.65,
+          "impulse": 0.58,
+          "direction": "static",
+          "coverage": 0.5,
           "source_period": "2026-02",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-03",
-          "level": 59.44,
-          "impulse": 15.11,
-          "direction": "warming",
-          "coverage": 0.45,
+          "level": 51.65,
+          "impulse": -1.0,
+          "direction": "cooling",
+          "coverage": 0.5,
           "source_period": "2026-Q1",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-04",
-          "level": 45.95,
-          "impulse": -20.15,
+          "level": 42.98,
+          "impulse": -23.67,
           "direction": "cooling",
-          "coverage": 0.45,
+          "coverage": 0.5,
           "source_period": "2026-04",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-05",
-          "level": 55.29,
-          "impulse": 2.67,
-          "direction": "warming",
-          "coverage": 0.45,
+          "level": 48.98,
+          "impulse": -9.0,
+          "direction": "cooling",
+          "coverage": 0.5,
           "source_period": "2026-05",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-06",
-          "level": 50.75,
-          "impulse": -4.53,
-          "direction": "cooling",
-          "coverage": 0.45,
+          "level": 50.44,
+          "impulse": 1.46,
+          "direction": "warming",
+          "coverage": 0.5,
           "source_period": "2026-Q2",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-07",
-          "level": 72.53,
-          "impulse": 24.5,
+          "level": 64.44,
+          "impulse": 20.13,
           "direction": "warming",
-          "coverage": 0.45,
+          "coverage": 0.5,
           "source_period": "2026-07",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-08",
-          "level": 60.09,
-          "impulse": -9.72,
+          "level": 56.44,
+          "impulse": -1.87,
           "direction": "cooling",
-          "coverage": 0.45,
+          "coverage": 0.5,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-09",
-          "level": 52.18,
-          "impulse": -9.72,
+          "level": 49.1,
+          "impulse": -1.87,
           "direction": "cooling",
-          "coverage": 0.65,
+          "coverage": 0.75,
           "source_period": "2026-09",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-10",
-          "level": 52.18,
-          "impulse": -9.72,
+          "level": 49.1,
+          "impulse": -1.87,
           "direction": "cooling",
-          "coverage": 0.65,
+          "coverage": 0.75,
           "source_period": "2026-09",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-11",
-          "level": 52.18,
-          "impulse": -9.72,
+          "level": 49.1,
+          "impulse": -1.87,
           "direction": "cooling",
-          "coverage": 0.65,
+          "coverage": 0.75,
           "source_period": "2026-09",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-12",
-          "level": 52.18,
-          "impulse": -9.72,
+          "level": 49.1,
+          "impulse": -1.87,
           "direction": "cooling",
-          "coverage": 0.65,
+          "coverage": 0.75,
           "source_period": "2026-09",
           "provenance": "reconstructed"
         }
@@ -2105,7 +2086,7 @@
       "Activity": [
         {
           "period": "2025-09",
-          "level": 46.07,
+          "level": 41.21,
           "impulse": 60.27,
           "direction": "warming",
           "coverage": 1.0,
@@ -2114,8 +2095,8 @@
         },
         {
           "period": "2025-10",
-          "level": 46.35,
-          "impulse": 12.61,
+          "level": 41.35,
+          "impulse": 36.44,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2025-10",
@@ -2123,8 +2104,8 @@
         },
         {
           "period": "2025-11",
-          "level": 46.12,
-          "impulse": 11.09,
+          "level": 41.24,
+          "impulse": 35.68,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2025-11",
@@ -2132,17 +2113,17 @@
         },
         {
           "period": "2025-12",
-          "level": 51.5,
-          "impulse": 0.09,
-          "direction": "static",
+          "level": 54.91,
+          "impulse": -8.12,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2025-Q4",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-01",
-          "level": 51.98,
-          "impulse": -4.23,
+          "level": 55.15,
+          "impulse": -10.28,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-01",
@@ -2150,8 +2131,8 @@
         },
         {
           "period": "2026-02",
-          "level": 52.09,
-          "impulse": -5.35,
+          "level": 55.21,
+          "impulse": -10.84,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-02",
@@ -2159,8 +2140,8 @@
         },
         {
           "period": "2026-03",
-          "level": 50.68,
-          "impulse": 2.07,
+          "level": 54.5,
+          "impulse": 9.2,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-Q1",
@@ -2168,8 +2149,8 @@
         },
         {
           "period": "2026-04",
-          "level": 50.04,
-          "impulse": 4.63,
+          "level": 54.18,
+          "impulse": 10.48,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-04",
@@ -2177,8 +2158,8 @@
         },
         {
           "period": "2026-05",
-          "level": 50.06,
-          "impulse": 3.19,
+          "level": 54.19,
+          "impulse": 9.76,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-05",
@@ -2186,8 +2167,8 @@
         },
         {
           "period": "2026-06",
-          "level": 50.0,
-          "impulse": -3.53,
+          "level": 51.13,
+          "impulse": -16.0,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-Q2",
@@ -2195,8 +2176,8 @@
         },
         {
           "period": "2026-07",
-          "level": 50.66,
-          "impulse": -5.77,
+          "level": 51.46,
+          "impulse": -17.12,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-07",
@@ -2204,8 +2185,8 @@
         },
         {
           "period": "2026-08",
-          "level": 51.49,
-          "impulse": -5.29,
+          "level": 51.87,
+          "impulse": -16.88,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
@@ -2213,8 +2194,8 @@
         },
         {
           "period": "2026-09",
-          "level": 51.49,
-          "impulse": -5.29,
+          "level": 51.87,
+          "impulse": -16.88,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
@@ -2222,8 +2203,8 @@
         },
         {
           "period": "2026-10",
-          "level": 52.21,
-          "impulse": -5.21,
+          "level": 52.23,
+          "impulse": -16.84,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -2231,8 +2212,8 @@
         },
         {
           "period": "2026-11",
-          "level": 52.21,
-          "impulse": -5.21,
+          "level": 52.23,
+          "impulse": -16.84,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -2240,8 +2221,8 @@
         },
         {
           "period": "2026-12",
-          "level": 52.21,
-          "impulse": -5.21,
+          "level": 52.23,
+          "impulse": -16.84,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -2251,107 +2232,107 @@
       "Consumer": [
         {
           "period": "2025-09",
-          "level": 55.34,
-          "impulse": 1.69,
-          "direction": "warming",
-          "coverage": 0.8,
+          "level": 48.0,
+          "impulse": -8.0,
+          "direction": "cooling",
+          "coverage": 0.75,
           "source_period": "2025-Q3",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-10",
-          "level": 55.34,
-          "impulse": 1.69,
-          "direction": "warming",
-          "coverage": 0.8,
+          "level": 48.0,
+          "impulse": -8.0,
+          "direction": "cooling",
+          "coverage": 0.75,
           "source_period": "2025-Q3",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-11",
-          "level": 55.34,
-          "impulse": 1.69,
-          "direction": "warming",
-          "coverage": 0.8,
+          "level": 48.0,
+          "impulse": -8.0,
+          "direction": "cooling",
+          "coverage": 0.75,
           "source_period": "2025-Q3",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-12",
-          "level": 48.69,
-          "impulse": -6.66,
-          "direction": "cooling",
-          "coverage": 0.8,
+          "level": 49.0,
+          "impulse": 1.0,
+          "direction": "warming",
+          "coverage": 0.75,
           "source_period": "2025-Q4",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-01",
-          "level": 48.69,
-          "impulse": -6.66,
-          "direction": "cooling",
-          "coverage": 0.8,
+          "level": 49.0,
+          "impulse": 1.0,
+          "direction": "warming",
+          "coverage": 0.75,
           "source_period": "2025-Q4",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-02",
-          "level": 48.69,
-          "impulse": -6.66,
-          "direction": "cooling",
-          "coverage": 0.8,
+          "level": 49.0,
+          "impulse": 1.0,
+          "direction": "warming",
+          "coverage": 0.75,
           "source_period": "2025-Q4",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-03",
-          "level": 56.0,
-          "impulse": 7.31,
+          "level": 58.5,
+          "impulse": 9.5,
           "direction": "warming",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-Q1",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-04",
-          "level": 56.0,
-          "impulse": 7.31,
+          "level": 58.5,
+          "impulse": 9.5,
           "direction": "warming",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-Q1",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-05",
-          "level": 56.0,
-          "impulse": 7.31,
+          "level": 58.5,
+          "impulse": 9.5,
           "direction": "warming",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-Q1",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-06",
-          "level": 42.68,
-          "impulse": -11.26,
+          "level": 48.35,
+          "impulse": -4.65,
           "direction": "cooling",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-Q2",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-07",
-          "level": 42.68,
-          "impulse": -11.26,
+          "level": 48.35,
+          "impulse": -4.65,
           "direction": "cooling",
-          "coverage": 0.8,
+          "coverage": 0.75,
           "source_period": "2026-Q2",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-08",
-          "level": 43.74,
-          "impulse": -11.26,
+          "level": 48.26,
+          "impulse": -4.65,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
@@ -2359,8 +2340,8 @@
         },
         {
           "period": "2026-09",
-          "level": 43.74,
-          "impulse": -11.26,
+          "level": 48.26,
+          "impulse": -4.65,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
@@ -2368,8 +2349,8 @@
         },
         {
           "period": "2026-10",
-          "level": 43.74,
-          "impulse": -11.26,
+          "level": 48.26,
+          "impulse": -4.65,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
@@ -2377,8 +2358,8 @@
         },
         {
           "period": "2026-11",
-          "level": 43.74,
-          "impulse": -11.26,
+          "level": 48.26,
+          "impulse": -4.65,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
@@ -2386,8 +2367,8 @@
         },
         {
           "period": "2026-12",
-          "level": 43.74,
-          "impulse": -11.26,
+          "level": 48.26,
+          "impulse": -4.65,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
@@ -2691,7 +2672,7 @@
       "Activity": [
         {
           "period": "2025-09",
-          "level": 50.57,
+          "level": 49.31,
           "impulse": null,
           "direction": "static",
           "coverage": 1.0,
@@ -2700,7 +2681,7 @@
         },
         {
           "period": "2025-10",
-          "level": 51.09,
+          "level": 49.57,
           "impulse": 1.3,
           "direction": "warming",
           "coverage": 1.0,
@@ -2709,7 +2690,7 @@
         },
         {
           "period": "2025-11",
-          "level": 51.34,
+          "level": 49.7,
           "impulse": 0.3,
           "direction": "static",
           "coverage": 1.0,
@@ -2718,8 +2699,8 @@
         },
         {
           "period": "2025-12",
-          "level": 51.02,
-          "impulse": -1.85,
+          "level": 48.53,
+          "impulse": -2.94,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2025-Q4",
@@ -2727,26 +2708,26 @@
         },
         {
           "period": "2026-01",
-          "level": 50.7,
-          "impulse": -0.97,
-          "direction": "static",
+          "level": 48.37,
+          "impulse": -2.5,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-01",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-02",
-          "level": 50.46,
-          "impulse": -0.33,
-          "direction": "static",
+          "level": 48.25,
+          "impulse": -2.18,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-02",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-03",
-          "level": 49.04,
-          "impulse": -2.56,
+          "level": 44.53,
+          "impulse": -5.29,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-Q1",
@@ -2754,8 +2735,8 @@
         },
         {
           "period": "2026-04",
-          "level": 48.38,
-          "impulse": -3.12,
+          "level": 44.19,
+          "impulse": -5.57,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-04",
@@ -2763,8 +2744,8 @@
         },
         {
           "period": "2026-05",
-          "level": 47.47,
-          "impulse": -1.84,
+          "level": 43.74,
+          "impulse": -4.93,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-05",
@@ -2772,8 +2753,8 @@
         },
         {
           "period": "2026-06",
-          "level": 49.31,
-          "impulse": 6.86,
+          "level": 49.73,
+          "impulse": 17.58,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-Q2",
@@ -2782,7 +2763,7 @@
         {
           "period": "2026-07",
           "level": 50.16,
-          "impulse": 7.26,
+          "impulse": 17.78,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-07",
@@ -2790,8 +2771,8 @@
         },
         {
           "period": "2026-08",
-          "level": 50.99,
-          "impulse": 5.34,
+          "level": 50.57,
+          "impulse": 16.82,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-08",
@@ -2799,8 +2780,8 @@
         },
         {
           "period": "2026-09",
-          "level": 53.4,
-          "impulse": -1.32,
+          "level": 55.8,
+          "impulse": -6.76,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-Q3",
@@ -2808,8 +2789,8 @@
         },
         {
           "period": "2026-10",
-          "level": 53.4,
-          "impulse": -1.32,
+          "level": 55.8,
+          "impulse": -6.76,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-Q3",
@@ -2817,8 +2798,8 @@
         },
         {
           "period": "2026-11",
-          "level": 53.4,
-          "impulse": -1.32,
+          "level": 55.8,
+          "impulse": -6.76,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-Q3",
@@ -2826,8 +2807,8 @@
         },
         {
           "period": "2026-12",
-          "level": 53.4,
-          "impulse": -1.32,
+          "level": 55.8,
+          "impulse": -6.76,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-Q3",
@@ -2837,7 +2818,7 @@
       "Consumer": [
         {
           "period": "2025-09",
-          "level": 52.26,
+          "level": 49.72,
           "impulse": null,
           "direction": "static",
           "coverage": 1.0,
@@ -2846,8 +2827,8 @@
         },
         {
           "period": "2025-10",
-          "level": 51.72,
-          "impulse": -0.98,
+          "level": 49.42,
+          "impulse": -0.6,
           "direction": "static",
           "coverage": 1.0,
           "source_period": "2025-10",
@@ -2855,8 +2836,8 @@
         },
         {
           "period": "2025-11",
-          "level": 50.02,
-          "impulse": -3.08,
+          "level": 48.18,
+          "impulse": -2.48,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2025-11",
@@ -2864,8 +2845,8 @@
         },
         {
           "period": "2025-12",
-          "level": 49.97,
-          "impulse": -0.05,
+          "level": 48.75,
+          "impulse": 0.57,
           "direction": "static",
           "coverage": 1.0,
           "source_period": "2025-12",
@@ -2873,8 +2854,8 @@
         },
         {
           "period": "2026-01",
-          "level": 49.65,
-          "impulse": 1.08,
+          "level": 48.6,
+          "impulse": 1.49,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-01",
@@ -2882,8 +2863,8 @@
         },
         {
           "period": "2026-02",
-          "level": 48.29,
-          "impulse": 0.05,
+          "level": 47.65,
+          "impulse": 0.7,
           "direction": "static",
           "coverage": 1.0,
           "source_period": "2026-02",
@@ -2891,8 +2872,8 @@
         },
         {
           "period": "2026-03",
-          "level": 48.52,
-          "impulse": 0.23,
+          "level": 47.14,
+          "impulse": -0.5,
           "direction": "static",
           "coverage": 1.0,
           "source_period": "2026-03",
@@ -2900,8 +2881,8 @@
         },
         {
           "period": "2026-04",
-          "level": 45.34,
-          "impulse": -5.41,
+          "level": 44.42,
+          "impulse": -4.55,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-04",
@@ -2909,8 +2890,8 @@
         },
         {
           "period": "2026-05",
-          "level": 48.0,
-          "impulse": 0.42,
+          "level": 46.49,
+          "impulse": 0.23,
           "direction": "static",
           "coverage": 1.0,
           "source_period": "2026-05",
@@ -2918,8 +2899,8 @@
         },
         {
           "period": "2026-06",
-          "level": 45.06,
-          "impulse": -2.94,
+          "level": 44.68,
+          "impulse": -1.81,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-06",
@@ -2927,26 +2908,26 @@
         },
         {
           "period": "2026-07",
-          "level": 43.55,
-          "impulse": -1.42,
-          "direction": "cooling",
+          "level": 43.8,
+          "impulse": -0.66,
+          "direction": "static",
           "coverage": 1.0,
           "source_period": "2026-07",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-08",
-          "level": 44.55,
-          "impulse": 1.08,
-          "direction": "warming",
+          "level": 44.54,
+          "impulse": 0.97,
+          "direction": "static",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-09",
-          "level": 40.05,
-          "impulse": -4.41,
+          "level": 41.2,
+          "impulse": -3.12,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-09",
@@ -2954,8 +2935,8 @@
         },
         {
           "period": "2026-10",
-          "level": 44.96,
-          "impulse": 4.48,
+          "level": 44.59,
+          "impulse": 3.24,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -2963,8 +2944,8 @@
         },
         {
           "period": "2026-11",
-          "level": 45.16,
-          "impulse": 4.9,
+          "level": 44.84,
+          "impulse": 3.77,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-11",
@@ -2972,8 +2953,8 @@
         },
         {
           "period": "2026-12",
-          "level": 45.16,
-          "impulse": 4.9,
+          "level": 44.84,
+          "impulse": 3.77,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-11",
@@ -3280,7 +3261,7 @@
           "level": 29.0,
           "impulse": null,
           "direction": "static",
-          "coverage": 0.2,
+          "coverage": 0.6,
           "source_period": "2025-Q3",
           "provenance": "reconstructed"
         },
@@ -3289,7 +3270,7 @@
           "level": 29.0,
           "impulse": null,
           "direction": "static",
-          "coverage": 0.2,
+          "coverage": 0.6,
           "source_period": "2025-Q3",
           "provenance": "reconstructed"
         },
@@ -3298,7 +3279,7 @@
           "level": 29.0,
           "impulse": null,
           "direction": "static",
-          "coverage": 0.2,
+          "coverage": 0.6,
           "source_period": "2025-Q3",
           "provenance": "reconstructed"
         },
@@ -3307,13 +3288,13 @@
           "level": 42.0,
           "impulse": 26.0,
           "direction": "warming",
-          "coverage": 0.2,
+          "coverage": 0.6,
           "source_period": "2025-Q4",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-01",
-          "level": 50.88,
+          "level": 46.44,
           "impulse": 26.0,
           "direction": "warming",
           "coverage": 1.0,
@@ -3322,8 +3303,8 @@
         },
         {
           "period": "2026-02",
-          "level": 51.2,
-          "impulse": 5.84,
+          "level": 46.6,
+          "impulse": 15.92,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-02",
@@ -3331,90 +3312,90 @@
         },
         {
           "period": "2026-03",
-          "level": 54.47,
-          "impulse": 0.88,
-          "direction": "static",
+          "level": 56.73,
+          "impulse": 4.44,
+          "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-Q1",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-04",
-          "level": 54.23,
-          "impulse": 0.96,
-          "direction": "static",
+          "level": 56.61,
+          "impulse": 4.48,
+          "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-04",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-05",
-          "level": 53.48,
-          "impulse": 0.72,
-          "direction": "static",
+          "level": 56.24,
+          "impulse": 4.36,
+          "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-05",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-06",
-          "level": 53.65,
-          "impulse": 0.12,
-          "direction": "static",
+          "level": 57.07,
+          "impulse": -2.44,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-Q2",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-07",
-          "level": 53.78,
-          "impulse": -0.84,
-          "direction": "static",
+          "level": 57.14,
+          "impulse": -2.92,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-07",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-08",
-          "level": 54.42,
-          "impulse": -0.36,
-          "direction": "static",
+          "level": 57.46,
+          "impulse": -2.68,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-09",
-          "level": 54.42,
-          "impulse": -0.36,
-          "direction": "static",
+          "level": 57.46,
+          "impulse": -2.68,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-10",
-          "level": 54.42,
-          "impulse": -0.36,
-          "direction": "static",
+          "level": 57.46,
+          "impulse": -2.68,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-11",
-          "level": 54.42,
-          "impulse": -0.36,
-          "direction": "static",
+          "level": 57.46,
+          "impulse": -2.68,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-12",
-          "level": 54.42,
-          "impulse": -0.36,
-          "direction": "static",
+          "level": 57.46,
+          "impulse": -2.68,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
           "provenance": "reconstructed"
@@ -3423,7 +3404,7 @@
       "Consumer": [
         {
           "period": "2025-09",
-          "level": 51.77,
+          "level": 52.76,
           "impulse": null,
           "direction": "static",
           "coverage": 1.0,
@@ -3432,8 +3413,8 @@
         },
         {
           "period": "2025-10",
-          "level": 44.15,
-          "impulse": -15.34,
+          "level": 47.26,
+          "impulse": -11.12,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2025-10",
@@ -3441,8 +3422,8 @@
         },
         {
           "period": "2025-11",
-          "level": 48.76,
-          "impulse": 21.01,
+          "level": 48.94,
+          "impulse": 10.01,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2025-11",
@@ -3450,8 +3431,8 @@
         },
         {
           "period": "2025-12",
-          "level": 38.51,
-          "impulse": -35.94,
+          "level": 40.85,
+          "impulse": -22.58,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2025-12",
@@ -3459,8 +3440,8 @@
         },
         {
           "period": "2026-01",
-          "level": 39.25,
-          "impulse": 17.08,
+          "level": 41.23,
+          "impulse": 13.61,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-01",
@@ -3468,8 +3449,8 @@
         },
         {
           "period": "2026-02",
-          "level": 28.99,
-          "impulse": -12.71,
+          "level": 35.61,
+          "impulse": -8.85,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-02",
@@ -3477,8 +3458,8 @@
         },
         {
           "period": "2026-03",
-          "level": 31.27,
-          "impulse": 5.59,
+          "level": 39.53,
+          "impulse": 10.9,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-03",
@@ -3486,8 +3467,8 @@
         },
         {
           "period": "2026-04",
-          "level": 33.28,
-          "impulse": 12.72,
+          "level": 41.44,
+          "impulse": 3.16,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-04",
@@ -3495,8 +3476,8 @@
         },
         {
           "period": "2026-05",
-          "level": 43.23,
-          "impulse": 9.47,
+          "level": 48.25,
+          "impulse": 3.79,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-05",
@@ -3504,8 +3485,8 @@
         },
         {
           "period": "2026-06",
-          "level": 40.77,
-          "impulse": -28.8,
+          "level": 44.65,
+          "impulse": -17.2,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-06",
@@ -3513,17 +3494,17 @@
         },
         {
           "period": "2026-07",
-          "level": 36.36,
-          "impulse": 7.26,
-          "direction": "warming",
+          "level": 37.53,
+          "impulse": -6.35,
+          "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-07",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-08",
-          "level": 29.66,
-          "impulse": 1.3,
+          "level": 32.0,
+          "impulse": 6.84,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-08",
@@ -3531,17 +3512,17 @@
         },
         {
           "period": "2026-09",
-          "level": 32.06,
-          "impulse": -0.98,
-          "direction": "static",
+          "level": 33.33,
+          "impulse": 3.97,
+          "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-09",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-10",
-          "level": 31.91,
-          "impulse": 6.45,
+          "level": 33.22,
+          "impulse": 9.29,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -3549,8 +3530,8 @@
         },
         {
           "period": "2026-11",
-          "level": 31.91,
-          "impulse": 6.45,
+          "level": 33.22,
+          "impulse": 9.29,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -3558,8 +3539,8 @@
         },
         {
           "period": "2026-12",
-          "level": 31.91,
-          "impulse": 6.45,
+          "level": 33.22,
+          "impulse": 9.29,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -4991,125 +4972,6 @@
           },
           "Consumer": {
             "level": 33.22,
-            "as_of": "2026-10"
-          }
-        }
-      },
-      "note": "Observed published score state. Not a reconstructed monthly path and not a historical real-time vintage of earlier months."
-    },
-    {
-      "kind": "published",
-      "source": "data/temperature_scores.json",
-      "observed_from": "current_published_state",
-      "scoring_cutoff": "2026-12",
-      "score_inputs_latest_reference_period": "2026-12",
-      "last_refresh_date": "2026-12-11",
-      "countries": {
-        "US": {
-          "Inflation": {
-            "level": 70.32,
-            "as_of": "2026-10"
-          },
-          "Labor": {
-            "level": 53.8,
-            "as_of": "2026-11"
-          },
-          "Activity": {
-            "level": 56.57,
-            "as_of": "2026-11"
-          },
-          "Consumer": {
-            "level": 53.75,
-            "as_of": "2026-12"
-          }
-        },
-        "CA": {
-          "Inflation": {
-            "level": 54.68,
-            "as_of": "2026-10"
-          },
-          "Labor": {
-            "level": 42.33,
-            "as_of": "2026-11"
-          },
-          "Activity": {
-            "level": 50.21,
-            "as_of": "2026-10"
-          },
-          "Consumer": {
-            "level": 49.8,
-            "as_of": "2026-09"
-          }
-        },
-        "AU": {
-          "Inflation": {
-            "level": 67.25,
-            "as_of": "2026-09"
-          },
-          "Labor": {
-            "level": 43.5,
-            "as_of": "2026-10"
-          },
-          "Activity": {
-            "level": 50.0,
-            "as_of": "2026-08"
-          },
-          "Consumer": {
-            "level": 52.18,
-            "as_of": "2026-09"
-          }
-        },
-        "NZ": {
-          "Inflation": {
-            "level": 64.25,
-            "as_of": "2026-Q2"
-          },
-          "Labor": {
-            "level": 36.51,
-            "as_of": "2026-Q2"
-          },
-          "Activity": {
-            "level": 52.21,
-            "as_of": "2026-10"
-          },
-          "Consumer": {
-            "level": 43.74,
-            "as_of": "2026-08"
-          }
-        },
-        "EA": {
-          "Inflation": {
-            "level": 61.5,
-            "as_of": "2026-11"
-          },
-          "Labor": {
-            "level": 45.95,
-            "as_of": "2026-10"
-          },
-          "Activity": {
-            "level": 53.4,
-            "as_of": "2026-Q3"
-          },
-          "Consumer": {
-            "level": 45.16,
-            "as_of": "2026-11"
-          }
-        },
-        "JP": {
-          "Inflation": {
-            "level": 52.5,
-            "as_of": "2026-09"
-          },
-          "Labor": {
-            "level": 54.78,
-            "as_of": "2026-09"
-          },
-          "Activity": {
-            "level": 54.42,
-            "as_of": "2026-08"
-          },
-          "Consumer": {
-            "level": 31.91,
             "as_of": "2026-10"
           }
         }

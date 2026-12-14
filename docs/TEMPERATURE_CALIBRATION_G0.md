@@ -28,8 +28,8 @@ Display mapping 1–20 Cold / 21–40 Cool / 41–60 Neutral / 61–80 Warm / 81
 - **US Inflation:** Core PCE 100%. CPI/PPI only via BEA-mapped Core PCE bridge (`docs/US_INFLATION_SCORE_V1.md`).
 - **CA/AU/NZ Inflation:** underlying 60% / headline 40%.
 - **Labor (all):** unemployment 70% / wages 20% / employment or payrolls 10% (`docs/LABOR_SCORE_V1.md`).
-- **Activity:** GDP/domestic demand 60% / business surveys 40%. US survey block: services 70% / manufacturing 30% → 28% / 12% of Activity (`docs/ACTIVITY_SCORE_V1.md`). **Superseded 2026-12-14:** GDP 20% / surveys 80% (US 56% / 24%); see `docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md`.
-- **Consumer:** retail 25% / income 25% / spending 25% / confidence 25% (`docs/CONSUMER_SCORE_V1.md`). **Superseded 2026-12-14:** retail 35% / spending 35% / confidence 20% / income 10%; see `docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md`.
+- **Activity:** GDP/domestic demand 60% / business surveys 40%. US survey block: services 70% / manufacturing 30% → 28% / 12% of Activity (`docs/ACTIVITY_SCORE_V1.md`).
+- **Consumer:** retail 25% / income 25% / spending 25% / confidence 25% (`docs/CONSUMER_SCORE_V1.md`).
 
 Missing inputs reduce coverage; never renormalize.
 

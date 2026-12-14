@@ -273,8 +273,7 @@ class TemperatureLevelEngineTest(unittest.TestCase):
     def test_missing_component_reduces_coverage_not_fifty(self) -> None:
         computed = compute_state(self.cal, self.histories, cutoff="2026-09")
         au_consumer = computed["countries"]["AU"]["Consumer"]
-        # AU retail (weight 0.35 since 2026-12-14) is not published, so coverage is 0.65.
-        self.assertAlmostEqual(au_consumer["coverage"], 0.65, places=3)
+        self.assertAlmostEqual(au_consumer["coverage"], 0.75, places=3)
         retail = au_consumer["component_state"]["retail"]
         self.assertFalse(retail["observed"])
         self.assertNotIn(retail.get("level"), (50, 50.0))
@@ -370,14 +369,11 @@ class ActivityTransformTest(unittest.TestCase):
                 self.assertAlmostEqual(res.transform_value or 0, 54.5, delta=0.05)
                 self.assertAlmostEqual(res.impulse or 0, 1.3, delta=0.05)
 
-    def test_us_activity_weights(self) -> None:
-        # 2026-12-14: monthly surveys lead, quarterly GDP is the slow cross-check.
-        # Surveys keep their 70/30 services/manufacturing split.
+    def test_us_activity_weights_unchanged(self) -> None:
         weights = self.cal["weights"]["US"]["Activity"]
-        self.assertAlmostEqual(weights["gdp_domestic_demand"], 0.2)
-        self.assertAlmostEqual(weights["services_surveys"], 0.56)
-        self.assertAlmostEqual(weights["manufacturing_surveys"], 0.24)
-        self.assertAlmostEqual(sum(weights.values()), 1.0)
+        self.assertAlmostEqual(weights["gdp_domestic_demand"], 0.6)
+        self.assertAlmostEqual(weights["services_surveys"], 0.28)
+        self.assertAlmostEqual(weights["manufacturing_surveys"], 0.12)
 
     def test_ivey_not_scored_when_conflict_series_only(self) -> None:
         spec = self.cal["components"]["CA.Activity.business_surveys"]
@@ -625,12 +621,11 @@ class JapanConsumerCalibrationTest(unittest.TestCase):
         cls.cal = load_calibration()
         cls.histories = load_history()
 
-    def test_consumer_weights(self) -> None:
-        # 2026-12-14: retail and spending lead, income is the weak link.
+    def test_consumer_weights_unchanged(self) -> None:
         weights = self.cal["weights"]["JP"]["Consumer"]
         self.assertEqual(
             weights,
-            {"retail": 0.35, "income": 0.1, "spending": 0.35, "confidence": 0.2},
+            {"retail": 0.25, "income": 0.25, "spending": 0.25, "confidence": 0.25},
         )
 
     def test_flow_level_is_trailing_mean_impulse_is_identity(self) -> None:
@@ -798,34 +793,29 @@ class JapanConsumerCalibrationTest(unittest.TestCase):
         self.assertEqual(jp_consumer_findings, [])
 
     def test_frozen_fies_collapse_pins_smoothed_level(self) -> None:
-        """One frozen FIES collapse prints 37.62 smoothed, not the identity floor.
-
-        37.62 under the 2026-12-14 Consumer weights (35/35/20/10); it was 36.25
-        under four equal parts.
-        """
+        """One frozen FIES collapse prints 36.25 smoothed, not the 25.5 identity floor."""
         histories = _frozen_jp_fies_sawtooth_histories(self.cal)
         paths = build_paths(self.cal, histories)
         levels = _jp_consumer_levels(paths)
-        expected_smoothed = [50.0] * 10 + [37.62, 37.62, 37.62]
+        expected_smoothed = [50.0] * 10 + [36.25, 36.25, 36.25]
         self.assertEqual(len(levels), len(expected_smoothed))
         for actual, expected in zip(levels, expected_smoothed):
             self.assertAlmostEqual(actual, expected, places=2)
 
         identity_paths = build_paths(_identity_jp_flow_calibration(self.cal), histories)
         identity_levels = _jp_consumer_levels(identity_paths)
-        expected_identity = [50.0] * 10 + [27.95, 50.0, 50.0]
+        expected_identity = [50.0] * 10 + [25.5, 50.0, 50.0]
         self.assertEqual(len(identity_levels), len(expected_identity))
         for actual, expected in zip(identity_levels, expected_identity):
             self.assertAlmostEqual(actual, expected, places=2)
 
         smoothed_jumps = [abs(b - a) for a, b in zip(levels, levels[1:])]
         identity_jumps = [abs(b - a) for a, b in zip(identity_levels, identity_levels[1:])]
-        self.assertAlmostEqual(max(smoothed_jumps), 12.38, places=2)
-        self.assertAlmostEqual(max(identity_jumps), 22.05, places=2)
+        self.assertAlmostEqual(max(smoothed_jumps), 13.75, places=2)
+        self.assertAlmostEqual(max(identity_jumps), 24.5, places=2)
         self.assertLess(max(smoothed_jumps), max(identity_jumps))
-        # The identity floor is 27.95 under the 2026-12-14 weights; smoothed stays well above it.
-        self.assertGreater(min(levels), 30.0)
-        self.assertLess(min(identity_levels), 30.0)
+        self.assertGreater(min(levels), 26.5)
+        self.assertLess(min(identity_levels), 26.5)
 
         smoothed_findings = [
             f

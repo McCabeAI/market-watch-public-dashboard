@@ -177,14 +177,8 @@ def load_catalog(
     *,
     baseline_path: Path = BASELINE_CATALOG_PATH,
     fragments_dir: Path = FRAGMENTS_DIR,
-    calibration: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Baseline plus optional country fragment overlays.
-
-    ``calibration`` is the calibration the catalog weights are checked against.
-    It defaults to the live one. A frozen replay passes the calibration it was
-    frozen with, so a later weights change cannot invalidate the frozen catalog.
-    """
+    """Baseline plus optional country fragment overlays."""
     baseline = load_baseline_catalog(baseline_path)
     merged = json.loads(json.dumps(baseline))
     by_id = index_series_rows(merged["series"])
@@ -198,7 +192,7 @@ def load_catalog(
                 by_id[row["id"]] = {**by_id[row["id"]], **row}
 
     merged["series"] = list(by_id.values())
-    validate_catalog_against_baseline(merged, baseline=baseline, calibration=calibration)
+    validate_catalog_against_baseline(merged, baseline=baseline)
     return merged
 
 

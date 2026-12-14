@@ -123,17 +123,17 @@
         }
       },
       "Activity": {
-        "level": 56.57,
-        "impulse": 4.9,
+        "level": 59.53,
+        "impulse": 12.95,
         "direction": "warming",
         "coverage": 1.0,
         "temperature_class": "neutral",
         "as_of": "2026-11",
         "latest_reference_period": "2026-11",
         "components": {
-          "gdp_domestic_demand": 0.2,
-          "services_surveys": 0.56,
-          "manufacturing_surveys": 0.24
+          "gdp_domestic_demand": 0.6,
+          "services_surveys": 0.28,
+          "manufacturing_surveys": 0.12
         },
         "component_state": {
           "gdp_domestic_demand": {
@@ -142,8 +142,8 @@
             "transform_value": 3.25,
             "level": 62.5,
             "impulse": 21.0,
-            "weight": 0.2,
-            "coverage_contribution": 0.2,
+            "weight": 0.6,
+            "coverage_contribution": 0.6,
             "short_window": false,
             "retrieved_at": "2026-11-27T12:04:39Z",
             "release_date": "2026-11-25",
@@ -155,8 +155,8 @@
             "transform_value": 55.0667,
             "level": 55.07,
             "impulse": 1.3,
-            "weight": 0.56,
-            "coverage_contribution": 0.56,
+            "weight": 0.28,
+            "coverage_contribution": 0.28,
             "short_window": false,
             "retrieved_at": "2026-12-11T09:00:45Z",
             "release_date": "2026-12-03",
@@ -168,8 +168,8 @@
             "transform_value": 55.1333,
             "level": 55.13,
             "impulse": -0.1,
-            "weight": 0.24,
-            "coverage_contribution": 0.24,
+            "weight": 0.12,
+            "coverage_contribution": 0.12,
             "short_window": false,
             "retrieved_at": "2026-12-01T20:51:56Z",
             "release_date": "2026-12-01",
@@ -177,23 +177,23 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": 2.81,
-        "direction_6m": "static",
+        "change_6m": 5.9,
+        "direction_6m": "warming",
         "change_6m_from": "2026-06"
       },
       "Consumer": {
-        "level": 53.75,
-        "impulse": 3.34,
+        "level": 51.3,
+        "impulse": 3.9,
         "direction": "warming",
         "coverage": 1.0,
         "temperature_class": "neutral",
         "as_of": "2026-12",
         "latest_reference_period": "2026-12",
         "components": {
-          "retail": 0.35,
-          "income": 0.1,
-          "spending": 0.35,
-          "confidence": 0.2
+          "retail": 0.25,
+          "income": 0.25,
+          "spending": 0.25,
+          "confidence": 0.25
         },
         "component_state": {
           "retail": {
@@ -202,8 +202,8 @@
             "transform_value": 0.8303,
             "level": 69.88,
             "impulse": 8.25,
-            "weight": 0.35,
-            "coverage_contribution": 0.35,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-11-18T09:53:22Z",
             "release_date": null,
@@ -215,8 +215,8 @@
             "transform_value": 0.5048,
             "level": 56.86,
             "impulse": 5.93,
-            "weight": 0.1,
-            "coverage_contribution": 0.1,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-11-27T12:04:39Z",
             "release_date": "2026-11-25",
@@ -228,8 +228,8 @@
             "transform_value": 0.2355,
             "level": 52.75,
             "impulse": -2.8,
-            "weight": 0.35,
-            "coverage_contribution": 0.35,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-11-27T12:04:39Z",
             "release_date": "2026-11-25",
@@ -241,8 +241,8 @@
             "transform_value": 55.7,
             "level": 25.7,
             "impulse": 4.2,
-            "weight": 0.2,
-            "coverage_contribution": 0.2,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-12-11T09:00:45Z",
             "release_date": null,
@@ -250,7 +250,7 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": 3.39,
+        "change_6m": 4.42,
         "direction_6m": "static",
         "change_6m_from": "2026-06"
       }
@@ -371,16 +371,16 @@
         }
       },
       "Activity": {
-        "level": 50.21,
-        "impulse": -2.93,
+        "level": 54.24,
+        "impulse": -7.58,
         "direction": "cooling",
         "coverage": 1.0,
         "temperature_class": "neutral",
         "as_of": "2026-10",
         "latest_reference_period": "2026-10",
         "components": {
-          "gdp_domestic_demand": 0.2,
-          "business_surveys": 0.8
+          "gdp_domestic_demand": 0.6,
+          "business_surveys": 0.4
         },
         "component_state": {
           "gdp_domestic_demand": {
@@ -389,8 +389,8 @@
             "transform_value": 2.6268,
             "level": 58.27,
             "impulse": -12.24,
-            "weight": 0.2,
-            "coverage_contribution": 0.2,
+            "weight": 0.6,
+            "coverage_contribution": 0.6,
             "short_window": false,
             "retrieved_at": "2026-12-01T20:51:56Z",
             "release_date": null,
@@ -402,8 +402,8 @@
             "transform_value": 48.2,
             "level": 48.2,
             "impulse": -0.6,
-            "weight": 0.8,
-            "coverage_contribution": 0.8,
+            "weight": 0.4,
+            "coverage_contribution": 0.4,
             "short_window": false,
             "retrieved_at": "2026-11-05T09:53:53Z",
             "release_date": null,
@@ -411,23 +411,23 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": 0.54,
+        "change_6m": 4.31,
         "direction_6m": "static",
         "change_6m_from": "2026-06"
       },
       "Consumer": {
-        "level": 49.8,
-        "impulse": -4.17,
+        "level": 47.45,
+        "impulse": -9.58,
         "direction": "cooling",
-        "coverage": 0.8,
+        "coverage": 0.75,
         "temperature_class": "neutral",
         "as_of": "2026-09",
         "latest_reference_period": "2026-09",
         "components": {
-          "retail": 0.35,
-          "income": 0.1,
-          "spending": 0.35,
-          "confidence": 0.2
+          "retail": 0.25,
+          "income": 0.25,
+          "spending": 0.25,
+          "confidence": 0.25
         },
         "component_state": {
           "retail": {
@@ -436,8 +436,8 @@
             "transform_value": 0.394,
             "level": 52.43,
             "impulse": 2.65,
-            "weight": 0.35,
-            "coverage_contribution": 0.35,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-11-23T12:00:05Z",
             "release_date": "2026-11-20",
@@ -449,8 +449,8 @@
             "transform_value": 0.3281,
             "level": 39.92,
             "impulse": -26.88,
-            "weight": 0.1,
-            "coverage_contribution": 0.1,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-12-01T20:51:56Z",
             "release_date": null,
@@ -462,8 +462,8 @@
             "transform_value": 0.5,
             "level": 50.0,
             "impulse": -4.5,
-            "weight": 0.35,
-            "coverage_contribution": 0.35,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-12-01T20:51:56Z",
             "release_date": null,
@@ -475,7 +475,7 @@
             "transform_value": null,
             "level": null,
             "impulse": null,
-            "weight": 0.2,
+            "weight": 0.25,
             "coverage_contribution": 0.0,
             "short_window": false,
             "retrieved_at": null,
@@ -484,7 +484,7 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": -10.86,
+        "change_6m": -14.67,
         "direction_6m": "cooling",
         "change_6m_from": "2026-06"
       }
@@ -607,16 +607,16 @@
         }
       },
       "Activity": {
-        "level": 50.0,
-        "impulse": 0.41,
-        "direction": "static",
+        "level": 45.79,
+        "impulse": 2.23,
+        "direction": "warming",
         "coverage": 1.0,
         "temperature_class": "neutral",
         "as_of": "2026-08",
         "latest_reference_period": "2026-08",
         "components": {
-          "gdp_domestic_demand": 0.2,
-          "business_surveys": 0.8
+          "gdp_domestic_demand": 0.6,
+          "business_surveys": 0.4
         },
         "component_state": {
           "gdp_domestic_demand": {
@@ -625,8 +625,8 @@
             "transform_value": 1.4075,
             "level": 41.58,
             "impulse": 4.04,
-            "weight": 0.2,
-            "coverage_contribution": 0.2,
+            "weight": 0.6,
+            "coverage_contribution": 0.6,
             "short_window": false,
             "retrieved_at": "2026-09-21T14:49:33Z",
             "release_date": "2026-09-03",
@@ -638,8 +638,8 @@
             "transform_value": 52.1,
             "level": 52.1,
             "impulse": -0.5,
-            "weight": 0.8,
-            "coverage_contribution": 0.8,
+            "weight": 0.4,
+            "coverage_contribution": 0.4,
             "short_window": false,
             "retrieved_at": "2026-09-21T17:20:30Z",
             "release_date": "2026-09-03",
@@ -647,23 +647,23 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": 1.82,
+        "change_6m": 0.91,
         "direction_6m": "static",
         "change_6m_from": "2026-06"
       },
       "Consumer": {
-        "level": 52.18,
-        "impulse": -9.72,
+        "level": 49.1,
+        "impulse": -1.87,
         "direction": "cooling",
-        "coverage": 0.65,
+        "coverage": 0.75,
         "temperature_class": "neutral",
         "as_of": "2026-09",
         "latest_reference_period": "2026-09",
         "components": {
-          "retail": 0.35,
-          "income": 0.1,
-          "spending": 0.35,
-          "confidence": 0.2
+          "retail": 0.25,
+          "income": 0.25,
+          "spending": 0.25,
+          "confidence": 0.25
         },
         "component_state": {
           "retail": {
@@ -672,7 +672,7 @@
             "transform_value": null,
             "level": null,
             "impulse": null,
-            "weight": 0.35,
+            "weight": 0.25,
             "coverage_contribution": 0.0,
             "short_window": false,
             "retrieved_at": null,
@@ -685,8 +685,8 @@
             "transform_value": 1.1175,
             "level": 49.89,
             "impulse": 12.26,
-            "weight": 0.1,
-            "coverage_contribution": 0.1,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-10-02T09:40:56Z",
             "release_date": "2026-09-03",
@@ -698,8 +698,8 @@
             "transform_value": 0.7,
             "level": 63.0,
             "impulse": -16.0,
-            "weight": 0.35,
-            "coverage_contribution": 0.35,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-10-02T09:40:56Z",
             "release_date": null,
@@ -711,8 +711,8 @@
             "transform_value": 84.4,
             "level": 34.4,
             "impulse": null,
-            "weight": 0.2,
-            "coverage_contribution": 0.2,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-09-21T14:49:33Z",
             "release_date": null,
@@ -832,16 +832,16 @@
         "unemployment_turn": null
       },
       "Activity": {
-        "level": 52.21,
-        "impulse": -5.21,
+        "level": 52.23,
+        "impulse": -16.84,
         "direction": "cooling",
         "coverage": 1.0,
         "temperature_class": "neutral",
         "as_of": "2026-10",
         "latest_reference_period": "2026-10",
         "components": {
-          "gdp_domestic_demand": 0.2,
-          "business_surveys": 0.8
+          "gdp_domestic_demand": 0.6,
+          "business_surveys": 0.4
         },
         "component_state": {
           "gdp_domestic_demand": {
@@ -850,8 +850,8 @@
             "transform_value": 2.2256,
             "level": 52.26,
             "impulse": -28.46,
-            "weight": 0.2,
-            "coverage_contribution": 0.2,
+            "weight": 0.6,
+            "coverage_contribution": 0.6,
             "short_window": false,
             "retrieved_at": "2026-09-21T14:51:02Z",
             "release_date": "2026-09-17",
@@ -863,8 +863,8 @@
             "transform_value": 52.2,
             "level": 52.2,
             "impulse": 0.6,
-            "weight": 0.8,
-            "coverage_contribution": 0.8,
+            "weight": 0.4,
+            "coverage_contribution": 0.4,
             "short_window": true,
             "retrieved_at": "2026-11-16T10:49:50Z",
             "release_date": null,
@@ -872,23 +872,23 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": 2.21,
+        "change_6m": 1.1,
         "direction_6m": "static",
         "change_6m_from": "2026-06"
       },
       "Consumer": {
-        "level": 43.74,
-        "impulse": -11.26,
+        "level": 48.26,
+        "impulse": -4.65,
         "direction": "cooling",
         "coverage": 1.0,
         "temperature_class": "neutral",
         "as_of": "2026-08",
         "latest_reference_period": "2026-08",
         "components": {
-          "retail": 0.35,
-          "income": 0.1,
-          "spending": 0.35,
-          "confidence": 0.2
+          "retail": 0.25,
+          "income": 0.25,
+          "spending": 0.25,
+          "confidence": 0.25
         },
         "component_state": {
           "retail": {
@@ -897,8 +897,8 @@
             "transform_value": -0.5296,
             "level": 34.56,
             "impulse": -22.94,
-            "weight": 0.35,
-            "coverage_contribution": 0.35,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-10-30T10:33:05Z",
             "release_date": null,
@@ -910,8 +910,8 @@
             "transform_value": 2.1,
             "level": 66.5,
             "impulse": 16.5,
-            "weight": 0.1,
-            "coverage_contribution": 0.1,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-09-21T14:51:02Z",
             "release_date": "2026-07-02",
@@ -923,8 +923,8 @@
             "transform_value": 0.1,
             "level": 44.0,
             "impulse": -7.5,
-            "weight": 0.35,
-            "coverage_contribution": 0.35,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-09-21T14:51:02Z",
             "release_date": "2026-09-17",
@@ -936,8 +936,8 @@
             "transform_value": 98.0,
             "level": 48.0,
             "impulse": null,
-            "weight": 0.2,
-            "coverage_contribution": 0.2,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-09-21T14:51:02Z",
             "release_date": null,
@@ -1066,16 +1066,16 @@
         }
       },
       "Activity": {
-        "level": 53.4,
-        "impulse": -1.32,
+        "level": 55.8,
+        "impulse": -6.76,
         "direction": "cooling",
         "coverage": 1.0,
         "temperature_class": "neutral",
         "as_of": "2026-Q3",
         "latest_reference_period": "2026-Q3",
         "components": {
-          "gdp_domestic_demand": 0.2,
-          "business_surveys": 0.8
+          "gdp_domestic_demand": 0.6,
+          "business_surveys": 0.4
         },
         "component_state": {
           "gdp_domestic_demand": {
@@ -1084,8 +1084,8 @@
             "transform_value": 2.2196,
             "level": 58.2,
             "impulse": -12.2,
-            "weight": 0.2,
-            "coverage_contribution": 0.2,
+            "weight": 0.6,
+            "coverage_contribution": 0.6,
             "short_window": false,
             "retrieved_at": "2026-10-30T10:33:05Z",
             "release_date": null,
@@ -1097,8 +1097,8 @@
             "transform_value": 52.2,
             "level": 52.2,
             "impulse": 1.4,
-            "weight": 0.8,
-            "coverage_contribution": 0.8,
+            "weight": 0.4,
+            "coverage_contribution": 0.4,
             "short_window": false,
             "retrieved_at": "2026-11-13T11:22:15Z",
             "release_date": null,
@@ -1106,23 +1106,23 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": 4.09,
-        "direction_6m": "static",
+        "change_6m": 6.07,
+        "direction_6m": "warming",
         "change_6m_from": "2026-06"
       },
       "Consumer": {
-        "level": 45.16,
-        "impulse": 4.9,
+        "level": 44.84,
+        "impulse": 3.77,
         "direction": "warming",
         "coverage": 1.0,
         "temperature_class": "neutral",
         "as_of": "2026-11",
         "latest_reference_period": "2026-11",
         "components": {
-          "retail": 0.35,
-          "income": 0.1,
-          "spending": 0.35,
-          "confidence": 0.2
+          "retail": 0.25,
+          "income": 0.25,
+          "spending": 0.25,
+          "confidence": 0.25
         },
         "component_state": {
           "retail": {
@@ -1131,8 +1131,8 @@
             "transform_value": 0.0333,
             "level": 44.67,
             "impulse": 14.67,
-            "weight": 0.35,
-            "coverage_contribution": 0.35,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-12-11T09:00:45Z",
             "release_date": null,
@@ -1144,8 +1144,8 @@
             "transform_value": 0.14,
             "level": 44.6,
             "impulse": 0.9,
-            "weight": 0.1,
-            "coverage_contribution": 0.1,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-10-29T08:24:31Z",
             "release_date": null,
@@ -1157,8 +1157,8 @@
             "transform_value": 0.3,
             "level": 47.0,
             "impulse": -1.5,
-            "weight": 0.35,
-            "coverage_contribution": 0.35,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-12-11T09:00:45Z",
             "release_date": null,
@@ -1170,8 +1170,8 @@
             "transform_value": -16.9,
             "level": 43.1,
             "impulse": 1.0,
-            "weight": 0.2,
-            "coverage_contribution": 0.2,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-11-27T12:04:39Z",
             "release_date": null,
@@ -1179,7 +1179,7 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": 0.1,
+        "change_6m": 0.16,
         "direction_6m": "static",
         "change_6m_from": "2026-06"
       }
@@ -1302,16 +1302,16 @@
         }
       },
       "Activity": {
-        "level": 54.42,
-        "impulse": -0.36,
-        "direction": "static",
+        "level": 57.46,
+        "impulse": -2.68,
+        "direction": "cooling",
         "coverage": 1.0,
         "temperature_class": "neutral",
         "as_of": "2026-08",
         "latest_reference_period": "2026-08",
         "components": {
-          "gdp_domestic_demand": 0.2,
-          "business_surveys": 0.8
+          "gdp_domestic_demand": 0.6,
+          "business_surveys": 0.4
         },
         "component_state": {
           "gdp_domestic_demand": {
@@ -1320,8 +1320,8 @@
             "transform_value": 1.65,
             "level": 60.5,
             "impulse": -5.0,
-            "weight": 0.2,
-            "coverage_contribution": 0.2,
+            "weight": 0.6,
+            "coverage_contribution": 0.6,
             "short_window": false,
             "retrieved_at": "2026-09-21T22:23:30Z",
             "release_date": null,
@@ -1333,8 +1333,8 @@
             "transform_value": 52.9,
             "level": 52.9,
             "impulse": 0.8,
-            "weight": 0.8,
-            "coverage_contribution": 0.8,
+            "weight": 0.4,
+            "coverage_contribution": 0.4,
             "short_window": false,
             "retrieved_at": "2026-09-21T22:23:58Z",
             "release_date": "2026-09-03",
@@ -1342,23 +1342,23 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": 0.77,
+        "change_6m": 0.39,
         "direction_6m": "static",
         "change_6m_from": "2026-06"
       },
       "Consumer": {
-        "level": 31.91,
-        "impulse": 6.45,
+        "level": 33.22,
+        "impulse": 9.29,
         "direction": "warming",
         "coverage": 1.0,
         "temperature_class": "cool",
         "as_of": "2026-10",
         "latest_reference_period": "2026-10",
         "components": {
-          "retail": 0.35,
-          "income": 0.1,
-          "spending": 0.35,
-          "confidence": 0.2
+          "retail": 0.25,
+          "income": 0.25,
+          "spending": 0.25,
+          "confidence": 0.25
         },
         "component_state": {
           "retail": {
@@ -1367,8 +1367,8 @@
             "transform_value": 2.9667,
             "level": 54.58,
             "impulse": 15.0,
-            "weight": 0.35,
-            "coverage_contribution": 0.35,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-11-30T10:13:17Z",
             "release_date": null,
@@ -1380,8 +1380,8 @@
             "transform_value": 1.0,
             "level": 30.0,
             "impulse": 26.25,
-            "weight": 0.1,
-            "coverage_contribution": 0.1,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-11-10T09:50:36Z",
             "release_date": null,
@@ -1393,8 +1393,8 @@
             "transform_value": -2.3333,
             "level": 1.0,
             "impulse": -4.0,
-            "weight": 0.35,
-            "coverage_contribution": 0.35,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-11-10T09:50:36Z",
             "release_date": null,
@@ -1406,8 +1406,8 @@
             "transform_value": 35.4,
             "level": 47.3,
             "impulse": -0.1,
-            "weight": 0.2,
-            "coverage_contribution": 0.2,
+            "weight": 0.25,
+            "coverage_contribution": 0.25,
             "short_window": false,
             "retrieved_at": "2026-10-05T10:08:21Z",
             "release_date": null,
@@ -1415,7 +1415,7 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": -8.86,
+        "change_6m": -11.43,
         "direction_6m": "cooling",
         "change_6m_from": "2026-06"
       }
