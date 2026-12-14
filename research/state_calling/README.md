@@ -97,6 +97,8 @@ Activity acceleration is still not callable by any reading here.
 | Monthly, six months annualized | 76 / 74 | 1.41 | 80 / 82 |
 | Monthly, equal blend of three and six | 80 / 78 | 1.60 | 87 / 85 |
 
+The two first-published columns above use each measure's own history (quarterly from 2012-11, monthly from 2015-03). `first_release_same_dates` in the results file repeats all five on the identical 141 month-ends, to one decimal (all / without 2020-21 / before 2020 / 2022 on): quarterly last two quarters 66.5 / 68.2 / 80.0 / 53.0; latest quarter 69.4 / 70.3 / 71.9 / 67.0; three months 82.2 / 80.2 / 74.3 / 88.1; six months 80.3 / 82.4 / 81.7 / 83.3; blend 86.5 / 84.9 / 81.9 / 89.6. Before 2020 the quarterly average and the blend are level; the gap opens from 2022.
+
 The first-published sample is 141 month-ends from 2015-03 (43 slow, 53 fast). The price base of the vintage levels changes across releases (2007, 2012, 2017 dollars), so only growth rates within one release are used. The first-published three-month rate was within half a point of today's revised figure in 35% of months.
 
 ## Limits

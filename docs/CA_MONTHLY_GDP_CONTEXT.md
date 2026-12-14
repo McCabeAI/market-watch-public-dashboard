@@ -38,6 +38,18 @@ Statistics Canada keeps every release of monthly GDP by industry (real-time tabl
 | Monthly, six months annualized | 80 | 82 | 79 / 77 | 0.9 pts |
 | Monthly, equal blend (**scored now**) | 87 | 85 | 83 / 81 | 1.0 pts |
 
+The quarterly rows above start in 2012-11 and the monthly rows in 2015-03, so they are not on the same dates. On the **identical 141 month-ends** (2015-03 to 2026-11, every measure present; `first_release_same_dates` in the results file):
+
+| GDP measurement, as first published | all 141 months | without 2020-21 | before 2020 | 2022 on |
+|---|---|---|---|---|
+| Quarterly, last two quarters (scored before) | 66.5 | 68.2 | 80.0 | 53.0 |
+| Quarterly, latest quarter | 69.4 | 70.3 | 71.9 | 67.0 |
+| Monthly, three months annualized | 82.2 | 80.2 | 74.3 | 88.1 |
+| Monthly, six months annualized | 80.3 | 82.4 | 81.7 | 83.3 |
+| Monthly, equal blend (**scored now**) | 86.5 | 84.9 | 81.9 | 89.6 |
+
+Slow / fast months behind each column: 43 / 53, 38 / 36, 20 / 21, 18 / 15. Read plainly: before 2020 the old quarterly measure did about as well as the blend (80.0 against 81.9, on 41 months); most of the blend's advantage comes from 2022 on, where the quarterly measure was close to a coin. The sub-periods are small.
+
 The gain is not a product of revisions: on first-published data the blend ranks slow against fast months better than either leg and far better than quarterly GDP. The first-published three-month rate was within half a point of today's revised figure in only 35% of months (mean revision 1.1 points), which is the second reason not to score three months alone. The sample is 2015 on, one long expansion plus 2020, so it is thinner than the revised test.
 
 The Activity-score rows in the earlier version of this note were **stand-ins** (Bank of Canada survey in the survey slot) and are kept in `research/state_calling/README.md`.
@@ -59,6 +71,9 @@ One rule, `revision_policy: newest_retrieval_wins` on the component:
 
 - Every run restates all six window months at the vintage Statistics Canada publishes that day. A changed value is appended as a revision row and the newest row for a month is the one scored, so one window is always one vintage.
 - A print retrieved from the source **before** the row already in history is an older vintage (a replayed launch, a stale store row). The bridge skips it as `older_vintage_not_applied` instead of appending it on top of the newer row.
+- **One response at a time.** The merge reads every print the observation store holds, from many Statistics Canada responses. Only the newest response may write, and only if it carries all six consecutive window months itself (a month whose value did not change counts: the store records the newer payload against it). If the newest response lacks a month, nothing from it is applied and the skip reason is `incomplete_window_not_applied`: history keeps the last complete vintage. An older stored print can never fill the missing month. Prints from earlier responses are `older_vintage_not_applied`.
+- **Revised and revised back.** A print is a duplicate only against the value in force (the newest row for that month). A figure revised from A to B and later back to A ends at A; before, the old A row made the new A look like a duplicate and B stayed.
+- Neither skip reason blocks a launch (`scripts/market_watch_launch/lineage.py`): the score holds at the last complete vintage and reconciliation reports the newer source as not scored.
 - Reconciliation reports a stored monthly print that is newer than the scored one as `newer_source_not_scored`. A newer quarterly print alone reports `frequency_split_context`.
 
 ## Backfill

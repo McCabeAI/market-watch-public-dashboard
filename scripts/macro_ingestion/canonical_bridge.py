@@ -284,9 +284,17 @@ def merge_scored_points(
     # Forward-only source rewrite uses history as this merge started, so a
     # newer month appended first does not freeze the previous new month out.
     retail_gates: dict[str, tuple[str | None, float | None] | None] = {}
+    # One-response rule for components scored on a complete window under
+    # "newest_retrieval_wins": only the newest source response may write, and
+    # only when it carries the whole window by itself.
+    window_gate = _complete_window_gate(points, calibration)
 
     for point in points:
         point_id = _skip_id(point)
+        gate_reason = window_gate.get(id(point))
+        if gate_reason is not None:
+            skipped.append({"id": point_id, "reason": gate_reason})
+            continue
         catalog_for_gate = str(point.get("catalog_id") or point.get("id") or "")
         if catalog_for_gate not in retail_gates:
             retail_gates[catalog_for_gate] = _latest_scored_gate(
@@ -382,7 +390,16 @@ def merge_scored_points(
         same_period = [r for r in matching if r.get("reference_period") == period]
 
         if same_period:
-            for row in same_period:
+            # Under "newest_retrieval_wins" only the value in force (the last
+            # row, the one scoring reads) can make a print a duplicate. An
+            # earlier superseded row with the same value must not: a figure
+            # revised from A to B and back to A has to end at A.
+            duplicate_against = (
+                same_period[-1:]
+                if spec.get("revision_policy") == "newest_retrieval_wins"
+                else same_period
+            )
+            for row in duplicate_against:
                 existing_value = _finite_value(row.get("value"))
                 if existing_value is not None and values_close(existing_value, value):
                     skipped.append({"id": point_id, "reason": "duplicate_value"})
@@ -499,6 +516,116 @@ def merge_scored_points(
         "skipped": skipped,
         "countries_changed": sorted(countries_changed),
     }
+
+
+def _response_ids(point: dict[str, Any]) -> set[str]:
+    """Raw-payload hashes this print was seen in (its own and later aliases)."""
+    ids: set[str] = set()
+    sha = point.get("raw_sha256")
+    if isinstance(sha, str) and sha:
+        ids.add(sha)
+    for alias in point.get("raw_sha256_aliases") or []:
+        if isinstance(alias, str) and alias:
+            ids.add(alias)
+    return ids
+
+
+def _approved_identity(
+    point: dict[str, Any], catalog_id: str, spec: dict[str, Any], calibration: dict[str, Any]
+) -> bool:
+    """True when the print carries the approved source or score identity."""
+    from scripts.run_state.identity import projection_for
+
+    series_id = str(point.get("series_id") or "")
+    transformation = str(point.get("transformation") or "")
+    pairs = {(str(spec.get("series_id") or ""), str(spec.get("source_transformation") or ""))}
+    projection = projection_for(catalog_id, calibration)
+    if projection is not None:
+        pairs.add((projection.source_series_id or "", projection.source_transformation))
+        pairs.add((projection.score_series_id or "", projection.score_transformation))
+    return (series_id, transformation) in pairs
+
+
+def _complete_window_gate(
+    points: list[dict[str, Any]], calibration: dict[str, Any]
+) -> dict[int, str]:
+    """Skip reasons, keyed by ``id(point)``, for prints the one-response rule bars.
+
+    Applies to components whose calibration sets both ``require_complete_window``
+    and ``revision_policy: newest_retrieval_wins`` (Canadian monthly GDP).
+
+    The points handed to the merge are every print the observation store holds,
+    from many source responses. Left alone, a newest response that lacks a
+    month would be completed silently by an older response's print of that
+    month, and the window would be scored as fully observed. So:
+
+    * the newest response is the one that holds the most recently retrieved
+      print. Its members are the prints seen in that same raw payload (the
+      store aliases an unchanged value to each later payload that repeats it),
+      or, for prints with no payload hash, the prints of the same retrieval;
+    * if those members do not cover every month of the scoring window, ending
+      at the response's own latest month, nothing from this component is
+      applied (``incomplete_window_not_applied``): history keeps the last
+      complete vintage rather than mixing two;
+    * otherwise only the members are applied; prints from earlier responses
+      are ``older_vintage_not_applied``.
+    """
+    from scripts.temperature_level import _n_periods_for_transform, month_before
+
+    out: dict[int, str] = {}
+    by_catalog: dict[str, list[tuple[int, dict[str, Any]]]] = {}
+    for index, point in enumerate(points):
+        catalog_id = str(point.get("catalog_id") or point.get("id") or "")
+        spec = calibration.get("components", {}).get(catalog_id)
+        if not isinstance(spec, dict):
+            continue
+        if not spec.get("require_complete_window"):
+            continue
+        if spec.get("revision_policy") != "newest_retrieval_wins":
+            continue
+        period = point.get("period")
+        if not isinstance(period, str):
+            continue
+        try:
+            kind = parse_period(period)[0]
+        except ValueError:
+            continue
+        scored_kind = "M" if int(spec.get("periods_per_year", 12)) == 12 else "Q"
+        if kind != scored_kind:
+            continue  # the other frequency of a split is context, not scored
+        if not _approved_identity(point, catalog_id, spec, calibration):
+            continue  # mislabelled prints keep their own mismatch reasons
+        by_catalog.setdefault(catalog_id, []).append((index, point))
+
+    for catalog_id, indexed in by_catalog.items():
+        spec = calibration["components"][catalog_id]
+        want = _n_periods_for_transform(str(spec.get("scoring_transform") or ""), spec)
+        _, newest = max(
+            indexed, key=lambda item: (str(item[1].get("retrieved_at") or ""), item[0])
+        )
+        if newest.get("raw_sha256"):
+            response_id = str(newest["raw_sha256"])
+            members = [p for _, p in indexed if response_id in _response_ids(p)]
+        else:
+            stamp = str(newest.get("retrieved_at") or "")
+            members = [
+                p
+                for _, p in indexed
+                if not _response_ids(p) and str(p.get("retrieved_at") or "") == stamp
+            ]
+        periods = {str(p["period"]) for p in members}
+        cursor: str | None = max(periods, key=period_sort_key)
+        covered = 0
+        while cursor is not None and cursor in periods and covered < want:
+            covered += 1
+            cursor = month_before(cursor)
+        member_ids = {id(p) for p in members}
+        for _, point in indexed:
+            if covered < want:
+                out[id(point)] = "incomplete_window_not_applied"
+            elif id(point) not in member_ids:
+                out[id(point)] = "older_vintage_not_applied"
+    return out
 
 
 def _older_vintage_than_history(

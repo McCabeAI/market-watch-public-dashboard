@@ -55,6 +55,13 @@ _NON_BLOCKING_SKIP_REASONS = frozenset(
         "ambiguous_confidence_period",
         "frequency_split_context",
         "source_not_in_store",
+        # One-response rule (Canadian monthly GDP): a print superseded by a
+        # newer source response, or a response that does not carry the whole
+        # scoring window. History keeps the last complete vintage; the merge
+        # result and score reconciliation report it. Neither is a mislabelled
+        # source, so neither blocks a launch.
+        "older_vintage_not_applied",
+        "incomplete_window_not_applied",
     }
 )
 

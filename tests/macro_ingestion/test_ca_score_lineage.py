@@ -420,7 +420,23 @@ class CaScoreLineageTests(unittest.TestCase):
             "transformation": GDP_COMPOUND_TF,
         }
         original = dict(point)
-        result = merge_scored_points(work, cal, [point], checked_at=CHECKED_AT)
+        # One month alone is an incomplete response: the scored window is six
+        # months and must come from one source response, so nothing is applied.
+        alone = merge_scored_points(copy.deepcopy(histories), cal, [dict(point)], checked_at=CHECKED_AT)
+        self.assertEqual(len(alone["appended"]), 0)
+        self.assertEqual({s["reason"] for s in alone["skipped"]}, {"incomplete_window_not_applied"})
+        # The whole window in one response: the five earlier months repeat the
+        # stored values, the new month is appended under the score identity.
+        stored = {
+            r["reference_period"]: float(r["value"])
+            for r in histories["CA"]["components"]["Activity.gdp_domestic_demand"]["observations"]
+            if r.get("series_id") == GDP_MONTHLY_SCORING_SERIES
+        }
+        window = [
+            dict(original, period=p, value=stored[p])
+            for p in ("2026-05", "2026-06", "2026-07", "2026-08", "2026-09")
+        ] + [point]
+        result = merge_scored_points(work, cal, window, checked_at=CHECKED_AT)
         self.assertEqual(len(result["appended"]), 1)
         row = work["CA"]["components"]["Activity.gdp_domestic_demand"]["observations"][-1]
         self.assertEqual(row["reference_period"], "2026-10")

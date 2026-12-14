@@ -144,6 +144,11 @@ def points_from_observation_stores(
                 "latest_release_vintage": obs.get("latest_release_vintage"),
                 "retrieved_at": obs.get("retrieved_at") or checked_at,
             }
+            aliases = obs.get("raw_sha256_aliases")
+            if isinstance(aliases, list) and aliases:
+                # Later payloads that repeated this value unchanged: the merge
+                # uses them to tell which prints one source response carried.
+                candidate["raw_sha256_aliases"] = list(aliases)
             binding = obs.get("period_binding")
             if isinstance(binding, str) and binding:
                 candidate["period_binding"] = binding

@@ -68,6 +68,25 @@ def realtime(vint):
     return {k: pd.Series(x).sort_index().reindex(me) for k, x in out.items()}, pd.Series(lag), pd.Series(first).sort_index(), len(rels), str(pd.Timestamp(rels[0]).date()), str(pd.Timestamp(rels[-1]).date())
 
 
+def same_dates(fr, T):
+    """Every measure judged on the identical month-ends: only those where all of them had a published reading.
+
+    The separate first-release rows above use each measure's own history (quarterly vintages start in 2012, monthly in
+    2015), so their percentages are not like for like. This table is the fair comparison."""
+    common = pd.concat(fr, axis=1).dropna().index
+    slow = T['slow']
+    def one(x, a=None, b=None, drop_covid=False):
+        y = x.reindex(common).copy()
+        if drop_covid: y.loc[TA.COVID] = np.nan
+        y = y.loc[a:b]; j = pd.concat([-y, slow.reindex(y.index)], axis=1).dropna(); u = j[j.iloc[:, 1] == 1].iloc[:, 0].values; d = j[j.iloc[:, 1] == 0].iloc[:, 0].values
+        pct = None if len(u) < 8 or len(d) < 8 else round(100 * float((u[:, None] > d[None, :]).mean() + 0.5 * (u[:, None] == d[None, :]).mean()), 1)
+        return dict(pct=pct, slow_months=int(len(u)), fast_months=int(len(d)))
+    out = {'months': int(len(common)), 'from': str(common[0].date())[:7], 'to': str(common[-1].date())[:7], 'measures': {}}
+    for k, x in fr.items():
+        out['measures'][k] = dict(all=one(x), ex_2020_21=one(x, drop_covid=True), before_2020=one(x, None, '2019-12'), since_2022=one(x, '2022-01', None))
+    return out
+
+
 def main():
     T, cg = truth(); res = {'question': 'slow (under 1.5%) against fast (over 2.5%) growth, expansion months only; 50 is a coin', 'revised': {}, 'first_release': {}}
     q = ann(cg, 1, 4)                                                       # quarterly, at an annual rate; usable four month-ends after the quarter starts
@@ -78,7 +97,7 @@ def main():
         res['revised'][k] = judge(av(x, 2), T)
     vint = os.path.join(H, 'data', 'ca_gdp_monthly_vintages.csv')
     if os.path.exists(vint):
-        rt, lag, first, n_rel, r0, r1 = realtime(vint)
+        rt, lag, first, n_rel, r0, r1 = realtime(vint); fr = dict(rt)      # every first-release series, for the same-dates table
         for k, x in rt.items():
             res['first_release'][k] = judge(x, T) | {'months_with_a_reading': int(x.notna().sum()), 'from': str(x.dropna().index[0].date())[:7]}
             rv = av(measures(mg)[k], 2); j = pd.concat([x, rv], axis=1).dropna()
@@ -102,9 +121,10 @@ def main():
                 if (t.year - g.index[-1].year) * 12 + t.month - g.index[-1].month > 8: continue
                 o1[t] = float(g.iloc[-1]); o2[t] = float(g.iloc[-2:].mean())
             for k, o in (('quarterly, average of the last two quarters', o2), ('quarterly, latest quarter', o1)):
-                x = pd.Series(o).sort_index().reindex(me); rv = av(q.rolling(2).mean() if 'average' in k else q, 4)
+                x = pd.Series(o).sort_index().reindex(me); rv = av(q.rolling(2).mean() if 'average' in k else q, 4); fr[k] = x
                 res['first_release'][k] = judge(x, T) | {'months_with_a_reading': int(x.notna().sum()), 'from': str(x.dropna().index[0].date())[:7],
                                                          'revised_same_months': judge(rv.where(x.notna()), T), 'mean_abs_gap_to_revised': round(float((x - rv).abs().mean()), 2)}
+        res['first_release_same_dates'] = same_dates(fr, T)
     else:
         res['first_release'] = 'data/ca_gdp_monthly_vintages.csv not present'
     os.makedirs(os.path.join(H, 'results'), exist_ok=True); json.dump(res, open(os.path.join(H, 'results', 'ca_gdp_measures.json'), 'w'), indent=1)
@@ -112,6 +132,10 @@ def main():
         if isinstance(res[part], dict):
             print('\n' + part)
             for k, r in res[part].items(): print(f"  {k:48s} 1997 {r['since_1997']}  2006 {r['since_2006']}  ex20-21 {r['ex_2020_21']}  sd {r['sd_2010_19']}  last {r['last']} ({r['last_month']})" + (f"  | revised same months {r['revised_same_months']['since_2006']}/{r['revised_same_months']['ex_2020_21']}  gap {r['mean_abs_gap_to_revised']}  from {r['from']}" if 'from' in r else ''))
+    if isinstance(res.get('first_release_same_dates'), dict):
+        sd = res['first_release_same_dates']; print(f"\nfirst release, identical dates ({sd['months']} month-ends, {sd['from']} to {sd['to']})")
+        for k, r in sd['measures'].items():
+            print(f"  {k:48s} " + '  '.join(f"{w} {r[w]['pct']} ({r[w]['slow_months']}/{r[w]['fast_months']})" for w in ('all', 'ex_2020_21', 'before_2020', 'since_2022')))
     if 'vintages' in res: print(res['vintages'])
 
 
