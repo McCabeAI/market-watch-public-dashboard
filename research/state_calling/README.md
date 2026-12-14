@@ -30,7 +30,15 @@ Two periods throughout: an early one (to 2005) and a later one (2006 on). Nothin
 | 0.30 | 54% / 38% | 70% / 68% |
 | 0.50 | 37% / 25% | 81% / 65% |
 
-0.2 is an early flag. Since 2006 just over half of its flags were right. Read the gap itself, not only the label.
+0.2 is an early flag. Since 2006 just over half of its flags were right, and it differs a lot by country:
+
+| 0.2 trigger, 2006 on | Caught | Flags that were right |
+| --- | --- | --- |
+| United States | 61% | 67% |
+| Canada | 53% | 60% |
+| Australia | 31% | 37% |
+
+Before 2006 Australia was 66% and 64%, so this is not a fixed property of the series, but on the recent record the `worsening` label carries little authority there. The continuous `gap` is the reading. The label is a convenience.
 
 **Activity and Consumer, recession and weak-growth states (US).** The latest quarter of GDP is the weakest activity reading (weak growth 76% / 59%, recession 89% / 76%); monthly readings do better (Chicago Fed index 85% / 84% and 97% / 93%). Full tables in `results/activity_consumer.json`.
 
@@ -38,24 +46,24 @@ Two periods throughout: an early one (to 2005) and a later one (2006 on). Nothin
 
 | Reading | To 2005 | 2006 on |
 | --- | --- | --- |
-| Activity as built (GDP 60, survey 40) | 73% | 44% |
-| Activity reweighted (GDP 20, survey 80) | 82% | 52% |
+| Activity as built (GDP 60, survey 40), survey proxied | 75% | 44% |
+| Activity reweighted (GDP 20, survey 80), survey proxied | 84% | 54% |
 | Chicago Fed index, 3-month average | 86% | 69% |
 | Payrolls, six months annualised | 73% | 75% |
 | Chicago Fed 40, surveys 30, jobs 20, GDP 10 | 88% | 75% |
-| Consumer as built | n/a | 59% |
-| Consumer reweighted (35 / 35 / 20 / 10) | n/a | 55% |
+| Consumer as built | n/a | 57% |
+| Consumer reweighted (35 / 35 / 20 / 10) | n/a | 54% |
 | Real spending, six months annualised | 86% | 77% |
 | Real retail 35, real spending 35, confidence change 20, real income 10 | n/a | 68% |
 
-Reweighting the existing inputs does not help outside recessions. Since 2006 the Activity score as built has been no better than a coin at separating slow from fast expansion. Timely monthly inputs (jobs growth, a broad monthly index, real spending) are what help.
+Reweighting the existing inputs does not help outside recessions. The "as built" rows are proxies, not the production score: the survey leg is an OECD business confidence index put on a 50-centred scale, because ISM and PMI history is not freely published. They show that a GDP-heavy score of this shape has been no better than a coin since 2006. They do not show what the production Activity score itself would have scored. Timely monthly inputs (jobs growth, a broad monthly index, real spending) are what help.
 
 **No reading here calls acceleration as it happens.** The six-month change in every activity reading scored under 50% against speeding up or slowing (GDP-based ones 22% to 27%). Published growth arrives late enough that by the time the reading has risen, growth has usually already turned. A six-month change in a score describes where the score has moved; it should not be read as "the economy is accelerating now". The unemployment reading is the exception because unemployment is published within weeks.
 
 ## Limits
 
 - Revised data stands in for what was published at the time. Publication is approximated by fixed lags (one month for unemployment and payrolls, two for most monthly series, four to five for GDP). No first-release vintages.
-- The business survey is an OECD confidence index standing in for the ISM and PMI series Market Watch scores. It is not the production series.
+- The business survey is an OECD confidence index standing in for the ISM and PMI series Market Watch scores. It is not the production series. An earlier version of these scripts used the Chicago Fed index as the survey leg of the "as built" proxy and real income where production scores nominal income; both were corrected on 2026-12-14 after review (nominal income is rebuilt as real income times the PCE price index).
 - Activity and Consumer evidence is US only. Canada and Australia have quarterly accounts and thin free monthly history; Canada's monthly GDP by industry is not tested here.
 - The later US period holds two recessions.
 - Consumer states are defined from real spending, so spending readings have a head start on that table.

@@ -292,6 +292,6 @@ The choice was tested as a description, not a forecast: for every month from 198
 
 The LEVEL inputs themselves scored over 90% on calling hot inflation and a tight labour market, so LEVEL is left exactly as it is. The classic Sahm rule measures from the low, so it stays on through the recovery; the two-sided version switches off as well as on.
 
-The 0.2 trigger is an early flag, not an optimum. Against months that were worsening or in recession (three countries, 2006 on) it caught 48% and 55% of its flags were right; 0.3 caught 38% with 68% right. The full trade-off, the Activity and Consumer tests and the code are in `research/state_calling/`.
+The continuous `gap` is the reading; the `state` label is a convenience with limited authority. By country since 2006 the 0.2 label caught 61% of bad months in the US with 67% of flags right, 53% and 60% in Canada, and only 31% and 37% in Australia. The 0.2 trigger is an early flag, not an optimum. Against months that were worsening or in recession (three countries, 2006 on) it caught 48% and 55% of its flags were right; 0.3 caught 38% with 68% right. The full trade-off, the Activity and Consumer tests and the code are in `research/state_calling/`.
 
 Limits of that test: revised data was used as if it were what was published at the time, and only the recession dates are official.
