@@ -35,6 +35,7 @@ _CONCISE_TITLES = (
 )
 
 _TRANSFORMATION_MARKS = (
+    ("mom_sa_compound_annualized_blend_n3_n6", "3m/6m annualised blend"),
     ("mom_sa_compound_annualized_n3", "3m annualised"),
     ("mean_qoq_to_saar_n2", "q/q annualised"),
     ("qoq_pct_saar", "q/q annualised"),

@@ -388,42 +388,50 @@ def merge_scored_points(
                     skipped.append({"id": point_id, "reason": "duplicate_value"})
                     break
             else:
-                incoming_rev = str(point.get("revision_status") or "")
-                if incoming_rev in _FLASH_REVISION and any(
-                    str(r.get("revision_status") or "") == "final" for r in same_period
-                ):
-                    skipped.append({"id": point_id, "reason": "final_not_superseded_by_flash"})
-                else:
-                    template = _latest_template_for_point(
-                        observations,
-                        transformation=transformation,
-                        point_series_id=series_id,
-                        spec=spec,
-                    )
-                    if template is None:
-                        skipped.append({"id": point_id, "reason": "partial_malformed"})
-                    else:
-                        _append_row(
-                            observations,
-                            template=template,
-                            point=point,
-                            period=period,
-                            value=value,
-                            series_id=series_id,
-                            transformation=transformation,
-                            checked_at=checked_at,
-                            cal_as_of=cal_as_of,
-                        )
-                        entry = {
-                            "id": catalog_id,
-                            "country": country,
-                            "history_key": history_key,
-                            "reference_period": period,
-                            "series_id": series_id,
-                            "transformation": transformation,
-                        }
-                        appended.append(entry)
-                        countries_changed.add(country)
+              if _older_vintage_than_history(spec, point, same_period):
+                # Revision policy "newest_retrieval_wins": a print retrieved from
+                # the source before the row already in history is an older
+                # vintage (a replayed launch, a stale store row). It must not
+                # be appended on top of the newer one, or one scoring window
+                # would mix vintages.
+                skipped.append({"id": point_id, "reason": "older_vintage_not_applied"})
+              else:
+                  incoming_rev = str(point.get("revision_status") or "")
+                  if incoming_rev in _FLASH_REVISION and any(
+                      str(r.get("revision_status") or "") == "final" for r in same_period
+                  ):
+                      skipped.append({"id": point_id, "reason": "final_not_superseded_by_flash"})
+                  else:
+                      template = _latest_template_for_point(
+                          observations,
+                          transformation=transformation,
+                          point_series_id=series_id,
+                          spec=spec,
+                      )
+                      if template is None:
+                          skipped.append({"id": point_id, "reason": "partial_malformed"})
+                      else:
+                          _append_row(
+                              observations,
+                              template=template,
+                              point=point,
+                              period=period,
+                              value=value,
+                              series_id=series_id,
+                              transformation=transformation,
+                              checked_at=checked_at,
+                              cal_as_of=cal_as_of,
+                          )
+                          entry = {
+                              "id": catalog_id,
+                              "country": country,
+                              "history_key": history_key,
+                              "reference_period": period,
+                              "series_id": series_id,
+                              "transformation": transformation,
+                          }
+                          appended.append(entry)
+                          countries_changed.add(country)
             continue
 
         latest = _latest_period_for_point(
@@ -491,6 +499,19 @@ def merge_scored_points(
         "skipped": skipped,
         "countries_changed": sorted(countries_changed),
     }
+
+
+def _older_vintage_than_history(
+    spec: dict[str, Any], point: dict[str, Any], same_period: list[dict[str, Any]]
+) -> bool:
+    """True when the spec asks for newest-retrieval-wins and the point is older."""
+    if spec.get("revision_policy") != "newest_retrieval_wins":
+        return False
+    incoming = str(point.get("retrieved_at") or "")
+    if not incoming:
+        return False
+    existing = max((str(r.get("retrieved_at") or "") for r in same_period), default="")
+    return bool(existing) and incoming < existing
 
 
 def _append_row(

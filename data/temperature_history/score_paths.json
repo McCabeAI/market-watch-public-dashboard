@@ -29,35 +29,7 @@
   },
   "pathology": {
     "max_abs_jump_threshold": 15.0,
-    "findings": [
-      {
-        "kind": "large_level_jump",
-        "country": "CA",
-        "dimension": "Activity",
-        "from_period": "2025-09",
-        "to_period": "2025-10",
-        "delta": -15.96,
-        "note": "Inspect component releases; may be legitimate data."
-      },
-      {
-        "kind": "large_level_jump",
-        "country": "CA",
-        "dimension": "Activity",
-        "from_period": "2026-03",
-        "to_period": "2026-04",
-        "delta": 16.21,
-        "note": "Inspect component releases; may be legitimate data."
-      },
-      {
-        "kind": "large_level_jump",
-        "country": "CA",
-        "dimension": "Activity",
-        "from_period": "2026-06",
-        "to_period": "2026-07",
-        "delta": -15.78,
-        "note": "Inspect component releases; may be legitimate data."
-      }
-    ]
+    "findings": []
   },
   "paths": {
     "US": {
@@ -942,62 +914,62 @@
       "Activity": [
         {
           "period": "2025-09",
-          "level": 51.96,
+          "level": 47.35,
           "impulse": -2.1,
           "direction": "cooling",
-          "coverage": 1.0,
+          "coverage": 0.4,
           "source_period": "2025-09",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-10",
-          "level": 36.0,
-          "impulse": -14.76,
-          "direction": "cooling",
-          "coverage": 1.0,
+          "level": 48.33,
+          "impulse": 4.0,
+          "direction": "warming",
+          "coverage": 0.4,
           "source_period": "2025-10",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-11",
-          "level": 38.29,
-          "impulse": 0.6,
-          "direction": "static",
-          "coverage": 1.0,
+          "level": 47.17,
+          "impulse": -5.4,
+          "direction": "cooling",
+          "coverage": 0.4,
           "source_period": "2025-11",
           "provenance": "reconstructed"
         },
         {
           "period": "2025-12",
-          "level": 36.43,
-          "impulse": -1.19,
-          "direction": "cooling",
-          "coverage": 1.0,
+          "level": 47.3,
+          "impulse": 1.8,
+          "direction": "warming",
+          "coverage": 0.4,
           "source_period": "2025-12",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-01",
-          "level": 41.69,
-          "impulse": 5.66,
-          "direction": "warming",
-          "coverage": 1.0,
+          "level": 46.0,
+          "impulse": -0.3,
+          "direction": "static",
+          "coverage": 0.4,
           "source_period": "2026-01",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-02",
-          "level": 43.92,
-          "impulse": 2.21,
-          "direction": "warming",
+          "level": 42.47,
+          "impulse": 0.7,
+          "direction": "static",
           "coverage": 1.0,
           "source_period": "2026-02",
           "provenance": "reconstructed"
         },
         {
           "period": "2026-03",
-          "level": 37.77,
-          "impulse": -6.07,
+          "level": 37.41,
+          "impulse": -4.98,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-03",
@@ -1005,8 +977,8 @@
         },
         {
           "period": "2026-04",
-          "level": 53.98,
-          "impulse": 16.67,
+          "level": 51.35,
+          "impulse": 14.4,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-04",
@@ -1014,8 +986,8 @@
         },
         {
           "period": "2026-05",
-          "level": 58.67,
-          "impulse": 4.55,
+          "level": 56.86,
+          "impulse": 5.37,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-05",
@@ -1023,8 +995,8 @@
         },
         {
           "period": "2026-06",
-          "level": 68.95,
-          "impulse": 9.08,
+          "level": 66.95,
+          "impulse": 8.89,
           "direction": "warming",
           "coverage": 1.0,
           "source_period": "2026-06",
@@ -1032,8 +1004,8 @@
         },
         {
           "period": "2026-07",
-          "level": 53.17,
-          "impulse": -15.03,
+          "level": 59.02,
+          "impulse": -7.18,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-07",
@@ -1041,8 +1013,8 @@
         },
         {
           "period": "2026-08",
-          "level": 44.58,
-          "impulse": -8.96,
+          "level": 53.18,
+          "impulse": -6.19,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-08",
@@ -1050,8 +1022,8 @@
         },
         {
           "period": "2026-09",
-          "level": 31.65,
-          "impulse": -12.67,
+          "level": 43.36,
+          "impulse": -9.57,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-09",
@@ -1059,8 +1031,8 @@
         },
         {
           "period": "2026-10",
-          "level": 31.44,
-          "impulse": -13.27,
+          "level": 43.15,
+          "impulse": -10.17,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -1068,8 +1040,8 @@
         },
         {
           "period": "2026-11",
-          "level": 31.44,
-          "impulse": -13.27,
+          "level": 43.15,
+          "impulse": -10.17,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -1077,8 +1049,8 @@
         },
         {
           "period": "2026-12",
-          "level": 31.44,
-          "impulse": -13.27,
+          "level": 43.15,
+          "impulse": -10.17,
           "direction": "cooling",
           "coverage": 1.0,
           "source_period": "2026-10",
@@ -5042,7 +5014,7 @@
             "as_of": "2026-11"
           },
           "Activity": {
-            "level": 31.44,
+            "level": 43.15,
             "as_of": "2026-10"
           },
           "Consumer": {

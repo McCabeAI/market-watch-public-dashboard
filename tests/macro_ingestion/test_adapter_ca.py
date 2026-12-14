@@ -195,20 +195,26 @@ class CaGdpMonthlyWindowTests(unittest.TestCase):
     def _monthly(levels: dict[str, float]) -> list[dict[str, object]]:
         return [{"refPer": f"{period}-01", "value": value} for period, value in levels.items()]
 
-    def test_emits_latest_three_monthly_prints_oldest_first(self) -> None:
+    def test_emits_the_six_month_scoring_window_oldest_first(self) -> None:
+        """Every run restates the whole scored window, so one vintage covers all six months."""
         levels = {
-            "2026-05": 100.0,
-            "2026-06": 101.0,
-            "2026-07": 101.0,
-            "2026-08": 102.01,
-            "2026-09": 100.9899,
+            "2026-03": 100.0,
+            "2026-04": 101.0,
+            "2026-05": 101.0,
+            "2026-06": 102.01,
+            "2026-07": 102.01,
+            "2026-08": 103.0301,
+            "2026-09": 101.999799,
         }
         points = ca_adapter._statcan_points(self.SPEC, {65201210: self._monthly(levels)})
-        self.assertEqual([p["period"] for p in points], ["2026-07", "2026-08", "2026-09"])
+        self.assertEqual(ca_adapter.CA_GDP_MONTHLY_POINTS, 6)
+        self.assertEqual(
+            [p["period"] for p in points],
+            ["2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09"],
+        )
         self.assertEqual({p["transformation"] for p in points}, {"mom_sa_pct_and_qoq_sa_pct"})
-        self.assertAlmostEqual(points[0]["value"], 0.0)
-        self.assertAlmostEqual(points[1]["value"], 1.0)
-        self.assertAlmostEqual(points[2]["value"], -1.0)
+        for point, want in zip(points, (1.0, 0.0, 1.0, 0.0, 1.0, -1.0)):
+            self.assertAlmostEqual(point["value"], want)
 
     def test_gap_month_is_not_bridged(self) -> None:
         levels = {"2026-06": 100.0, "2026-08": 102.0, "2026-09": 103.02}

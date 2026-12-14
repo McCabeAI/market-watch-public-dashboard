@@ -246,6 +246,22 @@ def apply_scoring_transform(name: str, window: list[float], spec: dict[str, Any]
             prod *= 1.0 + m / 100.0
         periods_per_year = int(spec.get("periods_per_year", 12))
         return (prod ** (periods_per_year / n) - 1.0) * 100.0
+    if name == "mom_sa_compound_annualized_blend_n3_n6":
+        # Equal blend of the three-month and six-month annualised rates. The three
+        # months carry the timeliness, the six months damp one-off monthly swings
+        # (a maintenance shutdown, a strike). Needs all six months: a shorter
+        # window cannot produce the six-month leg, so it returns None.
+        periods_per_year = int(spec.get("periods_per_year", 12))
+        if len(window) < 6:
+            return None
+
+        def _annualised(vals: list[float]) -> float:
+            prod = 1.0
+            for m in vals:
+                prod *= 1.0 + m / 100.0
+            return (prod ** (periods_per_year / len(vals)) - 1.0) * 100.0
+
+        return 0.5 * _annualised(window[-3:]) + 0.5 * _annualised(window[-6:])
     raise ValueError(f"unknown scoring_transform: {name}")
 
 
@@ -326,8 +342,12 @@ def _transform_name(spec: dict[str, Any], role: str) -> str:
 def _n_periods_for_transform(tf: str, spec: dict[str, Any]) -> int:
     if tf in ("trailing_mean_n2", "mean_qoq_to_saar_n2"):
         return 2
+    if tf == "mom_sa_compound_annualized_n3" and spec.get("scoring_transform") != tf:
+        return 3  # used as a momentum read beside another level transform
     if tf in ("trailing_mean_n3", "mom_mean_n3", "mom_sa_compound_annualized_n3"):
         return int(spec.get("n_periods", 3))
+    if tf == "mom_sa_compound_annualized_blend_n3_n6":
+        return 6
     if tf == "identity":
         return 1
     if tf == "qoq_to_saar":
@@ -350,6 +370,10 @@ def transform_at_period(
     window_vals = [v for _, v in consecutive_tail(values_by_period, period, n)]
     if not window_vals:
         return None
+    if spec.get("require_complete_window") and len(window_vals) < n:
+        # Fail closed: a gap inside the window (a missing month) must not be
+        # scored as if the shorter run were the whole window.
+        return None
     return apply_scoring_transform(tf, window_vals, spec)
 
 
@@ -362,6 +386,9 @@ class ComponentResult:
     impulse: float | None
     short_window: bool = False
     weight: float = 0.0
+    # Descriptive only (never scored): a faster read of the same series, e.g.
+    # the three-month annualised rate beside a blended three/six-month level.
+    momentum: float | None = None
 
 
 def score_component(
@@ -383,7 +410,13 @@ def score_component(
     level_tf = _transform_name(spec, "level")
     x_latest = transform_at_period(values, latest, spec, role="level")
     if x_latest is None:
-        return ComponentResult(False, None, None, None, None, weight=weight)
+        # With require_complete_window the newest print exists but the window
+        # behind it has a gap: unobserved, and flagged so coverage says why.
+        return ComponentResult(
+            False, None, None, None, None,
+            short_window=bool(spec.get("require_complete_window")),
+            weight=weight,
+        )
 
     level_latest = component_level(x_latest, spec, cal)
     n_level = _n_periods_for_transform(level_tf, spec)
@@ -400,6 +433,14 @@ def score_component(
                 x_imp_prev, spec, cal
             )
 
+    momentum: float | None = None
+    momentum_tf = spec.get("momentum_transform")
+    if momentum_tf:
+        n_mom = _n_periods_for_transform(str(momentum_tf), spec)
+        mom_tail = [v for _, v in consecutive_tail(values, latest, n_mom)]
+        if len(mom_tail) == n_mom:
+            momentum = apply_scoring_transform(str(momentum_tf), mom_tail, spec)
+
     return ComponentResult(
         True,
         latest,
@@ -408,6 +449,7 @@ def score_component(
         impulse,
         short_window=short_window,
         weight=weight,
+        momentum=momentum,
     )
 
 
@@ -511,6 +553,17 @@ def compute_state(
                     "weight": float(weight),
                     "coverage_contribution": float(weight) if res.observed and res.level is not None else 0.0,
                     "short_window": res.short_window,
+                    **(
+                        {
+                            "momentum": {
+                                "transform": str(spec["momentum_transform"]),
+                                "value": _r(res.momentum, 4),
+                                "scored": False,
+                            }
+                        }
+                        if spec.get("momentum_transform")
+                        else {}
+                    ),
                     "retrieved_at": lineage["retrieved_at"],
                     "release_date": lineage["release_date"],
                     "release_date_status": lineage["release_date_status"],

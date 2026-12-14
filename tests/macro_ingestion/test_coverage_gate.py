@@ -29,7 +29,7 @@ EVIDENCE_PATH = (
     ROOT / "data/overnight/runs/overnight-20260923/reviews/review-001/evidence_snapshot.json"
 )
 EXPECTED_CALIBRATION_SHA256 = (
-    "1ea16f6f1a1685c06b8bb09bff1375320e87ecd6daeac3bfdde55a60925e9688"
+    "4f1705718405fd8786cfc02be8a254559cb9f22db1305ab5d406eaf70c4f4417"
 )
 EXPECTED_EVIDENCE_SHA256 = (
     "41ad9248149d7f4337f20f8080a63a6932a618fc987f12afe048371d0b7a944b"

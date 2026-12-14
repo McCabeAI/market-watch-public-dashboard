@@ -85,6 +85,20 @@ A check on first-release data (Philadelphia Fed real-time files, not committed b
 
 Activity acceleration is still not callable by any reading here.
 
+## Canada: which GDP measurement (`ca_gdp_measures.py`)
+
+`python3 research/state_calling/ca_gdp_measures.py` writes `results/ca_gdp_measures.json`. It compares five readings for the Canadian GDP slot on the slow-against-fast question, first on today's revised data and then on what Statistics Canada had published at each month-end (real-time tables 36-10-0491-01 monthly, 142 releases from 2015-03, and 36-10-0431 quarterly, 57 releases from 2012-11; extracts in `data/ca_gdp_*_vintages.csv`, all industries / GDP at market prices, chained dollars, annual rates).
+
+| Reading | revised: 2006 on / without 2020-21 | noise (sd 2010-19) | first published: all / without 2020-21 |
+|---|---|---|---|
+| Quarterly, last two quarters | 64 / 61 | 1.47 | 62 / 61 |
+| Quarterly, latest quarter | 67 / 65 | 1.94 | 65 / 64 |
+| Monthly, three months annualized | 79 / 78 | 2.07 | 82 / 80 |
+| Monthly, six months annualized | 76 / 74 | 1.41 | 80 / 82 |
+| Monthly, equal blend of three and six | 80 / 78 | 1.60 | 87 / 85 |
+
+The first-published sample is 141 month-ends from 2015-03 (43 slow, 53 fast). The price base of the vintage levels changes across releases (2007, 2012, 2017 dollars), so only growth rates within one release are used. The first-published three-month rate was within half a point of today's revised figure in 35% of months.
+
 ## Limits
 
 - Revised data stands in for what was published at the time. Publication is approximated by fixed lags (one month for unemployment and payrolls, two for most monthly series, four to five for GDP). No first-release vintages.

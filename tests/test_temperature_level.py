@@ -12,6 +12,7 @@ from scripts.temperature_level import (
     all_levels,
     build_paths,
     build_score_state,
+    apply_scoring_transform,
     component_level,
     compute_state,
     consecutive_tail,
@@ -348,18 +349,69 @@ class ActivityTransformTest(unittest.TestCase):
             self.assertTrue(res.observed, cc)
             self.assertIsNotNone(res.level)
             if cc == "CA":
-                # Canada scores monthly GDP by industry: the 3-month annualized
-                # rate of the Jul, Aug and Sep 2026 m/m prints (about 0.00,
-                # -0.01, -0.28), near -1.17 percent against the 1.8 anchor.
-                # IMPULSE is that reading minus the prior month's.
-                self.assertEqual(spec["scoring_transform"], "mom_sa_compound_annualized_n3")
-                self.assertAlmostEqual(res.transform_value or 0, -1.173, delta=0.01)
-                self.assertAlmostEqual(res.level, 20.27, delta=0.3)
-                self.assertAlmostEqual(res.impulse or 0, -21.72, delta=0.5)
+                # Canada scores monthly GDP by industry: the equal blend of the
+                # 3-month and 6-month annualized rates of the Apr to Sep 2026
+                # m/m prints (one vintage), about (-1.00 + 2.56) / 2 = 0.78
+                # percent against the 1.8 anchor. The 3-month rate rides along
+                # as momentum and is not scored.
+                self.assertEqual(
+                    spec["scoring_transform"], "mom_sa_compound_annualized_blend_n3_n6"
+                )
+                self.assertTrue(spec["require_complete_window"])
+                self.assertAlmostEqual(res.transform_value or 0, 0.778, delta=0.01)
+                self.assertAlmostEqual(res.level, 39.78, delta=0.3)
+                self.assertAlmostEqual(res.impulse or 0, -16.55, delta=0.5)
+                self.assertAlmostEqual(res.momentum or 0, -1.004, delta=0.01)
+                self.assertFalse(res.short_window)
                 self.assertEqual(res.as_of, "2026-09")
             if cc == "NZ":
                 self.assertAlmostEqual(res.level, 52.2, delta=0.3)
                 self.assertAlmostEqual(res.impulse or 0, -28.5, delta=0.5)
+
+    def test_ca_gdp_window_with_a_missing_month_is_unobserved(self) -> None:
+        """A gap inside the six-month window must not be scored as a shorter window.
+
+        Before this guard, dropping August made the engine annualize September
+        alone, put Activity near 20 and still report full coverage.
+        """
+        import copy
+
+        spec = self.cal["components"]["CA.Activity.gdp_domestic_demand"]
+        for missing in ("2026-08", "2026-04"):
+            hist = copy.deepcopy(self.histories["CA"])
+            comp = hist["components"]["Activity.gdp_domestic_demand"]
+            comp["observations"] = [
+                o
+                for o in comp["observations"]
+                if not (
+                    o.get("transformation") == "mom_sa_pct"
+                    and o.get("reference_period") == missing
+                )
+            ]
+            res = score_component(hist, spec, self.cal, "2026-09", 0.6)
+            self.assertFalse(res.observed, missing)
+            self.assertIsNone(res.level, missing)
+            self.assertTrue(res.short_window, missing)
+            histories = dict(self.histories)
+            histories["CA"] = hist
+            state = compute_state(self.cal, histories, cutoff="2026-10", with_change=False)
+            activity = state["countries"]["CA"]["Activity"]
+            self.assertAlmostEqual(activity["coverage"], 0.4, places=6)
+            gdp = activity["component_state"]["gdp_domestic_demand"]
+            self.assertFalse(gdp["observed"])
+            self.assertEqual(gdp["coverage_contribution"], 0.0)
+            self.assertTrue(gdp["short_window"])
+
+    def test_blend_transform_is_mean_of_three_and_six_month_annualized(self) -> None:
+        spec = {"periods_per_year": 12}
+        window = [0.6, 0.4, 0.5, 0.0, 0.0, -0.3]
+        three = ((1.0 * 1.0 * 0.997) ** 4 - 1.0) * 100.0
+        six = ((1.006 * 1.004 * 1.005 * 0.997) ** 2 - 1.0) * 100.0
+        got = apply_scoring_transform("mom_sa_compound_annualized_blend_n3_n6", window, spec)
+        self.assertAlmostEqual(got or 0, 0.5 * three + 0.5 * six, places=9)
+        self.assertIsNone(
+            apply_scoring_transform("mom_sa_compound_annualized_blend_n3_n6", window[1:], spec)
+        )
 
     def test_us_survey_three_month_level_and_month_impulse(self) -> None:
         for comp in ("services_surveys", "manufacturing_surveys"):

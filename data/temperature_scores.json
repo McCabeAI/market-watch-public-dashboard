@@ -6,7 +6,7 @@
   "calibration_anchor_date": "2026-09-21",
   "scoring_cutoff": "2026-12",
   "score_inputs_latest_reference_period": "2026-12",
-  "score_inputs_last_ingested_at": "2026-12-14T15:49:00Z",
+  "score_inputs_last_ingested_at": "2026-12-14T15:30:00Z",
   "last_refresh_date": "2026-12-14",
   "date_semantics": {
     "as_of": "Immutable calibration anchor for the 1\u2013100 LEVEL engine (not the latest scored input).",
@@ -379,11 +379,11 @@
         }
       },
       "Activity": {
-        "level": 31.44,
-        "impulse": -13.27,
+        "level": 43.15,
+        "impulse": -10.17,
         "direction": "cooling",
         "coverage": 1.0,
-        "temperature_class": "cool",
+        "temperature_class": "neutral",
         "as_of": "2026-10",
         "latest_reference_period": "2026-10",
         "components": {
@@ -394,13 +394,18 @@
           "gdp_domestic_demand": {
             "observed": true,
             "as_of": "2026-09",
-            "transform_value": -1.1732,
-            "level": 20.27,
-            "impulse": -21.72,
+            "transform_value": 0.7782,
+            "level": 39.78,
+            "impulse": -16.55,
             "weight": 0.6,
             "coverage_contribution": 0.6,
             "short_window": false,
-            "retrieved_at": "2026-12-14T15:49:00Z",
+            "momentum": {
+              "transform": "mom_sa_compound_annualized_n3",
+              "value": -1.004,
+              "scored": false
+            },
+            "retrieved_at": "2026-12-14T15:30:00Z",
             "release_date": null,
             "release_date_status": "not_recorded"
           },
@@ -419,7 +424,7 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": -37.51,
+        "change_6m": -23.8,
         "direction_6m": "cooling",
         "change_6m_from": "2026-06",
         "change_6m_status": "ok"
