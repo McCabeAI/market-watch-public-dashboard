@@ -31,7 +31,8 @@
     ]
   },
   "coverage_rule": "dimension_level is the coverage-weighted mean of observed component levels using the frozen weights; missing components are omitted and coverage equals the sum of available weights; never impute 50 for missing inputs; if coverage is 0 the dimension level is null",
-  "weights_changed": false,
+  "weights_changed": true,
+  "weights_changed_note": "2026-12-14: Activity moved from GDP 60 / surveys 40 to GDP 20 / surveys 80 (US surveys keep the 70/30 services/manufacturing split). Consumer moved from four equal parts to retail 35 / spending 35 / confidence 20 / income 10. Inflation and Labor weights are unchanged. A staged score state records the weights it was built with; recompute a state frozen before this date with calibration_with_staged_weights().",
   "weights": {
     "US": {
       "Inflation": {
@@ -43,15 +44,15 @@
         "payrolls": 0.1
       },
       "Activity": {
-        "gdp_domestic_demand": 0.6,
-        "services_surveys": 0.28,
-        "manufacturing_surveys": 0.12
+        "gdp_domestic_demand": 0.2,
+        "services_surveys": 0.56,
+        "manufacturing_surveys": 0.24
       },
       "Consumer": {
-        "retail": 0.25,
-        "income": 0.25,
-        "spending": 0.25,
-        "confidence": 0.25
+        "retail": 0.35,
+        "income": 0.1,
+        "spending": 0.35,
+        "confidence": 0.2
       }
     },
     "CA": {
@@ -65,14 +66,14 @@
         "employment": 0.1
       },
       "Activity": {
-        "gdp_domestic_demand": 0.6,
-        "business_surveys": 0.4
+        "gdp_domestic_demand": 0.2,
+        "business_surveys": 0.8
       },
       "Consumer": {
-        "retail": 0.25,
-        "income": 0.25,
-        "spending": 0.25,
-        "confidence": 0.25
+        "retail": 0.35,
+        "income": 0.1,
+        "spending": 0.35,
+        "confidence": 0.2
       }
     },
     "AU": {
@@ -86,14 +87,14 @@
         "employment": 0.1
       },
       "Activity": {
-        "gdp_domestic_demand": 0.6,
-        "business_surveys": 0.4
+        "gdp_domestic_demand": 0.2,
+        "business_surveys": 0.8
       },
       "Consumer": {
-        "retail": 0.25,
-        "income": 0.25,
-        "spending": 0.25,
-        "confidence": 0.25
+        "retail": 0.35,
+        "income": 0.1,
+        "spending": 0.35,
+        "confidence": 0.2
       }
     },
     "NZ": {
@@ -107,14 +108,14 @@
         "employment": 0.1
       },
       "Activity": {
-        "gdp_domestic_demand": 0.6,
-        "business_surveys": 0.4
+        "gdp_domestic_demand": 0.2,
+        "business_surveys": 0.8
       },
       "Consumer": {
-        "retail": 0.25,
-        "income": 0.25,
-        "spending": 0.25,
-        "confidence": 0.25
+        "retail": 0.35,
+        "income": 0.1,
+        "spending": 0.35,
+        "confidence": 0.2
       }
     },
     "EA": {
@@ -128,14 +129,14 @@
         "employment": 0.1
       },
       "Activity": {
-        "gdp_domestic_demand": 0.6,
-        "business_surveys": 0.4
+        "gdp_domestic_demand": 0.2,
+        "business_surveys": 0.8
       },
       "Consumer": {
-        "retail": 0.25,
-        "income": 0.25,
-        "spending": 0.25,
-        "confidence": 0.25
+        "retail": 0.35,
+        "income": 0.1,
+        "spending": 0.35,
+        "confidence": 0.2
       }
     },
     "JP": {
@@ -149,14 +150,14 @@
         "employment": 0.1
       },
       "Activity": {
-        "gdp_domestic_demand": 0.6,
-        "business_surveys": 0.4
+        "gdp_domestic_demand": 0.2,
+        "business_surveys": 0.8
       },
       "Consumer": {
-        "retail": 0.25,
-        "income": 0.25,
-        "spending": 0.25,
-        "confidence": 0.25
+        "retail": 0.35,
+        "income": 0.1,
+        "spending": 0.35,
+        "confidence": 0.2
       }
     }
   },

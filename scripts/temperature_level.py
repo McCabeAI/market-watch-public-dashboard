@@ -903,6 +903,33 @@ def _drop_readings_absent_from_staged(staged: dict[str, Any], recomputed: dict[s
     return out
 
 
+def calibration_with_staged_weights(cal: dict[str, Any], staged: dict[str, Any]) -> dict[str, Any]:
+    """Calibration copy that scores with the weights a staged state recorded.
+
+    Every staged dimension carries the component weights it was built with under
+    ``components``. Recomputing a launch frozen before a weights change must use
+    those weights, not today's, or the frozen scores can never be reproduced.
+    Only weights over the same component names are taken from the staged state;
+    anchors, scales and transforms always come from ``cal``.
+    """
+    out = copy.deepcopy(cal)
+    staged_countries = staged.get("countries")
+    if not isinstance(staged_countries, dict):
+        return out
+    for country, dims in out["weights"].items():
+        for dimension, weights in dims.items():
+            staged_entry = (staged_countries.get(country) or {}).get(dimension)
+            if not isinstance(staged_entry, dict):
+                continue
+            staged_weights = staged_entry.get("components")
+            if not isinstance(staged_weights, dict) or set(staged_weights) != set(weights):
+                continue
+            if abs(sum(float(w) for w in staged_weights.values()) - 1.0) > 1e-9:
+                continue
+            dims[dimension] = {name: float(staged_weights[name]) for name in weights}
+    return out
+
+
 def scores_match_staged(staged: dict[str, Any], recomputed: dict[str, Any]) -> str | None:
     """Return None when staged and recomputed match under versioned as_of rules."""
     recomputed = _drop_readings_absent_from_staged(staged, recomputed)

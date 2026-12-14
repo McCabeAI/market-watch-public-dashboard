@@ -55,7 +55,12 @@ def verify_fixture() -> None:
 
 def load_dec1_catalog() -> dict:
     verify_fixture()
-    return load_catalog(baseline_path=CATALOG_BASELINE, fragments_dir=CATALOG_FRAGMENTS)
+    # The frozen Dec 1 catalog is checked against the calibration frozen with it.
+    return load_catalog(
+        baseline_path=CATALOG_BASELINE,
+        fragments_dir=CATALOG_FRAGMENTS,
+        calibration=load_calibration(CALIBRATION_PATH),
+    )
 
 
 def load_dec1_calibration() -> dict:

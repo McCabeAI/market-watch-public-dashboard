@@ -13,6 +13,7 @@ from scripts.temperature_level import (
     CALIBRATION_PATH,
     build_score_state,
     compute_state,
+    calibration_with_staged_weights,
     load_calibration,
     load_history,
     scores_match_staged,
@@ -110,10 +111,22 @@ class FrozenLaunchScoresMatchTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             hist_dir = Path(tmp) / "history"
             shutil.copytree(FROZEN_HISTORY, hist_dir)
-            cal = load_calibration(CALIBRATION_PATH)
+            # The frozen state records the weights it was built with. Recompute
+            # under those, so a later weights change cannot break reproduction.
+            cal = calibration_with_staged_weights(load_calibration(CALIBRATION_PATH), staged)
             histories = load_history(hist_dir)
             recomputed = build_score_state(cal, compute_state(cal, histories))
             self.assertIsNone(scores_match_staged(staged, recomputed))
+            self.assertEqual(
+                cal["weights"]["US"]["Activity"],
+                staged["countries"]["US"]["Activity"]["components"],
+            )
+
+            # Today's weights are a different method and must not match the frozen state.
+            today = load_calibration(CALIBRATION_PATH)
+            if today["weights"] != cal["weights"]:
+                restated = build_score_state(today, compute_state(today, histories))
+                self.assertIsNotNone(scores_match_staged(staged, restated))
 
             mutated = copy.deepcopy(staged)
             mutated["countries"]["US"]["Labor"]["component_state"]["unemployment"]["level"] = 0.0

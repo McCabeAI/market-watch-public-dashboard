@@ -1,5 +1,7 @@
 # Activity Score V1 — Real Activity + Business Survey Structure
 
+> **Weights superseded 2026-12-14.** Activity is now GDP 20% / surveys 80% (US: services 56% / manufacturing 24%). The 60 / 40 weights below describe the score as first built. Evidence and limits: `docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md`, "Activity and Consumer weights".
+
 Status: ACTIVE
 
 This document governs the **Activity** input inside the lightweight Market Watch 1–100 temperature interface. It overrides the generic Activity language in `docs/DAILY_REFRESH_V0.md` wherever they conflict.
