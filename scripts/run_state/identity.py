@@ -13,7 +13,7 @@ module lists that pair exactly. Similar labels are not treated as equivalent.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Mapping
 
 from scripts.macro_freshness import values_close
@@ -63,7 +63,7 @@ class SourceProjection:
 
 # Exact allowlist. Same-transform rows are publisher-id versus calibrated-id
 # labels for one series. The GDP row is a frequency split: monthly industry
-# GDP stays context and only a quarterly q/q SA print may score.
+# GDP (m/m SA) is the scored print and quarterly expenditure GDP stays context.
 APPROVED_PROJECTIONS: dict[str, SourceProjection] = {
     "CA.Labor.unemployment": SourceProjection(
         concept_id="CA.Labor.unemployment",
@@ -181,8 +181,8 @@ APPROVED_PROJECTIONS: dict[str, SourceProjection] = {
         concept_id="CA.Activity.gdp_domestic_demand",
         source_series_id="monthly_v65201210;quarterly_v1594571783",
         source_transformation="mom_sa_pct_and_qoq_sa_pct",
-        score_series_id="GDP_real_market_prices_qq_v1594571783",
-        score_transformation="qoq_sa_pct",
+        score_series_id="GDP_monthly_all_industries_v65201210",
+        score_transformation="mom_sa_pct",
         frequency="monthly-and-quarterly",
         units="percent",
         seasonal_adjustment=True,
@@ -216,8 +216,37 @@ APPROVED_PROJECTIONS: dict[str, SourceProjection] = {
 }
 
 
-def projection_for(concept_id: str) -> SourceProjection | None:
-    return APPROVED_PROJECTIONS.get(concept_id)
+# A frequency split holds two publisher series under one source id. The
+# calibration in force names which one is scored; the other is context. A
+# launch replayed under the calibration it was scored with keeps its own split.
+FREQUENCY_SPLIT_SCORE_SERIES: dict[str, dict[str, str]] = {
+    "CA.Activity.gdp_domestic_demand": {
+        "mom_sa_pct": "GDP_monthly_all_industries_v65201210",
+        "qoq_sa_pct": "GDP_real_market_prices_qq_v1594571783",
+    },
+}
+
+
+def projection_for(
+    concept_id: str, calibration: Mapping[str, Any] | None = None
+) -> SourceProjection | None:
+    """Approved projection for a concept.
+
+    For a frequency split, ``calibration`` selects the scored frequency from
+    the component's ``source_transformation``. Without it the projection is the
+    current methodology.
+    """
+    projection = APPROVED_PROJECTIONS.get(concept_id)
+    if projection is None or projection.kind != "frequency_split" or not calibration:
+        return projection
+    spec = (calibration.get("components") or {}).get(concept_id)
+    if not isinstance(spec, Mapping):
+        return projection
+    score_tf = str(spec.get("source_transformation") or "")
+    score_id = FREQUENCY_SPLIT_SCORE_SERIES.get(concept_id, {}).get(score_tf)
+    if score_id is None or score_tf == projection.score_transformation:
+        return projection
+    return replace(projection, score_series_id=score_id, score_transformation=score_tf)
 
 
 def classify_point_transform(
@@ -372,6 +401,11 @@ def _normalize_equal_mean_components(
     return None
 
 
+def _split_scored_kind(projection: SourceProjection) -> str:
+    """Period kind ("M" or "Q") that a frequency-split projection scores."""
+    return "M" if str(projection.score_transformation).startswith("mom_") else "Q"
+
+
 def _normalize_frequency_split(
     point: dict[str, Any],
     projection: SourceProjection,
@@ -384,16 +418,20 @@ def _normalize_frequency_split(
     source_tf = projection.source_transformation
     score_id = projection.score_series_id or ""
     score_tf = projection.score_transformation
-    monthly = _period_kind(period) == "M"
-    quarterly = _period_kind(period) == "Q"
+    # The split has one scored frequency and one context frequency. Which is
+    # which follows the approved score transformation: a month-on-month score
+    # series means monthly prints are scored and quarterly prints are context.
+    scored_kind = _split_scored_kind(projection)
+    scored = _period_kind(period) == scored_kind
+    context = _period_kind(period) in {"M", "Q"} and not scored
 
-    if series_id == score_id and transformation == score_tf and quarterly:
+    if series_id == score_id and transformation == score_tf and scored:
         return None
 
-    if monthly and (series_id == score_id or transformation == score_tf):
+    if context and (series_id == score_id or transformation == score_tf):
         return MERGE_PARTIAL_TRANSFORM
 
-    if monthly and series_id == source_id and transformation == source_tf:
+    if context and series_id == source_id and transformation == source_tf:
         _preserve_source_fields(
             point,
             source_series_id=source_id,
@@ -402,7 +440,7 @@ def _normalize_frequency_split(
         point["role"] = "context"
         return None
 
-    if quarterly and series_id == source_id and transformation == source_tf:
+    if scored and series_id == source_id and transformation == source_tf:
         if _period_is_future(period, checked_at):
             return MERGE_FUTURE
         _preserve_source_fields(
@@ -422,6 +460,7 @@ def normalize_score_point(
     *,
     checked_at: str,
     scored_gate: tuple[str | None, float | None] | None = None,
+    calibration: Mapping[str, Any] | None = None,
 ) -> str | None:
     """Project an approved source id onto its score id, in place.
 
@@ -431,7 +470,7 @@ def normalize_score_point(
     """
 
     catalog_id = str(point.get("catalog_id") or point.get("id") or "")
-    projection = projection_for(catalog_id)
+    projection = projection_for(catalog_id, calibration)
     if projection is None:
         return None
     if not projection.rewrite:
@@ -459,11 +498,16 @@ def normalize_score_point(
     return None
 
 
-def classify_source_point(point: Mapping[str, Any], *, checked_at: str) -> dict[str, Any]:
+def classify_source_point(
+    point: Mapping[str, Any],
+    *,
+    checked_at: str,
+    calibration: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
     """Non-mutating identity classification with a machine-actionable reason."""
 
     catalog_id = str(point.get("catalog_id") or point.get("id") or "")
-    projection = projection_for(catalog_id)
+    projection = projection_for(catalog_id, calibration)
     series_id = _blank_series_id(point.get("series_id"))
     transformation = str(point.get("transformation") or "")
     period = point.get("period")
@@ -539,9 +583,10 @@ def classify_source_point(point: Mapping[str, Any], *, checked_at: str) -> dict[
         base["reason"] = REASON_UNKNOWN_SERIES
         return base
     if projection.kind == "frequency_split":
-        monthly = _period_kind(period) == "M"
-        quarterly = _period_kind(period) == "Q"
-        if monthly and (
+        scored_kind = _split_scored_kind(projection)
+        scored = _period_kind(period) == scored_kind
+        context = _period_kind(period) in {"M", "Q"} and not scored
+        if context and (
             series_id == projection.score_series_id
             or transformation == projection.score_transformation
         ):
@@ -549,14 +594,14 @@ def classify_source_point(point: Mapping[str, Any], *, checked_at: str) -> dict[
             base["reason"] = REASON_FREQUENCY_MISMATCH
             return base
         if (
-            monthly
+            context
             and series_id == projection.source_series_id
             and transformation == projection.source_transformation
         ):
             base["action"] = "context"
             return base
         if (
-            quarterly
+            scored
             and series_id == projection.source_series_id
             and transformation == projection.source_transformation
         ):
@@ -567,7 +612,7 @@ def classify_source_point(point: Mapping[str, Any], *, checked_at: str) -> dict[
             base["action"] = "accept"
             return base
         if (
-            quarterly
+            scored
             and series_id == projection.score_series_id
             and transformation == projection.score_transformation
         ):
@@ -999,7 +1044,7 @@ def preflight_weighted_series(
                     reason=REASON_HISTORY_MISMATCH,
                 )
             )
-        projection = projection_for(concept_id)
+        projection = projection_for(concept_id, {"components": {concept_id: component}})
         if projection is None:
             mismatches.extend(_check_unprojected_row(row, component, history))
         else:

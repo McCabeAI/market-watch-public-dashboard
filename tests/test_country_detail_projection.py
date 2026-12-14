@@ -10,11 +10,11 @@ from scripts.country_detail import policy
 try:
     from scripts.country_detail.projection import (
         build_projection,
-        _ca_monthly_industry_gdp_context_observations,
+        _ca_gdp_split_context_observations,
     )
 except ImportError:  # pragma: no cover
     build_projection = None
-    _ca_monthly_industry_gdp_context_observations = None
+    _ca_gdp_split_context_observations = None
 
 try:
     from scripts.country_detail.render import render_country_detail
@@ -179,34 +179,27 @@ class CountryDetailProjectionTest(unittest.TestCase):
         if zew_rows:
             self.assertIn("ZEW", html)
 
-    def test_ca_monthly_industry_gdp_is_context_not_score_input(self) -> None:
-        if _ca_monthly_industry_gdp_context_observations is None:
+    def test_ca_quarterly_gdp_is_context_and_monthly_gdp_is_score_input(self) -> None:
+        if _ca_gdp_split_context_observations is None:
             self.skipTest("projection helper unavailable")
         projection = build_projection()
         observations = projection["countries"]["CA"].get("observations") or []
-        monthly_context = [
+        gdp = [row for row in observations if row.get("catalog_id") == "CA.Activity.gdp_domestic_demand"]
+        quarterly_context = [
             row
-            for row in observations
-            if row.get("catalog_id") == "CA.Activity.gdp_domestic_demand"
-            and row.get("reference_period") == "2026-08"
-            and row.get("score_role") == "context"
+            for row in gdp
+            if row.get("score_role") == "context" and "-Q" in str(row.get("reference_period"))
         ]
-        self.assertTrue(monthly_context, observations)
-        row = monthly_context[0]
+        self.assertTrue(quarterly_context, gdp)
+        row = quarterly_context[0]
         self.assertFalse(row.get("score_input"))
         self.assertEqual(row.get("weight"), 0.0)
-        self.assertAlmostEqual(
-            float(row["value"]),
-            -0.006450829500781463,
-        )
-        scored_2026_08 = [
-            row
-            for row in observations
-            if row.get("catalog_id") == "CA.Activity.gdp_domestic_demand"
-            and row.get("reference_period") == "2026-08"
-            and row.get("score_input")
-        ]
-        self.assertEqual(scored_2026_08, [])
+        self.assertIn("context only", str(row.get("label")))
+        score_inputs = [row for row in gdp if row.get("score_input")]
+        self.assertEqual(len(score_inputs), 1, gdp)
+        self.assertEqual(score_inputs[0].get("transformation"), "mom_sa_pct")
+        self.assertEqual(score_inputs[0].get("series_id"), "GDP_monthly_all_industries_v65201210")
+        self.assertNotIn("-Q", str(score_inputs[0].get("reference_period")))
 
 
 if __name__ == "__main__":

@@ -39,6 +39,10 @@ GDP_COMBINED = "monthly_v65201210;quarterly_v1594571783"
 GDP_COMPOUND_TF = "mom_sa_pct_and_qoq_sa_pct"
 GDP_SCORING_SERIES = "GDP_real_market_prices_qq_v1594571783"
 GDP_SCORING_TF = "qoq_sa_pct"
+# Scored identity since 2026-12-14: monthly GDP by industry. The quarterly ids
+# above are the context frequency of the split.
+GDP_MONTHLY_SCORING_SERIES = "GDP_monthly_all_industries_v65201210"
+GDP_MONTHLY_SCORING_TF = "mom_sa_pct"
 
 
 def _sha256_file(path: Path) -> str:
@@ -402,7 +406,7 @@ class CaScoreLineageTests(unittest.TestCase):
             ]
             self.assertEqual(len(labor_dup), 3)
 
-    def test_synthetic_quarterly_gdp_mapping(self) -> None:
+    def test_synthetic_monthly_gdp_mapping(self) -> None:
         cal = load_calibration(CALIBRATION_PATH)
         histories = load_history(HISTORY_DIR)
         work = copy.deepcopy(histories)
@@ -411,23 +415,47 @@ class CaScoreLineageTests(unittest.TestCase):
             "catalog_id": "CA.Activity.gdp_domestic_demand",
             "role": "scored",
             "series_id": GDP_COMBINED,
-            "period": "2026-Q3",
-            "value": 0.4,
+            "period": "2026-10",
+            "value": 0.1,
             "transformation": GDP_COMPOUND_TF,
         }
         original = dict(point)
-        result = merge_scored_points(work, cal, [point], checked_at=CHECKED_AT)
+        # One month alone is an incomplete response: the scored window is six
+        # months and must come from one source response, so nothing is applied.
+        alone = merge_scored_points(copy.deepcopy(histories), cal, [dict(point)], checked_at=CHECKED_AT)
+        self.assertEqual(len(alone["appended"]), 0)
+        self.assertEqual({s["reason"] for s in alone["skipped"]}, {"incomplete_window_not_applied"})
+        # The whole window in one response: the five earlier months repeat the
+        # stored values, the new month is appended under the score identity.
+        stored = {
+            r["reference_period"]: float(r["value"])
+            for r in histories["CA"]["components"]["Activity.gdp_domestic_demand"]["observations"]
+            if r.get("series_id") == GDP_MONTHLY_SCORING_SERIES
+        }
+        window = [
+            dict(original, period=p, value=stored[p])
+            for p in ("2026-05", "2026-06", "2026-07", "2026-08", "2026-09")
+        ] + [point]
+        result = merge_scored_points(work, cal, window, checked_at=CHECKED_AT)
         self.assertEqual(len(result["appended"]), 1)
         row = work["CA"]["components"]["Activity.gdp_domestic_demand"]["observations"][-1]
-        self.assertEqual(row["reference_period"], "2026-Q3")
-        self.assertEqual(row["series_id"], GDP_SCORING_SERIES)
-        self.assertEqual(row["transformation"], GDP_SCORING_TF)
-        self.assertAlmostEqual(float(row["value"]), 0.4)
+        self.assertEqual(row["reference_period"], "2026-10")
+        self.assertEqual(row["series_id"], GDP_MONTHLY_SCORING_SERIES)
+        self.assertEqual(row["transformation"], GDP_MONTHLY_SCORING_TF)
+        self.assertAlmostEqual(float(row["value"]), 0.1)
         self.assertEqual(row["source_series_id"], GDP_COMBINED)
         self.assertEqual(row["source_transformation"], GDP_COMPOUND_TF)
 
+        # A quarterly print on the combined id is context and never scores.
+        quarterly = dict(original)
+        quarterly["period"] = "2026-Q4"
+        work_q = copy.deepcopy(histories)
+        out_q = merge_scored_points(work_q, cal, [quarterly], checked_at="2027-03-05T15:00:00Z")
+        self.assertEqual(len(out_q["appended"]), 0)
+        self.assertEqual({s["reason"] for s in out_q["skipped"]}, {"context_not_scored"})
+
         bad_tf = dict(original)
-        bad_tf["transformation"] = "mom_sa_pct"
+        bad_tf["transformation"] = "qoq_sa_pct"
         bad_series = dict(original)
         bad_series["series_id"] = "not_the_gdp_vector"
         for bad in (bad_tf, bad_series):
@@ -548,11 +576,11 @@ class CaScoreLineageTests(unittest.TestCase):
             "value": 6.5,
             "transformation": "percent",
         }
-        # 2026-Q3 is already the latest observation inside the 2026-09 cutoff:
-        # quarter-end sorts as 2026-09, so that print is not newer. A same-period
-        # transform mismatch is skipped and does not join the rejection list.
-        # 2026-10 is strictly newer, still before checked_at, and still the wrong
-        # transform, so lineage must keep failing closed on it.
+        # Monthly GDP is scored from the combined id with the compound
+        # transformation. A 2026-10 print that carries the combined id under the
+        # bare score transformation is half-labelled: it is newer than history,
+        # before checked_at, and not the calibrated series, so lineage must keep
+        # failing closed on it.
         bad_gdp = {
             "country": "CA",
             "catalog_id": "CA.Activity.gdp_domestic_demand",
@@ -588,7 +616,7 @@ class CaScoreLineageTests(unittest.TestCase):
             reasons,
         )
         self.assertIn(
-            ("CA.Activity.gdp_domestic_demand", "2026-10", "partial_transform_mismatch", GDP_COMBINED, "mom_sa_pct"),
+            ("CA.Activity.gdp_domestic_demand", "2026-10", "partial_series_mismatch", GDP_COMBINED, "mom_sa_pct"),
             reasons,
         )
     def test_already_calibrated_unemployment_idempotent_and_forward_merges(self) -> None:

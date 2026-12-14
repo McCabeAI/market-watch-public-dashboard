@@ -40,11 +40,20 @@ def _month_after(period: str) -> str:
     return f"{year}-{month + 1:02d}"
 
 
-def _ca_gdp_monthly_only_fixture_gap() -> str:
-    """CA GDP with one monthly context print after the scored period.
+def _quarter_after(period: str) -> str:
+    _kind, year, month = parse_period(period)
+    quarter = (month - 1) // 3 + 1
+    if quarter == 4:
+        return f"{year + 1}-Q1"
+    return f"{year}-Q{quarter + 1}"
 
-    The store passed in replaces the live observation files. The period is the
-    month after the scored quarter, so a later promotion does not catch up.
+
+def _ca_gdp_newer_print_gap(frequency: str) -> str:
+    """CA GDP with one store print after the scored period.
+
+    Monthly GDP is the scored frequency and quarterly GDP is context. The
+    store passed in replaces the live observation files, and the period is
+    after the scored one, so a later promotion does not catch up.
     """
     cal = load_calibration()
     histories = load_history()
@@ -57,7 +66,8 @@ def _ca_gdp_monthly_only_fixture_gap() -> str:
         .get("as_of")
     )
     if not isinstance(scored, str) or not scored:
-        scored = "2026-Q2"
+        scored = "2026-09"
+    period = _month_after(scored) if frequency == "monthly" else _quarter_after(scored)
     observations_by_country = {
         "CA": {
             "country": "CA",
@@ -65,7 +75,7 @@ def _ca_gdp_monthly_only_fixture_gap() -> str:
                 {
                     "series_id": "monthly_v65201210;quarterly_v1594571783",
                     "transformation": "mom_sa_pct_and_qoq_sa_pct",
-                    "period": _month_after(scored),
+                    "period": period,
                     "value": 0.1,
                     "revision_status": "final",
                 }
@@ -95,8 +105,11 @@ class ScoreReconciliationCommittedTests(unittest.TestCase):
                 self.assertIsNotNone(row.get("source_period"))
                 self.assertNotEqual(row.get("source_period"), row.get("scored_period"))
 
-    def test_ca_gdp_monthly_only_fixture_frequency_split_context(self) -> None:
-        self.assertEqual(_ca_gdp_monthly_only_fixture_gap(), "frequency_split_context")
+    def test_ca_gdp_quarterly_only_fixture_frequency_split_context(self) -> None:
+        self.assertEqual(_ca_gdp_newer_print_gap("quarterly"), "frequency_split_context")
+
+    def test_ca_gdp_newer_monthly_print_must_be_scored(self) -> None:
+        self.assertEqual(_ca_gdp_newer_print_gap("monthly"), "newer_source_not_scored")
 
 
 class ScoreReconciliationSameCycleTests(unittest.TestCase):
@@ -188,7 +201,7 @@ class StageVerifiedLineageReconciliationTests(unittest.TestCase):
         rows = reconcile_weighted_components(cal, histories, state)
         by_id = {row["catalog_id"]: row for row in rows}
         self.assertEqual(by_id["AU.Consumer.retail"]["gap_reason"], "retired_unobserved")
-        self.assertEqual(_ca_gdp_monthly_only_fixture_gap(), "frequency_split_context")
+        self.assertEqual(_ca_gdp_newer_print_gap("quarterly"), "frequency_split_context")
 
     def test_dropped_store_print_fails_through_stage_verified_lineage(self) -> None:
         cal = load_calibration(CALIBRATION_PATH)

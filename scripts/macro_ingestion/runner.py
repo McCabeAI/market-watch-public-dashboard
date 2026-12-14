@@ -261,8 +261,8 @@ def _classify_points(
 ) -> tuple[str, list[dict[str, Any]], str | None, bool]:
     """Return status, changed rows for post-freeze, optional error, and whether to save.
 
-    The last flag is true when a country-HICP fingerprint was corrected without
-    a new economic observation, so the store is still written.
+    The last flag requests a store write for provenance changes even when
+    there is no new economic observation.
     """
     if payload.get("challenge_page"):
         return "license_gap", [], payload.get("error") or "challenge_page", False
@@ -384,6 +384,11 @@ def _classify_points(
         else:
             binding = point.get("period_binding")
             period_binding = binding if isinstance(binding, str) and binding else None
+            # A complete Canadian GDP retry can repeat every stored value.
+            # Its payload hash is the evidence that all six months arrived together.
+            prior_aliases = None
+            if spec["id"] == "CA.Activity.gdp_domestic_demand" and prior_row is not None:
+                prior_aliases = tuple(prior_row.get("raw_sha256_aliases") or ())
             result = append_observation(
                 store,
                 series_id=series_id,
@@ -402,7 +407,11 @@ def _classify_points(
                 latest_release_vintage=point.get("latest_release_vintage"),
                 period_binding=period_binding,
             )
-            if result.provenance_updated:
+            if result.provenance_updated or (
+                prior_aliases is not None
+                and prior_row is not None
+                and tuple(prior_row.get("raw_sha256_aliases") or ()) != prior_aliases
+            ):
                 persist_provenance = True
             if result.duplicate:
                 continue

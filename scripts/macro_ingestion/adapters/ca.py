@@ -183,6 +183,14 @@ def _yoy_from_monthly_levels(levels: list[tuple[str, float]]) -> tuple[str, floa
     return period, (latest / prior - 1.0) * 100.0
 
 
+# Months of CA monthly GDP m/m emitted per run: the whole scored window (the
+# six-month leg of the three/six-month blend). Emitting every window month on
+# every run is the revision policy: each collection restates all six months at
+# the vintage Statistics Canada publishes that day, so one window never mixes
+# a fresh month with months frozen at older vintages.
+CA_GDP_MONTHLY_POINTS = 6
+
+
 def _mom_pct_from_levels(levels: list[tuple[str, float]]) -> tuple[str, float] | None:
     if len(levels) < 2:
         return None
@@ -314,10 +322,18 @@ def _statcan_points(spec: dict[str, Any], wds_by_vector: dict[int, list[dict[str
     if transform == "mom_sa_pct_and_qoq_sa_pct":
         monthly_id = int(_VECTOR_RE.findall(series_id.split(";")[0])[0])
         quarterly_id = int(_VECTOR_RE.findall(series_id.split(";")[1])[0])
-        mom = _mom_pct_from_levels(_levels_monthly(wds_by_vector.get(monthly_id) or []))
+        # Monthly GDP is scored on the blend of its three-month and six-month
+        # annualized rates, so each run carries the whole six-month window from
+        # one StatCan vintage, oldest first. Revised months replace the stored
+        # ones together, and a run that misses a release heals on the next one.
+        mom_series = _mom_pct_series_from_levels(
+            _levels_monthly(wds_by_vector.get(monthly_id) or [])
+        )[-CA_GDP_MONTHLY_POINTS:]
         qoq = _latest_direct_quarterly(wds_by_vector.get(quarterly_id) or [])
-        if mom:
-            points.append(_make_point(mom[0], mom[1], transform=transform, source_url=source_url))
+        for mom_period, mom_value in mom_series:
+            points.append(
+                _make_point(mom_period, mom_value, transform=transform, source_url=source_url)
+            )
         if qoq:
             points.append(_make_point(qoq[0], qoq[1], transform=transform, source_url=source_url))
         return points

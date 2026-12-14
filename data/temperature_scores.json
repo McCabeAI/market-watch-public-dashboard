@@ -6,8 +6,8 @@
   "calibration_anchor_date": "2026-09-21",
   "scoring_cutoff": "2026-12",
   "score_inputs_latest_reference_period": "2026-12",
-  "score_inputs_last_ingested_at": "2026-12-11T09:00:45Z",
-  "last_refresh_date": "2026-12-11",
+  "score_inputs_last_ingested_at": "2026-12-14T15:30:00Z",
+  "last_refresh_date": "2026-12-14",
   "date_semantics": {
     "as_of": "Immutable calibration anchor for the 1\u2013100 LEVEL engine (not the latest scored input).",
     "calibration_anchor_date": "Same as as_of; when the structural anchors were fixed.",
@@ -379,8 +379,8 @@
         }
       },
       "Activity": {
-        "level": 54.24,
-        "impulse": -7.58,
+        "level": 43.15,
+        "impulse": -10.17,
         "direction": "cooling",
         "coverage": 1.0,
         "temperature_class": "neutral",
@@ -393,14 +393,19 @@
         "component_state": {
           "gdp_domestic_demand": {
             "observed": true,
-            "as_of": "2026-Q3",
-            "transform_value": 2.6268,
-            "level": 58.27,
-            "impulse": -12.24,
+            "as_of": "2026-09",
+            "transform_value": 0.7782,
+            "level": 39.78,
+            "impulse": -16.55,
             "weight": 0.6,
             "coverage_contribution": 0.6,
             "short_window": false,
-            "retrieved_at": "2026-12-01T20:51:56Z",
+            "momentum": {
+              "transform": "mom_sa_compound_annualized_n3",
+              "value": -1.004,
+              "scored": false
+            },
+            "retrieved_at": "2026-12-14T15:30:00Z",
             "release_date": null,
             "release_date_status": "not_recorded"
           },
@@ -419,8 +424,8 @@
           }
         },
         "lineage": "V1 structural LEVEL: score 50 = policy/trend anchor from docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md; not the 2026-09-17 cumulative-impulse reindex. LEVEL = coverage-weighted anchored components; IMPULSE = latest print vs prior print.",
-        "change_6m": 4.31,
-        "direction_6m": "static",
+        "change_6m": -23.8,
+        "direction_6m": "cooling",
         "change_6m_from": "2026-06",
         "change_6m_status": "ok"
       },

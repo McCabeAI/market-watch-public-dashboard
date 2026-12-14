@@ -593,6 +593,8 @@ def describe_window(window: Mapping[str, Any], obs: Mapping[str, Any], kind: str
         text = f"average of {n} {_unit_word(cadence, n)}, {span}: {listed}"
     elif transform == "mom_sa_compound_annualized_n3":
         text = f"{n}-month annualised rate, {span} (m/m {listed})"
+    elif transform == "mom_sa_compound_annualized_blend_n3_n6":
+        text = f"equal blend of the 3-month and 6-month annualised rates, {span} (m/m {listed})"
     elif transform == "qoq_to_saar":
         text = f"{period_label(periods[-1])} q/q {listed} at an annual rate"
     elif transform == "mean_qoq_to_saar_n2":
@@ -603,6 +605,14 @@ def describe_window(window: Mapping[str, Any], obs: Mapping[str, Any], kind: str
         text += f"; each period is the mean of {int(window['series_count'])} published measures"
     if window.get("short_window"):
         text += " (shorter window: not enough consecutive periods)"
+    momentum = window.get("momentum")
+    if isinstance(momentum, Mapping) and momentum.get("value") is not None:
+        # A faster read of the same series, shown beside the scored level and
+        # never part of it.
+        label = {"mom_sa_compound_annualized_n3": "3-month annualised rate"}.get(
+            str(momentum.get("transform") or ""), "faster read"
+        )
+        text += f"; momentum, shown for context and not scored: {label} {float(momentum['value']):+.1f}%"
     return text
 
 
@@ -661,6 +671,7 @@ def score_windows(
                     "series_ids": series_ids,
                     "series_count": len(spec.get("series_ids") or []) or 1,
                     "short_window": bool(state.get("short_window")),
+                    "momentum": state.get("momentum"),
                     "verified": verified,
                 }
         out[country] = bucket

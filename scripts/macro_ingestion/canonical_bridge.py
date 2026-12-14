@@ -284,9 +284,17 @@ def merge_scored_points(
     # Forward-only source rewrite uses history as this merge started, so a
     # newer month appended first does not freeze the previous new month out.
     retail_gates: dict[str, tuple[str | None, float | None] | None] = {}
+    # One-response rule for components scored on a complete window under
+    # "newest_retrieval_wins": only the newest source response may write, and
+    # only when it carries the whole window by itself.
+    window_gate = _complete_window_gate(points, calibration)
 
     for point in points:
         point_id = _skip_id(point)
+        gate_reason = window_gate.get(id(point))
+        if gate_reason is not None:
+            skipped.append({"id": point_id, "reason": gate_reason})
+            continue
         catalog_for_gate = str(point.get("catalog_id") or point.get("id") or "")
         if catalog_for_gate not in retail_gates:
             retail_gates[catalog_for_gate] = _latest_scored_gate(
@@ -382,48 +390,65 @@ def merge_scored_points(
         same_period = [r for r in matching if r.get("reference_period") == period]
 
         if same_period:
-            for row in same_period:
+            # Under "newest_retrieval_wins" only the value in force (the last
+            # row, the one scoring reads) can make a print a duplicate. An
+            # earlier superseded row with the same value must not: a figure
+            # revised from A to B and back to A has to end at A.
+            duplicate_against = (
+                same_period[-1:]
+                if spec.get("revision_policy") == "newest_retrieval_wins"
+                else same_period
+            )
+            for row in duplicate_against:
                 existing_value = _finite_value(row.get("value"))
                 if existing_value is not None and values_close(existing_value, value):
                     skipped.append({"id": point_id, "reason": "duplicate_value"})
                     break
             else:
-                incoming_rev = str(point.get("revision_status") or "")
-                if incoming_rev in _FLASH_REVISION and any(
-                    str(r.get("revision_status") or "") == "final" for r in same_period
-                ):
-                    skipped.append({"id": point_id, "reason": "final_not_superseded_by_flash"})
-                else:
-                    template = _latest_template_for_point(
-                        observations,
-                        transformation=transformation,
-                        point_series_id=series_id,
-                        spec=spec,
-                    )
-                    if template is None:
-                        skipped.append({"id": point_id, "reason": "partial_malformed"})
-                    else:
-                        _append_row(
-                            observations,
-                            template=template,
-                            point=point,
-                            period=period,
-                            value=value,
-                            series_id=series_id,
-                            transformation=transformation,
-                            checked_at=checked_at,
-                            cal_as_of=cal_as_of,
-                        )
-                        entry = {
-                            "id": catalog_id,
-                            "country": country,
-                            "history_key": history_key,
-                            "reference_period": period,
-                            "series_id": series_id,
-                            "transformation": transformation,
-                        }
-                        appended.append(entry)
-                        countries_changed.add(country)
+              if _older_vintage_than_history(spec, point, same_period):
+                # Revision policy "newest_retrieval_wins": a print retrieved from
+                # the source before the row already in history is an older
+                # vintage (a replayed launch, a stale store row). It must not
+                # be appended on top of the newer one, or one scoring window
+                # would mix vintages.
+                skipped.append({"id": point_id, "reason": "older_vintage_not_applied"})
+              else:
+                  incoming_rev = str(point.get("revision_status") or "")
+                  if incoming_rev in _FLASH_REVISION and any(
+                      str(r.get("revision_status") or "") == "final" for r in same_period
+                  ):
+                      skipped.append({"id": point_id, "reason": "final_not_superseded_by_flash"})
+                  else:
+                      template = _latest_template_for_point(
+                          observations,
+                          transformation=transformation,
+                          point_series_id=series_id,
+                          spec=spec,
+                      )
+                      if template is None:
+                          skipped.append({"id": point_id, "reason": "partial_malformed"})
+                      else:
+                          _append_row(
+                              observations,
+                              template=template,
+                              point=point,
+                              period=period,
+                              value=value,
+                              series_id=series_id,
+                              transformation=transformation,
+                              checked_at=checked_at,
+                              cal_as_of=cal_as_of,
+                          )
+                          entry = {
+                              "id": catalog_id,
+                              "country": country,
+                              "history_key": history_key,
+                              "reference_period": period,
+                              "series_id": series_id,
+                              "transformation": transformation,
+                          }
+                          appended.append(entry)
+                          countries_changed.add(country)
             continue
 
         latest = _latest_period_for_point(
@@ -491,6 +516,175 @@ def merge_scored_points(
         "skipped": skipped,
         "countries_changed": sorted(countries_changed),
     }
+
+
+def _response_ids(point: dict[str, Any]) -> set[str]:
+    """Raw-payload hashes this print was seen in (its own and later aliases)."""
+    ids: set[str] = set()
+    sha = point.get("raw_sha256")
+    if isinstance(sha, str) and sha:
+        ids.add(sha)
+    for alias in point.get("raw_sha256_aliases") or []:
+        if isinstance(alias, str) and alias:
+            ids.add(alias)
+    return ids
+
+
+def _approved_identity(
+    point: dict[str, Any], catalog_id: str, spec: dict[str, Any], calibration: dict[str, Any]
+) -> bool:
+    """True when the print carries the approved source or score identity."""
+    from scripts.run_state.identity import projection_for
+
+    series_id = str(point.get("series_id") or "")
+    transformation = str(point.get("transformation") or "")
+    pairs = {(str(spec.get("series_id") or ""), str(spec.get("source_transformation") or ""))}
+    projection = projection_for(catalog_id, calibration)
+    if projection is not None:
+        pairs.add((projection.source_series_id or "", projection.source_transformation))
+        pairs.add((projection.score_series_id or "", projection.score_transformation))
+    return (series_id, transformation) in pairs
+
+
+def _newest_response_id(points: list[dict[str, Any]]) -> str | None:
+    """The raw-payload hash of the most recently retrieved source response.
+
+    A response that repeats every stored value creates no row of its own: the
+    store only adds its hash as an alias on the rows it repeats, and aliases
+    carry no retrieval time. So a payload's time is bounded below by the
+    retrieval time of every row that names it (its own rows and the rows it is
+    an alias on), and ties are broken by order of sight: an alias was seen
+    after the row's own payload and after every alias listed before it. Only a
+    later response can beat an earlier one this way, never the reverse.
+    """
+    bound: dict[str, str] = {}
+    later: set[tuple[str, str]] = set()  # (a, b): a was seen after b
+    for point in points:
+        stamp = str(point.get("retrieved_at") or "")
+        chain: list[str] = []
+        sha = point.get("raw_sha256")
+        if isinstance(sha, str) and sha:
+            chain.append(sha)
+        for alias in point.get("raw_sha256_aliases") or []:
+            if isinstance(alias, str) and alias and alias not in chain:
+                chain.append(alias)
+        for i, rid in enumerate(chain):
+            if stamp > bound.get(rid, ""):
+                bound[rid] = stamp
+            else:
+                bound.setdefault(rid, stamp)
+            for earlier in chain[:i]:
+                later.add((rid, earlier))
+    if not bound:
+        return None
+    top = max(bound.values())
+    tied = sorted(rid for rid, stamp in bound.items() if stamp == top)
+    unbeaten = [rid for rid in tied if not any((other, rid) in later for other in tied)]
+    if len(unbeaten) == 1:
+        return unbeaten[0]
+    # Undecidable from the store alone: keep the newest row's own payload.
+    newest = max(
+        enumerate(points), key=lambda item: (str(item[1].get("retrieved_at") or ""), item[0])
+    )[1]
+    sha = newest.get("raw_sha256")
+    return str(sha) if isinstance(sha, str) and sha else None
+
+
+def _complete_window_gate(
+    points: list[dict[str, Any]], calibration: dict[str, Any]
+) -> dict[int, str]:
+    """Skip reasons, keyed by ``id(point)``, for prints the one-response rule bars.
+
+    Applies to components whose calibration sets both ``require_complete_window``
+    and ``revision_policy: newest_retrieval_wins`` (Canadian monthly GDP).
+
+    The points handed to the merge are every print the observation store holds,
+    from many source responses. Left alone, a newest response that lacks a
+    month would be completed silently by an older response's print of that
+    month, and the window would be scored as fully observed. So:
+
+    * the newest response is the one that holds the most recently retrieved
+      print. Its members are the prints seen in that same raw payload (the
+      store aliases an unchanged value to each later payload that repeats it),
+      or, for prints with no payload hash, the prints of the same retrieval;
+    * if those members do not cover every month of the scoring window, ending
+      at the response's own latest month, nothing from this component is
+      applied (``incomplete_window_not_applied``): history keeps the last
+      complete vintage rather than mixing two;
+    * otherwise only the members are applied; prints from earlier responses
+      are ``older_vintage_not_applied``.
+    """
+    from scripts.temperature_level import _n_periods_for_transform, month_before
+
+    out: dict[int, str] = {}
+    by_catalog: dict[str, list[tuple[int, dict[str, Any]]]] = {}
+    for index, point in enumerate(points):
+        catalog_id = str(point.get("catalog_id") or point.get("id") or "")
+        spec = calibration.get("components", {}).get(catalog_id)
+        if not isinstance(spec, dict):
+            continue
+        if not spec.get("require_complete_window"):
+            continue
+        if spec.get("revision_policy") != "newest_retrieval_wins":
+            continue
+        period = point.get("period")
+        if not isinstance(period, str):
+            continue
+        try:
+            kind = parse_period(period)[0]
+        except ValueError:
+            continue
+        scored_kind = "M" if int(spec.get("periods_per_year", 12)) == 12 else "Q"
+        if kind != scored_kind:
+            continue  # the other frequency of a split is context, not scored
+        if not _approved_identity(point, catalog_id, spec, calibration):
+            continue  # mislabelled prints keep their own mismatch reasons
+        by_catalog.setdefault(catalog_id, []).append((index, point))
+
+    for catalog_id, indexed in by_catalog.items():
+        spec = calibration["components"][catalog_id]
+        want = _n_periods_for_transform(str(spec.get("scoring_transform") or ""), spec)
+        _, newest = max(
+            indexed, key=lambda item: (str(item[1].get("retrieved_at") or ""), item[0])
+        )
+        response_id = (
+            _newest_response_id([p for _, p in indexed]) if newest.get("raw_sha256") else None
+        )
+        if response_id is not None:
+            members = [p for _, p in indexed if response_id in _response_ids(p)]
+        else:
+            stamp = str(newest.get("retrieved_at") or "")
+            members = [
+                p
+                for _, p in indexed
+                if not _response_ids(p) and str(p.get("retrieved_at") or "") == stamp
+            ]
+        periods = {str(p["period"]) for p in members}
+        cursor: str | None = max(periods, key=period_sort_key)
+        covered = 0
+        while cursor is not None and cursor in periods and covered < want:
+            covered += 1
+            cursor = month_before(cursor)
+        member_ids = {id(p) for p in members}
+        for _, point in indexed:
+            if covered < want:
+                out[id(point)] = "incomplete_window_not_applied"
+            elif id(point) not in member_ids:
+                out[id(point)] = "older_vintage_not_applied"
+    return out
+
+
+def _older_vintage_than_history(
+    spec: dict[str, Any], point: dict[str, Any], same_period: list[dict[str, Any]]
+) -> bool:
+    """True when the spec asks for newest-retrieval-wins and the point is older."""
+    if spec.get("revision_policy") != "newest_retrieval_wins":
+        return False
+    incoming = str(point.get("retrieved_at") or "")
+    if not incoming:
+        return False
+    existing = max((str(r.get("retrieved_at") or "") for r in same_period), default="")
+    return bool(existing) and incoming < existing
 
 
 def _append_row(

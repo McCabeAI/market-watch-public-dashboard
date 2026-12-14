@@ -98,7 +98,9 @@ def prepare_ca_score_point(
 
     if not use_supplied_gate:
         scored_gate = _latest_scored_gate(histories, calibration, catalog_id)
-    return normalize_score_point(point, checked_at=checked_at, scored_gate=scored_gate)
+    return normalize_score_point(
+        point, checked_at=checked_at, scored_gate=scored_gate, calibration=calibration
+    )
 
 
 def _raw_file_for_sha256(raw_dir: Path, raw_sha256: str) -> Path | None:
