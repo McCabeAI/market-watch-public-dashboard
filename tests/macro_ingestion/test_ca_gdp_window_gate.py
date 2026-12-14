@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import copy
 import json
+import threading
 import unittest
+from datetime import datetime
 from pathlib import Path
 
 from scripts.macro_ingestion.canonical_bridge import merge_scored_points
@@ -282,10 +284,9 @@ class CaGdpLaunchStagingTests(unittest.TestCase):
 
         self._tmp = tempfile.TemporaryDirectory()
         self.tmp = Path(self._tmp.name)
-        self.url = next(
-            str(r["endpoint"]) for r in load_catalog()["series"] if r["id"] == CATALOG_ID
-        )
+        self.source = next(r for r in load_catalog()["series"] if r["id"] == CATALOG_ID)
         cal = load_calibration(CALIBRATION_PATH)
+        self.cal_as_of = cal["as_of"]
         spec = cal["components"][CATALOG_ID]
         stored = raw_values_by_period(load_history(HISTORY_DIR)["CA"], spec, CUTOFF)
         self.assertEqual(max(stored), "2026-09")
@@ -298,19 +299,32 @@ class CaGdpLaunchStagingTests(unittest.TestCase):
         self._tmp.cleanup()
 
     def _stage(self, name: str, responses: list[tuple[dict, str, str]], checked_at: str) -> dict:
+        from scripts.macro_ingestion.runner import _fetch_once, offline_opener
+        from scripts.macro_ingestion.vintage import load_store
         from scripts.market_watch_launch.lineage import stage_verified_lineage
 
         obs_dir = self.tmp / name / "observations"
         obs_dir.mkdir(parents=True)
-        store = {"country": "CA", "observations": []}
+        # Reload between fetches. Only the runner may decide to persist a retry.
         for values, sha, when in responses:
-            for period, value in values.items():
-                append_observation(
-                    store, series_id=COMBINED, period=period, transformation=COMPOUND_TF,
-                    value=value, raw_sha256=sha, retrieved_at=when,
-                    revision_status="final", source_url=self.url,
-                )
-        save_store(store, obs_dir)
+            payload = {
+                "ok": True,
+                "raw_sha256": sha,
+                "points": [
+                    {"period": period, "value": value, "transformation": COMPOUND_TF,
+                     "revision_status": "final", "source_url": self.source["endpoint"]}
+                    for period, value in values.items()
+                ],
+            }
+            _fetch_once(
+                self.source, fetch_fn=lambda *args, response=payload, **kwargs: response,
+                opener=offline_opener,
+                now=datetime.fromisoformat(when.replace("Z", "+00:00")), timeout_seconds=10,
+                rows=[], rows_lock=threading.Lock(), checked_at=when,
+                cal_as_of=self.cal_as_of, cutoff="pre_freeze",
+                mode="live", raw_dir=None, country="CA", store=load_store("CA", obs_dir),
+                store_lock=threading.Lock(), obs_dir=obs_dir, post_freeze_changes=[],
+            )
         launch_dir = self.tmp / name / "launch"
         launch_dir.mkdir()
         return stage_verified_lineage(
@@ -364,6 +378,10 @@ class CaGdpLaunchStagingTests(unittest.TestCase):
         )
         self.assertTrue(result["ok"], result.get("rejections"))
         self.assertEqual(self._as_of(result), "2026-10")
+        self.assertFalse(any(
+            w["reason"] == "incomplete_window_not_applied" and w["catalog_id"] == CATALOG_ID
+            for w in result["availability_warnings"]
+        ))
 
     def test_complete_retry_with_revised_missing_month(self) -> None:
         retry = dict(self.incomplete, **{"2026-08": self.prior["2026-08"] + 0.1})
