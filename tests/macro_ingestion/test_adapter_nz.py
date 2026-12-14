@@ -114,7 +114,7 @@ class TestAdapterNz(unittest.TestCase):
         catalog = load_catalog()
         row = index_series_rows(catalog["series"])["NZ.Consumer.confidence"]
         self.assertEqual(row["role"], "scored")
-        self.assertEqual(row["weight"], 0.25)
+        self.assertEqual(row["weight"], 0.2)  # Consumer confidence weight since 2026-12-14 (was 0.25)
 
     def test_cpi_headline_parses_fixture(self) -> None:
         spec = {
