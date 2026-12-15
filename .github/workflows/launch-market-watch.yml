@@ -475,12 +475,16 @@ jobs:
         id: weekly
         if: ${{ !cancelled() && steps.plan.outputs.weekly == 'true' }}
         continue-on-error: true
+        env:
+          RETRY: ${{ steps.plan.outputs.weekly_retry }}
         run: |
           set -euo pipefail
           history="${RUNNER_TEMP}/undertow-history"
+          args=()
+          if [ "$RETRY" = true ]; then args+=(--retry-from "$history/weekly-manifest.json" --retry-catalog-only); fi
           timeout --kill-after=15s 27m python -m scripts.undertow_sources.collect \
             --out "$history" --cadence weekly --after-cadence daily \
-            --groups files,regime --manifest "$history/weekly-manifest.json" --resume
+            --groups files,regime --manifest "$history/weekly-manifest.json" --resume "${args[@]}"
 
       - name: Upload Undertow weekly history
         if: ${{ !cancelled() && (steps.weekly.outcome == 'success' || steps.weekly.outcome == 'failure') }}
