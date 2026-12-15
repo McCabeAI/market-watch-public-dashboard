@@ -1,0 +1,337 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-15T19:34:50+00:00",
+      "release_sha256": "397224387b31ec69472088784f19baec7b342cd11c0bda5bdefd1b2b9aff2763",
+      "run_attempt": "1",
+      "run_id": "49624690385",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/49624690385",
+      "site_sha256": "4bdbd9f946057d56ac6d65045644f6684ae026fe2e09294217835d0a2398abf3"
+    }
+  ],
+  "launch_id": "mwl-20261215T191531Z-814fd2e8",
+  "launch_terminal": false,
+  "packet_sha256": "7c31131fb3b744090812956b7f311b41810c74ce1f3cee5d1d7036efd73d4b1e",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-11T06:56:12.015590-05:00",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "books_run_id": "overnight-20261211",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "b142e4dbe4a2ec85a9658ee934c0dc7b06bf7bb84ed165328738fb92ce9f9550"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-15T14:15:31.591978-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 15,
+        "partial": true
+      },
+      "as_of": "2026-12-15T14:15:31.591978-05:00",
+      "counts": {
+        "considered": 24,
+        "eligible": 8,
+        "rejected": {
+          "over_cap": 3,
+          "unattributed": 13
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "credit_spreads",
+            "UST"
+          ],
+          "channel": "credit_funding",
+          "currency": "current",
+          "discovery_source": "bloomberg_credit",
+          "headline": "Morgan Stanley, Goldman Data Center Debt Fees Top Energy Deals",
+          "id": "news:2c4fbe88b847f362",
+          "published_at": "2026-12-15T00:15:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-15/morgan-stanley-goldman-data-center-debt-fees-top-energy-deals",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD"
+          ],
+          "channel": "geopolitics_haven",
+          "claim": "possible",
+          "currency": "current",
+          "discovery_source": "bloomberg_politics",
+          "headline": "South Africa Arrests Three in Bid to Free Russia-Linked Fugitive",
+          "id": "news:70a2f10637347df2",
+          "published_at": "2026-12-15T02:57:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-15/south-africa-arrests-three-in-bid-to-free-russia-linked-fugitive",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "boc_press",
+          "headline": "Media Availability: Greater Vancouver Board of Trade",
+          "id": "news:098d73802550861b",
+          "published_at": "2026-12-15T11:00:09-05:00",
+          "source_name": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/multimedia/media-availability-greater-vancouver-board-trade-2026-12-15/",
+          "verification_status": "official"
+        },
+        {
+          "affected_assets": [
+            "CAD"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "boc_press",
+          "headline": "Speech by Tiff Macklem, Governor of the Bank of Canada",
+          "id": "news:0d80d37900e8a7a8",
+          "published_at": "2026-12-15T09:35:15-05:00",
+          "source_name": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/2026/12/2026-12-speech-tiff-macklem-governor-bank-canada-2026-12-15/",
+          "verification_status": "official"
+        },
+        {
+          "affected_assets": [],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "boc_press",
+          "headline": "AI brings new risks to financial stability",
+          "id": "news:f81d9fdbe75040b9",
+          "published_at": "2026-12-15T09:20:46-05:00",
+          "source_name": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/2026/12/ai-brings-new-risks-to-financial-stability/",
+          "verification_status": "official"
+        },
+        {
+          "affected_assets": [],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "boc_press",
+          "headline": "Financial stability in the age of AI",
+          "id": "news:c641392449bffb63",
+          "published_at": "2026-12-15T09:20:03-05:00",
+          "source_name": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/2026/12/financial-stability-in-the-age-of-ai/",
+          "verification_status": "official"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "BlackRock Joins AQR in Offering Hedge Fund With Income-Tax Break",
+          "id": "news:e506c0899ddc6f54",
+          "published_at": "2026-12-15T05:58:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-15/blackrock-joins-aqr-in-offering-hedge-fund-with-income-tax-break",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "IMF Says Egypt Should Focus on Taming Inflation as Program Ends",
+          "id": "news:6ddda0d4e035ffc1",
+          "published_at": "2026-12-15T04:38:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-15/imf-says-egypt-should-focus-on-taming-inflation-as-program-ends",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-12-15T14:15:31.591978-05:00",
+      "news_family_digest": "ec52ba590d8cd75b7136f3c5a419118c74467d726d3553ac5421336d24a2c8eb",
+      "packet_sha256": "7c31131fb3b744090812956b7f311b41810c74ce1f3cee5d1d7036efd73d4b1e",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-15T14:15:31.591978-05:00",
+        "start": "2026-12-14T14:15:31.591978-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/freeze_binding.json",
+        "sha256": "2b7f4c7e0636b8c46b8fed8f6a9788f18d61c1bbfde18c4408c53e5246ae3396"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/remote_freeze.json",
+        "sha256": "4ee19e8a66ffcd5ddd09f058f1df0671074c18197af1c46782877f5483324178"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/artifacts/00_authenticate.json",
+        "sha256": "1c3a496e1e13dadf5f816dbc72bb414651d34110d4112213d565598a8dde2fd9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/artifacts/01_ingest.json",
+        "sha256": "79ee2868cbae32180b655eb05ac32b7c164159f4130cff8acd3af7ab2f02ced5"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/artifacts/02_acquire.json",
+        "sha256": "9f570c6076e868e3e962abdaf1c3d5e1c2fb1cd1db0228a328eab44ef7a4f19b"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/artifacts/03_quality_gate.json",
+        "sha256": "ebb722c5c3e09edfdfa52301060baa3cd4f01e2523bec2d847cb251c8610b355"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/artifacts/04_freeze.json",
+        "sha256": "ddec6c33f502be5e3d58014c072d7cc1bf530cdc4b34447b3f76920645e2224a"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/lineage/temperature_scores.json",
+        "sha256": "44af8fc54002faff15b657ac5fd6a5d5145e7846c4b41d8101aa10d7a1887f71"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/lineage/history/au.json",
+        "sha256": "ce176c257349010f5eab2dcedb50267ac445be4982925819cc8ba69b07c8d057"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/lineage/history/ca.json",
+        "sha256": "061d4a7af2ad6ef667a867553dc35e8e3865b0aa9ee98a735f9ca612f1676b3c"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/lineage/history/ea.json",
+        "sha256": "4fd449fbf225f21c1ed833b79e54e6e41e12af696f452ff7ae177de6d507f880"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/lineage/history/jp.json",
+        "sha256": "bb1544ca08afd1e49a5fd9ea59245a6401a455cfd58dc7b29723357083cd1e5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T191531Z-814fd2e8/lineage/history/us.json",
+        "sha256": "0c4fd6e18490ef41b4054704738500604c1b64bc138baa0ed1391e5fc1ad82bb"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261215/reviews/review-004/evidence_snapshot.json",
+        "sha256": "ba7cf718697e55697b861b834cdb834bd395fd5772cc5b8d0fe06c32aee3ae06"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "c065d376d6110bce6ddc4d16dc5bf1e699a0ceb9b7e1a6d1781207cbb91088e9"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261211/assembled_dataset.json",
+        "sha256": "7e3bfb4352deceff6db8c997a6faf76d3e0ad1dfefebf180654d703a8ebc595f"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "423e38259fe03c1b137f474fa8458c53c3c15aceb9926330378bfea45830a1b3"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "df467cacc15db8e8dca421cf4c580df3ff436f50f0e3169f85c05de1759d23c9"
+      }
+    ],
+    "launch_id": "mwl-20261215T191531Z-814fd2e8",
+    "market_state": {
+      "as_of": "2026-12-15T19:33:03Z",
+      "digest": "c4dbb99c25581f9ebb1fa31c8864095f2882d5e7313c90ff54f178fe5db10fed",
+      "generated_at": "2026-12-15T19:33:03Z"
+    },
+    "news": {
+      "age_label": "106 h before this freeze",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261211",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261215",
+    "packet_sha256": "7c31131fb3b744090812956b7f311b41810c74ce1f3cee5d1d7036efd73d4b1e",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Activity.business_surveys",
+        "CA.Consumer.retail",
+        "AU.Activity.business_surveys",
+        "AU.Consumer.retail",
+        "EA.Consumer.income",
+        "EA.Activity.business_surveys",
+        "JP.Consumer.income",
+        "JP.Consumer.spending",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Inflation.headline",
+        "JP.Consumer.confidence",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "ea20a16c213ac06e94789c3a747113b2267366cc",
+    "review_id": "review-004",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 0,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-15T19:15:31Z",
+      "inputs_last_ingested_at": "2026-12-15T11:45:28Z",
+      "score_state_sha256": "44af8fc54002faff15b657ac5fd6a5d5145e7846c4b41d8101aa10d7a1887f71"
+    },
+    "session_date": "2026-12-15",
+    "site_sha256": "4bdbd9f946057d56ac6d65045644f6684ae026fe2e09294217835d0a2398abf3",
+    "source_commit": "aa673b8c55cb2640283659b925bc51807a48a1a0",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261215",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "397224387b31ec69472088784f19baec7b342cd11c0bda5bdefd1b2b9aff2763",
+  "review_id": "review-004",
+  "schema_version": 1,
+  "session_date": "2026-12-15",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
