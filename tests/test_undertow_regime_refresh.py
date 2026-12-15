@@ -103,6 +103,23 @@ class RegimeRefreshTests(unittest.TestCase):
         self.assertFalse(result['failed'])
         self.assertEqual(result['files']['vint_pcepilfe']['rows'], 13)
 
+    def test_alfred_caps_old_gap_retries_and_keeps_polling_new_vintages(self):
+        old, new = '2021-01-31', '2026-11-30'
+        requests = []
+
+        def missing(url, destination, tries, timeout):
+            requests.append(url.rsplit('=', 1)[1].split(','))
+            return False
+
+        with patch.object(regime_us, 'get', missing), patch.object(
+            regime_us, 'month_ends', return_value=[old, new]
+        ), patch.object(regime_us.time, 'sleep'):
+            for day in range(15, 19):
+                report = regime_us.main(self.root, ['vint_pcepilfe'], refresh=self.refresh(date(2026, 12, day)))
+        self.assertEqual(requests, [[old, new], [old, new], [old, new], [new]])
+        self.assertIn('1 older gaps exhausted', report['failed']['vint_pcepilfe_dates'])
+        self.assertFalse((self.root / 'regime/us/vint_pcepilfe.csv').exists())
+
     def test_statcan_daily_metadata_drives_refresh_and_retains_good_extract(self):
         table = '17100009'
         day = date(2026, 12, 15)

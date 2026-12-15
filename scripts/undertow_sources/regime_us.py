@@ -63,7 +63,7 @@ def month_ends(start, end):
 
 def main(hist, only=None, *, refresh=None):
     dst = os.path.join(hist, 'regime', 'us'); fdir = os.path.join(dst, 'fred'); os.makedirs(fdir, exist_ok=True)
-    man = {'pulled': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': {}, 'failed': {}}
+    man = {'pulled': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': {}, 'failed': {}, 'vintage_attempts': {}}
     scratch = tempfile.TemporaryDirectory(prefix='datamap_us')
     tmp = scratch.name
 
@@ -73,6 +73,7 @@ def main(hist, only=None, *, refresh=None):
             previous = json.load(f)
         man['files'].update(previous['files'])
         man['failed'].update(previous.get('failed', {}))
+        man['vintage_attempts'].update(previous.get('vintage_attempts', {}))
 
     def related(name, key):
         return key == name or key.startswith(name + '_') or (
@@ -162,42 +163,63 @@ def main(hist, only=None, *, refresh=None):
                 with open(path, encoding='utf-8-sig', newline='') as f:
                     for r in csv.DictReader(f):
                         storage.setdefault(r['vintage'], {})[r['ref']] = r['value']
-            requested = [d for d in month_ends(first, date.today()) if d not in storage]
+            as_of = refresh.today if refresh is not None else date.today()
+            gaps = [d for d in month_ends(first, as_of) if d not in storage]
+            attempts = man['vintage_attempts'].setdefault(sid, {})
+            recent = (as_of - timedelta(days=93)).isoformat()
+            day = as_of.isoformat()
+
+            def eligible(vintage):
+                state = attempts.get(vintage, {})
+                return state.get('last') != day and (vintage >= recent or state.get('count', 0) < 3)
+
+            def save_vintages():
+                F.write_csv(path, ['vintage', 'ref', 'value'], [
+                    (v, ref, value) for v in sorted(storage)
+                    for ref, value in sorted(storage[v].items())
+                ])
+
+            requested = [v for v in gaps if eligible(v)]
             for i in range(0, len(requested), 12):
                 chunk = requested[i:i + 12]
                 p = os.path.join(tmp, 'alf.csv')
                 ok = get(ALFRED % (','.join([sid] * len(chunk)), ','.join(chunk)), p, 1, 10)
-                if not ok:
-                    continue
-                with open(p, encoding='utf-8-sig', newline='') as f:
-                    rows = list(csv.reader(f))
-                if not rows or not rows[0] or rows[0][0] not in ('observation_date', 'DATE'):
-                    continue
-                for j, col in enumerate(rows[0][1:], start=1):
-                    m = re.fullmatch(re.escape(sid) + r'_(\d{4})(\d{2})(\d{2})', col)
-                    if not m:
-                        continue
-                    vintage = '-'.join(m.groups())
-                    if vintage not in chunk:
-                        continue
-                    obs = [(r[0][:7], r[j]) for r in rows[1:] if len(r) > j and r[j] not in ('', '.')]
-                    if obs and all(re.fullmatch(r'\d{4}-\d{2}', ref) and math.isfinite(float(value))
-                                   for ref, value in obs):
-                        storage[vintage] = dict(obs[-KEEP:])
-                if storage:
-                    F.write_csv(path, ['vintage', 'ref', 'value'], [
-                        (v, ref, value) for v in sorted(storage)
-                        for ref, value in sorted(storage[v].items())
-                    ])
+                if ok:
+                    with open(p, encoding='utf-8-sig', newline='') as f:
+                        rows = list(csv.reader(f))
+                    if rows and rows[0] and rows[0][0] in ('observation_date', 'DATE'):
+                        for j, col in enumerate(rows[0][1:], start=1):
+                            match = re.fullmatch(re.escape(sid) + r'_(\d{4})(\d{2})(\d{2})', col)
+                            if not match:
+                                continue
+                            vintage = '-'.join(match.groups())
+                            if vintage not in chunk:
+                                continue
+                            obs = [(r[0][:7], r[j]) for r in rows[1:] if len(r) > j and r[j] not in ('', '.')]
+                            if obs and all(re.fullmatch(r'\d{4}-\d{2}', ref) and math.isfinite(float(value))
+                                           for ref, value in obs):
+                                storage[vintage] = dict(obs[-KEEP:])
+                if any(v in storage for v in chunk):
+                    save_vintages()
+                if refresh is not None:
+                    for vintage in chunk:
+                        if vintage in storage:
+                            attempts.pop(vintage, None)
+                        else:
+                            count = attempts.get(vintage, {}).get('count', 0) + 1
+                            attempts[vintage] = {'last': day, 'count': count}
+                    F.write_json(mp, man)
                 time.sleep(0.3)
-            bad = [d for d in requested if d not in storage]
-            if bad:
+            missing = [v for v in gaps if v not in storage]
+            if missing:
+                exhausted = sum(v < recent and attempts.get(v, {}).get('count', 0) >= 3 for v in missing)
                 man['failed']['vint_%s_dates' % sid.lower()] = (
-                    f'{len(bad)} month-ends not served (first {bad[0]}, last {bad[-1]})'
+                    f'{len(missing)} month-ends unavailable ({missing[0]} to {missing[-1]}), '
+                    f'{exhausted} older gaps exhausted automatic retries'
                 )
-            out = [(v, ref, value) for v in sorted(storage) for ref, value in sorted(storage[v].items())]
-            F.write_csv(path, ['vintage', 'ref', 'value'], out)
-            return len(out), max(storage)
+            if not storage:
+                raise ValueError('no valid ALFRED vintage observations')
+            return sum(map(len, storage.values())), max(storage)
         return go
 
     def greenbook():
