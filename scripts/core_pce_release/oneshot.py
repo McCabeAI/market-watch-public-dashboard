@@ -34,6 +34,8 @@ from scripts.core_pce_release.prepare_model import load_component_history, load_
 from scripts.core_pce_release.release_bundle import parse_issue_title, parse_release_month, resolve_release
 from scripts.core_pce_release.report import render_detailed, render_flash
 from scripts.core_pce_release.snapshot import REPO_ROOT, load_snapshot, residual_weight
+from scripts.core_pce_release.supplemental import positive, ppi_plan
+from scripts.core_pce_release.reviewed_inputs import DEALERS, consistent_pair, ppi_registry
 
 EXACT_ISSUE_TITLE = "[run-ppi] 2026-09"
 TARGET_RELEASE = "2026-09"
@@ -482,6 +484,10 @@ def _assess_series(
         return {"series_id": series_id, "state": "invalid", "latest": latest, "reason": "non_positive_index"}
     mom = (current / prior - 1) * 100
     _value, error = derive_mom({"mom_percent": format(mom, "f"), "index_level": series_points[release], "prior_index_level": series_points[anchor]})
+    # Large dealer moves are candidates only. The frozen BEA matches
+    # and the series-specific history are checked before any replacement.
+    if error == "monthly_percent_out_of_range" and series_id in DEALERS and release >= "2026-11":
+        return {"series_id": series_id, "state": "fresh", "latest": latest, "reason": "dealer_pair_pending"}
     if error or _value is None:
         return {"series_id": series_id, "state": "invalid", "latest": latest, "reason": error or "invalid_mom"}
     return {"series_id": series_id, "state": "fresh", "latest": latest, "reason": _ppi_reason(release, "validated")}
@@ -497,6 +503,8 @@ def _observation_ok(observation: dict, *, release: str = TARGET_RELEASE, anchor:
     if observation.get("period") not in {release, anchor}:
         return False
     mom, error = derive_mom(observation)
+    if error == "monthly_percent_out_of_range" and release >= "2026-11":
+        return consistent_pair(observation, release)
     return error is None and mom is not None
 
 
@@ -847,7 +855,10 @@ def run_oneshot(
         return _finish_without_fetch(out_dir, "baseline_not_ready", baseline, release=release)
 
     registry = load_registry()
-    planned = fetch_plan(registry, "ppi")
+    planned = ppi_plan(fetch_plan(registry, "ppi"), release)
+    reviewed = release >= "2026-11"
+    if reviewed:
+        registry = ppi_registry()
     if not planned or len(planned) > ONESHOT_SERIES_CAP:
         audit = _base_audit(baseline, availability=AVAILABILITY_ERROR, reason="source_validation_failed", release=release)
         audit["series"]["requested"] = list(planned)
@@ -870,7 +881,7 @@ def run_oneshot(
     else:
         fetched = fetch_series(
             planned,
-            start_year=anchor[:4],
+            start_year=str(int(anchor[:4]) - 3) if reviewed else anchor[:4],
             end_year=release[:4],
             timeout=ONESHOT_TIMEOUT_SECONDS,
             max_requests=ONESHOT_MAX_REQUESTS,
@@ -943,6 +954,9 @@ def run_oneshot(
         return _error("bls_status", series_errors=errors)
 
     points = fetched.get("points") or {}
+    if reviewed:
+        points = {sid: {k: v for k, v in values.items() if k <= release and positive(v)}
+                  for sid, values in points.items()}
     planned_set = set(planned)
     assessments = [
         _assess_series(series_id, points.get(series_id) or {}, release=release, anchor=anchor)
@@ -1032,7 +1046,7 @@ def run_oneshot(
             if policy_failure is not None:
                 return _not_published(out_dir, release, policy_failure)
             calc_kwargs["baseline"] = cpi_time_baseline
-        elif has_cpi_packet_dir:
+        elif has_cpi_packet_dir or reviewed:
             return _not_published(out_dir, release, "corrected_baseline_missing")
         else:
             calc_kwargs = {
@@ -1040,6 +1054,9 @@ def run_oneshot(
                 "cpi_points": load_cpi_cache(release_bundle["cpi_cache"])["points"],
                 "registry": load_registry(release_bundle["registry"]),
             }
+    for obs in usable:
+        if reviewed and obs["period"] == release:
+            obs["source_indexes"] = points[obs["series_id"]]
     revised_full = calculate(
         snapshot["components"],
         snapshot["levels"],
@@ -1068,6 +1085,9 @@ def run_oneshot(
     revised["changed"] = changed
     availability = AVAILABILITY_FRESH
     reason = _ppi_reason(release, "validated")
+    if reviewed and not revised["attribution"] and revised_full.get("rejected_observations"):
+        availability = AVAILABILITY_ERROR
+        reason = "no_usable_ppi_replacements"
     audit = _base_audit(baseline, availability=availability, reason=reason, release=release)
     audit["revised"] = revised
     audit["estimate"] = "revised" if changed else "unchanged"

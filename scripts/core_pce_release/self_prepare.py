@@ -39,6 +39,7 @@ from scripts.core_pce_release.oneshot import run_oneshot
 from scripts.core_pce_release.packet import prepare
 from scripts.core_pce_release.preflight import assess_release
 from scripts.core_pce_release.forecast_policy import POLICY_VERSION
+from scripts.core_pce_release.supplemental import cpi_plan, positive, ppi_plan
 from scripts.core_pce_release.prepare_model import (
     build_baseline,
     load_component_history,
@@ -191,7 +192,7 @@ def fetch_official_sources(release: str, *, transport=None, table_transport=None
     cpi_acquire_result = None
     if load_registry is not None:
         registry = load_registry()
-        series = prioritized_cpi_series(registry)
+        series = cpi_plan(prioritized_cpi_series(registry), release)
         anchor = shift_month(release, -1)
         try:
             acquired = acquire_cpi_release(
@@ -536,7 +537,7 @@ def _baseline_call_kwargs(
         nsa_table=nsa_table if nsa_table and nsa_table.get("status") == "ok" else None,
         rounded_sa_overrides=rounded_sa_moms,
     )
-    admission = maps.get("admission") or "legacy"
+    admission = "corrected" if release >= "2026-11" else maps.get("admission") or "legacy"
     rounded = maps.get("rounded_sa_moms") or rounded_sa_moms
     kwargs: dict = {"admission": admission} if "admission" in params else {}
     if rounded and "rounded_sa_moms" in params:
@@ -704,10 +705,13 @@ def _cpi_time_baseline_policy_failure(release: str, baseline: dict | None) -> st
     if baseline is None:
         return "corrected_baseline_missing"
     if baseline.get("source_coverage") is None:
-        return None
+        return "corrected_baseline_missing" if release >= "2026-11" else None
     version = (baseline.get("forecast_policy") or {}).get("version")
     if version != POLICY_VERSION:
         return "pre_policy_cpi_packet"
+    frozen = baseline.get("review_inputs") or {}
+    if frozen.get("period") != release or not isinstance(frozen.get("bea"), dict):
+        return "review_inputs_missing_or_stale"
     return None
 
 
@@ -1059,6 +1063,14 @@ def build_cpi_packet(release: str, sources: OfficialSources, dest: Path) -> dict
             latest = max(series) if series else None
             missing_cpi.append({"series_id": series_id, "latest": latest})
 
+    # Reference indexes must survive to the identity test. They are
+    # optional evidence, separate from the required direct SA inventory.
+    if release >= "2026-11":
+        for sid in cpi_plan(prioritized_cpi_series(registry), release):
+            valid = {k: str(v) for k, v in (cpi_points.get(sid) or {}).items() if positive(v)}
+            if valid or sid in cache_points:
+                cache_points[sid] = valid
+
     sa_ids = _sa_pce_rate_cpi_ids(registry)
     exact_sa_with_target = [
         sid
@@ -1283,6 +1295,18 @@ def build_cpi_packet(release: str, sources: OfficialSources, dest: Path) -> dict
         and calculated.get("central_mom_percent") != OCTOBER_FROZEN_PRE_CPI
     ):
         audit["revision_vs_frozen_reference"] = OCTOBER_FROZEN_PRE_CPI
+        (dest / "source_audit.json").write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
+    if release >= "2026-11" and any(
+        c.get("source_family") == "CPI" and c.get("seasonal_status") == "NSA" for c in components
+    ) and not any(str(c.get("method")).startswith("observed_bls_nsa_direct")
+                  for c in calculated.get("components", [])):
+        packet_cpi_status = "PROVISIONAL"
+        audit["nsa_coverage_reason"] = "no_verified_nsa_observations"
+        audit["cpi_coverage_reason"] = audit["nsa_coverage_reason"]
+        audit.setdefault("cpi_source_coverage", {
+            "usable_sa_total": len(sa_ids), "exact_target_count": len(exact_sa_with_target),
+            "missing_count": len(missing_sa), "rounded_fallback_count": len(rounded_sa_moms),
+        })
         (dest / "source_audit.json").write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
     frozen = {
         "release": release,
@@ -1535,7 +1559,7 @@ def _seed_ppi_out_from_cpi_packet(
     baseline_path = packet_dir / "cpi_time_baseline.json"
     if baseline_path.is_file():
         shutil.copy2(baseline_path, out_dir / "cpi_time_baseline.json")
-    planned = fetch_plan(registry, "ppi")
+    planned = ppi_plan(fetch_plan(registry, "ppi"), release)
     state = {
         "schema": "core_pce_pre_release_v1",
         "status": packet_status if packet_status == "PROVISIONAL" else "READY",
@@ -1660,6 +1684,7 @@ def run_ppi_trigger(
                         release,
                         [],
                         residual_weight=residual_weight(snap),
+                        baseline=load_cpi_time_baseline(Path(fresh["cpi_cache"]).parent),
                         history=hist,
                         cpi_points=cache["points"],
                         registry=load_registry(),

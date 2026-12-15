@@ -8,6 +8,7 @@ from pathlib import Path
 
 from scripts.core_pce_release.history import mom_percent, shift_month
 from scripts.core_pce_release.snapshot import REPO_ROOT
+from scripts.core_pce_release.supplemental import positive, verified_alias
 
 METHOD_VERSION = "nowcast_repair_v1"
 DEFAULT_HISTORY = (
@@ -200,6 +201,7 @@ _COVERAGE_KEYS = (
 
 _METHOD_COVERAGE = {
     "observed_bls_sa": "exact_cpi_sa",
+    "wireless_blend_24m": "transformed",
     "observed_bls_sa_rounded": "approximate_rounded_cpi_sa",
     "observed_bls_nsa_direct": "exact_nsa_direct",
     "observed_bls_nsa_direct_rounded": "approximate_rounded_nsa_direct",
@@ -343,6 +345,31 @@ def build_baseline(
                     input_basis = "approximate_rounded_mom"
                     assumption = _rounded_nsa_assumption(target_period)
 
+        if (central is None and corrected and forecast_policy and target_period >= "2026-11"
+                and line not in IMPLICIT_LINES and line not in line_to_series
+                and nsa_admitted.get(line, {}).get("reason") != "duplicate_series"):
+            alias = verified_alias(row, indexes, cpi_points, target_period)
+            if alias:
+                series_id, central = alias
+                seasonal_status_output = "bls_sa" if series_id.startswith("CUSR") else "bls_nsa_direct"
+                method = "observed_" + seasonal_status_output
+                reliability = "observed"
+                input_basis = "exact_index"
+                source_identity = {"series_id": series_id, "identity_months": [prior_period, anchor_period]}
+                assumption = f"{series_id} exact CPI indexes, verified against two prior BEA changes."
+
+        if central is None and corrected and forecast_policy and target_period >= "2026-11" and line == 285:
+            from scripts.core_pce_release.reviewed_inputs import matches, two_leg
+
+            blend = two_leg(line, indexes, cpi_points, target_period) if matches(row) else None
+            if blend is not None:
+                central, source_identity = blend
+                method = "wireless_blend_24m"
+                reliability = "transformed"
+                seasonal_status_output = "modeled_nsa_composite"
+                source_identity["period"] = target_period
+                assumption = "Wireless service and smartphones, estimated shares from prior BEA changes."
+
         if central is None:
             if last is not None:
                 method = "baseline_last_published_mom"
@@ -387,6 +414,14 @@ def build_baseline(
             "_geo": geo,
             "_central_dec": central,
         }
+        if corrected and forecast_policy and target_period >= "2026-11" and method.startswith("observed_bls"):
+            entry["source_identity"] = {**(source_identity or {}), "series_id": series_id, "target": target_period}
+            if input_basis == "exact_index":
+                entry["source_identity"]["levels"] = [
+                    cpi_points[series_id][anchor_period], cpi_points[series_id][target_period]
+                ]
+        if method == "wireless_blend_24m":
+            entry["input_status"] = "transformed"
         if corrected and input_basis is not None:
             entry["input_basis"] = input_basis
         draft[line] = entry
@@ -395,7 +430,7 @@ def build_baseline(
     apply_policy = corrected and forecast_policy is not None
     if apply_policy:
         from scripts.core_pce_release.forecast_policy import (
-            FROZEN_RULES,
+            rule_for_component,
             POLICY_VERSION,
             population_for_source_family,
             predict_full_window,
@@ -417,7 +452,7 @@ def build_baseline(
                 continue
             component = components_by_line[line]
             population = population_for_source_family(component.get("source_family"))
-            rule = FROZEN_RULES[population]
+            rule = rule_for_component(component)
             carry_mom = entry["_central_dec"]
             if rule == "last_published_mom":
                 if population == "cpi_acquisition_gap":
@@ -427,12 +462,19 @@ def build_baseline(
                 continue
             bucket = _bea_line_bucket(history, line)
             indexes = (bucket or {}).get("indexes") or {}
+            if population == "mixed_composite" and not all(
+                positive(indexes.get(shift_month(target_period, -k))) for k in range(1, 14)
+            ):
+                entry["input_status"] = "carried_insufficient_history"
+                continue
             predicted = predict_full_window(indexes, target_period=target_period, rule=rule)
             if predicted is None:
                 entry["input_status"] = "carried_insufficient_history"
                 continue
             entry["carry_mom_percent"] = _mom_string(carry_mom)
             entry["forecast_rule"] = rule
+            if population == "mixed_composite":
+                entry["assumption"] = f"{rule} of prior BEA changes, pending complete source legs."
             entry["forecast_prior_mom_count"] = prior_mom_count(indexes, target_period=target_period)
             entry["input_status"] = "forecast"
             entry["method"] = f"forecast_{rule}"
@@ -470,12 +512,14 @@ def build_baseline(
         if line in OFFSET_PRIMARY:
             continue
         weight = entry["_weight"]
-        if entry.get("input_status") == "forecast":
-            candidates = [entry["_central_dec"], Decimal(entry["carry_mom_percent"])]
+        if entry.get("input_status") in {"forecast", "transformed"}:
+            reference = entry.get("carry_mom_percent") or entry["_last"] or Decimal(0)
+            candidates = [entry["_central_dec"], Decimal(reference)]
             if entry["_geo"] is not None:
                 candidates.append(entry["_geo"])
-            low_mom = min(candidates)
-            high_mom = max(candidates)
+            low_mom, high_mom = min(candidates), max(candidates)
+            if weight < 0:
+                low_mom, high_mom = high_mom, low_mom
         elif entry["method"] in {
             "observed_bls_sa",
             "observed_bls_nsa_direct",
@@ -566,6 +610,9 @@ def build_baseline(
         }
         result["rounding_sensitivity_abs_pp"] = _fmt(rounding_sensitivity)
     if apply_policy:
+        from scripts.core_pce_release.reviewed_inputs import freeze_inputs
+
+        result["review_inputs"] = freeze_inputs(history, cpi_points, target_period)
         result["forecast_policy"] = forecast_policy_summary(draft, components_by_line)
         result["group_contributions"] = build_group_contributions(draft, components_by_line)
         if carry_only_comparator_sum is not None:

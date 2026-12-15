@@ -92,6 +92,7 @@ def make_stub_workbook(
     monthly_through: str,
     quarterly_through: str,
     index_value: str = "100",
+    component_start: str = "2026-07",
     dot_period: str | None = None,
     core_pce_line_levels: dict[str, str] | None = None,
     core_pce_name: str = "PCE excluding food and energy",
@@ -126,7 +127,7 @@ def make_stub_workbook(
         cells = [(0, str(line)), (1, template_row["name"]), (2, template_row.get("bea_series_code") or "X")]
         for col_offset, token in enumerate(month_cols):
             period = f"{token[:4]}-{token[5:7]}"
-            if period >= "2026-07" and period <= monthly_through:
+            if component_start <= period <= monthly_through:
                 value = "..." if dot_period and period == dot_period else index_value
                 cells.append((col_offset + 3, value))
         monthly_rows[rnum] = cells
@@ -272,6 +273,10 @@ def _cpi_points(release: str, anchor: str, *, bump: dict[str, str] | None = None
         if bump and series_id in bump:
             row[release] = bump[series_id]
         points[series_id] = row
+    # Match the flat workbook over both required NSA identity changes.
+    from scripts.core_pce_release.history import shift_month
+
+    points["CUUR0000SEAG01"] = {shift_month(release, -lag): "100" for lag in range(4)}
     return points
 
 
@@ -477,9 +482,9 @@ class SelfPrepareTests(unittest.TestCase):
         registry = load_registry()
         priority = priority_ppi_series(registry)
         points = {series_id: {"2026-10": "100", "2026-11": "101"} for series_id in priority}
-        points[priority[0]]["2026-11"] = "102"
-        for series_id in priority[1:]:
-            points[series_id].pop("2026-11", None)
+        for series_id in priority:
+            if series_id != "PCU523150523150102":  # direct NSA, no calendar history required
+                points[series_id].pop("2026-11", None)
         baseline_path = store / "2026-11" / "frozen_cpi_packet.json"
         baseline_central = json.loads(baseline_path.read_text(encoding="utf-8"))["central_mom_percent"]
         ppi_fetched = {

@@ -6,6 +6,7 @@ import copy
 import json
 import sys
 import unittest
+from unittest import mock
 from decimal import Decimal
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from scripts.core_pce_release.forecast_policy import (
     CARRY_REFERENCE_RELEASES,
     FROZEN_RULES,
     FULL_WINDOW,
+    BASE_POLICY_VERSION,
     POLICY_VERSION,
     load_forecast_history_fixture,
     overlay_forecast_history,
@@ -42,7 +44,7 @@ RESEARCH = json.loads(
 )
 TOL = Decimal("1e-24")
 CARRY_REF = Decimal("0.1624811522629703612679170135")
-POLICY_REF = Decimal("0.2291808128823447408519867739")
+POLICY_REF = Decimal("0.2092044781869387277928839169")
 
 
 def _november_corrected_kwargs(components, registry, cpi, research):
@@ -74,7 +76,7 @@ def _flat_index_series(start: str, n: int, *, step: str = "0") -> dict[str, str]
 
 class UnavailableInputForecastTests(unittest.TestCase):
     def test_frozen_rules_match_research_fixture(self):
-        self.assertEqual(RESEARCH["frozen_policy"]["version"], POLICY_VERSION)
+        self.assertEqual(RESEARCH["frozen_policy"]["version"], BASE_POLICY_VERSION)
         for key, rule in FROZEN_RULES.items():
             self.assertEqual(RESEARCH["frozen_policy"][key], rule)
         self.assertEqual(FROZEN_RULES["mixed_composite"], "last_published_mom")
@@ -262,6 +264,18 @@ class UnavailableInputForecastTests(unittest.TestCase):
         )
         self.assertEqual(Decimal(carry["central_mom_percent"]), CARRY_REF)
         self.assertEqual(Decimal(policy["central_mom_percent"]), POLICY_REF)
+        for line in (156, 277):
+            self.assertEqual(next(r["method"] for r in policy["rows"] if r["line"] == line), "observed_bls_sa")
+        # Keep the archived v1 regression independently reproducible.
+        with mock.patch("scripts.core_pce_release.supplemental.EXTRA_CPI", {}), mock.patch(
+            "scripts.core_pce_release.forecast_policy.rule_for_component",
+            side_effect=lambda c: FROZEN_RULES[population_for_source_family(c.get("source_family"))],
+        ):
+            v1 = build_baseline(
+                components, merged, cpi, registry, target_period="2026-11", anchor_period="2026-10",
+                forecast_policy=POLICY_VERSION, **kwargs,
+            )
+        self.assertEqual(Decimal(v1["central_mom_percent"]), Decimal("0.2291808128823447408519867739"))
 
         carry_by_line = {int(r["line"]): r for r in carry["rows"]}
         policy_by_line = {int(r["line"]): r for r in policy["rows"]}
@@ -346,7 +360,7 @@ class UnavailableInputForecastTests(unittest.TestCase):
         self.assertEqual(Decimal(row207["mom_percent"]), forecast_mom)
         self.assertEqual(Decimal(row207["carry_mom_percent"]), carry_mom)
         self.assertEqual(Decimal(row207["weight_share"]), weight)
-        initial_forecast_weight = Decimal("0.2210093047274983708336375468")
+        initial_forecast_weight = Decimal("0.2572569291586487260701488266")
         self.assertEqual(Decimal(baseline["forecast_policy"]["forecast_signed_weight"]), initial_forecast_weight)
         updated_mom = Decimal("1.5")
         obs = {
@@ -356,8 +370,14 @@ class UnavailableInputForecastTests(unittest.TestCase):
             "mom_percent": format(updated_mom, "f"),
             "source_family": "PPI",
         }
+        guarded = apply_observations(baseline, components, [obs], target_period="2026-11")
+        self.assertEqual(guarded["central_mom_percent"], baseline["central_mom_percent"])
+        self.assertEqual(guarded["rejected_observations"][0]["reason"], "unverified_release_source")
+        # Test the legacy synthetic bridge independently of v3 source admission.
+        baseline.pop("review_inputs")
         first = apply_observations(baseline, components, [obs], target_period="2026-11")
-        self.assertEqual(Decimal(first["central_mom_percent"]), Decimal("0.2419755253879416834393389483"))
+        self.assertAlmostEqual(Decimal(first["central_mom_percent"]),
+                               POLICY_REF + weight * (updated_mom - forecast_mom), places=24)
         attr = first["attribution"][0]
         self.assertEqual(Decimal(attr["baseline_mom_percent"]), forecast_mom)
         self.assertEqual(Decimal(attr["contribution_delta_percent"]), weight * (updated_mom - forecast_mom))

@@ -129,7 +129,7 @@ def acquire_cpi_release(
         try:
             return fetch(
                 requested,
-                start_year=str(int(anchor[:4]) - 1),
+                start_year=str(int(anchor[:4]) - (2 if release >= "2026-11" else 1)),
                 end_year=release[:4],
                 timeout=timeout,
                 max_requests=max_requests,
@@ -192,7 +192,10 @@ def acquire_cpi_release(
         index += len(chunk)
         _absorb(_run_fetch(chunk), chunk)
         failed = [sid for sid in chunk if not merged_points.get(sid)]
-        if failed and _can_request():
+        # Do not spend the last slot retrying a sparse batch before
+        # the remaining references have had a first attempt.
+        remaining = (len(ordered) - index + _REQUEST_CHUNK - 1) // _REQUEST_CHUNK
+        if failed and _can_request() and requests_made + remaining < max_requests:
             _absorb(_run_fetch(failed), failed)
 
     for series_id in ordered:

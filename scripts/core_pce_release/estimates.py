@@ -9,6 +9,8 @@ from scripts.core_pce_release.history import shift_month
 from scripts.core_pce_release.observations import accept_observation, raw_source_mom
 from scripts.core_pce_release.prepare_model import IMPLICIT_LINES, OFFSET_PRIMARY
 from scripts.core_pce_release.uncertainty import scenario_bounds
+from scripts.core_pce_release.reviewed_inputs import PPI_LEGS, SERIES_LINE, project, verified_series
+from scripts.core_pce_release.supplemental import AIR
 
 MOM_AGREE = Decimal("0.0000001")
 HOSPITAL_SERIES = "PCU622---622---"
@@ -73,6 +75,9 @@ def _copy_offset_moms(rows_by_line: dict[int, dict]) -> None:
         offset_row["reliability"] = primary_row["reliability"]
         offset_row["seasonal_status_output"] = primary_row["seasonal_status_output"]
         offset_row["replaced_by_observation"] = primary_row["replaced_by_observation"]
+        if primary_row["replaced_by_observation"]:
+            offset_row["source_identity"] = copy.deepcopy(primary_row.get("source_identity"))
+            offset_row["assumption"] = primary_row.get("assumption")
         for key in _FORECAST_ROW_COPY_KEYS:
             if key in primary_row:
                 offset_row[key] = primary_row[key]
@@ -269,7 +274,44 @@ def apply_observations(
         record_attribution(line, series_id, target_period, baseline_mom, target_mom, "current_raw_proxy_not_bea_sa")
         touch_ppi(line)
 
+    frozen = bundle.get("review_inputs")
+    if frozen and observations:
+        points, rejected_ids = verified_series(observations, target_period)
+        for sid in sorted(rejected_ids):
+            reject({"series_id": sid, "reason": "conflicting_or_invalid_source"})
+        for line, ids in PPI_LEGS.items():
+            row = rows_by_line.get(line)
+            if (not row or row["replaced_by_observation"] or _is_observed_bls(row["method"])
+                    or not any(sid in points for sid in ids)):
+                continue
+            projection, reason = project(line, components_by_line[line], frozen, points, target_period)
+            if projection is None:
+                reject({"series_id": ids[0], "line": line, "reason": reason})
+                continue
+            updated, method, identity, assumption = projection
+            prior = original_baseline_mom[line]
+            low, high = _scenario_pair(Decimal(row["weight_share"]), prior, updated)
+            observed = _is_observed_bls(method)
+            status = "observed" if observed else "transformed"
+            _preserve_cpi_time_provenance(row)
+            row.update(
+                method=method, reliability=status, input_status=status, replaced_by_observation=True,
+                seasonal_status_output="bls_nsa_direct" if observed else "modeled_not_bea_sa",
+                mom_percent=_fmt(updated), low_mom_percent=_fmt(low), high_mom_percent=_fmt(high),
+                assumption=assumption, source_identity={"series_id": ids[0], **identity},
+            )
+            _refresh_contributions(row)
+            record_attribution(line, ids[0], target_period, prior, updated, method)
+            attribution[-1]["source_ids"] = list(identity["levels"])
+            ppi_touched = True
+
     for observation in observations:
+        if frozen:
+            if observation.get("series_id") not in SERIES_LINE:
+                reject({"series_id": observation.get("series_id"), "reason": "unverified_release_source"})
+            elif observation.get("period") not in {target_period, anchor_period}:
+                reject({"series_id": observation["series_id"], "reason": "stale_period"})
+            continue
         if observation.get("series_id") == "CUSR0000SA0L1E" or observation.get("role") == "cpi_context_only":
             reject({"reason": "cpi_context_only", "series_id": observation.get("series_id")})
             continue
@@ -374,6 +416,10 @@ def apply_observations(
             continue
         component = components_by_line.get(lines[0])
 
+        if series_id == AIR:
+            reject({"series_id": AIR, "reason": "air_history_missing_or_inconsistent"})
+            continue
+
         def period_mom(period: str) -> Decimal | None:
             if (series_id, period) in rejected_series_period:
                 return None
@@ -431,6 +477,15 @@ def apply_observations(
             apply_proxy(PHYSICIAN_LINE, sid, mom)
 
     _copy_offset_moms(rows_by_line)
+    if frozen:
+        by_primary = {item["line"]: item for item in attribution}
+        for offset, primary in OFFSET_PRIMARY.items():
+            if primary not in by_primary or offset not in rows_by_line:
+                continue
+            item = by_primary[primary]
+            record_attribution(offset, item["series_id"], target_period, original_baseline_mom[offset],
+                               Decimal(rows_by_line[offset]["mom_percent"]), item["method"])
+            attribution[-1].update(offset_of=primary, source_ids=item["source_ids"])
     bundle["rows"] = [rows_by_line[int(c["line"])] for c in components]
     bounds = scenario_bounds(bundle["rows"])
     bundle.update(bounds)

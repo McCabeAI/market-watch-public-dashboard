@@ -43,8 +43,8 @@ FIXTURE_RESEARCH = ROOT / "tests" / "core_pce_release" / "fixtures" / "november_
 FIXTURE_ZIP = ROOT / "tests" / "core_pce_release" / "fixtures" / "november_2026_api_retry_audit.zip"
 FIXTURE_HTML = ROOT / "tests" / "core_pce_release" / "fixtures" / "november_2026_official_bls_html.json"
 CATALOG_UNRESOLVED = {68, 110, 135, 139, 167, 310, 312, 313, 314}
-POLICY_CENTRAL = Decimal("0.2291808128823447408519867739")
-CARRY_COMPARATOR = Decimal("0.1624811522629703612679170135")
+POLICY_CENTRAL = Decimal("0.2092044781869387277928839169")
+CARRY_COMPARATOR = Decimal("0.1629895171510010366484697667")
 
 
 class LiveCpiPacketPathTests(unittest.TestCase):
@@ -145,7 +145,7 @@ class LiveCpiPacketPathTests(unittest.TestCase):
         )
         self.assertAlmostEqual(
             Decimal(sa_only["central_mom_percent"]),
-            Decimal("0.3377289719373089331227643209"),
+            Decimal("0.3177526372419029200636614639"),
             places=24,
         )
 
@@ -329,7 +329,7 @@ class LiveCpiPacketPathTests(unittest.TestCase):
             encoding="utf-8",
         )
 
-        ppi_id = priority_ppi_series(registry)[0]
+        ppi_id = "PCU523150523150102"  # Single complete NSA pair
         ppi_row = next(row for row in registry["verified"] if row["series_id"] == ppi_id)
         target_lines = [int(line) for line in ppi_row.get("pce_lines") or []]
         baseline_rows = load_cpi_time_baseline(packet_dir)["rows"]
@@ -560,11 +560,9 @@ class LiveCpiPacketPathTests(unittest.TestCase):
         self.assertEqual(audit.get("estimate"), "not_published")
         self.assertEqual(audit.get("reason"), "pre_policy_cpi_packet")
 
-    def test_hospital_ppi_bridge_uses_carry_anchor(self) -> None:
+    def test_hospital_missing_seasonal_history_keeps_forecast(self) -> None:
         packet_dir = self._ready_november_packet()
-        registry = load_registry()
         baseline_rows = {int(r["line"]): r for r in load_cpi_time_baseline(packet_dir)["rows"]}
-        carry184 = Decimal(baseline_rows[184]["carry_mom_percent"])
         forecast184 = Decimal(baseline_rows[184]["mom_percent"])
         ppi_id = "PCU622---622---"
         ppi_path = self.tempdir / "hospital-ppi.json"
@@ -591,10 +589,11 @@ class LiveCpiPacketPathTests(unittest.TestCase):
         run_ppi_trigger("2026-11", out, ppi_points_path=ppi_path)
         revised = json.loads((out / "detailed.json").read_text(encoding="utf-8"))
         by_line = {int(r["line"]): r for r in revised["components"]}
-        expected = carry184 + (Decimal("1.5") - Decimal("-2.5"))
-        self.assertAlmostEqual(Decimal(by_line[184]["mom_percent"]), expected, places=24)
-        self.assertNotAlmostEqual(Decimal(by_line[184]["mom_percent"]), forecast184 + Decimal("4"), places=8)
-        self.assertEqual(by_line[184]["input_status"], "transformed")
+        self.assertEqual(Decimal(by_line[184]["mom_percent"]), forecast184)
+        self.assertEqual(by_line[184]["input_status"], "forecast")
+        audit = json.loads((out / "audit.json").read_text())
+        self.assertEqual(audit["reason"], "no_usable_ppi_replacements")
+        self.assertTrue(any(r["reason"] == "missing_seasonal_history" for r in audit["rejected_observations"]))
         self.assertEqual(by_line[359]["mom_percent"], by_line[184]["mom_percent"])
         observed = next(r for r in revised["components"] if r.get("method") == "observed_bls_nsa_direct_rounded")
         baseline_observed_mom = baseline_rows[int(observed["line"])]["mom_percent"]
