@@ -780,7 +780,10 @@ def persist_if_changed(
     _write_json(scores_path, state)
 
     if paths_path is not None:
+        prior_paths = json.loads(paths_path.read_text(encoding="utf-8")) if paths_path.is_file() else {}
         paths_doc = build_paths(cal, histories)
+        if "published_snapshots" in prior_paths:
+            paths_doc["published_snapshots"] = prior_paths["published_snapshots"]
         _write_json(paths_path, paths_doc)
 
     cal_after = calibration_path.read_bytes()

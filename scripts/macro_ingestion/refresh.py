@@ -95,6 +95,11 @@ def refresh(
         )
         score_path = staging / "temperature_scores.json"
         staged_history = staging / "temperature_history"
+        paths_path = staged_history / "score_paths.json"
+        prior_paths = history_dir / paths_path.name
+        if publish and prior_paths.is_file():
+            staged_history.mkdir()
+            shutil.copy2(prior_paths, paths_path)
         points = points_from_observation_stores(
             observations_dir=macro / "observations",
             catalog=catalog,
@@ -109,7 +114,7 @@ def refresh(
             points=[point for point in points if point["catalog_id"] in selected],
             observations_dir=macro / "observations",
             scores_path=score_path,
-            paths_path=staged_history / "score_paths.json",
+            paths_path=paths_path,
             checked_at=collected["checked_at"],
         )
         if not scoring.ok or scoring.state is None:

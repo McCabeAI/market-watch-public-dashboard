@@ -48,6 +48,10 @@ class MacroRefreshTests(unittest.TestCase):
             row for row in underlying["observations"] if row["reference_period"] < PERIOD
         ]
         history_file.write_text(json.dumps(history), encoding="utf-8")
+        self.snapshots = [{"as_of": "2026-12-11", "fixture": "prior published snapshot"}]
+        (self.history / "score_paths.json").write_text(
+            json.dumps({"published_snapshots": self.snapshots}), encoding="utf-8"
+        )
         self.frozen.parent.mkdir(parents=True)
         self.frozen.write_bytes(b"frozen test packet")
         # Use the fixture's clock so future calendars cannot alter the scenario.
@@ -111,7 +115,9 @@ class MacroRefreshTests(unittest.TestCase):
     def test_live_promotes_observation_history_and_scores_together(self) -> None:
         self.perform("live")
         self.assertTrue((self.macro / "observations/au.json").is_file())
-        self.assertTrue((self.history / "score_paths.json").is_file())
+        paths = json.loads((self.history / "score_paths.json").read_text(encoding="utf-8"))
+        self.assertEqual(paths["published_snapshots"], self.snapshots)
+        self.assertIn("paths", paths)
         self.assertNotEqual((self.history / "au.json").read_bytes(), self.before[Path("data/temperature_history/au.json")])
         self.assertEqual(self.scores.read_bytes(), (self.output / "temperature_scores.json").read_bytes())
         self.assertEqual(self.frozen.read_bytes(), b"frozen test packet")
