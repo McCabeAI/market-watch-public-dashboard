@@ -4,9 +4,42 @@ Research and frozen adoption for carrying BEA component lines that lack a curren
 
 ## Active policy from November 2026
 
-The release path uses `unavailable_input_forecast_v2`. Rebuild the CPI packet before running PPI after upgrading. A v1 corrected packet is rejected at the handoff. September and October remain locked. Figures in the v1 sections below describe the earlier test fixture only.
+The November 2026 release and later releases use `unavailable_input_forecast_v3`. Rebuild the CPI packet before running PPI. The handoff checks the policy version, source coverage and release month of the frozen inputs. September and October 2026 stay locked.
 
-The release now keeps unadjusted references through admission, including when BLS HTML tables are blocked. The last request slots go to unattempted CPI batches before retries. Missing all admissible NSA observations makes the packet provisional. Eight additional series can supply 11 CPI rows. Each requires the exact source label, NIPA code, seasonal treatment and agreement with the two preceding BEA monthly changes within 0.055 percentage point. Existing direct observations take precedence. See [BEA source data](https://www.bea.gov/help/faq/521) and `supplemental.py` for the mapping.
+### Source rules
+
+- The 99-series CPI plan fits four unregistered requests. It excludes six inactive references from the live plan. The 11 v2 mappings remain. Lines 156, 251, 277, 295, 297 and 312 also require a matching source contract and two preceding BEA changes within 0.055 percentage point of BLS. Exact current observations take precedence.
+- One PPI request covers 21 series. Each series enters once. The crosswalk in `reviewed_inputs.py` maps them to 22 primary rows. Rows 359 and 360 mirror 184 and 188 with their own signed weights. The 24 contribution changes reconcile to the aggregate change.
+- Direct unadjusted PPI components use current index ratios. For hospitals, physicians, home health, nursing, air travel and selected insurance rows, multiply the current ratio by the median same-month BEA/BLS ratio from three prior years. Require both physician series to agree on every comparison. The result is an estimate of seasonal adjustment.
+- Wireless at CPI time and laboratory services at PPI time require both current sources. Infer each first-source share from the median implied by prior BEA changes over 24 months. Require six months with leg differences above 0.10 percentage point and a median share between zero and one.
+- Software uses a 60/20/20 blend of current CPI and two PPI changes plus the median BEA residual over the previous 12 months. It requires at least eight complete historical comparisons. These are modeling assumptions. All composite and seasonal estimates are labeled transformed.
+- The 15% monthly check stays in force except on dealer rows 265 and 266. Larger dealer moves require consistent current index levels, two prior BEA matches within 0.055 percentage point and a magnitude no greater than the largest of 36 complete prior monthly changes. Missing, conflicting or unsupported replacements leave the frozen estimate in place. A request with only rejected replacements reports an error.
+- CPI time freezes prior BEA history and the software CPI leg. The PPI update reads those inputs without changing the CPI packet. The signed breakdown distinguishes observed, transformed, forecast and carried components.
+
+### November 2026 replay
+
+The November 25 BEA workbook and December 15 BLS bulk data give +0.193269% at CPI time and +0.249871% after PPI, versus +0.197251% after PPI on the previous PR commit. All 215 component changes matched the independent audit. There were 140 observed, 16 transformed, 22 forecast and 37 carried rows. The estimate is close to the rounding boundary. Keep full precision through aggregation.
+
+Run `python -m unittest tests.core_pce_release.test_reviewed_inputs` for the frozen regression. The test combines the archived release snapshot with the additional historical levels and audited changes in `november_2026_review.json`. Its simulated HTTP response checks the single-request handoff. It cannot establish live endpoint availability.
+
+### Historical comparison of both code versions
+
+Mean absolute error in basis points relative to BEA core PCE line 374. Each version used its own source plan with historical index levels, prior BEA observations only and the latest complete prior calendar quarter for signed expenditure weights. Historical windows were aligned by calendar month to exercise the current policy on both versions without reopening locked releases. Missing sources and outlier checks were left active. No eventual target-month BEA component change was substituted for an input.
+
+| Window | v2 at f8c9529 | v3 |
+| --- | ---: | ---: |
+| Jan 2016 to Oct 2026 | 4.507 | 3.864 |
+| Last 60 months | 4.483 | 3.976 |
+| Last 24 months | 3.919 | 3.340 |
+| Nov 2024 to Oct 2025 | 3.611 | 3.147 |
+| Nov 2025 to Oct 2026 | 4.227 | 3.533 |
+| Ten prior Novembers | 3.176 | 3.708 |
+
+The November subset deteriorated. Revised vintages and reuse of these periods for method selection limit what this comparison can establish about future accuracy. The earlier conditional study below uses different assumptions.
+
+## Archived v2 study
+
+The v2 release kept unadjusted references through admission, including when BLS HTML tables are blocked. The last request slots go to unattempted CPI batches before retries. Missing all admissible NSA observations makes the packet provisional. Eight additional series can supply 11 CPI rows. Each requires the exact source label, NIPA code, seasonal treatment and agreement with the two preceding BEA monthly changes within 0.055 percentage point. Existing direct observations take precedence. See [BEA source data](https://www.bea.gov/help/faq/521) and `supplemental.py` for the mapping.
 
 Two ECI-based nonprofit input cost indexes use the mean of 12 monthly BEA changes. Wireless service uses the median of 12. Both require 13 contiguous positive monthly levels through the anchor. These are forecasts. Other mixed inputs keep the prior rule.
 
@@ -23,7 +56,7 @@ The November 25 BEA workbook and December 15 BLS bulk files give the following m
 | v2 plus 12-month CES cost averages | 4.170 | 3.414 | 3.225 | 3.603 | 4.277 |
 | v2 plus 60/20/20 software proxy | 3.896 | 3.891 | 2.667 | 5.115 | 5.023 |
 
-The first year deteriorated. The second year accounted for the net gain. The two additional candidates worsened 24-month aggregate MAE relative to v2 and remain research only. Software weights are illustrative, not official weights.
+The first year deteriorated. The second year accounted for the net gain. The two additional candidates worsened 24-month aggregate MAE relative to v2. That software test omitted the residual correction now used in v3. Software weights are illustrative, not official weights.
 
 Reproduce with `python -m scripts.core_pce_release.replay_supplemental Section2All_xls.xlsx cu.data.0.Current pc.data.0.Current`. The script prints the BLS digests. The files at these URLs change over time.
 
@@ -36,7 +69,7 @@ Reproduce with `python -m scripts.core_pce_release.replay_supplemental Section2A
 
 Using bulk CPI indexes with both HTML tables blocked gave 125 direct rows and +0.185287% at CPI time. Eight PPI series moved the estimate to +0.197251%. Of 215 signed rows, 125 were direct observations, 11 transformed, 37 forecast and 42 carried. The archived rounded CPI fixture lacks the extra series and yields +0.209599% before PPI. No production check should require either number across vintages.
 
-## Vintage and data
+## Archived v1 vintage and data
 
 | Field | Value |
 | --- | --- |
@@ -130,7 +163,7 @@ Combined post-CPI holdout (PPI median-36, implicit/other median-12, mixed left o
 ### Staging November before PPI
 
 1. Re-run authorized manual CPI preparation (`run-cpi` / `build_cpi_packet`) for `2026-11` so component history includes the long BEA window (anchor−48, already `history_start`) or the committed long-history fixture overlay at staging time.
-2. Check the frozen packet against its saved baseline and source coverage. Confirm `forecast_policy_version` is `unavailable_input_forecast_v2` and check the comparator for that vintage.
+2. Check the frozen packet against its saved baseline and source coverage. Confirm `forecast_policy_version` is `unavailable_input_forecast_v3` and check the comparator for that vintage.
 3. If upgrading from a pre-policy packet, confirm the prior file was archived to `frozen_cpi_packet_pre_policy.json` and the new packet records `supersedes_pre_policy_*` fields.
 4. Only then run PPI. PPI applies source observations on the frozen baseline; it does not reforecast.
 

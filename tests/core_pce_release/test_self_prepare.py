@@ -482,9 +482,9 @@ class SelfPrepareTests(unittest.TestCase):
         registry = load_registry()
         priority = priority_ppi_series(registry)
         points = {series_id: {"2026-10": "100", "2026-11": "101"} for series_id in priority}
-        points[priority[0]]["2026-11"] = "102"
-        for series_id in priority[1:]:
-            points[series_id].pop("2026-11", None)
+        for series_id in priority:
+            if series_id != "PCU523150523150102":  # direct NSA, no calendar history required
+                points[series_id].pop("2026-11", None)
         baseline_path = store / "2026-11" / "frozen_cpi_packet.json"
         baseline_central = json.loads(baseline_path.read_text(encoding="utf-8"))["central_mom_percent"]
         ppi_fetched = {

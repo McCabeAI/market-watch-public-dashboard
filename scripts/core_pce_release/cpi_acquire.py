@@ -129,7 +129,7 @@ def acquire_cpi_release(
         try:
             return fetch(
                 requested,
-                start_year=str(int(anchor[:4]) - 1),
+                start_year=str(int(anchor[:4]) - (2 if release >= "2026-11" else 1)),
                 end_year=release[:4],
                 timeout=timeout,
                 max_requests=max_requests,

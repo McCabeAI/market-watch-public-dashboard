@@ -15,7 +15,7 @@ from scripts.core_pce_release.component_forecast import (
 from scripts.core_pce_release.snapshot import REPO_ROOT
 
 BASE_POLICY_VERSION = "unavailable_input_forecast_v1"
-POLICY_VERSION = "unavailable_input_forecast_v2"
+POLICY_VERSION = "unavailable_input_forecast_v3"
 FROZEN_RULES = {
     "ppi_pending": "robust_median_36",
     "implicit_and_other": "trailing_median_12",
@@ -111,6 +111,8 @@ def policy_metadata() -> dict:
         "version": POLICY_VERSION,
         "rules": dict(FROZEN_RULES),
         "mixed_overrides": dict(MIXED_RULES),
+        "observed_leg_priority": "wireless and labs 24m blend, software 12m residual",
+        "seasonal_rule": "median same-calendar-month BEA/BLS relative over 3 prior years",
         "evaluation_reused_for_selection": True,
         "rejected": dict(_REJECTED_REASONS),
         "vintage_label": "latest_vintage_proxy_not_realtime",

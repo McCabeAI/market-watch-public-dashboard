@@ -201,6 +201,7 @@ _COVERAGE_KEYS = (
 
 _METHOD_COVERAGE = {
     "observed_bls_sa": "exact_cpi_sa",
+    "wireless_blend_24m": "transformed",
     "observed_bls_sa_rounded": "approximate_rounded_cpi_sa",
     "observed_bls_nsa_direct": "exact_nsa_direct",
     "observed_bls_nsa_direct_rounded": "approximate_rounded_nsa_direct",
@@ -357,6 +358,18 @@ def build_baseline(
                 source_identity = {"series_id": series_id, "identity_months": [prior_period, anchor_period]}
                 assumption = f"{series_id} exact CPI indexes, verified against two prior BEA changes."
 
+        if central is None and corrected and forecast_policy and target_period >= "2026-11" and line == 285:
+            from scripts.core_pce_release.reviewed_inputs import matches, two_leg
+
+            blend = two_leg(line, indexes, cpi_points, target_period) if matches(row) else None
+            if blend is not None:
+                central, source_identity = blend
+                method = "wireless_blend_24m"
+                reliability = "transformed"
+                seasonal_status_output = "modeled_nsa_composite"
+                source_identity["period"] = target_period
+                assumption = "Wireless service and smartphones, estimated shares from prior BEA changes."
+
         if central is None:
             if last is not None:
                 method = "baseline_last_published_mom"
@@ -401,12 +414,16 @@ def build_baseline(
             "_geo": geo,
             "_central_dec": central,
         }
+        if corrected and forecast_policy and target_period >= "2026-11" and method.startswith("observed_bls"):
+            entry["source_identity"] = {**(source_identity or {}), "series_id": series_id, "target": target_period}
+            if input_basis == "exact_index":
+                entry["source_identity"]["levels"] = [
+                    cpi_points[series_id][anchor_period], cpi_points[series_id][target_period]
+                ]
+        if method == "wireless_blend_24m":
+            entry["input_status"] = "transformed"
         if corrected and input_basis is not None:
             entry["input_basis"] = input_basis
-        if corrected and forecast_policy and row.get("nipa_code") == "DAITRC":
-            # Freeze only the BEA pairs needed at PPI time.
-            months = [shift_month(target_period, -lag) for lag in (12, 13, 24, 25, 36, 37)]
-            entry["air_bea_indexes"] = {m: indexes[m] for m in months if m in indexes}
         draft[line] = entry
 
     components_by_line = {int(row["line"]): row for row in components}
@@ -495,12 +512,14 @@ def build_baseline(
         if line in OFFSET_PRIMARY:
             continue
         weight = entry["_weight"]
-        if entry.get("input_status") == "forecast":
-            candidates = [entry["_central_dec"], Decimal(entry["carry_mom_percent"])]
+        if entry.get("input_status") in {"forecast", "transformed"}:
+            reference = entry.get("carry_mom_percent") or entry["_last"] or Decimal(0)
+            candidates = [entry["_central_dec"], Decimal(reference)]
             if entry["_geo"] is not None:
                 candidates.append(entry["_geo"])
-            low_mom = min(candidates)
-            high_mom = max(candidates)
+            low_mom, high_mom = min(candidates), max(candidates)
+            if weight < 0:
+                low_mom, high_mom = high_mom, low_mom
         elif entry["method"] in {
             "observed_bls_sa",
             "observed_bls_nsa_direct",
@@ -591,6 +610,9 @@ def build_baseline(
         }
         result["rounding_sensitivity_abs_pp"] = _fmt(rounding_sensitivity)
     if apply_policy:
+        from scripts.core_pce_release.reviewed_inputs import freeze_inputs
+
+        result["review_inputs"] = freeze_inputs(history, cpi_points, target_period)
         result["forecast_policy"] = forecast_policy_summary(draft, components_by_line)
         result["group_contributions"] = build_group_contributions(draft, components_by_line)
         if carry_only_comparator_sum is not None:

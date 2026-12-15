@@ -705,10 +705,13 @@ def _cpi_time_baseline_policy_failure(release: str, baseline: dict | None) -> st
     if baseline is None:
         return "corrected_baseline_missing"
     if baseline.get("source_coverage") is None:
-        return None
+        return "corrected_baseline_missing" if release >= "2026-11" else None
     version = (baseline.get("forecast_policy") or {}).get("version")
     if version != POLICY_VERSION:
         return "pre_policy_cpi_packet"
+    frozen = baseline.get("review_inputs") or {}
+    if frozen.get("period") != release or not isinstance(frozen.get("bea"), dict):
+        return "review_inputs_missing_or_stale"
     return None
 
 

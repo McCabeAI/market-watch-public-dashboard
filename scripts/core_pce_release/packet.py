@@ -167,6 +167,10 @@ def _prepare_monthly(
     flash = render_flash(calculated)
     detailed = render_detailed(calculated)
     planned = fetch_plan(registry, kind)
+    if kind == "ppi":
+        from scripts.core_pce_release.supplemental import ppi_plan
+
+        planned = ppi_plan(planned, release)
     published_status = "PROVISIONAL" if bundle_status == "PROVISIONAL" else "READY"
     state = {
         "schema": "core_pce_pre_release_v1",

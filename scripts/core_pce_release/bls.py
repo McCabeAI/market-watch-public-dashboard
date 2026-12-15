@@ -29,6 +29,7 @@ _ENV_KEY_NAMES = ("BLS_API_KEY", "BLS_REGISTRATION_KEY")
 
 def _points(rows: list[dict]) -> dict[str, str]:
     points: dict[str, str] = {}
+    conflicts = set()
     for row in rows:
         period = str(row.get("period") or "")
         if not period.startswith("M") or period == "M13":
@@ -37,10 +38,17 @@ def _points(rows: list[dict]) -> dict[str, str]:
         if value in {"", "-"}:
             continue
         try:
-            Decimal(value)
+            number = Decimal(value)
         except ArithmeticError:
             continue
-        points[f"{row['year']}-{period[1:]}"] = value
+        month = f"{row['year']}-{period[1:]}"
+        if not number.is_finite() or month in conflicts:
+            continue
+        if month in points and Decimal(points[month]) != number:
+            conflicts.add(month)
+            del points[month]
+            continue
+        points.setdefault(month, value)
     return points
 
 
@@ -187,8 +195,11 @@ def fetch_series(
         returned = set()
         for series in document.get("Results", {}).get("series", []):
             series_id = series.get("seriesID")
-            returned.add(series_id)
             parsed = _points(series.get("data") or [])
+            if series_id in returned and points.get(series_id) != parsed:
+                errors.append({"reason": "conflicting_series", "series_id": series_id})
+                parsed = {}
+            returned.add(series_id)
             points[series_id] = parsed
             latest[series_id] = max(parsed) if parsed else None
             notes = []
