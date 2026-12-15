@@ -27,6 +27,7 @@ from scripts.macro_ingestion.adapters.au import (
 )
 from scripts.macro_ingestion.contract import load_catalog
 from scripts.macro_ingestion.runner import live_opener, run_ingestion
+from scripts.macro_ingestion.score_bridge import points_from_observation_stores, recompute_scores_after_observation
 from scripts.macro_ingestion.vintage import append_observation, load_store, save_store
 from scripts.market_watch_launch.ingest import _enrich_row
 from scripts.market_watch_launch.quality_gate import _country_release_due_blocking
@@ -363,6 +364,85 @@ class TestAustraliaAdapter(unittest.TestCase):
         self.assertEqual(point["period"], "2026-09")
         self.assertEqual(point["transformation"], "mom_pct")
         self.assertAlmostEqual(point["value"], 0.4)
+
+    def test_q3_gdp_resolves_archive_when_publisher_discovery_fails(self) -> None:
+        spec = self._spec("AU.Activity.gdp_domestic_demand")
+        workbook = _build_abs_workbook(
+            "A2304370T", [(datetime(2026, 6, 1), 0.4), (datetime(2026, 9, 1), 0.3)]
+        )
+        seen: list[str] = []
+
+        def opener(url: str, *, timeout: float = 20) -> dict:
+            seen.append(url)
+            if url.endswith("/latest-release"):
+                return {"ok": False, "http_status": 503}
+            return {"ok": True, "http_status": 200, "body": workbook}
+
+        payload = fetch_series(spec, opener=opener, now=datetime(2026, 12, 14, tzinfo=timezone.utc))
+        point, prior = payload["points"]
+        self.assertIn("/sep-2026/5206001_Key_Aggregates.xlsx", seen[-1])
+        self.assertEqual((point["period"], point["value"], point["release_date"]), ("2026-Q3", 0.3, "2026-12-02"))
+        self.assertEqual((prior["period"], prior["latest_release_vintage"]), ("2026-Q2", "2026-12-02"))
+        self.assertNotIn("release_date", prior)
+
+        collected = run_ingestion(
+            mode="offline",
+            countries=["AU"],
+            catalog=self._mini_catalog(spec),
+            now=datetime(2026, 12, 14, tzinfo=timezone.utc),
+            opener=opener,
+            observations_dir=self.obs_dir,
+            health_dir=self.health_dir,
+        )
+        points = points_from_observation_stores(
+            observations_dir=self.obs_dir, checked_at=collected["checked_at"],
+        )
+        newest = next(p for p in points if p["period"] == "2026-Q3")
+        self.assertEqual(newest["series_id"], "A2304370T")
+        self.assertEqual(newest["source_series_id"], "A2304370T;A2304183K")
+        scoring = recompute_scores_after_observation(
+            points=points, checked_at=collected["checked_at"],
+        )
+        self.assertTrue(scoring.ok)
+        gdp = scoring.state["countries"]["AU"]["Activity"]["component_state"]["gdp_domestic_demand"]
+        self.assertEqual(gdp["as_of"], "2026-Q3")
+
+    def test_publisher_workbook_only_advances_calendar_after_release(self) -> None:
+        spec = self._spec("AU.Inflation.headline")
+        spec["release_rule"] = {
+            "kind": "explicit_timestamp", "timezone": "Australia/Sydney",
+            "dates": ["2026-10-28T11:30:00+11:00"],
+            "expected_periods": {"2026-10-28T11:30:00+11:00": "2026-09"},
+        }
+        topic = spec["registry_urls"][0]
+        oct_url = f"{topic}/oct-2026/640101.xlsx"
+        sep_url = f"{topic}/sep-2026/640101.xlsx"
+        publication = f"""
+            <div class="field__label">Reference period</div><div class="field__item">October 2026</div>
+            <div class="field__label">Release date and time</div><div class="field__item">25/11/2026 11:30am AEDT</div>
+            <a href="{oct_url}">CPI table 1</a>
+        """.encode()
+        seen: list[str] = []
+
+        def opener(url: str, *, timeout: float = 20) -> dict:
+            seen.append(url)
+            if url == f"{topic}/latest-release":
+                return {"ok": True, "http_status": 200, "body": publication}
+            month = 10 if url == oct_url else 9
+            body = _build_abs_workbook("A130393721F", [(datetime(2026, month, 1), 4.0)])
+            return {"ok": True, "http_status": 200, "body": body}
+
+        before = fetch_series(
+            spec, opener=opener, now=datetime(2026, 11, 25, 0, 29, tzinfo=timezone.utc)
+        )
+        self.assertNotIn(oct_url, seen)
+        self.assertEqual(before["points"][0]["source_url"], sep_url)
+        after = fetch_series(
+            spec, opener=opener, now=datetime(2026, 11, 25, 0, 31, tzinfo=timezone.utc)
+        )
+        self.assertEqual(after["points"][0]["source_url"], oct_url)
+        self.assertEqual(after["points"][0]["release_date"], "2026-11-25")
+        self.assertEqual(after["ledger_extra"]["publisher_due_period"], "2026-10")
 
     def test_stale_july_workbook_on_aug_url_fails_closed(self) -> None:
         spec = self._spec("AU.Inflation.headline")

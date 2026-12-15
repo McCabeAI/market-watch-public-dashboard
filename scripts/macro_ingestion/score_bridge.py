@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from scripts.macro_ingestion.ca_score_identity import expand_equal_mean_points
 from scripts.macro_ingestion.canonical_bridge import merge_scored_points, persist_if_changed
@@ -22,6 +23,7 @@ from scripts.macro_ingestion.contract import (
 )
 from scripts.macro_ingestion.release_date_recovery import enrich_points_release_dates
 from scripts.macro_ingestion.vintage import load_store
+from scripts.run_state.identity import projection_for
 from scripts.temperature_level import (
     CALIBRATION_PATH,
     HISTORY_DIR,
@@ -106,6 +108,35 @@ def _catalog_row_for_observation(
     return catalog_row
 
 
+def _project_au_gdp_point(point: dict[str, Any]) -> None:
+    """Identify the single scored series from the workbook the AU adapter read."""
+    concept = "AU.Activity.gdp_domestic_demand"
+    if point["catalog_id"] != concept:
+        return
+    projection = projection_for(concept)
+    if (
+        projection is None
+        or point.get("series_id") != projection.source_series_id
+        or point.get("transformation") != projection.source_transformation
+    ):
+        return
+    source = urlsplit(str(point.get("source_url") or ""))
+    if (
+        source.scheme != "https"
+        or source.netloc != "www.abs.gov.au"
+        or not source.path.startswith(
+            "/statistics/economy/national-accounts/"
+            "australian-national-accounts-national-income-expenditure-and-product/"
+        )
+        or not source.path.endswith("/5206001_Key_Aggregates.xlsx")
+    ):
+        return
+    point["source_series_id"] = point["series_id"]
+    point["source_transformation"] = point["transformation"]
+    point["series_id"] = projection.score_series_id
+    point["transformation"] = projection.score_transformation
+
+
 def points_from_observation_stores(
     *,
     observations_dir: Path,
@@ -153,6 +184,7 @@ def points_from_observation_stores(
             binding = obs.get("period_binding")
             if isinstance(binding, str) and binding:
                 candidate["period_binding"] = binding
+            _project_au_gdp_point(candidate)
             if _scoring_point_semantically_valid(candidate):
                 points.append(candidate)
     enrich_points_release_dates(points)
