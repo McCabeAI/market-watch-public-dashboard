@@ -1,0 +1,344 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-15T09:22:16+00:00",
+      "release_sha256": "bfd2821e9e64f2cadd7ab6f254ab86afae52bf08a3422f114183251c550c01dc",
+      "run_attempt": "1",
+      "run_id": "49503219641",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/49503219641",
+      "site_sha256": "05e25b3b67f2696442afe097a4104e61ff8de3cc494199897a92ef9319be7e99"
+    }
+  ],
+  "launch_id": "mwl-20261215T090244Z-1c49f22f",
+  "launch_terminal": false,
+  "packet_sha256": "15e45e76111644c2fa50486ce738ff7e3b35be759f833180512402fae12328e8",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-11T06:56:12.015590-05:00",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "books_run_id": "overnight-20261211",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "b142e4dbe4a2ec85a9658ee934c0dc7b06bf7bb84ed165328738fb92ce9f9550"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-15T04:02:44.910095-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 15,
+        "partial": true
+      },
+      "as_of": "2026-12-15T04:02:44.910095-05:00",
+      "counts": {
+        "considered": 24,
+        "eligible": 8,
+        "rejected": {
+          "unattributed": 16
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "credit_spreads",
+            "UST"
+          ],
+          "channel": "credit_funding",
+          "currency": "current",
+          "discovery_source": "bloomberg_credit",
+          "headline": "Anthropic Offers Rare Interest-Cost Subsidy for Data Center Debt",
+          "id": "news:296c36ab813615a5",
+          "published_at": "2026-12-14T06:33:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-14/terawulf-offers-5-25-billion-junk-bond-for-anthropic-ai-project",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "UK Stocks Beat Wall Street as Ultimate Hedge Against AI Turmoil",
+          "id": "news:f34e9e75389a6334",
+          "published_at": "2026-12-14T18:25:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-15/the-uk-ticks-all-the-boxes-to-hedge-ai-exposure-taking-stock",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "EUR"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "ecb_press",
+          "headline": "ECB selects design for new euro banknotes",
+          "id": "news:aca7c17a38d8de61",
+          "published_at": "2026-12-14T11:40:00-05:00",
+          "source_name": "European Central Bank",
+          "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+          "verification_status": "official"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg_equity",
+          "headline": "Indonesian Bond Yields at 8% Are Luring More Global Investors",
+          "id": "news:4167e9bb3328fd38",
+          "published_at": "2026-12-14T11:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-15/indonesian-bond-yields-at-8-are-luring-more-global-investors",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg_politics",
+          "headline": "BOK Warns Late Response to Inflation Could Raise Economic Costs",
+          "id": "news:9ccd2a0333e48d79",
+          "published_at": "2026-12-14T11:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-15/bok-bank-korea-inflation-could-raise-economic-costs-interest-rate",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "CAD"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "boc_press",
+          "headline": "Changes to the Receiver General morning auctions and Government of Canada securities auctions",
+          "id": "news:7a07c2137cbaf1b2",
+          "published_at": "2026-12-14T10:30:13-05:00",
+          "source_name": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/2026/12/changes-receiver-general-morning-auctions-government-canada-securities-auctions/",
+          "verification_status": "official"
+        },
+        {
+          "affected_assets": [
+            "EUR"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "ecb_press",
+          "headline": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+          "id": "news:18002c828e01e2f4",
+          "published_at": "2026-12-14T10:00:00-05:00",
+          "source_name": "European Central Bank",
+          "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+          "verification_status": "official"
+        },
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Angola Fails to Maximize Oil Boon With Vote Looming, Citi Says",
+          "id": "news:133a52004de0a68d",
+          "published_at": "2026-12-14T11:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-15/angola-fails-to-maximize-oil-boon-with-vote-looming-citi-says",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-12-15T04:02:44.910095-05:00",
+      "news_family_digest": "34523a3f7f3c6f07c7d2d18e74008c9d3b338a4d121eb7be6941d238893b79dd",
+      "packet_sha256": "15e45e76111644c2fa50486ce738ff7e3b35be759f833180512402fae12328e8",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-15T04:02:44.910095-05:00",
+        "start": "2026-12-14T04:02:44.910095-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/freeze_binding.json",
+        "sha256": "19aa218aa6d7af733062e61547321f1774bed0ba16efe26ebc523b308be154d6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/remote_freeze.json",
+        "sha256": "0620480f7e74843d5adaae7218aa43e32d63a183baf3f479e04560916aa6b899"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/artifacts/00_authenticate.json",
+        "sha256": "5cd5333041cab5f6c293fc18935d543eaddef036d2e3b7cdb2a44ed0ba771e60"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/artifacts/01_ingest.json",
+        "sha256": "68cd037390f8fa8f0ed86b626cf77eed49c6bd137f54dc6aa7f57d753bf491cf"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/artifacts/02_acquire.json",
+        "sha256": "1ada3aa6370b437b40eae7710a4512c9515a9412adb8c4fa8a52c8f23fc13de9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/artifacts/03_quality_gate.json",
+        "sha256": "f9f6048b26d55800bf21ae3b416c52cf97b2df8c154a6e2bbdf3ab3772d416de"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/artifacts/04_freeze.json",
+        "sha256": "cd9910b376bc50c916d610e7d1e212d41c7bb338f67adbe8c59652387b8d60a9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/lineage/temperature_scores.json",
+        "sha256": "c32d8d33fe171fa66d19f0d885d97fff6166d8b44cb8e391ea61f40c3743bcd4"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/lineage/history/au.json",
+        "sha256": "92170c6604c1e733cad64f384109dde27744ec16dd4fe6121a572f8ecbc486f6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/lineage/history/ca.json",
+        "sha256": "251a1e834b1cb8cf862b7785164b5b293d51f3a5a5a99c001dbc62498209d558"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/lineage/history/ea.json",
+        "sha256": "4fd449fbf225f21c1ed833b79e54e6e41e12af696f452ff7ae177de6d507f880"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/lineage/history/jp.json",
+        "sha256": "bb1544ca08afd1e49a5fd9ea59245a6401a455cfd58dc7b29723357083cd1e5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261215T090244Z-1c49f22f/lineage/history/us.json",
+        "sha256": "0c4fd6e18490ef41b4054704738500604c1b64bc138baa0ed1391e5fc1ad82bb"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261215/reviews/review-001/evidence_snapshot.json",
+        "sha256": "9346d7d835108a39788a1325d8d252ff760b9b36e2623794dfd6fe8621d45102"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "c065d376d6110bce6ddc4d16dc5bf1e699a0ceb9b7e1a6d1781207cbb91088e9"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261211/assembled_dataset.json",
+        "sha256": "7e3bfb4352deceff6db8c997a6faf76d3e0ad1dfefebf180654d703a8ebc595f"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "423e38259fe03c1b137f474fa8458c53c3c15aceb9926330378bfea45830a1b3"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "df467cacc15db8e8dca421cf4c580df3ff436f50f0e3169f85c05de1759d23c9"
+      }
+    ],
+    "launch_id": "mwl-20261215T090244Z-1c49f22f",
+    "market_state": {
+      "as_of": "2026-12-15T09:20:39Z",
+      "digest": "711b5094b4316a6c03245848d3d833618a10969906980a9d2f70e37fd6d1cc45",
+      "generated_at": "2026-12-15T09:20:39Z"
+    },
+    "news": {
+      "age_label": "96 h before this freeze",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261211",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261215",
+    "packet_sha256": "15e45e76111644c2fa50486ce738ff7e3b35be759f833180512402fae12328e8",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "US.Activity.manufacturing_surveys",
+        "US.Activity.services_surveys",
+        "CA.Activity.business_surveys",
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Consumer.retail",
+        "AU.Consumer.retail",
+        "EA.Consumer.income",
+        "EA.Activity.business_surveys",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.income",
+        "JP.Consumer.confidence",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Labor.wages",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Inflation.underlying"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "889a7cf971ccd8e42a3a102652925546bb42d956",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 3,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-15T09:02:44Z",
+      "inputs_last_ingested_at": "2026-12-15T09:02:44Z",
+      "score_state_sha256": "c32d8d33fe171fa66d19f0d885d97fff6166d8b44cb8e391ea61f40c3743bcd4"
+    },
+    "session_date": "2026-12-15",
+    "site_sha256": "05e25b3b67f2696442afe097a4104e61ff8de3cc494199897a92ef9319be7e99",
+    "source_commit": "c525e43cf17751a1e49c9adbd2f3d63ae332eb15",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261215",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "bfd2821e9e64f2cadd7ab6f254ab86afae52bf08a3422f114183251c550c01dc",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-15",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
