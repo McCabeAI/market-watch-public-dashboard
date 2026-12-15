@@ -493,6 +493,18 @@ def parse_rba_csv(text: str) -> dict[str, dict[date, float]]:
 
 def fetch_au_rates(start: date, end: date) -> dict[str, dict[date, float]]:
     parsed = parse_rba_csv(fetch_bytes(RBA_URL).decode("utf-8-sig", errors="replace"))
+    # F2 is about weekly: carry it to the latest ASX session with bond-futures changes (see scripts/asx_bond_futures.py).
+    fetch_au_rates.last_bridge = None
+    try:
+        from scripts.asx_bond_futures import bridge_au_rates
+
+        parsed, fetch_au_rates.last_bridge = bridge_au_rates(
+            parsed,
+            end,
+            lambda url: fetch_bytes(url, timeout=20, retries=2, user_agent=BROWSER_USER_AGENT),
+        )
+    except Exception as exc:  # the bridge is an extension: F2 alone stays valid
+        fetch_au_rates.last_bridge = {"error": str(exc)[:200]}
     out = {k: {d: v for d, v in s.items() if start <= d <= end} for k, s in parsed.items()}
     if any(not out[k] for k in RATE_TENORS):
         raise MarketStateError("RBA F2 history missing required tenors after date filter")
@@ -1550,6 +1562,10 @@ def build_snapshot(
             "status": status,
             **freshness_fields,
         }
+        if country == "AU":
+            bridge = getattr(fetch_au_rates, "last_bridge", None)
+            if isinstance(bridge, dict):
+                rates[country]["bridge"] = bridge
 
     rate_rv: dict[str, dict] = {}
     for a, b in RV_PAIRS:
@@ -2022,7 +2038,9 @@ def build_snapshot(
                 url=RBA_PAGE,
                 download_url=RBA_URL,
                 country="AU",
-                note="RBA assessed closing yields; research context only; not a financial benchmark; typically weekly with a two-business-day lag.",
+                note="RBA assessed closing yields; research context only; not a financial benchmark; typically weekly with a two-business-day lag. "
+                "Sessions after the last F2 date are bridged with ASX 3-year (YT) and 10-year (XT) bond-futures settlement changes "
+                "(2Y with YT, 10Y with XT, 5Y with their average) and are replaced by F2 once published; see bridge.",
             ),
             "NZ_rates": nz_source,
             "EA_rates": _sovereign_rate_source(

@@ -1,0 +1,3680 @@
+{
+ "comment": "Every public file Undertow pulled itself before 2026-12-15, with its source. Paths are relative to the output folder and match Undertow's history layout. Generated from Undertow's history folder; the regime folders are produced by regime_ca/us/au.py and the central bank reader by central_banks.py.",
+ "files": [
+  {
+   "path": "boc_bcpi.csv",
+   "kind": "boc_valet",
+   "id": "M.BCPI,M.BCNE,M.ENER,M.MTLS,M.AGRI",
+   "url": "https://www.bankofcanada.ca/valet/observations/M.BCPI,M.BCNE,M.ENER,M.MTLS,M.AGRI/csv?start_date=1990-01-01",
+   "cadence": "weekly"
+  },
+  {
+   "path": "boc_fx.csv",
+   "kind": "boc_valet",
+   "id": "FXUSDCAD,FXAUDCAD",
+   "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD,FXAUDCAD/csv?start_date=1990-01-01",
+   "cadence": "daily"
+  },
+  {
+   "path": "boc_policy.csv",
+   "kind": "boc_valet",
+   "id": "V39079,AVG.INTWO",
+   "url": "https://www.bankofcanada.ca/valet/observations/V39079,AVG.INTWO/csv?start_date=1990-01-01",
+   "cadence": "daily"
+  },
+  {
+   "path": "boc_tbills.csv",
+   "kind": "boc_valet",
+   "id": "TB.CDN.30D.MID,TB.CDN.90D.MID,TB.CDN.180D.MID,TB.CDN.1Y.MID",
+   "url": "https://www.bankofcanada.ca/valet/observations/TB.CDN.30D.MID,TB.CDN.90D.MID,TB.CDN.180D.MID,TB.CDN.1Y.MID/csv?start_date=1990-01-01",
+   "cadence": "daily"
+  },
+  {
+   "path": "boc_yields.csv",
+   "kind": "boc_valet",
+   "id": "BD.CDN.2YR.DQ.YLD,BD.CDN.3YR.DQ.YLD,BD.CDN.5YR.DQ.YLD,BD.CDN.7YR.DQ.YLD,BD.CDN.10YR.DQ.YLD,BD.CDN.LONG.DQ.YLD,BD.CDN.RRB.DQ.YLD",
+   "url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.2YR.DQ.YLD,BD.CDN.3YR.DQ.YLD,BD.CDN.5YR.DQ.YLD,BD.CDN.7YR.DQ.YLD,BD.CDN.10YR.DQ.YLD,BD.CDN.LONG.DQ.YLD,BD.CDN.RRB.DQ.YLD/csv?start_date=1990-01-01",
+   "cadence": "daily"
+  },
+  {
+   "path": "cftc_tff.json",
+   "kind": "cftc_tff",
+   "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+   "cadence": "weekly"
+  },
+  {
+   "path": "credit/fred_AAA10Y.csv",
+   "kind": "fred",
+   "id": "AAA10Y",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AAA10Y",
+   "cadence": "daily"
+  },
+  {
+   "path": "credit/fred_BAA10Y.csv",
+   "kind": "fred",
+   "id": "BAA10Y",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
+   "cadence": "daily"
+  },
+  {
+   "path": "credit/fred_BAMLC0A0CM.csv",
+   "kind": "fred",
+   "id": "BAMLC0A0CM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM",
+   "cadence": "daily"
+  },
+  {
+   "path": "credit/fred_BAMLC0A4CBBB.csv",
+   "kind": "fred",
+   "id": "BAMLC0A4CBBB",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A4CBBB",
+   "cadence": "daily"
+  },
+  {
+   "path": "credit/fred_BAMLH0A0HYM2.csv",
+   "kind": "fred",
+   "id": "BAMLH0A0HYM2",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+   "cadence": "daily"
+  },
+  {
+   "path": "credit/fred_BAMLH0A1HYBB.csv",
+   "kind": "fred",
+   "id": "BAMLH0A1HYBB",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A1HYBB",
+   "cadence": "daily"
+  },
+  {
+   "path": "credit/fred_BAMLH0A2HYB.csv",
+   "kind": "fred",
+   "id": "BAMLH0A2HYB",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A2HYB",
+   "cadence": "daily"
+  },
+  {
+   "path": "credit/fred_BAMLH0A3HYC.csv",
+   "kind": "fred",
+   "id": "BAMLH0A3HYC",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC",
+   "cadence": "daily"
+  },
+  {
+   "path": "credit/fred_DAAA.csv",
+   "kind": "fred",
+   "id": "DAAA",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DAAA",
+   "cadence": "daily"
+  },
+  {
+   "path": "credit/fred_DBAA.csv",
+   "kind": "fred",
+   "id": "DBAA",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DBAA",
+   "cadence": "daily"
+  },
+  {
+   "path": "credit/fred_NFCI.csv",
+   "kind": "fred",
+   "id": "NFCI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI",
+   "cadence": "daily"
+  },
+  {
+   "path": "credit/fred_VIXCLS.csv",
+   "kind": "fred",
+   "id": "VIXCLS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/boc_zero_curves.csv",
+   "kind": "boc_csv",
+   "url": "https://www.bankofcanada.ca/stats/results/csv?lookupPage=lookup_yield_curve.php&startRange=1986-01-01&searchRange=all",
+   "cadence": "weekly"
+  },
+  {
+   "path": "curves/f17-discount-factors.csv",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/csv/f17-discount-factors.csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "curves/f17-forward-rates.csv",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/csv/f17-forward-rates.csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "curves/f17-yields.csv",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/csv/f17-yields.csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "curves/f17hist.xlsx",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/xls/f17hist.xls",
+   "cadence": "once",
+   "note": "saved as .xlsx under Undertow; RBA serves the same workbook at f17hist.xls"
+  },
+  {
+   "path": "curves/fred_DFF.csv",
+   "kind": "fred",
+   "id": "DFF",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_DGS1.csv",
+   "kind": "fred",
+   "id": "DGS1",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS1",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_DGS1MO.csv",
+   "kind": "fred",
+   "id": "DGS1MO",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS1MO",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_DGS2.csv",
+   "kind": "fred",
+   "id": "DGS2",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_DGS3.csv",
+   "kind": "fred",
+   "id": "DGS3",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_DGS3MO.csv",
+   "kind": "fred",
+   "id": "DGS3MO",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_DGS6MO.csv",
+   "kind": "fred",
+   "id": "DGS6MO",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS6MO",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_DTB1YR.csv",
+   "kind": "fred",
+   "id": "DTB1YR",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB1YR",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_DTB3.csv",
+   "kind": "fred",
+   "id": "DTB3",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_DTB6.csv",
+   "kind": "fred",
+   "id": "DTB6",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB6",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_SOFR.csv",
+   "kind": "fred",
+   "id": "SOFR",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_SOFR90DAYAVG.csv",
+   "kind": "fred",
+   "id": "SOFR90DAYAVG",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR90DAYAVG",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_THREEFF1.csv",
+   "kind": "fred",
+   "id": "THREEFF1",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFF1",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_THREEFF2.csv",
+   "kind": "fred",
+   "id": "THREEFF2",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFF2",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_THREEFF3.csv",
+   "kind": "fred",
+   "id": "THREEFF3",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFF3",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_THREEFY1.csv",
+   "kind": "fred",
+   "id": "THREEFY1",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFY1",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_THREEFY2.csv",
+   "kind": "fred",
+   "id": "THREEFY2",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFY2",
+   "cadence": "daily"
+  },
+  {
+   "path": "curves/fred_THREEFY3.csv",
+   "kind": "fred",
+   "id": "THREEFY3",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFY3",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_BAMLC0A0CM.csv",
+   "kind": "fred",
+   "id": "BAMLC0A0CM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_BAMLH0A0HYM2.csv",
+   "kind": "fred",
+   "id": "BAMLH0A0HYM2",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_CANCPICORMINMEI.csv",
+   "kind": "fred",
+   "id": "CANCPICORMINMEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANCPICORMINMEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_CCUSMA02AUM618N.csv",
+   "kind": "fred",
+   "id": "CCUSMA02AUM618N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CCUSMA02AUM618N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_CCUSMA02CAM618N.csv",
+   "kind": "fred",
+   "id": "CCUSMA02CAM618N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CCUSMA02CAM618N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_CPALTT01AUQ659N.csv",
+   "kind": "fred",
+   "id": "CPALTT01AUQ659N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPALTT01AUQ659N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_CPALTT01CAM659N.csv",
+   "kind": "fred",
+   "id": "CPALTT01CAM659N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPALTT01CAM659N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_CPGRLE01CAM659N.csv",
+   "kind": "fred",
+   "id": "CPGRLE01CAM659N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPGRLE01CAM659N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_CPIAUCSL.csv",
+   "kind": "fred",
+   "id": "CPIAUCSL",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_CPILFESL.csv",
+   "kind": "fred",
+   "id": "CPILFESL",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPILFESL",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_DCOILBRENTEU.csv",
+   "kind": "fred",
+   "id": "DCOILBRENTEU",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DCOILWTICO.csv",
+   "kind": "fred",
+   "id": "DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DEXCAUS.csv",
+   "kind": "fred",
+   "id": "DEXCAUS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCAUS",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DEXJPUS.csv",
+   "kind": "fred",
+   "id": "DEXJPUS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXJPUS",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DEXUSAL.csv",
+   "kind": "fred",
+   "id": "DEXUSAL",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSAL",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DEXUSEU.csv",
+   "kind": "fred",
+   "id": "DEXUSEU",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DEXUSNZ.csv",
+   "kind": "fred",
+   "id": "DEXUSNZ",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSNZ",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DFEDTARU.csv",
+   "kind": "fred",
+   "id": "DFEDTARU",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DFF.csv",
+   "kind": "fred",
+   "id": "DFF",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DFII10.csv",
+   "kind": "fred",
+   "id": "DFII10",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DFII5.csv",
+   "kind": "fred",
+   "id": "DFII5",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII5",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DGS1.csv",
+   "kind": "fred",
+   "id": "DGS1",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS1",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DGS10.csv",
+   "kind": "fred",
+   "id": "DGS10",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DGS2.csv",
+   "kind": "fred",
+   "id": "DGS2",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DGS3.csv",
+   "kind": "fred",
+   "id": "DGS3",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DGS30.csv",
+   "kind": "fred",
+   "id": "DGS30",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DGS3MO.csv",
+   "kind": "fred",
+   "id": "DGS3MO",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DGS5.csv",
+   "kind": "fred",
+   "id": "DGS5",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS5",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DGS7.csv",
+   "kind": "fred",
+   "id": "DGS7",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS7",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DTWEXAFEGS.csv",
+   "kind": "fred",
+   "id": "DTWEXAFEGS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXAFEGS",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_DTWEXBGS.csv",
+   "kind": "fred",
+   "id": "DTWEXBGS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_FEDFUNDS.csv",
+   "kind": "fred",
+   "id": "FEDFUNDS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_GDPC1.csv",
+   "kind": "fred",
+   "id": "GDPC1",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_INDPRO.csv",
+   "kind": "fred",
+   "id": "INDPRO",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_IR3TIB01AUM156N.csv",
+   "kind": "fred",
+   "id": "IR3TIB01AUM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01AUM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_IR3TIB01CAM156N.csv",
+   "kind": "fred",
+   "id": "IR3TIB01CAM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01CAM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_IRLTLT01AUM156N.csv",
+   "kind": "fred",
+   "id": "IRLTLT01AUM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01AUM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_IRLTLT01CAM156N.csv",
+   "kind": "fred",
+   "id": "IRLTLT01CAM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01CAM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_IRSTCI01AUM156N.csv",
+   "kind": "fred",
+   "id": "IRSTCI01AUM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01AUM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_IRSTCI01CAM156N.csv",
+   "kind": "fred",
+   "id": "IRSTCI01CAM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01CAM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_LRHUTTTTAUM156S.csv",
+   "kind": "fred",
+   "id": "LRHUTTTTAUM156S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTAUM156S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_LRHUTTTTCAM156S.csv",
+   "kind": "fred",
+   "id": "LRHUTTTTCAM156S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTCAM156S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_LRUNTTTTAUM156S.csv",
+   "kind": "fred",
+   "id": "LRUNTTTTAUM156S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRUNTTTTAUM156S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_LRUNTTTTCAM156S.csv",
+   "kind": "fred",
+   "id": "LRUNTTTTCAM156S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRUNTTTTCAM156S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_NASDAQCOM.csv",
+   "kind": "fred",
+   "id": "NASDAQCOM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_NGDPRSAXDCAUQ.csv",
+   "kind": "fred",
+   "id": "NGDPRSAXDCAUQ",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NGDPRSAXDCAUQ",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_NGDPRSAXDCCAQ.csv",
+   "kind": "fred",
+   "id": "NGDPRSAXDCCAQ",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NGDPRSAXDCCAQ",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_PALLFNFINDEXM.csv",
+   "kind": "fred",
+   "id": "PALLFNFINDEXM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PALLFNFINDEXM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_PAYEMS.csv",
+   "kind": "fred",
+   "id": "PAYEMS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_PCEPILFE.csv",
+   "kind": "fred",
+   "id": "PCEPILFE",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_PCOALAUUSDM.csv",
+   "kind": "fred",
+   "id": "PCOALAUUSDM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCOALAUUSDM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_PCOPPUSDM.csv",
+   "kind": "fred",
+   "id": "PCOPPUSDM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCOPPUSDM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_PIORECRUSDM.csv",
+   "kind": "fred",
+   "id": "PIORECRUSDM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PIORECRUSDM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_POILWTIUSDM.csv",
+   "kind": "fred",
+   "id": "POILWTIUSDM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=POILWTIUSDM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_PWHEAMTUSDM.csv",
+   "kind": "fred",
+   "id": "PWHEAMTUSDM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PWHEAMTUSDM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_RBAUBIS.csv",
+   "kind": "fred",
+   "id": "RBAUBIS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RBAUBIS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_RBCABIS.csv",
+   "kind": "fred",
+   "id": "RBCABIS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RBCABIS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_RBUSBIS.csv",
+   "kind": "fred",
+   "id": "RBUSBIS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RBUSBIS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_SOFR.csv",
+   "kind": "fred",
+   "id": "SOFR",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_SP500.csv",
+   "kind": "fred",
+   "id": "SP500",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_T10YIE.csv",
+   "kind": "fred",
+   "id": "T10YIE",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10YIE",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_T5YIE.csv",
+   "kind": "fred",
+   "id": "T5YIE",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T5YIE",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_THREEFYTP10.csv",
+   "kind": "fred",
+   "id": "THREEFYTP10",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFYTP10",
+   "cadence": "daily"
+  },
+  {
+   "path": "fred_UNRATE.csv",
+   "kind": "fred",
+   "id": "UNRATE",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_USREC.csv",
+   "kind": "fred",
+   "id": "USREC",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=USREC",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fred_VIXCLS.csv",
+   "kind": "fred",
+   "id": "VIXCLS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+   "cadence": "daily"
+  },
+  {
+   "path": "fx/fred_DEXCAUS.csv",
+   "kind": "fred",
+   "id": "DEXCAUS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCAUS",
+   "cadence": "daily"
+  },
+  {
+   "path": "fx/fred_DEXJPUS.csv",
+   "kind": "fred",
+   "id": "DEXJPUS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXJPUS",
+   "cadence": "daily"
+  },
+  {
+   "path": "fx/fred_DEXNOUS.csv",
+   "kind": "fred",
+   "id": "DEXNOUS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXNOUS",
+   "cadence": "daily"
+  },
+  {
+   "path": "fx/fred_DEXSDUS.csv",
+   "kind": "fred",
+   "id": "DEXSDUS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXSDUS",
+   "cadence": "daily"
+  },
+  {
+   "path": "fx/fred_DEXSZUS.csv",
+   "kind": "fred",
+   "id": "DEXSZUS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXSZUS",
+   "cadence": "daily"
+  },
+  {
+   "path": "fx/fred_DEXUSAL.csv",
+   "kind": "fred",
+   "id": "DEXUSAL",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSAL",
+   "cadence": "daily"
+  },
+  {
+   "path": "fx/fred_DEXUSEU.csv",
+   "kind": "fred",
+   "id": "DEXUSEU",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU",
+   "cadence": "daily"
+  },
+  {
+   "path": "fx/fred_DEXUSNZ.csv",
+   "kind": "fred",
+   "id": "DEXUSNZ",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSNZ",
+   "cadence": "daily"
+  },
+  {
+   "path": "fx/fred_DEXUSUK.csv",
+   "kind": "fred",
+   "id": "DEXUSUK",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSUK",
+   "cadence": "daily"
+  },
+  {
+   "path": "fx/fred_IR3TIB01AUM156N.csv",
+   "kind": "fred",
+   "id": "IR3TIB01AUM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01AUM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fx/fred_IR3TIB01CAM156N.csv",
+   "kind": "fred",
+   "id": "IR3TIB01CAM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01CAM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fx/fred_IR3TIB01CHM156N.csv",
+   "kind": "fred",
+   "id": "IR3TIB01CHM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01CHM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fx/fred_IR3TIB01EZM156N.csv",
+   "kind": "fred",
+   "id": "IR3TIB01EZM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01EZM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fx/fred_IR3TIB01GBM156N.csv",
+   "kind": "fred",
+   "id": "IR3TIB01GBM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01GBM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fx/fred_IR3TIB01JPM156N.csv",
+   "kind": "fred",
+   "id": "IR3TIB01JPM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01JPM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fx/fred_IR3TIB01NOM156N.csv",
+   "kind": "fred",
+   "id": "IR3TIB01NOM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01NOM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fx/fred_IR3TIB01NZM156N.csv",
+   "kind": "fred",
+   "id": "IR3TIB01NZM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01NZM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fx/fred_IR3TIB01SEM156N.csv",
+   "kind": "fred",
+   "id": "IR3TIB01SEM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01SEM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "fx/fred_IR3TIB01USM156N.csv",
+   "kind": "fred",
+   "id": "IR3TIB01USM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01USM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/employmvmd.csv",
+   "kind": "derived",
+   "from_path": "macro/employmvmd.xlsx",
+   "note": "csv export of the workbook above"
+  },
+  {
+   "path": "macro/fred_A191RL1Q225SBEA.csv",
+   "kind": "fred",
+   "id": "A191RL1Q225SBEA",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RL1Q225SBEA",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_A261RX1Q020SBEA.csv",
+   "kind": "fred",
+   "id": "A261RX1Q020SBEA",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A261RX1Q020SBEA",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_AMTMNO.csv",
+   "kind": "fred",
+   "id": "AMTMNO",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AMTMNO",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_AUSPFCEQDSMEI.csv",
+   "kind": "fred",
+   "id": "AUSPFCEQDSMEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AUSPFCEQDSMEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_AUSPROINDQISMEI.csv",
+   "kind": "fred",
+   "id": "AUSPROINDQISMEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AUSPROINDQISMEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_AUSREC.csv",
+   "kind": "fred",
+   "id": "AUSREC",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AUSREC",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_AUSRECDM.csv",
+   "kind": "fred",
+   "id": "AUSRECDM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AUSRECDM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_AUSSLRTTO01GYSAM.csv",
+   "kind": "fred",
+   "id": "AUSSLRTTO01GYSAM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AUSSLRTTO01GYSAM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_AUSSLRTTO01IXOBSAM.csv",
+   "kind": "fred",
+   "id": "AUSSLRTTO01IXOBSAM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AUSSLRTTO01IXOBSAM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_AWHAETP.csv",
+   "kind": "fred",
+   "id": "AWHAETP",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AWHAETP",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_AWHI.csv",
+   "kind": "fred",
+   "id": "AWHI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AWHI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_BACTSAMFRBDAL.csv",
+   "kind": "fred",
+   "id": "BACTSAMFRBDAL",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BACTSAMFRBDAL",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_BSCICP03AUM665S.csv",
+   "kind": "fred",
+   "id": "BSCICP03AUM665S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BSCICP03AUM665S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_BSCICP03CAM665S.csv",
+   "kind": "fred",
+   "id": "BSCICP03CAM665S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BSCICP03CAM665S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_BSCICP03USM665S.csv",
+   "kind": "fred",
+   "id": "BSCICP03USM665S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BSCICP03USM665S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANCPICORMINMEI.csv",
+   "kind": "fred",
+   "id": "CANCPICORMINMEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANCPICORMINMEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANEPUINDXM.csv",
+   "kind": "fred",
+   "id": "CANEPUINDXM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANEPUINDXM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANLOLITONOSTSAM.csv",
+   "kind": "fred",
+   "id": "CANLOLITONOSTSAM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANLOLITONOSTSAM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANLORSGPNOSTSAM.csv",
+   "kind": "fred",
+   "id": "CANLORSGPNOSTSAM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANLORSGPNOSTSAM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANODCNPI03GPSAM.csv",
+   "kind": "fred",
+   "id": "CANODCNPI03GPSAM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANODCNPI03GPSAM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANPERMITMISMEI.csv",
+   "kind": "fred",
+   "id": "CANPERMITMISMEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANPERMITMISMEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANPFCEQDSMEI.csv",
+   "kind": "fred",
+   "id": "CANPFCEQDSMEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANPFCEQDSMEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANPROINDMISMEI.csv",
+   "kind": "fred",
+   "id": "CANPROINDMISMEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANPROINDMISMEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANREC.csv",
+   "kind": "fred",
+   "id": "CANREC",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANREC",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANRECDM.csv",
+   "kind": "fred",
+   "id": "CANRECDM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANRECDM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANRGDPQDSNAQ.csv",
+   "kind": "fred",
+   "id": "CANRGDPQDSNAQ",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANRGDPQDSNAQ",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANSARTMISMEI.csv",
+   "kind": "fred",
+   "id": "CANSARTMISMEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANSARTMISMEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANSLRTTO01GYSAM.csv",
+   "kind": "fred",
+   "id": "CANSLRTTO01GYSAM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANSLRTTO01GYSAM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CANSLRTTO01IXOBSAM.csv",
+   "kind": "fred",
+   "id": "CANSLRTTO01IXOBSAM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANSLRTTO01IXOBSAM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CCSA.csv",
+   "kind": "fred",
+   "id": "CCSA",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CCSA",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CFNAI.csv",
+   "kind": "fred",
+   "id": "CFNAI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CFNAI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CFNAIMA3.csv",
+   "kind": "fred",
+   "id": "CFNAIMA3",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CFNAIMA3",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CMRMTSPL.csv",
+   "kind": "fred",
+   "id": "CMRMTSPL",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CMRMTSPL",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CPALCY01CAM661N.csv",
+   "kind": "fred",
+   "id": "CPALCY01CAM661N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPALCY01CAM661N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CSCICP03AUM665S.csv",
+   "kind": "fred",
+   "id": "CSCICP03AUM665S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CSCICP03AUM665S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CSCICP03CAM665S.csv",
+   "kind": "fred",
+   "id": "CSCICP03CAM665S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CSCICP03CAM665S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_CSCICP03USM665S.csv",
+   "kind": "fred",
+   "id": "CSCICP03USM665S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CSCICP03USM665S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_DGORDER.csv",
+   "kind": "fred",
+   "id": "DGORDER",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGORDER",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_DSPI.csv",
+   "kind": "fred",
+   "id": "DSPI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DSPI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_DSPIC96.csv",
+   "kind": "fred",
+   "id": "DSPIC96",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DSPIC96",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_GACDFSA066MSFRBPHI.csv",
+   "kind": "fred",
+   "id": "GACDFSA066MSFRBPHI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GACDFSA066MSFRBPHI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_GACDISA066MSFRBNY.csv",
+   "kind": "fred",
+   "id": "GACDISA066MSFRBNY",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GACDISA066MSFRBNY",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_GDI.csv",
+   "kind": "fred",
+   "id": "GDI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_GDPC1.csv",
+   "kind": "fred",
+   "id": "GDPC1",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_HOUST.csv",
+   "kind": "fred",
+   "id": "HOUST",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=HOUST",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_ICSA.csv",
+   "kind": "fred",
+   "id": "ICSA",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_INDPRO.csv",
+   "kind": "fred",
+   "id": "INDPRO",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_IPMAN.csv",
+   "kind": "fred",
+   "id": "IPMAN",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IPMAN",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_IRSTCI01CAM156N.csv",
+   "kind": "fred",
+   "id": "IRSTCI01CAM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01CAM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_JTSJOL.csv",
+   "kind": "fred",
+   "id": "JTSJOL",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=JTSJOL",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_LCEAMN01CAM659S.csv",
+   "kind": "fred",
+   "id": "LCEAMN01CAM659S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LCEAMN01CAM659S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_LCEAPR01AUQ659S.csv",
+   "kind": "fred",
+   "id": "LCEAPR01AUQ659S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LCEAPR01AUQ659S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_LFEMTTTTCAM647S.csv",
+   "kind": "fred",
+   "id": "LFEMTTTTCAM647S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LFEMTTTTCAM647S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_LREMTTTTCAM156S.csv",
+   "kind": "fred",
+   "id": "LREMTTTTCAM156S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LREMTTTTCAM156S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_LRUNTTTTAUM156S.csv",
+   "kind": "fred",
+   "id": "LRUNTTTTAUM156S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRUNTTTTAUM156S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_LRUNTTTTCAM156S.csv",
+   "kind": "fred",
+   "id": "LRUNTTTTCAM156S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRUNTTTTCAM156S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_MANMM101CAM189S.csv",
+   "kind": "fred",
+   "id": "MANMM101CAM189S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MANMM101CAM189S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_NAEXKP01AUQ189S.csv",
+   "kind": "fred",
+   "id": "NAEXKP01AUQ189S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP01AUQ189S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_NAEXKP01CAQ189S.csv",
+   "kind": "fred",
+   "id": "NAEXKP01CAQ189S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP01CAQ189S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_NAEXKP02AUQ189S.csv",
+   "kind": "fred",
+   "id": "NAEXKP02AUQ189S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP02AUQ189S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_NAEXKP02CAQ189S.csv",
+   "kind": "fred",
+   "id": "NAEXKP02CAQ189S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP02CAQ189S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_NAEXKP04CAQ189S.csv",
+   "kind": "fred",
+   "id": "NAEXKP04CAQ189S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP04CAQ189S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_NEWORDER.csv",
+   "kind": "fred",
+   "id": "NEWORDER",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NEWORDER",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_NGDPRSAXDCAUQ.csv",
+   "kind": "fred",
+   "id": "NGDPRSAXDCAUQ",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NGDPRSAXDCAUQ",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_NGDPRSAXDCCAQ.csv",
+   "kind": "fred",
+   "id": "NGDPRSAXDCCAQ",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NGDPRSAXDCCAQ",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_NOCDFSA066MSFRBPHI.csv",
+   "kind": "fred",
+   "id": "NOCDFSA066MSFRBPHI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NOCDFSA066MSFRBPHI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_PAYEMS.csv",
+   "kind": "fred",
+   "id": "PAYEMS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_PCE.csv",
+   "kind": "fred",
+   "id": "PCE",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCE",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_PCEC96.csv",
+   "kind": "fred",
+   "id": "PCEC96",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEC96",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_PCECC96.csv",
+   "kind": "fred",
+   "id": "PCECC96",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCECC96",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_PCEPI.csv",
+   "kind": "fred",
+   "id": "PCEPI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_PERMIT.csv",
+   "kind": "fred",
+   "id": "PERMIT",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PERMIT",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_QCAR628BIS.csv",
+   "kind": "fred",
+   "id": "QCAR628BIS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QCAR628BIS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_RRSFS.csv",
+   "kind": "fred",
+   "id": "RRSFS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRSFS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_RSAFS.csv",
+   "kind": "fred",
+   "id": "RSAFS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RSAFS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_RSXFS.csv",
+   "kind": "fred",
+   "id": "RSXFS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RSXFS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_SLRTTO01AUM657S.csv",
+   "kind": "fred",
+   "id": "SLRTTO01AUM657S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SLRTTO01AUM657S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_SLRTTO01AUQ657S.csv",
+   "kind": "fred",
+   "id": "SLRTTO01AUQ657S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SLRTTO01AUQ657S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_SLRTTO01CAM657S.csv",
+   "kind": "fred",
+   "id": "SLRTTO01CAM657S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SLRTTO01CAM657S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_TCU.csv",
+   "kind": "fred",
+   "id": "TCU",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TCU",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_TEMPHELPS.csv",
+   "kind": "fred",
+   "id": "TEMPHELPS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TEMPHELPS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_TOTALSA.csv",
+   "kind": "fred",
+   "id": "TOTALSA",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TOTALSA",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_UMCSENT.csv",
+   "kind": "fred",
+   "id": "UMCSENT",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UMCSENT",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_UNRATE.csv",
+   "kind": "fred",
+   "id": "UNRATE",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_USPRIV.csv",
+   "kind": "fred",
+   "id": "USPRIV",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=USPRIV",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_USREC.csv",
+   "kind": "fred",
+   "id": "USREC",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=USREC",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_W875RX1.csv",
+   "kind": "fred",
+   "id": "W875RX1",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=W875RX1",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_WEI.csv",
+   "kind": "fred",
+   "id": "WEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_XTEXVA01CAM664S.csv",
+   "kind": "fred",
+   "id": "XTEXVA01CAM664S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=XTEXVA01CAM664S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_XTEXVA01CAM667S.csv",
+   "kind": "fred",
+   "id": "XTEXVA01CAM667S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=XTEXVA01CAM667S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/fred_XTIMVA01CAM667S.csv",
+   "kind": "fred",
+   "id": "XTIMVA01CAM667S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=XTIMVA01CAM667S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/iptmvmd.csv",
+   "kind": "derived",
+   "from_path": "macro/iptmvmd.xlsx",
+   "note": "csv export of the workbook above"
+  },
+  {
+   "path": "macro/rconmvqd.csv",
+   "kind": "derived",
+   "from_path": "macro/rconmvqd.xlsx",
+   "note": "csv export of the workbook above"
+  },
+  {
+   "path": "macro/routputmvqd.csv",
+   "kind": "derived",
+   "from_path": "macro/routputmvqd.xlsx",
+   "note": "csv export of the workbook above"
+  },
+  {
+   "path": "macro/statcan_gdp_monthly.csv",
+   "kind": "statcan_vectors",
+   "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+   "cadence": "weekly",
+   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+  },
+  {
+   "path": "macro/statcan_hours.csv",
+   "kind": "statcan_vectors",
+   "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+   "cadence": "weekly",
+   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+  },
+  {
+   "path": "macro/statcan_retail_new.csv",
+   "kind": "statcan_vectors",
+   "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+   "cadence": "weekly",
+   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+  },
+  {
+   "path": "macro/statcan_retail_old.csv",
+   "kind": "statcan_vectors",
+   "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+   "cadence": "weekly",
+   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+  },
+  {
+   "path": "macro/statcan_retail_volume.csv",
+   "kind": "statcan_vectors",
+   "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+   "cadence": "weekly",
+   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+  },
+  {
+   "path": "macro/valet_BOS_ACTIVITY_INDICATOR.csv",
+   "kind": "boc_valet",
+   "id": "BOS_ACTIVITY_INDICATOR",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_ACTIVITY_INDICATOR/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/valet_CAPACITYSIGNIF.csv",
+   "kind": "boc_valet",
+   "id": "CAPACITYSIGNIF",
+   "url": "https://www.bankofcanada.ca/valet/observations/CAPACITYSIGNIF/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/valet_EMPLOY.csv",
+   "kind": "boc_valet",
+   "id": "EMPLOY",
+   "url": "https://www.bankofcanada.ca/valet/observations/EMPLOY/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/valet_FSIDETERIORATED.csv",
+   "kind": "boc_valet",
+   "id": "FSIDETERIORATED",
+   "url": "https://www.bankofcanada.ca/valet/observations/FSIDETERIORATED/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/valet_FSIIMPROVED.csv",
+   "kind": "boc_valet",
+   "id": "FSIIMPROVED",
+   "url": "https://www.bankofcanada.ca/valet/observations/FSIIMPROVED/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/valet_FUTURESALES.csv",
+   "kind": "boc_valet",
+   "id": "FUTURESALES",
+   "url": "https://www.bankofcanada.ca/valet/observations/FUTURESALES/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/valet_INVESTMACHEQUIP.csv",
+   "kind": "boc_valet",
+   "id": "INVESTMACHEQUIP",
+   "url": "https://www.bankofcanada.ca/valet/observations/INVESTMACHEQUIP/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro/valet_PASTSALES.csv",
+   "kind": "boc_valet",
+   "id": "PASTSALES",
+   "url": "https://www.bankofcanada.ca/valet/observations/PASTSALES/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_A191RL1Q225SBEA.csv",
+   "kind": "fred",
+   "id": "A191RL1Q225SBEA",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RL1Q225SBEA",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_A261RX1Q020SBEA.csv",
+   "kind": "fred",
+   "id": "A261RX1Q020SBEA",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A261RX1Q020SBEA",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_AMTMNO.csv",
+   "kind": "fred",
+   "id": "AMTMNO",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AMTMNO",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_AWHAETP.csv",
+   "kind": "fred",
+   "id": "AWHAETP",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AWHAETP",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_AWHI.csv",
+   "kind": "fred",
+   "id": "AWHI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AWHI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_BACTSAMFRBDAL.csv",
+   "kind": "fred",
+   "id": "BACTSAMFRBDAL",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BACTSAMFRBDAL",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_BSCICP03CAM665S.csv",
+   "kind": "fred",
+   "id": "BSCICP03CAM665S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BSCICP03CAM665S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_BSCICP03USM665S.csv",
+   "kind": "fred",
+   "id": "BSCICP03USM665S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BSCICP03USM665S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANCPICORMINMEI.csv",
+   "kind": "fred",
+   "id": "CANCPICORMINMEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANCPICORMINMEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANEPUINDXM.csv",
+   "kind": "fred",
+   "id": "CANEPUINDXM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANEPUINDXM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANHOUSTDDMISMEI.csv",
+   "kind": "fred",
+   "id": "CANHOUSTDDMISMEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANHOUSTDDMISMEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANLFACTTTSTSAM.csv",
+   "kind": "fred",
+   "id": "CANLFACTTTSTSAM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANLFACTTTSTSAM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANLOLITONOSTSAM.csv",
+   "kind": "fred",
+   "id": "CANLOLITONOSTSAM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANLOLITONOSTSAM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANLORSGPNOSTSAM.csv",
+   "kind": "fred",
+   "id": "CANLORSGPNOSTSAM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANLORSGPNOSTSAM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANODCNPI03GPSAM.csv",
+   "kind": "fred",
+   "id": "CANODCNPI03GPSAM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANODCNPI03GPSAM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANPERMITMISMEI.csv",
+   "kind": "fred",
+   "id": "CANPERMITMISMEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANPERMITMISMEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANPRMNTO01IXOBSAM.csv",
+   "kind": "fred",
+   "id": "CANPRMNTO01IXOBSAM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANPRMNTO01IXOBSAM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANPROINDMISMEI.csv",
+   "kind": "fred",
+   "id": "CANPROINDMISMEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANPROINDMISMEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANRECDM.csv",
+   "kind": "fred",
+   "id": "CANRECDM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANRECDM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANRGDPQDSNAQ.csv",
+   "kind": "fred",
+   "id": "CANRGDPQDSNAQ",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANRGDPQDSNAQ",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANSARTMISMEI.csv",
+   "kind": "fred",
+   "id": "CANSARTMISMEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANSARTMISMEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CANSLRTTO01IXOBSAM.csv",
+   "kind": "fred",
+   "id": "CANSLRTTO01IXOBSAM",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANSLRTTO01IXOBSAM",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CCSA.csv",
+   "kind": "fred",
+   "id": "CCSA",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CCSA",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CFNAI.csv",
+   "kind": "fred",
+   "id": "CFNAI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CFNAI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CFNAIMA3.csv",
+   "kind": "fred",
+   "id": "CFNAIMA3",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CFNAIMA3",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CMRMTSPL.csv",
+   "kind": "fred",
+   "id": "CMRMTSPL",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CMRMTSPL",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CPALCY01CAM661N.csv",
+   "kind": "fred",
+   "id": "CPALCY01CAM661N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPALCY01CAM661N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CSCICP03CAM665S.csv",
+   "kind": "fred",
+   "id": "CSCICP03CAM665S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CSCICP03CAM665S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_CSCICP03USM665S.csv",
+   "kind": "fred",
+   "id": "CSCICP03USM665S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CSCICP03USM665S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_DGORDER.csv",
+   "kind": "fred",
+   "id": "DGORDER",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGORDER",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_DSPI.csv",
+   "kind": "fred",
+   "id": "DSPI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DSPI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_DSPIC96.csv",
+   "kind": "fred",
+   "id": "DSPIC96",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DSPIC96",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_GACDFSA066MSFRBPHI.csv",
+   "kind": "fred",
+   "id": "GACDFSA066MSFRBPHI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GACDFSA066MSFRBPHI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_GACDISA066MSFRBNY.csv",
+   "kind": "fred",
+   "id": "GACDISA066MSFRBNY",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GACDISA066MSFRBNY",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_GDI.csv",
+   "kind": "fred",
+   "id": "GDI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_GDPC1.csv",
+   "kind": "fred",
+   "id": "GDPC1",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_HOUST.csv",
+   "kind": "fred",
+   "id": "HOUST",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=HOUST",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_ICSA.csv",
+   "kind": "fred",
+   "id": "ICSA",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_INDPRO.csv",
+   "kind": "fred",
+   "id": "INDPRO",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_IPMAN.csv",
+   "kind": "fred",
+   "id": "IPMAN",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IPMAN",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_IRSTCI01CAM156N.csv",
+   "kind": "fred",
+   "id": "IRSTCI01CAM156N",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01CAM156N",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_JTSJOL.csv",
+   "kind": "fred",
+   "id": "JTSJOL",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=JTSJOL",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_LCEAMN01CAM659S.csv",
+   "kind": "fred",
+   "id": "LCEAMN01CAM659S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LCEAMN01CAM659S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_LCEAPR01CAM659S.csv",
+   "kind": "fred",
+   "id": "LCEAPR01CAM659S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LCEAPR01CAM659S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_LFEMTTTTCAM647S.csv",
+   "kind": "fred",
+   "id": "LFEMTTTTCAM647S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LFEMTTTTCAM647S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_LREMTTTTCAM156S.csv",
+   "kind": "fred",
+   "id": "LREMTTTTCAM156S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LREMTTTTCAM156S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_LRUNTTTTCAM156S.csv",
+   "kind": "fred",
+   "id": "LRUNTTTTCAM156S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRUNTTTTCAM156S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_MANMM101CAM189S.csv",
+   "kind": "fred",
+   "id": "MANMM101CAM189S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MANMM101CAM189S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_NAEXKP01CAQ189S.csv",
+   "kind": "fred",
+   "id": "NAEXKP01CAQ189S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP01CAQ189S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_NAEXKP02CAQ189S.csv",
+   "kind": "fred",
+   "id": "NAEXKP02CAQ189S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP02CAQ189S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_NAEXKP04CAQ189S.csv",
+   "kind": "fred",
+   "id": "NAEXKP04CAQ189S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP04CAQ189S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_NEWORDER.csv",
+   "kind": "fred",
+   "id": "NEWORDER",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NEWORDER",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_NGDPRSAXDCCAQ.csv",
+   "kind": "fred",
+   "id": "NGDPRSAXDCCAQ",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NGDPRSAXDCCAQ",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_NOCDFSA066MSFRBPHI.csv",
+   "kind": "fred",
+   "id": "NOCDFSA066MSFRBPHI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NOCDFSA066MSFRBPHI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_ODCNPI03CAM189S.csv",
+   "kind": "fred",
+   "id": "ODCNPI03CAM189S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ODCNPI03CAM189S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_PAYEMS.csv",
+   "kind": "fred",
+   "id": "PAYEMS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_PCE.csv",
+   "kind": "fred",
+   "id": "PCE",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCE",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_PCEC96.csv",
+   "kind": "fred",
+   "id": "PCEC96",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEC96",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_PCEPI.csv",
+   "kind": "fred",
+   "id": "PCEPI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_PERMIT.csv",
+   "kind": "fred",
+   "id": "PERMIT",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PERMIT",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_QCAR628BIS.csv",
+   "kind": "fred",
+   "id": "QCAR628BIS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QCAR628BIS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_RRSFS.csv",
+   "kind": "fred",
+   "id": "RRSFS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRSFS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_RSAFS.csv",
+   "kind": "fred",
+   "id": "RSAFS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RSAFS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_RSXFS.csv",
+   "kind": "fred",
+   "id": "RSXFS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RSXFS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_TCU.csv",
+   "kind": "fred",
+   "id": "TCU",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TCU",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_TEMPHELPS.csv",
+   "kind": "fred",
+   "id": "TEMPHELPS",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TEMPHELPS",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_TOTALSA.csv",
+   "kind": "fred",
+   "id": "TOTALSA",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TOTALSA",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_UMCSENT.csv",
+   "kind": "fred",
+   "id": "UMCSENT",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UMCSENT",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_UNRATE.csv",
+   "kind": "fred",
+   "id": "UNRATE",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_USPRIV.csv",
+   "kind": "fred",
+   "id": "USPRIV",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=USPRIV",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_USREC.csv",
+   "kind": "fred",
+   "id": "USREC",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=USREC",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_W875RX1.csv",
+   "kind": "fred",
+   "id": "W875RX1",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=W875RX1",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_WEI.csv",
+   "kind": "fred",
+   "id": "WEI",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WEI",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_WSCNDW01CAM661S.csv",
+   "kind": "fred",
+   "id": "WSCNDW01CAM661S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WSCNDW01CAM661S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_XTEXVA01CAM664S.csv",
+   "kind": "fred",
+   "id": "XTEXVA01CAM664S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=XTEXVA01CAM664S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_XTEXVA01CAM667S.csv",
+   "kind": "fred",
+   "id": "XTEXVA01CAM667S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=XTEXVA01CAM667S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/fred_XTIMVA01CAM667S.csv",
+   "kind": "fred",
+   "id": "XTIMVA01CAM667S",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=XTIMVA01CAM667S",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2017Q1_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2017Q1_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2017Q1_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2017Q2_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2017Q2_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2017Q2_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2017Q3_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2017Q3_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2017Q3_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2017Q4_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2017Q4_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2017Q4_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2018Q1_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2018Q1_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2018Q1_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2018Q2_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2018Q2_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2018Q2_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2018Q3_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2018Q3_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2018Q3_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2018Q4_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2018Q4_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2018Q4_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2019Q1_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2019Q1_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2019Q1_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2019Q2_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2019Q2_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2019Q2_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2019Q3_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2019Q3_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2019Q3_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2019Q4_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2019Q4_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2019Q4_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2020Q1_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2020Q1_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2020Q1_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2020Q2_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2020Q2_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2020Q2_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2020Q4_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2020Q4_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2020Q4_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2021Q1_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2021Q1_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2021Q1_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2021Q2_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2021Q2_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2021Q2_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2021Q3_PC1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2021Q3_PC1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2021Q3_PC1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_2023Q1_C1_S4.csv",
+   "kind": "boc_valet",
+   "id": "BOS_2023Q1_C1_S4",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_2023Q1_C1_S4/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_ACTIVITY_INDICATOR.csv",
+   "kind": "boc_valet",
+   "id": "BOS_ACTIVITY_INDICATOR",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_ACTIVITY_INDICATOR/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_BACKGROUNDER_INDICATOR_2026Q2_C2_S1.csv",
+   "kind": "boc_valet",
+   "id": "BOS_BACKGROUNDER_INDICATOR_2026Q2_C2_S1",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_BACKGROUNDER_INDICATOR_2026Q2_C2_S1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_BACKGROUNDER_INDICATOR_2026Q2_C2_S2.csv",
+   "kind": "boc_valet",
+   "id": "BOS_BACKGROUNDER_INDICATOR_2026Q2_C2_S2",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_BACKGROUNDER_INDICATOR_2026Q2_C2_S2/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_BACKGROUNDER_INDICATOR_2026Q2_C2_S3.csv",
+   "kind": "boc_valet",
+   "id": "BOS_BACKGROUNDER_INDICATOR_2026Q2_C2_S3",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_BACKGROUNDER_INDICATOR_2026Q2_C2_S3/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_BACKGROUNDER_MAGNITUDE_2026Q2_C1_S2.csv",
+   "kind": "boc_valet",
+   "id": "BOS_BACKGROUNDER_MAGNITUDE_2026Q2_C1_S2",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_BACKGROUNDER_MAGNITUDE_2026Q2_C1_S2/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_BACKGROUNDER_MAGNITUDE_2026Q2_C3_S2.csv",
+   "kind": "boc_valet",
+   "id": "BOS_BACKGROUNDER_MAGNITUDE_2026Q2_C3_S2",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_BACKGROUNDER_MAGNITUDE_2026Q2_C3_S2/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMPLOYMENT_MAGNITUDE.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMPLOYMENT_MAGNITUDE",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMPLOYMENT_MAGNITUDE/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_AT.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_AT",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_AT/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_BC.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_BC",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_BC/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_CITU.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_CITU",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_CITU/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_CPBS.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_CPBS",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_CPBS/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_FIRE.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_FIRE",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_FIRE/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_L.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_L",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_L/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_M.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_M",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_M/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_MANUFACT.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_MANUFACT",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_MANUFACT/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_ON.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_ON",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_ON/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_PR.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_PR",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_PR/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_PRIMARY.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_PRIMARY",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_PRIMARY/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_QC.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_QC",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_QC/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_S.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_S",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_S/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_EMP_TRADE.csv",
+   "kind": "boc_valet",
+   "id": "BOS_EMP_TRADE",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_EMP_TRADE/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_FUTURESALES_MAGNITUDE.csv",
+   "kind": "boc_valet",
+   "id": "BOS_FUTURESALES_MAGNITUDE",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_FUTURESALES_MAGNITUDE/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_INVESTMENT_MAGNITUDE.csv",
+   "kind": "boc_valet",
+   "id": "BOS_INVESTMENT_MAGNITUDE",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_INVESTMENT_MAGNITUDE/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_PASTSALES_MAGNITUDE.csv",
+   "kind": "boc_valet",
+   "id": "BOS_PASTSALES_MAGNITUDE",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_PASTSALES_MAGNITUDE/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_BOS_REGIONAL_INDICATOR.csv",
+   "kind": "boc_valet",
+   "id": "BOS_REGIONAL_INDICATOR",
+   "url": "https://www.bankofcanada.ca/valet/observations/BOS_REGIONAL_INDICATOR/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CAPACITYSIGNIF.csv",
+   "kind": "boc_valet",
+   "id": "CAPACITYSIGNIF",
+   "url": "https://www.bankofcanada.ca/valet/observations/CAPACITYSIGNIF/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CAPACITYSOME.csv",
+   "kind": "boc_valet",
+   "id": "CAPACITYSOME",
+   "url": "https://www.bankofcanada.ca/valet/observations/CAPACITYSOME/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14A_MISS_DEBT_P.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14A_MISS_DEBT_P",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14A_MISS_DEBT_P/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14A_MISS_DEBT_S.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14A_MISS_DEBT_S",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14A_MISS_DEBT_S/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14A_MISS_DEBT_Y.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14A_MISS_DEBT_Y",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14A_MISS_DEBT_Y/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14B_MISS_DEBT_B.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14B_MISS_DEBT_B",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14B_MISS_DEBT_B/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14B_MISS_DEBT_C.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14B_MISS_DEBT_C",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14B_MISS_DEBT_C/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14B_MISS_DEBT_L.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14B_MISS_DEBT_L",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14B_MISS_DEBT_L/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14C_MISS_DEBT_H.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14C_MISS_DEBT_H",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14C_MISS_DEBT_H/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14C_MISS_DEBT_L.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14C_MISS_DEBT_L",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14C_MISS_DEBT_L/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14C_MISS_DEBT_M.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14C_MISS_DEBT_M",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14C_MISS_DEBT_M/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14D_MISS_DEBT_H.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14D_MISS_DEBT_H",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14D_MISS_DEBT_H/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14D_MISS_DEBT_L.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14D_MISS_DEBT_L",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14D_MISS_DEBT_L/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14E_MISS_DEBT_AB.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14E_MISS_DEBT_AB",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14E_MISS_DEBT_AB/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14E_MISS_DEBT_AT.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14E_MISS_DEBT_AT",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14E_MISS_DEBT_AT/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14E_MISS_DEBT_BC.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14E_MISS_DEBT_BC",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14E_MISS_DEBT_BC/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14E_MISS_DEBT_MB.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14E_MISS_DEBT_MB",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14E_MISS_DEBT_MB/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14E_MISS_DEBT_ON.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14E_MISS_DEBT_ON",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14E_MISS_DEBT_ON/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14E_MISS_DEBT_QC.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14E_MISS_DEBT_QC",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14E_MISS_DEBT_QC/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14E_MISS_DEBT_SK.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14E_MISS_DEBT_SK",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14E_MISS_DEBT_SK/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14F_MISS_DEBT_DISABILITY.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14F_MISS_DEBT_DISABILITY",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14F_MISS_DEBT_DISABILITY/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14F_MISS_DEBT_INDIGENOUS.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14F_MISS_DEBT_INDIGENOUS",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14F_MISS_DEBT_INDIGENOUS/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14F_MISS_DEBT_MINORITIES.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14F_MISS_DEBT_MINORITIES",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14F_MISS_DEBT_MINORITIES/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14G_MISS_DEBT_OH.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14G_MISS_DEBT_OH",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14G_MISS_DEBT_OH/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14G_MISS_DEBT_R.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14G_MISS_DEBT_R",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14G_MISS_DEBT_R/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14H_MISS_DEBT_NC.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14H_MISS_DEBT_NC",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14H_MISS_DEBT_NC/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14H_MISS_DEBT_NN.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14H_MISS_DEBT_NN",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14H_MISS_DEBT_NN/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C14_MISS_DEBT.csv",
+   "kind": "boc_valet",
+   "id": "CES_C14_MISS_DEBT",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C14_MISS_DEBT/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16A_FUTURE_P.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16A_FUTURE_P",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16A_FUTURE_P/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16A_FUTURE_S.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16A_FUTURE_S",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16A_FUTURE_S/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16A_FUTURE_Y.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16A_FUTURE_Y",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16A_FUTURE_Y/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16A_PAST_P.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16A_PAST_P",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16A_PAST_P/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16A_PAST_S.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16A_PAST_S",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16A_PAST_S/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16A_PAST_Y.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16A_PAST_Y",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16A_PAST_Y/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16B_FUTURE_B.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16B_FUTURE_B",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16B_FUTURE_B/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16B_FUTURE_C.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16B_FUTURE_C",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16B_FUTURE_C/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16B_FUTURE_L.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16B_FUTURE_L",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16B_FUTURE_L/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16B_PAST_B.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16B_PAST_B",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16B_PAST_B/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16B_PAST_C.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16B_PAST_C",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16B_PAST_C/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16B_PAST_L.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16B_PAST_L",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16B_PAST_L/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16C_FUTURE_H.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16C_FUTURE_H",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16C_FUTURE_H/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16C_FUTURE_L.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16C_FUTURE_L",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16C_FUTURE_L/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16C_FUTURE_M.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16C_FUTURE_M",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16C_FUTURE_M/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16C_PAST_H.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16C_PAST_H",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16C_PAST_H/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16C_PAST_L.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16C_PAST_L",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16C_PAST_L/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16C_PAST_M.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16C_PAST_M",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16C_PAST_M/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16D_FUTURE_H.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16D_FUTURE_H",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16D_FUTURE_H/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16D_FUTURE_L.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16D_FUTURE_L",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16D_FUTURE_L/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16D_PAST_H.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16D_PAST_H",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16D_PAST_H/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16D_PAST_L.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16D_PAST_L",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16D_PAST_L/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_FUTURE_AB.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_FUTURE_AB",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_FUTURE_AB/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_FUTURE_AT.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_FUTURE_AT",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_FUTURE_AT/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_FUTURE_BC.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_FUTURE_BC",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_FUTURE_BC/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_FUTURE_MB.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_FUTURE_MB",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_FUTURE_MB/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_FUTURE_ON.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_FUTURE_ON",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_FUTURE_ON/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_FUTURE_QC.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_FUTURE_QC",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_FUTURE_QC/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_FUTURE_SK.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_FUTURE_SK",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_FUTURE_SK/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_PAST_AB.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_PAST_AB",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_PAST_AB/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_PAST_AT.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_PAST_AT",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_PAST_AT/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_PAST_BC.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_PAST_BC",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_PAST_BC/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_PAST_MB.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_PAST_MB",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_PAST_MB/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_PAST_ON.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_PAST_ON",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_PAST_ON/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_PAST_QC.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_PAST_QC",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_PAST_QC/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16E_PAST_SK.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16E_PAST_SK",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16E_PAST_SK/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16F_FUTURE_DISABILITY.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16F_FUTURE_DISABILITY",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16F_FUTURE_DISABILITY/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16F_FUTURE_INDIGENOUS.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16F_FUTURE_INDIGENOUS",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16F_FUTURE_INDIGENOUS/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16F_FUTURE_MINORITIES.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16F_FUTURE_MINORITIES",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16F_FUTURE_MINORITIES/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16F_PAST_DISABILITY.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16F_PAST_DISABILITY",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16F_PAST_DISABILITY/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16F_PAST_INDIGENOUS.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16F_PAST_INDIGENOUS",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16F_PAST_INDIGENOUS/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16F_PAST_MINORITIES.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16F_PAST_MINORITIES",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16F_PAST_MINORITIES/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16G_FUTURE_OH.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16G_FUTURE_OH",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16G_FUTURE_OH/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16G_FUTURE_R.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16G_FUTURE_R",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16G_FUTURE_R/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16G_PAST_OH.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16G_PAST_OH",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16G_PAST_OH/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16G_PAST_R.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16G_PAST_R",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16G_PAST_R/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16H_FUTURE_NC.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16H_FUTURE_NC",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16H_FUTURE_NC/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16H_FUTURE_NN.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16H_FUTURE_NN",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16H_FUTURE_NN/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16H_PAST_NC.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16H_PAST_NC",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16H_PAST_NC/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16H_PAST_NN.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16H_PAST_NN",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16H_PAST_NN/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16_FUTURE.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16_FUTURE",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16_FUTURE/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CES_C16_PAST.csv",
+   "kind": "boc_valet",
+   "id": "CES_C16_PAST",
+   "url": "https://www.bankofcanada.ca/valet/observations/CES_C16_PAST/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_CREDIT.csv",
+   "kind": "boc_valet",
+   "id": "CREDIT",
+   "url": "https://www.bankofcanada.ca/valet/observations/CREDIT/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_ARREARS_DEFRATE_WORLD_GDP_2025.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_ARREARS_DEFRATE_WORLD_GDP_2025",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_ARREARS_DEFRATE_WORLD_GDP_2025/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_ARREARS_DEFRATE_WORLD_GDP_2026.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_ARREARS_DEFRATE_WORLD_GDP_2026",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_ARREARS_DEFRATE_WORLD_GDP_2026/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_EME_OTHER_GDP_2020.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_EME_OTHER_GDP_2020",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_EME_OTHER_GDP_2020/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_EME_OTHER_GDP_2021.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_EME_OTHER_GDP_2021",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_EME_OTHER_GDP_2021/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_EME_OTHER_GDP_2022.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_EME_OTHER_GDP_2022",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_EME_OTHER_GDP_2022/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_EME_OTHER_GDP_2023.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_EME_OTHER_GDP_2023",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_EME_OTHER_GDP_2023/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_EME_OTHER_GDP_2024.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_EME_OTHER_GDP_2024",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_EME_OTHER_GDP_2024/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_EME_OTHER_GDP_2025.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_EME_OTHER_GDP_2025",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_EME_OTHER_GDP_2025/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_EME_OTHER_GDP_2026.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_EME_OTHER_GDP_2026",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_EME_OTHER_GDP_2026/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_WORLD_GDP_2020.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_WORLD_GDP_2020",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_WORLD_GDP_2020/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_WORLD_GDP_2021.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_WORLD_GDP_2021",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_WORLD_GDP_2021/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_WORLD_GDP_2022.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_WORLD_GDP_2022",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_WORLD_GDP_2022/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_WORLD_GDP_2023.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_WORLD_GDP_2023",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_WORLD_GDP_2023/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_WORLD_GDP_2024.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_WORLD_GDP_2024",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_WORLD_GDP_2024/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_WORLD_GDP_2025.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_WORLD_GDP_2025",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_WORLD_GDP_2025/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_DEFRATE_WORLD_GDP_2026.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_DEFRATE_WORLD_GDP_2026",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_DEFRATE_WORLD_GDP_2026/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_GROSS_EME_OTHER_GDP_2020.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_GROSS_EME_OTHER_GDP_2020",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_GROSS_EME_OTHER_GDP_2020/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_GROSS_EME_OTHER_GDP_2021.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_GROSS_EME_OTHER_GDP_2021",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_GROSS_EME_OTHER_GDP_2021/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_GROSS_EME_OTHER_GDP_2022.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_GROSS_EME_OTHER_GDP_2022",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_GROSS_EME_OTHER_GDP_2022/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_GROSS_EME_OTHER_GDP_2023.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_GROSS_EME_OTHER_GDP_2023",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_GROSS_EME_OTHER_GDP_2023/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_GROSS_EME_OTHER_GDP_2024.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_GROSS_EME_OTHER_GDP_2024",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_GROSS_EME_OTHER_GDP_2024/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_GROSS_EME_OTHER_GDP_2025.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_GROSS_EME_OTHER_GDP_2025",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_GROSS_EME_OTHER_GDP_2025/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DEBT_GROSS_EME_OTHER_GDP_2026.csv",
+   "kind": "boc_valet",
+   "id": "DEBT_GROSS_EME_OTHER_GDP_2026",
+   "url": "https://www.bankofcanada.ca/valet/observations/DEBT_GROSS_EME_OTHER_GDP_2026/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_DTCSBORIUAW.csv",
+   "kind": "boc_valet",
+   "id": "DTCSBORIUAW",
+   "url": "https://www.bankofcanada.ca/valet/observations/DTCSBORIUAW/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_EMPLOY.csv",
+   "kind": "boc_valet",
+   "id": "EMPLOY",
+   "url": "https://www.bankofcanada.ca/valet/observations/EMPLOY/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_EMPLOYHIGHER.csv",
+   "kind": "boc_valet",
+   "id": "EMPLOYHIGHER",
+   "url": "https://www.bankofcanada.ca/valet/observations/EMPLOYHIGHER/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_EMPLOYLOWER.csv",
+   "kind": "boc_valet",
+   "id": "EMPLOYLOWER",
+   "url": "https://www.bankofcanada.ca/valet/observations/EMPLOYLOWER/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_EMPLOYSAME.csv",
+   "kind": "boc_valet",
+   "id": "EMPLOYSAME",
+   "url": "https://www.bankofcanada.ca/valet/observations/EMPLOYSAME/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_EPS_20200615_C2_S1.csv",
+   "kind": "boc_valet",
+   "id": "EPS_20200615_C2_S1",
+   "url": "https://www.bankofcanada.ca/valet/observations/EPS_20200615_C2_S1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_EPS_20200615_C2_S2.csv",
+   "kind": "boc_valet",
+   "id": "EPS_20200615_C2_S2",
+   "url": "https://www.bankofcanada.ca/valet/observations/EPS_20200615_C2_S2/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_EPS_20200615_C2_S3.csv",
+   "kind": "boc_valet",
+   "id": "EPS_20200615_C2_S3",
+   "url": "https://www.bankofcanada.ca/valet/observations/EPS_20200615_C2_S3/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_EPS_20210727_C1_S2.csv",
+   "kind": "boc_valet",
+   "id": "EPS_20210727_C1_S2",
+   "url": "https://www.bankofcanada.ca/valet/observations/EPS_20210727_C1_S2/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_EPS_UNEMPLOYMENT.csv",
+   "kind": "boc_valet",
+   "id": "EPS_UNEMPLOYMENT",
+   "url": "https://www.bankofcanada.ca/valet/observations/EPS_UNEMPLOYMENT/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_FSIDETERIORATED.csv",
+   "kind": "boc_valet",
+   "id": "FSIDETERIORATED",
+   "url": "https://www.bankofcanada.ca/valet/observations/FSIDETERIORATED/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_FSIIMPROVED.csv",
+   "kind": "boc_valet",
+   "id": "FSIIMPROVED",
+   "url": "https://www.bankofcanada.ca/valet/observations/FSIIMPROVED/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_FSISAME.csv",
+   "kind": "boc_valet",
+   "id": "FSISAME",
+   "url": "https://www.bankofcanada.ca/valet/observations/FSISAME/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_FSR_2016Dec_c7s1.csv",
+   "kind": "boc_valet",
+   "id": "FSR_2016Dec_c7s1",
+   "url": "https://www.bankofcanada.ca/valet/observations/FSR_2016Dec_c7s1/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_FSR_2016Dec_c7s2.csv",
+   "kind": "boc_valet",
+   "id": "FSR_2016Dec_c7s2",
+   "url": "https://www.bankofcanada.ca/valet/observations/FSR_2016Dec_c7s2/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_FUTURESALES.csv",
+   "kind": "boc_valet",
+   "id": "FUTURESALES",
+   "url": "https://www.bankofcanada.ca/valet/observations/FUTURESALES/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_INDINF_OUTGAPI_Q.csv",
+   "kind": "boc_valet",
+   "id": "INDINF_OUTGAPI_Q",
+   "url": "https://www.bankofcanada.ca/valet/observations/INDINF_OUTGAPI_Q/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_INDINF_OUTGAPMPR_Q.csv",
+   "kind": "boc_valet",
+   "id": "INDINF_OUTGAPMPR_Q",
+   "url": "https://www.bankofcanada.ca/valet/observations/INDINF_OUTGAPMPR_Q/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_INDINF_OUTGAPM_Q.csv",
+   "kind": "boc_valet",
+   "id": "INDINF_OUTGAPM_Q",
+   "url": "https://www.bankofcanada.ca/valet/observations/INDINF_OUTGAPM_Q/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_INDINF_SEPHWC_M.csv",
+   "kind": "boc_valet",
+   "id": "INDINF_SEPHWC_M",
+   "url": "https://www.bankofcanada.ca/valet/observations/INDINF_SEPHWC_M/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_INDINF_UNF_M.csv",
+   "kind": "boc_valet",
+   "id": "INDINF_UNF_M",
+   "url": "https://www.bankofcanada.ca/valet/observations/INDINF_UNF_M/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_INVESTMACHEQUIP.csv",
+   "kind": "boc_valet",
+   "id": "INVESTMACHEQUIP",
+   "url": "https://www.bankofcanada.ca/valet/observations/INVESTMACHEQUIP/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_LABSHORTYES.csv",
+   "kind": "boc_valet",
+   "id": "LABSHORTYES",
+   "url": "https://www.bankofcanada.ca/valet/observations/LABSHORTYES/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_PASTSALES.csv",
+   "kind": "boc_valet",
+   "id": "PASTSALES",
+   "url": "https://www.bankofcanada.ca/valet/observations/PASTSALES/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_V1001827265.csv",
+   "kind": "boc_valet",
+   "id": "V1001827265",
+   "url": "https://www.bankofcanada.ca/valet/observations/V1001827265/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_V2062811.csv",
+   "kind": "boc_valet",
+   "id": "V2062811",
+   "url": "https://www.bankofcanada.ca/valet/observations/V2062811/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_V2062815.csv",
+   "kind": "boc_valet",
+   "id": "V2062815",
+   "url": "https://www.bankofcanada.ca/valet/observations/V2062815/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_V41881478.csv",
+   "kind": "boc_valet",
+   "id": "V41881478",
+   "url": "https://www.bankofcanada.ca/valet/observations/V41881478/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_V52367097.csv",
+   "kind": "boc_valet",
+   "id": "V52367097",
+   "url": "https://www.bankofcanada.ca/valet/observations/V52367097/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_V65201210.csv",
+   "kind": "boc_valet",
+   "id": "V65201210",
+   "url": "https://www.bankofcanada.ca/valet/observations/V65201210/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/valet_V65201483.csv",
+   "kind": "boc_valet",
+   "id": "V65201483",
+   "url": "https://www.bankofcanada.ca/valet/observations/V65201483/csv",
+   "cadence": "weekly"
+  },
+  {
+   "path": "macro2/vint_GDPC1_2010-01-15.csv",
+   "kind": "alfred_vintage",
+   "id": "GDPC1",
+   "vintage_date": "2010-01-15",
+   "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GDPC1&vintage_date=2010-01-15",
+   "cadence": "once"
+  },
+  {
+   "path": "macro2/vint_PAYEMS_2010-01-15.csv",
+   "kind": "alfred_vintage",
+   "id": "PAYEMS",
+   "vintage_date": "2010-01-15",
+   "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&vintage_date=2010-01-15",
+   "cadence": "once"
+  },
+  {
+   "path": "macro3/alfred_CFNAIMA3_2010-01-25.csv",
+   "kind": "alfred_vintage",
+   "id": "CFNAIMA3",
+   "vintage_date": "2010-01-25",
+   "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CFNAIMA3&vintage_date=2010-01-25",
+   "cadence": "once"
+  },
+  {
+   "path": "macro3/alfred_PAYEMS_2010-01-15.csv",
+   "kind": "alfred_vintage",
+   "id": "PAYEMS",
+   "vintage_date": "2010-01-15",
+   "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&vintage_date=2010-01-15",
+   "cadence": "once"
+  },
+  {
+   "path": "macro3/employmvmd.csv",
+   "kind": "derived",
+   "from_path": "macro3/employmvmd.xlsx",
+   "note": "csv export of the workbook above"
+  },
+  {
+   "path": "macro3/employmvmd.xlsx",
+   "kind": "philly_rtdsm",
+   "url": "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/real-time-data/data-files/xlsx/employmvmd.xlsx",
+   "cadence": "monthly",
+   "note": "Philadelphia Fed real-time data set; URL pattern to confirm in review"
+  },
+  {
+   "path": "macro3/iptmvmd.csv",
+   "kind": "derived",
+   "from_path": "macro3/iptmvmd.xlsx",
+   "note": "csv export of the workbook above"
+  },
+  {
+   "path": "macro3/iptmvmd.xlsx",
+   "kind": "philly_rtdsm",
+   "url": "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/real-time-data/data-files/xlsx/iptmvmd.xlsx",
+   "cadence": "monthly",
+   "note": "Philadelphia Fed real-time data set; URL pattern to confirm in review"
+  },
+  {
+   "path": "macro3/rconmvqd.csv",
+   "kind": "derived",
+   "from_path": "macro3/rconmvqd.xlsx",
+   "note": "csv export of the workbook above"
+  },
+  {
+   "path": "macro3/rconmvqd.xlsx",
+   "kind": "philly_rtdsm",
+   "url": "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/real-time-data/data-files/xlsx/rconmvqd.xlsx",
+   "cadence": "monthly",
+   "note": "Philadelphia Fed real-time data set; URL pattern to confirm in review"
+  },
+  {
+   "path": "macro3/routputmvqd.csv",
+   "kind": "derived",
+   "from_path": "macro3/routputmvqd.xlsx",
+   "note": "csv export of the workbook above"
+  },
+  {
+   "path": "macro3/routputmvqd.xlsx",
+   "kind": "philly_rtdsm",
+   "url": "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/real-time-data/data-files/xlsx/routputmvqd.xlsx",
+   "cadence": "monthly",
+   "note": "Philadelphia Fed real-time data set; URL pattern to confirm in review"
+  },
+  {
+   "path": "macro3/rucqvmd.csv",
+   "kind": "derived",
+   "from_path": "macro3/rucqvmd.xlsx",
+   "note": "csv export of the workbook above"
+  },
+  {
+   "path": "macro3/rucqvmd.xlsx",
+   "kind": "philly_rtdsm",
+   "url": "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/real-time-data/data-files/xlsx/rucqvmd.xlsx",
+   "cadence": "monthly",
+   "note": "Philadelphia Fed real-time data set; URL pattern to confirm in review"
+  },
+  {
+   "path": "macro3/statcan_gdp_monthly.csv",
+   "kind": "statcan_vectors",
+   "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+   "cadence": "weekly",
+   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+  },
+  {
+   "path": "macro3/statcan_hours.csv",
+   "kind": "statcan_vectors",
+   "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+   "cadence": "weekly",
+   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+  },
+  {
+   "path": "macro3/statcan_retail_new.csv",
+   "kind": "statcan_vectors",
+   "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+   "cadence": "weekly",
+   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+  },
+  {
+   "path": "macro3/statcan_retail_old.csv",
+   "kind": "statcan_vectors",
+   "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+   "cadence": "weekly",
+   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+  },
+  {
+   "path": "macro3/statcan_retail_volume.csv",
+   "kind": "statcan_vectors",
+   "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+   "cadence": "weekly",
+   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+  },
+  {
+   "path": "macro3/vintage/36100431_MetaData.csv",
+   "kind": "derived",
+   "note": "metadata file inside the StatCan zip"
+  },
+  {
+   "path": "macro3/vintage/36100491_MetaData.csv",
+   "kind": "derived",
+   "note": "metadata file inside the StatCan zip"
+  },
+  {
+   "path": "macro3/vintage/ca_gdp_monthly_vintages.csv",
+   "kind": "statcan_vintage_table",
+   "table": "36100491",
+   "url": "https://www150.statcan.gc.ca/n1/tbl/csv/36100491-eng.zip",
+   "cadence": "monthly",
+   "filter": {
+    "GEO": "Canada",
+    "Seasonal adjustment": "Seasonally adjusted at annual rates",
+    "Prices": "Chained (2017) dollars",
+    "North American Industry Classification System (NAICS)": "All industries [T001]"
+   },
+   "note": "zip is ~530 MB (CSV ~10 GB): stream it; see macro3/vintage/done.txt in Undertow for price-base traps"
+  },
+  {
+   "path": "macro3/vintage/ca_gdp_quarterly_vintages.csv",
+   "kind": "statcan_vintage_table",
+   "table": "36100431",
+   "url": "https://www150.statcan.gc.ca/n1/tbl/csv/36100431-eng.zip",
+   "cadence": "quarterly",
+   "filter": {
+    "GEO": "Canada",
+    "Seasonal adjustment": "Seasonally adjusted at annual rates",
+    "Prices": [
+     "Chained (2017) dollars",
+     "Chained (2012) dollars"
+    ],
+    "Estimates": [
+     "Gross domestic product at market prices",
+     "Final domestic demand"
+    ]
+   },
+   "note": "dedupe on (release_iso, ref_period, series); 506 duplicate rows under the terminated 2012 label"
+  },
+  {
+   "path": "rba_f1.csv",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/csv/f1-data.csv",
+   "cadence": "daily"
+  },
+  {
+   "path": "rba_f11.csv",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/csv/f11-data.csv",
+   "cadence": "daily"
+  },
+  {
+   "path": "rba_f11_1.csv",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/csv/f11.1-data.csv",
+   "cadence": "daily"
+  },
+  {
+   "path": "rba_f11_hist_2010_2013.xls",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/xls-hist/2010-2013.xls",
+   "cadence": "once"
+  },
+  {
+   "path": "rba_f11_hist_2014_2017.xls",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/xls-hist/2014-2017.xls",
+   "cadence": "once"
+  },
+  {
+   "path": "rba_f11_hist_2018_2022.xls",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/xls-hist/2018-2022.xls",
+   "cadence": "once"
+  },
+  {
+   "path": "rba_f17.csv",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/csv/f17-yields.csv",
+   "cadence": "daily"
+  },
+  {
+   "path": "rba_f1_1.csv",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/csv/f1.1-data.csv",
+   "cadence": "daily"
+  },
+  {
+   "path": "rba_f1_hist.xls",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/xls-hist/f01dhist.xls",
+   "cadence": "once"
+  },
+  {
+   "path": "rba_f2.csv",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/csv/f2-data.csv",
+   "cadence": "daily"
+  },
+  {
+   "path": "rba_f2_1.csv",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/csv/f2.1-data.csv",
+   "cadence": "daily"
+  },
+  {
+   "path": "rba_f2_hist.xls",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/xls-hist/f02dhist.xls",
+   "cadence": "once"
+  },
+  {
+   "path": "rba_i2.csv",
+   "kind": "rba_table",
+   "url": "https://www.rba.gov.au/statistics/tables/csv/i2-data.csv",
+   "cadence": "once"
+  }
+ ]
+}
