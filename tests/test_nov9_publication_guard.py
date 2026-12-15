@@ -15,7 +15,8 @@ from scripts.policy_meeting_pricing import (
 )
 
 REPO = Path(__file__).resolve().parents[1]
-SIDECAR = REPO / "data" / "policy_meeting_prices.json"
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "policy_meeting_nov9"
+SIDECAR = FIXTURES / "policy_meeting_prices.json"
 EVIDENCE = (
     REPO
     / "data"
@@ -44,9 +45,9 @@ def _fresh_build() -> dict:
     policy_paths = _find_nested(
         json.loads(EVIDENCE.read_text(encoding="utf-8")), "policy_paths"
     )
-    calendar = json.loads((REPO / "data/policy_meetings.json").read_text(encoding="utf-8"))
+    calendar = json.loads((FIXTURES / "policy_meetings.json").read_text(encoding="utf-8"))
     policy_state = json.loads(
-        (REPO / "data/policy_state.json").read_text(encoding="utf-8")
+        (FIXTURES / "policy_state.json").read_text(encoding="utf-8")
     )
     return build_policy_meeting_prices(
         as_of=AS_OF,

@@ -1,0 +1,49 @@
+# Undertow source data
+
+Market Watch owns public-source collection for Undertow. Undertow reads the resulting source files and market-state snapshots with its own pulls disabled.
+
+The existing **Launch Market Watch** workflow produces both outputs on authorized live ACP launches on `main`. The workflow exports market data from the launch's frozen packet when available, or from its verified live acquisition if the launch stops before freeze. Trader Room acceptance is unnecessary. The export carries the launch ID, session, market-state digest and acquisition receipt or packet digest. It also includes the launch's economic temperature scores at `core.temperature_scores` when the evidence matches the ingestion receipt and staged score file. The score payload preserves the calibration anchor and original ingestion dates. An unverified score vintage is omitted and its status is reported separately so the market data remains usable. Market Watch keeps its existing accepted datasets and frozen evidence.
+
+A separate read-only job restores the latest available source history, refreshes daily files and central-bank publications, and publishes history independently of the market-state export. It reuses a completed daily check on same-day reruns. Weekly sources and the regime maps refresh when seven days have elapsed. The monthly and quarterly stages handle workbooks and release vintages. A partial monthly or quarterly check retries only incomplete sources on later launches, with three attempts per period. Each cadence publishes before the next one starts, so a slow source can leave the earlier artifacts available. The action summary and manifests expose partial results and the check dates. Source failures retain prior valid files where available.
+
+| Artifact | Contents | Retention |
+|---|---|---|
+| `undertow-market-state` | One launch's market data and verified economic temperature scores | 90 days |
+| `undertow-history-daily` | Current rolling public-source history and cadence manifests after the daily check | 7 days |
+| `undertow-history-weekly` | Rolling history after the weekly check | 30 days |
+| `undertow-history-monthly`, `undertow-history-quarterly` | Rolling history after the corresponding release check | 30 days |
+
+The first launch builds history from public sources. Missing or blocked sources appear in manifests and can leave first-run coverage incomplete. GitHub Actions artifacts hold only Market Watch's public-source inputs and are downloadable with an authenticated GitHub CLI account that has read access. They are a rolling handoff and recovery cache. Google Drive remains the canonical archive for raw evidence and long-term vintages.
+
+## Run Undertow with the latest Market Watch data
+
+Use the existing private Undertow checkout, existing history directory and normal output path. The authenticated `gh` session can be inherited from the agent environment. The command finds the latest usable history and up to ten recent Market Watch sessions, including artifacts from launches that stopped before acceptance. It prints the dates and selected history artifact ID.
+
+```bash
+set -euo pipefail
+MW=/absolute/path/to/market-watch-public-dashboard
+UNDERTOW=/absolute/path/to/Market-watch-private
+HDIR=/absolute/path/to/existing-undertow/history
+OUT=/absolute/path/to/undertow-output.json
+WORK=$(mktemp -d)
+gh auth status
+(
+  cd "$MW"
+  python3 -m scripts.undertow_sources.handoff materialize \
+    --market-watch "$MW" \
+    --out "$WORK/feed" \
+    --install-history "$HDIR"
+)
+test -d "$WORK/feed/market-watch"
+UNDERTOW_OWN_PULLS=0 python3 "$UNDERTOW/engine/run.py" "$WORK/feed/market-watch" "$HDIR" "$OUT"
+```
+
+The scratch overlay exposes the Market Watch checkout's other data through links. It retains accepted datasets and gives Undertow's reader the expected filename for sessions that only have market data. Those market-only records retain their own type and provenance, and are written only inside the overlay. The history install merges published source files into the existing directory, preserving unmatched private files, caches and the ledger and digest stored beside it. If no new history is available, the existing history remains usable. Check the reported market session and manifest dates before treating data as current. Remove the scratch directory after the reader finishes.
+
+An agent using the GitHub connector can also list the artifacts of an authorized `Launch Market Watch` run on `main` and download the market and latest history ZIPs by artifact ID. Pass the saved paths as `--market-zip` and `--history-zip` to the same command. This works with previously downloaded artifacts without a signed-in CLI session.
+
+## Source coverage
+
+`scripts/undertow_sources/catalog.json` registers the FRED and ALFRED series, Bank of Canada Valet series and zero curves, RBA tables, StatCan extracts and release vintages, Philadelphia Fed workbooks, and CFTC positioning. The collector preserves Undertow's existing paths, including `credit/`, `fx/`, `curves/`, `macro*/` and the root-level rate histories. The three regime collectors write `regime/{ca,us,au}/`. See [regime input definitions](UNDERTOW_REGIME_INPUTS.md). Central-bank listings and available source text go in `cb/raw/`. The daily job also captures the latest listed Bank of Canada decision's official audio at `cb/raw/boc/latest-decision.mp3`, bounded to 64 MiB. The sibling `latest-decision-audio.json` records the latest decision date, status and digest of the last usable recording. If a new recording fails verification, its status is unavailable and the prior audio keeps its own date. Undertow matches the recording to the requested decision before transcribing it. Interpretation and transcription stay in Undertow.
+
+Australian sovereign yields continue to use official RBA F2 observations and dates. The separate `rates.AU.bridge` block publishes ASX YT/XT settlement-based proxy estimates for some newer Sydney sessions. It identifies the contract and settlement dates used and is ineligible for trade marks. Canada follows the Bank of Canada's publication lag. Source dates and stale or unavailable feeds remain visible in the market-state output.

@@ -256,7 +256,12 @@ class LaunchResearchWorkflowWiringTests(unittest.TestCase):
 
     def test_launch_workflow_has_no_polling_or_cross_workflow_hops(self):
         lowered = LAUNCH_WF.lower()
-        self.assertNotIn("actions: read", LAUNCH_WF)
+        history = job_block(LAUNCH_WF, "undertow-history")
+        self.assertIn("actions: read", history)
+        self.assertIn("contents: read", history)
+        self.assertNotIn("contents: write", history)
+        self.assertNotIn("secrets.", history.lower())
+        self.assertEqual(LAUNCH_WF.count("actions: read"), 1)
         self.assertNotIn("schedule:", LAUNCH_WF)
         self.assertNotIn("sleep 15", LAUNCH_WF)
         self.assertNotIn("workflow_run:", LAUNCH_WF)

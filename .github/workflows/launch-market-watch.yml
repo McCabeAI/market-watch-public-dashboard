@@ -336,6 +336,177 @@ jobs:
               sys.exit(1)
           PY
 
+      - name: Export market data for Undertow
+        id: undertow-market
+        if: >-
+          !cancelled() &&
+          steps.launch.outputs.launch_id != '' &&
+          needs.guard.outputs.provider == 'acp' &&
+          needs.guard.outputs.mode == 'live' &&
+          github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          LAUNCH_ID: ${{ steps.launch.outputs.launch_id }}
+        run: |
+          set -euo pipefail
+          output="${RUNNER_TEMP}/market-state.json"
+          python -m scripts.undertow_sources.handoff export-market --launch-id "$LAUNCH_ID" --out "$output"
+          if [ -s "$output" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Upload Undertow market snapshot
+        if: ${{ !cancelled() && steps.undertow-market.outputs.ready == 'true' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: undertow-market-state
+          path: ${{ runner.temp }}/market-state.json
+          retention-days: 90
+          overwrite: true
+          if-no-files-found: error
+
+  undertow-history:
+    name: Refresh public source history for Undertow
+    needs: guard
+    if: >-
+      needs.guard.outputs.proceed == 'true' &&
+      needs.guard.outputs.provider == 'acp' &&
+      needs.guard.outputs.mode == 'live' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install public source collector dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-undertow-sources.txt
+
+      - name: Restore previous history and determine due cadences
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          history="${RUNNER_TEMP}/undertow-history"
+          python -m scripts.undertow_sources.handoff restore-history --repository "$GITHUB_REPOSITORY" --out "$history"
+          python -m scripts.undertow_sources.handoff history-plan --history "$history" >> "$GITHUB_OUTPUT"
+
+      - name: Collect daily files and central bank publications
+        id: daily
+        if: steps.plan.outputs.daily == 'true'
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 8m python -m scripts.undertow_sources.collect \
+            --out "${RUNNER_TEMP}/undertow-history" --cadence daily \
+            --groups files,central_banks --skip-once --latest-boc-audio
+
+      - name: Upload Undertow daily history
+        if: steps.daily.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: undertow-history-daily
+          path: ${{ runner.temp }}/undertow-history/
+          retention-days: 7
+          overwrite: true
+          if-no-files-found: error
+
+      - name: Collect weekly history and regime inputs
+        id: weekly
+        if: steps.plan.outputs.weekly == 'true'
+        run: |
+          set -euo pipefail
+          history="${RUNNER_TEMP}/undertow-history"
+          timeout --kill-after=15s 27m python -m scripts.undertow_sources.collect \
+            --out "$history" --cadence weekly --after-cadence daily \
+            --groups files,regime --manifest "$history/weekly-manifest.json"
+
+      - name: Upload Undertow weekly history
+        if: steps.weekly.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: undertow-history-weekly
+          path: ${{ runner.temp }}/undertow-history/
+          retention-days: 30
+          overwrite: true
+          if-no-files-found: error
+
+      - name: Refresh monthly workbooks and release vintages
+        id: monthly
+        if: steps.plan.outputs.monthly == 'true'
+        continue-on-error: true
+        env:
+          RETRY: ${{ steps.plan.outputs.monthly_retry }}
+        run: |
+          set -euo pipefail
+          history="${RUNNER_TEMP}/undertow-monthly"
+          cp -a "${RUNNER_TEMP}/undertow-history" "$history"
+          args=()
+          if [ "$RETRY" = true ]; then args+=(--retry-from "$history/monthly-manifest.json"); fi
+          timeout --kill-after=15s 8m python -m scripts.undertow_sources.collect \
+            --out "$history" --cadence monthly --after-cadence weekly --skip-once \
+            --groups files --manifest "$history/monthly-manifest.json" "${args[@]}"
+
+      - name: Upload Undertow monthly history
+        if: steps.monthly.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: undertow-history-monthly
+          path: ${{ runner.temp }}/undertow-monthly/
+          retention-days: 30
+          overwrite: true
+          if-no-files-found: error
+
+      - name: Refresh quarterly release vintages
+        id: quarterly
+        if: steps.plan.outputs.quarterly == 'true'
+        continue-on-error: true
+        env:
+          RETRY: ${{ steps.plan.outputs.quarterly_retry }}
+          SEED_HISTORY: ${{ steps.monthly.outcome == 'success' && 'undertow-monthly' || 'undertow-history' }}
+        run: |
+          set -euo pipefail
+          history="${RUNNER_TEMP}/undertow-quarterly"
+          cp -a "${RUNNER_TEMP}/$SEED_HISTORY" "$history"
+          args=()
+          if [ "$RETRY" = true ]; then args+=(--retry-from "$history/quarterly-manifest.json"); fi
+          timeout --kill-after=15s 8m python -m scripts.undertow_sources.collect \
+            --out "$history" --cadence quarterly --after-cadence monthly --skip-once \
+            --groups files --manifest "$history/quarterly-manifest.json" "${args[@]}"
+
+      - name: Upload Undertow quarterly history
+        if: steps.quarterly.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: undertow-history-quarterly
+          path: ${{ runner.temp }}/undertow-quarterly/
+          retention-days: 30
+          overwrite: true
+          if-no-files-found: error
+
+      - name: Report Undertow source coverage
+        if: ${{ !cancelled() && steps.plan.outcome == 'success' }}
+        env:
+          SUMMARY_HISTORY: ${{ steps.quarterly.outcome == 'success' && 'undertow-quarterly' || steps.monthly.outcome == 'success' && 'undertow-monthly' || 'undertow-history' }}
+          DAILY_OUTCOME: ${{ steps.daily.outcome }}
+          WEEKLY_OUTCOME: ${{ steps.weekly.outcome }}
+          MONTHLY_OUTCOME: ${{ steps.monthly.outcome }}
+          QUARTERLY_OUTCOME: ${{ steps.quarterly.outcome }}
+        run: |
+          python -m scripts.undertow_sources.handoff history-summary \
+            --history "${RUNNER_TEMP}/$SUMMARY_HISTORY" >> "$GITHUB_STEP_SUMMARY"
+          printf '\nCollection steps — daily %s, weekly %s, monthly %s, quarterly %s.\n' \
+            "$DAILY_OUTCOME" "$WEEKLY_OUTCOME" "$MONTHLY_OUTCOME" "$QUARTERLY_OUTCOME" >> "$GITHUB_STEP_SUMMARY"
+
   research:
     name: Publish research edition
     needs: [guard, orchestrate]
@@ -577,12 +748,15 @@ jobs:
           python-version: "3.12"
 
       - name: Install market-state dependencies
-        run: python -m pip install --disable-pip-version-check -r requirements-market-state.txt
+        run: python -m pip install --disable-pip-version-check -r requirements-market-state.txt -r requirements-undertow-sources.txt
 
       - name: Run unit tests
         run: |
           set -euo pipefail
           PYTHONPATH=. python3 -m unittest \
+            tests.test_undertow_handoff \
+            tests.test_undertow_sources \
+            tests.test_asx_bond_futures \
             tests.test_mw_launch_persist_boundary \
             tests.test_mw_launch_pages_recovery \
             tests.test_mw_launch_graph \

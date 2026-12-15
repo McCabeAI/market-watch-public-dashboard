@@ -22,7 +22,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time as clock_time, timedelta, timezone
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 from pathlib import Path
@@ -491,11 +491,51 @@ def parse_rba_csv(text: str) -> dict[str, dict[date, float]]:
     return out
 
 
-def fetch_au_rates(start: date, end: date) -> dict[str, dict[date, float]]:
-    parsed = parse_rba_csv(fetch_bytes(RBA_URL).decode("utf-8-sig", errors="replace"))
+def fetch_au_rates(
+    start: date,
+    end: date,
+    *,
+    bridge: dict | None = None,
+    as_of: datetime | None = None,
+) -> dict[str, dict[date, float]]:
+    csv_text = fetch_bytes(RBA_URL).decode("utf-8-sig", errors="replace")
+    parsed = parse_rba_csv(csv_text)
     out = {k: {d: v for d, v in s.items() if start <= d <= end} for k, s in parsed.items()}
     if any(not out[k] for k in RATE_TENORS):
         raise MarketStateError("RBA F2 history missing required tenors after date filter")
+    if bridge is not None:
+        try:
+            from scripts.asx_bond_futures import SYDNEY, bridge_au_rates
+
+            now = datetime.now(timezone.utc)
+            cutoff = min(now, as_of) if as_of is not None else now
+            if cutoff < now:
+                # F2 gives a publication date, without a time or archived revisions.
+                # An intraday historical cutoff requires a prior-date vintage.
+                publication_dates = next(
+                    (row[1:] for row in csv.reader(io.StringIO(csv_text))
+                     if row and row[0].strip().lower() == "publication date"),
+                    [],
+                )
+                publication = [parse_date(value) for value in publication_dates if value.strip()]
+                cutoff_day = cutoff.astimezone(SYDNEY).date()
+                if not publication or any(day is None or day >= cutoff_day for day in publication):
+                    bridge.update({
+                        "evidence_class": "proxy",
+                        "trade_eligible": False,
+                        "skipped": "F2 vintage was not verified at the requested cutoff",
+                    })
+                    return out
+            bridge.update(
+                bridge_au_rates(
+                    out,
+                    end,
+                    lambda url: fetch_bytes(url, timeout=8, retries=1, user_agent=BROWSER_USER_AGENT),
+                    as_of=cutoff,
+                )
+            )
+        except Exception as exc:
+            bridge.update({"evidence_class": "proxy", "trade_eligible": False, "error": str(exc)[:200]})
     return out
 
 
@@ -1416,6 +1456,7 @@ def _fx_family_unavailable(error: str) -> tuple[dict[str, dict], dict[str, dict[
 def build_snapshot(
     *,
     today: date | None = None,
+    as_of: datetime | None = None,
     nz_workbook: Path | None = None,
     include_cross_assets: bool = True,
     include_positioning: bool | None = None,
@@ -1428,7 +1469,10 @@ def build_snapshot(
     short_rate_store: Path | None = None,
 ) -> dict:
     caller_supplied_today = today is not None
-    today = today or datetime.now(timezone.utc).date()
+    today = today or (as_of or datetime.now(timezone.utc)).astimezone(timezone.utc).date()
+    au_as_of = as_of
+    if au_as_of is None and caller_supplied_today:
+        au_as_of = datetime.combine(today, clock_time(12), tzinfo=ZoneInfo("Australia/Sydney"))
     start = today - timedelta(days=366 * 5 + 15)
     nz_bytes = nz_workbook.read_bytes() if nz_workbook else None
     nz_error: str | None = None
@@ -1452,10 +1496,11 @@ def build_snapshot(
         unavailable_rate_countries.add("NZ")
         country_errors["NZ"] = nz_error
 
+    au_bridge: dict = {}
     rate_fetchers = {
         "US": lambda: fetch_us_rates(start, today),
         "CA": lambda: fetch_ca_rates(start, today),
-        "AU": lambda: fetch_au_rates(start, today),
+        "AU": lambda: fetch_au_rates(start, today, bridge=au_bridge, as_of=au_as_of),
         "EA": lambda: fetch_ea_bund_rates(start, today, fetch_bytes=fetch_bytes),
         "JP": lambda: fetch_jp_jgb_rates(start, today, fetch_bytes=fetch_bytes),
     }
@@ -1550,6 +1595,8 @@ def build_snapshot(
             "status": status,
             **freshness_fields,
         }
+        if country == "AU" and au_bridge:
+            rates[country]["bridge"] = au_bridge
 
     rate_rv: dict[str, dict] = {}
     for a, b in RV_PAIRS:
@@ -2022,7 +2069,9 @@ def build_snapshot(
                 url=RBA_PAGE,
                 download_url=RBA_URL,
                 country="AU",
-                note="RBA assessed closing yields; research context only; not a financial benchmark; typically weekly with a two-business-day lag.",
+                note="RBA assessed closing yields; research context only; not a financial benchmark; typically weekly with a two-business-day lag. "
+                "The separate bridge block contains ASX bond-futures proxy estimates for sessions after the last F2 date. "
+                "It uses YT for 2Y, XT for 10Y, and their average for 5Y. Official metrics use F2 observations.",
             ),
             "NZ_rates": nz_source,
             "EA_rates": _sovereign_rate_source(
