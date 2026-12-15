@@ -464,6 +464,21 @@ def replay_november_2026(repo_root: Path | None = None) -> dict:
     legacy_plus_central = Decimal(legacy_plus_rounded["central_mom_percent"])
     corrected_central = Decimal(corrected["central_mom_percent"])
 
+    from scripts.core_pce_release.forecast_policy import november_policy_estimate
+
+    policy_central = november_policy_estimate(
+        components,
+        history,
+        cpi_points,
+        registry,
+        target_period=target_period,
+        anchor_period=anchor_period,
+        admission="corrected",
+        rounded_sa_moms=rounded_sa,
+        nsa_identity_moms_by_line=identity_map,
+        nsa_target_moms_by_line=target_map,
+    )
+
     return {
         "legacy_partial_central": legacy_partial["central_mom_percent"],
         "legacy_plus_rounded_sa_central": legacy_plus_rounded["central_mom_percent"],
@@ -477,4 +492,6 @@ def replay_november_2026(repo_root: Path | None = None) -> dict:
         "source_coverage": corrected.get("source_coverage"),
         "rounding_sensitivity_abs_pp": corrected.get("rounding_sensitivity_abs_pp"),
         "october_holdout_admitted_count": october_holdout_admitted_count,
+        "policy_estimate_central": _fmt(policy_central),
+        "policy_minus_carry_pp": _fmt(policy_central - corrected_central),
     }
