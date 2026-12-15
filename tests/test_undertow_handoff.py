@@ -1,0 +1,176 @@
+"""The daily consumer handoff is independent of acceptance and supplementary sources."""
+
+from contextlib import contextmanager
+from datetime import date
+import io
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from scripts.overnight.store import read_json, sha256_json, write_json
+from scripts.undertow_sources import handoff
+
+LAUNCH = "mwl-20261215T090244Z-1c49f22f"
+RUN = "overnight-20261215"
+PRIOR_RUN = "overnight-20261214"
+
+
+class UndertowHandoffTests(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.scratch = Path(tmp.name)
+        self.repo = self.scratch / "repo"
+        self.launch_dir = self.repo / "data/market_watch_launches" / LAUNCH
+        self.run_dir = self.repo / handoff.RUNS / RUN
+        self.market = {
+            "generated_at": "2026-12-15T09:18:07Z",
+            "opportunities": {"series": [{"id": "US_2Y", "history": [["2026-12-14", 3.6]]}]},
+            "tradable_rate_curves": {"curves": {"SR3": {"contracts": [{"implied_rate": 3.5}]}}},
+        }
+        self.family = {
+            "status": "fresh", "as_of": self.market["generated_at"],
+            "digest": sha256_json(self.market), "data": self.market,
+            "notes": ["acquisition note only"],
+        }
+        written = {
+            "stage": "02_acquire", "status": "succeeded", "offline": False,
+            "overnight_run_id": RUN, "families": {"market_state": {"digest": self.family["digest"]}},
+        }
+        self.launch = {
+            "launch_id": LAUNCH, "overnight_run_id": RUN, "session_date": "2026-12-15",
+            "request": {"mode": "live", "provider": "acp"},
+            "stages": {
+                "00_authenticate": {"status": "succeeded"},
+                "02_acquire": {"status": "succeeded", "output_sha256": sha256_json(written)},
+                "03_quality_gate": {"status": "blocked"},
+                "04_freeze": {"status": "pending"},
+            },
+        }
+        write_json(self.launch_dir / "artifacts/02_acquire.json", written)
+        write_json(self.launch_dir / "launch.json", self.launch)
+        write_json(self.run_dir / "collect.json", {
+            "families": {"market_state": self.family, "research": {"restricted": "private research"}},
+        })
+
+    def export(self):
+        output = self.scratch / handoff.MARKET_FILE
+        self.assertTrue(handoff.export_market(self.repo, LAUNCH, output))
+        return read_json(output)
+
+    def test_export_when_quality_gates_block_the_launch(self):
+        snapshot = self.export()
+        self.assertEqual(snapshot["type"], handoff.MARKET_TYPE)
+        self.assertEqual(snapshot["source"]["stage"], "02_acquire")
+        self.assertEqual(snapshot["core"]["market_state"]["data"], self.market)
+        self.assertNotIn("notes", snapshot["core"]["market_state"])
+        self.assertNotIn("private research", str(snapshot))
+        self.assertFalse((self.run_dir / "assembled_dataset.json").exists())
+
+    def test_export_refuses_fixture_or_unbound_market_data(self):
+        output = self.scratch / handoff.MARKET_FILE
+        self.launch["request"]["mode"] = "fixture"
+        write_json(self.launch_dir / "launch.json", self.launch)
+        self.assertFalse(handoff.export_market(self.repo, LAUNCH, output))
+        self.launch["request"]["mode"] = "live"
+        write_json(self.launch_dir / "launch.json", self.launch)
+        self.family["digest"] = "different acquisition"
+        write_json(self.run_dir / "collect.json", {"families": {"market_state": self.family}})
+        with self.assertRaisesRegex(ValueError, "does not match the launch receipt"):
+            handoff.export_market(self.repo, LAUNCH, output)
+
+    def test_overlay_adds_unaccepted_market_view_and_retains_existing_runs(self):
+        snapshot = self.export()
+        prior = self.repo / handoff.RUNS / PRIOR_RUN / "assembled_dataset.json"
+        write_json(prior, {"type": "accepted"})
+        write_json(self.repo / "data" / "policy_meetings.json", {"banks": {}})
+        overlay = self.scratch / "overlay"
+        handoff.build_market_overlay(self.repo, overlay, [snapshot])
+        self.assertEqual(read_json(overlay / handoff.RUNS / RUN / "assembled_dataset.json"), snapshot)
+        self.assertEqual(read_json(overlay / prior.relative_to(self.repo)), {"type": "accepted"})
+        self.assertEqual(read_json(overlay / "data/policy_meetings.json"), {"banks": {}})
+        self.assertFalse((self.run_dir / "assembled_dataset.json").exists())
+        accepted = {"type": "accepted", "core": {"market_state": self.family}}
+        write_json(self.run_dir / "assembled_dataset.json", accepted)
+        second = self.scratch / "with-acceptance"
+        handoff.build_market_overlay(self.repo, second, [snapshot])
+        self.assertEqual(read_json(second / handoff.RUNS / RUN / "assembled_dataset.json"), accepted)
+
+    def test_history_falls_back_and_rejects_archive_paths_outside_destination(self):
+        @contextmanager
+        def download(_, artifact):
+            buf = io.BytesIO()
+            with ZipFile(buf, "w") as z:
+                if artifact["id"] == 2:
+                    z.writestr("../escaped", "unexpected")
+                else:
+                    z.writestr("undertow_sources_manifest.json", '{"cadence":"daily","results":{"x":"written"}}')
+                    z.writestr("fx/spot.csv", "date,value")
+            with ZipFile(buf) as z:
+                yield z
+
+        with patch.object(handoff, "_artifacts", return_value=[{"id": 2}, {"id": 1}]), patch.object(
+            handoff, "_download", side_effect=download,
+        ):
+            destination = self.scratch / "history"
+            restored = handoff.restore_history("owner/repo", destination)
+        self.assertEqual(restored["id"], 1)
+        self.assertTrue((destination / "fx/spot.csv").is_file())
+        self.assertFalse((self.scratch / "escaped").exists())
+
+    def test_no_history_does_not_block_market_overlay(self):
+        snapshot = self.export()
+        with patch.object(handoff, "download_market", return_value=[snapshot]), patch.object(
+            handoff, "restore_history", side_effect=ValueError("invalid archive"),
+        ):
+            result = handoff.materialize("owner/repo", self.repo, self.scratch / "read")
+        self.assertIsNone(result["history"])
+        self.assertTrue(Path(result["market_watch"], handoff.RUNS, RUN, "assembled_dataset.json").exists())
+
+    def test_history_plan_bootstraps_and_respects_all_cadences(self):
+        history = self.scratch / "history"
+        self.assertEqual(
+            handoff.history_plan(history, date(2026, 12, 15)),
+            {"daily": True, "weekly": True, "monthly": True, "monthly_retry": False,
+             "quarterly": True, "quarterly_retry": False},
+        )
+        for manifest in ("undertow_sources_manifest", "weekly-manifest", "monthly-manifest", "quarterly-manifest"):
+            write_json(history / f"{manifest}.json", {"started": "2026-12-16T02:20:00Z"})
+        self.assertEqual(
+            handoff.history_plan(history, date(2026, 12, 15)),
+            dict.fromkeys(("daily", "weekly", "monthly", "monthly_retry", "quarterly", "quarterly_retry"), False),
+        )
+        plan = handoff.history_plan(history, date(2026, 12, 22))
+        self.assertEqual(plan, {"daily": True, "weekly": True, "monthly": False, "monthly_retry": False,
+                                "quarterly": False, "quarterly_retry": False})
+        plan = handoff.history_plan(history, date(2027, 1, 2))
+        self.assertTrue(all(plan[key] for key in ("daily", "weekly", "monthly", "quarterly")))
+
+    def test_retry_only_on_later_ny_date_and_within_calendar_budget(self):
+        history = self.scratch / "history"
+        path = history / "monthly-manifest.json"
+        manifest = {"started": "2026-12-16T02:20:00Z", "results": {"ready": "written", "vintage": "failed: timed out"}}
+        write_json(path, manifest)
+        self.assertFalse(handoff.history_plan(history, date(2026, 12, 15))["monthly"])
+        self.assertTrue(handoff.history_plan(history, date(2026, 12, 16))["monthly_retry"])
+        write_json(path, {**manifest, "attempt": 3})
+        self.assertFalse(handoff.history_plan(history, date(2026, 12, 18))["monthly"])
+        self.assertTrue(handoff.history_plan(history, date(2027, 1, 1))["monthly"])
+        self.assertFalse(handoff.history_plan(history, date(2027, 1, 1))["monthly_retry"])
+
+    def test_install_history_preserves_other_private_files(self):
+        history = self.scratch / "downloaded"
+        dest = self.scratch / "private/history"
+        write_json(dest / "private_cache.json", {"private": "preserved"})
+        write_json(dest.parent / "ledger/ledger.json", {"private": "trades"})
+        write_json(history / "macro/new-source.json", {"public": [1, 2, 3]})
+        handoff.install_history(history, dest)
+        self.assertEqual(read_json(dest / "private_cache.json"), {"private": "preserved"})
+        self.assertEqual(read_json(dest.parent / "ledger/ledger.json"), {"private": "trades"})
+        self.assertEqual(read_json(dest / "macro/new-source.json"), {"public": [1, 2, 3]})
+
+
+if __name__ == "__main__":
+    unittest.main()

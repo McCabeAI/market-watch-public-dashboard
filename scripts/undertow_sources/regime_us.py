@@ -1,4 +1,4 @@
-"""Ported from Undertow engine/datamap_fetch*.py (2026-12-15), unchanged except this line: run by scripts.undertow_sources.collect --groups regime.
+"""Ported from Undertow engine/datamap_fetch*.py (2026-12-15), run by scripts.undertow_sources.collect --groups regime.
 Pull the United States sources for the data map read into compact files.
 
     python3 datamap_fetch_us.py <history dir> [step,step]   -> <history dir>/regime/us/*.csv + manifest.json
@@ -9,7 +9,9 @@ file (the Fed staff's own estimate, benchmark only), and FOMC meeting dates from
 Nothing here is a model: it only stores what was published.
 Uses a plain client UA (FRED resets HTTP/2 for browser strings). Polite: one request at a time, short sleeps.
 """
-import csv, io, json, os, re, subprocess, sys, time, tempfile, glob
+import csv, io, json, os, re, subprocess, sys, time, tempfile
+
+from scripts.undertow_sources import fetch as F
 from datetime import date, timedelta
 
 UA = 'curl/8.5.0'
@@ -41,12 +43,12 @@ VINTAGES = [('PCEPILFE', '2000-07-31'), ('PCEC96', '1994-01-31')]
 KEEP = 30          # observations kept from the end of each vintage (enough for 12-month and 3-on-3 growth)
 
 
-def get(url, path, tries=3, timeout=180):
+def get(url, path, tries=2, timeout=15):
     for i in range(tries):
         r = subprocess.run(['curl', '-s', '-L', '-m', str(timeout), '-A', UA, '-o', path, '-w', '%{http_code}', url], capture_output=True, text=True)
-        if r.stdout.strip() == '200' and os.path.exists(path) and os.path.getsize(path) > 100: return True
-        if r.stdout.strip() == '404': return False
-        time.sleep(2 * (i + 1))
+        if r.returncode == 0 and r.stdout.strip() == '200' and os.path.exists(path) and os.path.getsize(path) > 100: return True
+        if r.stdout.strip() in ('400', '404'): return False
+        if i + 1 < tries: time.sleep(1)
     return False
 
 
@@ -61,9 +63,11 @@ def month_ends(start, end):
 def main(hist, only=None):
     dst = os.path.join(hist, 'regime', 'us'); fdir = os.path.join(dst, 'fred'); os.makedirs(fdir, exist_ok=True)
     man = {'pulled': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': {}, 'failed': {}}
-    tmp = tempfile.mkdtemp(prefix='datamap_us')
+    scratch = tempfile.TemporaryDirectory(prefix='datamap_us')
+    tmp = scratch.name
 
     def step(name, fn):
+        man['files'].pop(name, None)
         try:
             n, last = fn(); man['files'][name] = {'rows': n, 'last': last}; print('ok', name, n, last, flush=True)
         except Exception as e:
@@ -76,38 +80,51 @@ def main(hist, only=None):
             txt = open(p, encoding='utf-8-sig').read()
             if not txt.startswith('observation_date'): raise RuntimeError('not a FRED csv ' + sid)
             rows = [r for r in csv.reader(io.StringIO(txt))][1:]; rows = [r for r in rows if len(r) == 2 and r[1] not in ('', '.')]
-            with open(os.path.join(fdir, sid + '.csv'), 'w', newline='') as f:
-                w = csv.writer(f); w.writerow(['date', 'value']); w.writerows(rows)
-            time.sleep(0.5); return len(rows), rows[-1][0]
+            F.write_csv(os.path.join(fdir, sid + '.csv'), ['date', 'value'], rows)
+            return len(rows), rows[-1][0]
         return go
 
     def vintages(sid, first):
         """Month-end vintages: the series as it stood on each month-end (ALFRED serves at most 12 vintages a request)."""
         def go():
-            dates = month_ends(first, date.today()); out = []; bad = []
-            for i in range(0, len(dates), 12):
-                chunk = dates[i:i + 12]; p = os.path.join(tmp, 'alf.csv')
-                ok = get(ALFRED % (','.join([sid] * len(chunk)), ','.join(chunk)), p, 2)
-                parts = [(chunk, p)] if ok else []
-                if not ok:                                                  # one date before the first vintage spoils the request: ask one at a time
-                    for d in chunk:
-                        q = os.path.join(tmp, 'alf_%s.csv' % d); time.sleep(1)
-                        if get(ALFRED % (sid, d), q, 2): parts.append(([d], q))
-                        else: bad.append(d)
-                for ch, q in parts:
-                    rows = list(csv.reader(open(q, encoding='utf-8-sig')))
-                    if not rows or rows[0][0] != 'observation_date': bad.extend(ch); continue
-                    hdr = rows[0][1:]
-                    for j, col in enumerate(hdr):
-                        vd = col.split('_')[-1]; vd = '%s-%s-%s' % (vd[:4], vd[4:6], vd[6:8])
-                        obs = [(r[0], r[j + 1]) for r in rows[1:] if len(r) > j + 1 and r[j + 1] not in ('', '.')]
-                        for ref, v in obs[-KEEP:]: out.append((vd, ref[:7], v))
-                time.sleep(1.5)
-            if not out: raise RuntimeError('no vintages ' + sid)
-            with open(os.path.join(dst, 'vint_%s.csv' % sid.lower()), 'w', newline='') as f:
-                w = csv.writer(f); w.writerow(['vintage', 'ref', 'value']); w.writerows(out)
-            if bad: man['failed']['vint_%s_dates' % sid.lower()] = '%d month-ends not served (first %s, last %s)' % (len(bad), bad[0], bad[-1])
-            return len(out), max(r[0] for r in out)
+            path = os.path.join(dst, 'vint_%s.csv' % sid.lower())
+            # Vintage observations are immutable. Retry gaps and collect newly
+            # completed month-ends, retaining every previously stored vintage.
+            storage = {}
+            if os.path.isfile(path):
+                with open(path, encoding='utf-8-sig', newline='') as f:
+                    for r in csv.DictReader(f):
+                        storage.setdefault(r['vintage'], {})[r['ref']] = r['value']
+            requested = [d for d in month_ends(first, date.today()) if d not in storage]
+            for i in range(0, len(requested), 12):
+                chunk = requested[i:i + 12]
+                p = os.path.join(tmp, 'alf.csv')
+                ok = get(ALFRED % (','.join([sid] * len(chunk)), ','.join(chunk)), p, 1, 10)
+                if not ok:
+                    continue
+                with open(p, encoding='utf-8-sig', newline='') as f:
+                    rows = list(csv.reader(f))
+                if not rows or not rows[0] or rows[0][0] not in ('observation_date', 'DATE'):
+                    continue
+                for j, col in enumerate(rows[0][1:], start=1):
+                    m = re.fullmatch(re.escape(sid) + r'_(\d{4})(\d{2})(\d{2})', col)
+                    if not m:
+                        continue
+                    vintage = '-'.join(m.groups())
+                    if vintage not in chunk:
+                        continue
+                    obs = [(r[0][:7], r[j]) for r in rows[1:] if len(r) > j and r[j] not in ('', '.')]
+                    if obs:
+                        storage[vintage] = dict(obs[-KEEP:])
+                time.sleep(0.3)
+            bad = [d for d in requested if d not in storage]
+            if bad:
+                man['failed']['vint_%s_dates' % sid.lower()] = (
+                    f'{len(bad)} month-ends not served (first {bad[0]}, last {bad[-1]})'
+                )
+            out = [(v, ref, value) for v in sorted(storage) for ref, value in sorted(storage[v].items())]
+            F.write_csv(path, ['vintage', 'ref', 'value'], out)
+            return len(out), max(storage)
         return go
 
     def greenbook():
@@ -122,8 +139,7 @@ def main(hist, only=None):
             for i in range(1, d.shape[0]):
                 q, v = str(d.iloc[i, 0]), d.iloc[i, j]
                 if pd.notna(v) and re.match(r'\d{4}:0[1-4]$', q): out.append((gbd, q.replace(':0', 'Q'), float(v)))
-        with open(os.path.join(dst, 'greenbook_gap.csv'), 'w', newline='') as f:
-            w = csv.writer(f); w.writerow(['greenbook', 'quarter', 'gap']); w.writerows(out)
+        F.write_csv(os.path.join(dst, 'greenbook_gap.csv'), ['greenbook', 'quarter', 'gap'], out)
         return len(out), max(r[0] for r in out)
 
     MON = {m: i + 1 for i, m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'])}
@@ -137,8 +153,15 @@ def main(hist, only=None):
         return date(year, ms[-1], ds[-1]).isoformat()
 
     def decisions():
+        path = os.path.join(dst, 'decisions_raw.csv')
         rows = {}
+        if os.path.isfile(path):
+            with open(path, encoding='utf-8-sig', newline='') as f:
+                rows = {r['date']: (int(r['scheduled']), r['title'], r['url']) for r in csv.DictReader(f)}
+        loaded = {v[2] for v in rows.values()}
         for yr in range(1994, 2021):                                       # historical pages
+            if FOMC_OLD % yr in loaded:
+                continue
             p = os.path.join(tmp, 'h%d.html' % yr)
             if not get(FOMC_OLD % yr, p, 2): man['failed']['fomc_%d' % yr] = 'download failed'; continue
             h = open(p, encoding='utf8', errors='ignore').read()
@@ -151,38 +174,48 @@ def main(hist, only=None):
                 if not dd: continue
                 sched = 1 if re.fullmatch(r'Meeting', kind.strip()) else 0
                 rows[dd] = (sched, t, FOMC_OLD % yr)
-            time.sleep(1)
+            if not any(r[2] == FOMC_OLD % yr for r in rows.values()):
+                man['failed']['fomc_%d' % yr] = 'no historical meeting dates parsed'
+            time.sleep(0.3)
         p = os.path.join(tmp, 'cal.html')
         if not get(FOMC_NOW, p): raise RuntimeError('download failed calendar')
         h = open(p, encoding='utf8', errors='ignore').read()
         heads = [(int(m.group(1)), m.start()) for m in re.finditer(r'(\d{4}) FOMC Meetings', h)]
-        for k, (yr, pos) in enumerate(heads):
+        fresh = {}
+        for yr, pos in heads:
             end = min([q for _, q in heads if q > pos] + [len(h)]); seg = h[pos:end]
             for m in re.finditer(r'fomc-meeting__month[^>]*>\s*<strong>(.*?)</strong>.*?fomc-meeting__date[^>]*>(.*?)</div>', seg, re.S):
                 mon_txt = re.sub('<[^>]+>', '', m.group(1)).strip(); day_txt = re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', m.group(2))).strip()
                 d = last_day(yr, mon_txt, day_txt.split('(')[0])
                 if not d: continue
                 sched = 0 if re.search(r'unscheduled|notation|conference call', day_txt, re.I) else 1
-                rows[d] = (sched, '%s %s %d' % (mon_txt, day_txt, yr), FOMC_NOW)
+                fresh[d] = (sched, '%s %s %d' % (mon_txt, day_txt, yr), FOMC_NOW)
+        if not fresh:
+            raise RuntimeError('no current FOMC meeting dates parsed')
+        rows.update(fresh)
         sd = sorted(d for d in rows if rows[d][0] == 1)                    # two 'meetings' a day or so apart (2003-09-15/16): the later one is the decision
         for a, b in zip(sd, sd[1:]):
             if (date.fromisoformat(b) - date.fromisoformat(a)).days <= 3: rows[a] = (0, rows[a][1] + ' (followed by the scheduled meeting)', rows[a][2])
-        with open(os.path.join(dst, 'decisions_raw.csv'), 'w', newline='') as f:
-            w = csv.writer(f); w.writerow(['date', 'scheduled', 'title', 'url'])
-            for d in sorted(rows): w.writerow([d, rows[d][0], rows[d][1], rows[d][2]])
+        F.write_csv(path, ['date', 'scheduled', 'title', 'url'], [[d, *rows[d]] for d in sorted(rows)])
         return len(rows), max(rows)
 
     plan = [('fred_' + sid, fred(sid)) for sid in FRED_IDS] + [('vint_' + sid.lower(), vintages(sid, first)) for sid, first in VINTAGES] + [('greenbook_gap', greenbook), ('decisions', decisions)]
     if only:                                                                # refresh some steps, keep the rest of the manifest
         mp = os.path.join(dst, 'manifest.json')
         if os.path.exists(mp):
-            old = json.load(open(mp)); old['files'].update(man['files']); man['files'] = old['files']
-            man['failed'] = {k: v for k, v in old.get('failed', {}).items() if not any(k.startswith(o) for o in only)}
+            with open(mp, encoding='utf-8') as f:
+                old = json.load(f)
+            man['files'] = old['files']
+            man['failed'] = {
+                k: v for k, v in old.get('failed', {}).items()
+                if k not in only and not any(k.startswith(o + '_') for o in only)
+                and not ('decisions' in only and k.startswith('fomc_'))
+            }
         plan = [(n, fn) for n, fn in plan if n in only]
     for name, fn in plan: step(name, fn)
-    json.dump(man, open(os.path.join(dst, 'manifest.json'), 'w'), indent=1)
-    for f in glob.glob(os.path.join(tmp, '*')): os.remove(f)
-    os.rmdir(tmp); print('failed', man['failed'])
+    F.write_json(os.path.join(dst, 'manifest.json'), man)
+    scratch.cleanup()
+    return man
 
 
 if __name__ == '__main__':

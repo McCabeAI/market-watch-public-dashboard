@@ -1,4 +1,280 @@
 {
+ "statcan_seeds": {
+  "statcan_gdp_monthly.csv": {
+   "table": 36100434,
+   "columns": [
+    "REF_DATE",
+    "industry",
+    "VECTOR",
+    "VALUE"
+   ],
+   "vectors": [
+    {
+     "industry": "All industries [T001]",
+     "VECTOR": "v65201210"
+    },
+    {
+     "industry": "Goods-producing industries [T002]",
+     "VECTOR": "v65201211"
+    },
+    {
+     "industry": "Mining, quarrying, and oil and gas extraction [21]",
+     "VECTOR": "v65201236"
+    },
+    {
+     "industry": "Construction [23]",
+     "VECTOR": "v65201258"
+    },
+    {
+     "industry": "Manufacturing [31-33]",
+     "VECTOR": "v65201263"
+    },
+    {
+     "industry": "Wholesale trade [41]",
+     "VECTOR": "v65201358"
+    },
+    {
+     "industry": "Retail trade [44-45]",
+     "VECTOR": "v65201368"
+    },
+    {
+     "industry": "Retail trade (except cannabis) [4AA]",
+     "VECTOR": "v1806917179"
+    },
+    {
+     "industry": "Accommodation and food services [72]",
+     "VECTOR": "v65201468"
+    }
+   ]
+  },
+  "statcan_hours.csv": {
+   "table": 14100289,
+   "columns": [
+    "REF_DATE",
+    "GEO",
+    "DGUID",
+    "North American Industry Classification System (NAICS)",
+    "Statistics",
+    "UOM",
+    "UOM_ID",
+    "SCALAR_FACTOR",
+    "SCALAR_ID",
+    "VECTOR",
+    "COORDINATE",
+    "VALUE",
+    "STATUS",
+    "SYMBOL",
+    "TERMINATED",
+    "DECIMALS"
+   ],
+   "vectors": [
+    {
+     "GEO": "Canada",
+     "DGUID": "2021A000011124",
+     "North American Industry Classification System (NAICS)": "Total actual hours worked, all industries",
+     "Statistics": "Estimate",
+     "UOM": "Hours",
+     "UOM_ID": "152",
+     "SCALAR_FACTOR": "thousands",
+     "SCALAR_ID": "3",
+     "VECTOR": "v4391505",
+     "COORDINATE": "1.1.1"
+    },
+    {
+     "GEO": "Canada",
+     "DGUID": "2021A000011124",
+     "North American Industry Classification System (NAICS)": "Total actual hours worked, all industries",
+     "Statistics": "Standard error of estimate",
+     "UOM": "Hours",
+     "UOM_ID": "152",
+     "SCALAR_FACTOR": "thousands",
+     "SCALAR_ID": "3",
+     "VECTOR": "v101894474",
+     "COORDINATE": "1.1.2"
+    },
+    {
+     "GEO": "Canada",
+     "DGUID": "2021A000011124",
+     "North American Industry Classification System (NAICS)": "Total actual hours worked, all industries",
+     "Statistics": "Standard error of month-to-month change",
+     "UOM": "Hours",
+     "UOM_ID": "152",
+     "SCALAR_FACTOR": "thousands",
+     "SCALAR_ID": "3",
+     "VECTOR": "v101894475",
+     "COORDINATE": "1.1.3"
+    },
+    {
+     "GEO": "Canada",
+     "DGUID": "2021A000011124",
+     "North American Industry Classification System (NAICS)": "Total actual hours worked, all industries",
+     "Statistics": "Standard error of year-over-year change",
+     "UOM": "Hours",
+     "UOM_ID": "152",
+     "SCALAR_FACTOR": "thousands",
+     "SCALAR_ID": "3",
+     "VECTOR": "v101894476",
+     "COORDINATE": "1.1.4"
+    }
+   ]
+  },
+  "statcan_retail_new.csv": {
+   "table": 20100056,
+   "columns": [
+    "REF_DATE",
+    "GEO",
+    "DGUID",
+    "North American Industry Classification System (NAICS)",
+    "Sales",
+    "Adjustments",
+    "UOM",
+    "UOM_ID",
+    "SCALAR_FACTOR",
+    "SCALAR_ID",
+    "VECTOR",
+    "COORDINATE",
+    "VALUE",
+    "STATUS",
+    "SYMBOL",
+    "TERMINATED",
+    "DECIMALS"
+   ],
+   "vectors": [
+    {
+     "GEO": "Canada",
+     "DGUID": "2021A000011124",
+     "North American Industry Classification System (NAICS)": "Retail trade [44-45]",
+     "Sales": "Total retail sales",
+     "Adjustments": "Seasonally adjusted",
+     "UOM": "Dollars",
+     "UOM_ID": "81",
+     "SCALAR_FACTOR": "thousands",
+     "SCALAR_ID": "3",
+     "VECTOR": "v1446859483",
+     "COORDINATE": "1.1.1.2"
+    },
+    {
+     "GEO": "Canada",
+     "DGUID": "2021A000011124",
+     "North American Industry Classification System (NAICS)": "Retail trade [44-45]",
+     "Sales": "Retail e-commerce sales",
+     "Adjustments": "Seasonally adjusted",
+     "UOM": "Dollars",
+     "UOM_ID": "81",
+     "SCALAR_FACTOR": "thousands",
+     "SCALAR_ID": "3",
+     "VECTOR": "v1446859484",
+     "COORDINATE": "1.1.2.2"
+    }
+   ]
+  },
+  "statcan_retail_old.csv": {
+   "table": 20100008,
+   "columns": [
+    "REF_DATE",
+    "GEO",
+    "DGUID",
+    "North American Industry Classification System (NAICS)",
+    "Adjustments",
+    "UOM",
+    "UOM_ID",
+    "SCALAR_FACTOR",
+    "SCALAR_ID",
+    "VECTOR",
+    "COORDINATE",
+    "VALUE",
+    "STATUS",
+    "SYMBOL",
+    "TERMINATED",
+    "DECIMALS"
+   ],
+   "vectors": [
+    {
+     "GEO": "Canada",
+     "DGUID": "2016A000011124",
+     "North American Industry Classification System (NAICS)": "Retail trade [44-45]",
+     "Adjustments": "Seasonally adjusted",
+     "UOM": "Dollars",
+     "UOM_ID": "81",
+     "SCALAR_FACTOR": "thousands",
+     "SCALAR_ID": "3",
+     "VECTOR": "v52367097",
+     "COORDINATE": "1.1.2"
+    }
+   ]
+  },
+  "statcan_retail_volume.csv": {
+   "table": 20100078,
+   "columns": [
+    "REF_DATE",
+    "GEO",
+    "DGUID",
+    "Sales, price and volume",
+    "North American Industry Classification System (NAICS)",
+    "UOM",
+    "UOM_ID",
+    "SCALAR_FACTOR",
+    "SCALAR_ID",
+    "VECTOR",
+    "COORDINATE",
+    "VALUE",
+    "STATUS",
+    "SYMBOL",
+    "TERMINATED",
+    "DECIMALS"
+   ],
+   "vectors": [
+    {
+     "GEO": "Canada",
+     "DGUID": "2016A000011124",
+     "Sales, price and volume": "Retail sales in current prices",
+     "North American Industry Classification System (NAICS)": "Retail trade [44-45]",
+     "UOM": "Dollars",
+     "UOM_ID": "81",
+     "SCALAR_FACTOR": "millions",
+     "SCALAR_ID": "6",
+     "VECTOR": "v115117062",
+     "COORDINATE": "1.1.1"
+    },
+    {
+     "GEO": "Canada",
+     "DGUID": "2016A000011124",
+     "Sales, price and volume": "Retail sales Chained Fisher volume index (scaled to equal 100 in 2012)",
+     "North American Industry Classification System (NAICS)": "Retail trade [44-45]",
+     "UOM": "Dollars",
+     "UOM_ID": "81",
+     "SCALAR_FACTOR": "millions",
+     "SCALAR_ID": "6",
+     "VECTOR": "v115117063",
+     "COORDINATE": "1.2.1"
+    },
+    {
+     "GEO": "Canada",
+     "DGUID": "2016A000011124",
+     "Sales, price and volume": "Fisher Chained Price Index (scaled to equal 100 in 2012)",
+     "North American Industry Classification System (NAICS)": "Retail trade [44-45]",
+     "UOM": "Index",
+     "UOM_ID": "160",
+     "SCALAR_FACTOR": "units",
+     "SCALAR_ID": "0",
+     "VECTOR": "v115117064",
+     "COORDINATE": "1.3.1"
+    },
+    {
+     "GEO": "Canada",
+     "DGUID": "2016A000011124",
+     "Sales, price and volume": "Retail sales at 2012 constant prices (Unchained Laspeyres Index)",
+     "North American Industry Classification System (NAICS)": "Retail trade [44-45]",
+     "UOM": "Dollars",
+     "UOM_ID": "81",
+     "SCALAR_FACTOR": "millions",
+     "SCALAR_ID": "6",
+     "VECTOR": "v115117065",
+     "COORDINATE": "1.4.1"
+    }
+   ]
+  }
+ },
  "comment": "Every public file Undertow pulled itself before 2026-12-15, with its source. Paths are relative to the output folder and match Undertow's history layout. Generated from Undertow's history folder; the regime folders are produced by regime_ca/us/au.py and the central bank reader by central_banks.py.",
  "files": [
   {
@@ -153,9 +429,9 @@
   {
    "path": "curves/f17hist.xlsx",
    "kind": "rba_table",
-   "url": "https://www.rba.gov.au/statistics/tables/xls/f17hist.xls",
+   "url": "https://www.rba.gov.au/statistics/tables/xls/f17hist.xlsx",
    "cadence": "once",
-   "note": "saved as .xlsx under Undertow; RBA serves the same workbook at f17hist.xls"
+   "note": "current workbook listed by the RBA as F17"
   },
   {
    "path": "curves/fred_DFF.csv",
@@ -881,7 +1157,7 @@
   {
    "path": "macro/employmvmd.csv",
    "kind": "derived",
-   "from_path": "macro/employmvmd.xlsx",
+   "from_path": "macro3/employmvmd.xlsx",
    "note": "csv export of the workbook above"
   },
   {
@@ -1524,19 +1800,19 @@
   {
    "path": "macro/iptmvmd.csv",
    "kind": "derived",
-   "from_path": "macro/iptmvmd.xlsx",
+   "from_path": "macro3/iptmvmd.xlsx",
    "note": "csv export of the workbook above"
   },
   {
    "path": "macro/rconmvqd.csv",
    "kind": "derived",
-   "from_path": "macro/rconmvqd.xlsx",
+   "from_path": "macro3/rconmvqd.xlsx",
    "note": "csv export of the workbook above"
   },
   {
    "path": "macro/routputmvqd.csv",
    "kind": "derived",
-   "from_path": "macro/routputmvqd.xlsx",
+   "from_path": "macro3/routputmvqd.xlsx",
    "note": "csv export of the workbook above"
   },
   {
@@ -1544,35 +1820,35 @@
    "kind": "statcan_vectors",
    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
    "cadence": "weekly",
-   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+   "note": "official WDS history seeds missing files; existing extracts merge the latest 18 periods"
   },
   {
    "path": "macro/statcan_hours.csv",
    "kind": "statcan_vectors",
    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
    "cadence": "weekly",
-   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+   "note": "official WDS history seeds missing files; existing extracts merge the latest 18 periods"
   },
   {
    "path": "macro/statcan_retail_new.csv",
    "kind": "statcan_vectors",
    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
    "cadence": "weekly",
-   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+   "note": "official WDS history seeds missing files; existing extracts merge the latest 18 periods"
   },
   {
    "path": "macro/statcan_retail_old.csv",
    "kind": "statcan_vectors",
    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
    "cadence": "weekly",
-   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+   "note": "official WDS history seeds missing files; existing extracts merge the latest 18 periods"
   },
   {
    "path": "macro/statcan_retail_volume.csv",
    "kind": "statcan_vectors",
    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
    "cadence": "weekly",
-   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+   "note": "official WDS history seeds missing files; existing extracts merge the latest 18 periods"
   },
   {
    "path": "macro/valet_BOS_ACTIVITY_INDICATOR.csv",
@@ -3462,10 +3738,11 @@
   },
   {
    "path": "macro3/employmvmd.xlsx",
+   "csv_aliases": ["macro/employmvmd.csv"],
    "kind": "philly_rtdsm",
    "url": "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/real-time-data/data-files/xlsx/employmvmd.xlsx",
    "cadence": "monthly",
-   "note": "Philadelphia Fed real-time data set; URL pattern to confirm in review"
+   "note": "Philadelphia Fed Real-Time Data Set for Macroeconomists"
   },
   {
    "path": "macro3/iptmvmd.csv",
@@ -3475,10 +3752,11 @@
   },
   {
    "path": "macro3/iptmvmd.xlsx",
+   "csv_aliases": ["macro/iptmvmd.csv"],
    "kind": "philly_rtdsm",
    "url": "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/real-time-data/data-files/xlsx/iptmvmd.xlsx",
    "cadence": "monthly",
-   "note": "Philadelphia Fed real-time data set; URL pattern to confirm in review"
+   "note": "Philadelphia Fed Real-Time Data Set for Macroeconomists"
   },
   {
    "path": "macro3/rconmvqd.csv",
@@ -3488,10 +3766,11 @@
   },
   {
    "path": "macro3/rconmvqd.xlsx",
+   "csv_aliases": ["macro/rconmvqd.csv"],
    "kind": "philly_rtdsm",
    "url": "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/real-time-data/data-files/xlsx/rconmvqd.xlsx",
    "cadence": "monthly",
-   "note": "Philadelphia Fed real-time data set; URL pattern to confirm in review"
+   "note": "Philadelphia Fed Real-Time Data Set for Macroeconomists"
   },
   {
    "path": "macro3/routputmvqd.csv",
@@ -3501,10 +3780,11 @@
   },
   {
    "path": "macro3/routputmvqd.xlsx",
+   "csv_aliases": ["macro/routputmvqd.csv"],
    "kind": "philly_rtdsm",
    "url": "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/real-time-data/data-files/xlsx/routputmvqd.xlsx",
    "cadence": "monthly",
-   "note": "Philadelphia Fed real-time data set; URL pattern to confirm in review"
+   "note": "Philadelphia Fed Real-Time Data Set for Macroeconomists"
   },
   {
    "path": "macro3/rucqvmd.csv",
@@ -3517,42 +3797,42 @@
    "kind": "philly_rtdsm",
    "url": "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/real-time-data/data-files/xlsx/rucqvmd.xlsx",
    "cadence": "monthly",
-   "note": "Philadelphia Fed real-time data set; URL pattern to confirm in review"
+   "note": "Philadelphia Fed Real-Time Data Set for Macroeconomists"
   },
   {
    "path": "macro3/statcan_gdp_monthly.csv",
    "kind": "statcan_vectors",
    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
    "cadence": "weekly",
-   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+   "note": "official WDS history seeds missing files; existing extracts merge the latest 18 periods"
   },
   {
    "path": "macro3/statcan_hours.csv",
    "kind": "statcan_vectors",
    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
    "cadence": "weekly",
-   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+   "note": "official WDS history seeds missing files; existing extracts merge the latest 18 periods"
   },
   {
    "path": "macro3/statcan_retail_new.csv",
    "kind": "statcan_vectors",
    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
    "cadence": "weekly",
-   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+   "note": "official WDS history seeds missing files; existing extracts merge the latest 18 periods"
   },
   {
    "path": "macro3/statcan_retail_old.csv",
    "kind": "statcan_vectors",
    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
    "cadence": "weekly",
-   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+   "note": "official WDS history seeds missing files; existing extracts merge the latest 18 periods"
   },
   {
    "path": "macro3/statcan_retail_volume.csv",
    "kind": "statcan_vectors",
    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
    "cadence": "weekly",
-   "note": "vector ids are read from the stored file's VECTOR column; latest 18 periods merged in"
+   "note": "official WDS history seeds missing files; existing extracts merge the latest 18 periods"
   },
   {
    "path": "macro3/vintage/36100431_MetaData.csv",

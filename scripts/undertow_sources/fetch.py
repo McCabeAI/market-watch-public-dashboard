@@ -8,7 +8,11 @@ much shorter body.
 """
 from __future__ import annotations
 
+import csv
 import hashlib
+import http.client
+import io
+import json
 import os
 import tempfile
 import time
@@ -35,8 +39,8 @@ def get(
     data: bytes | None = None,
     headers: Mapping[str, str] | None = None,
     user_agent: str = PLAIN_UA,
-    timeout: int = 120,
-    retries: int = 3,
+    timeout: int = 15,
+    retries: int = 2,
 ) -> bytes:
     if params:
         url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
@@ -53,22 +57,23 @@ def get(
                 return body
         except urllib.error.HTTPError as exc:
             last = exc
-            if exc.code in (400, 404):
+            if exc.code < 500 and exc.code not in (408, 429):
                 break
-            time.sleep((10 + 10 * attempt) if exc.code == 429 else 2 + 3 * attempt)
-        except (urllib.error.URLError, TimeoutError, FetchError) as exc:
+            if attempt + 1 < retries:
+                time.sleep(4 if exc.code == 429 else 1)
+        except (OSError, http.client.HTTPException, FetchError) as exc:
             last = exc
-            time.sleep(2 + 3 * attempt)
+            if attempt + 1 < retries:
+                time.sleep(1)
     raise FetchError(f"failed to fetch {url}: {last}")
 
 
 def looks_like_html(body: bytes) -> bool:
-    head = body[:400].lstrip().lower()
+    head = body[:400].removeprefix(b"\xef\xbb\xbf").lstrip().lower()
     return head.startswith(b"<!doctype html") or head.startswith(b"<html")
 
 
-def write_if_good(path: str, body: bytes, *, min_bytes: int = 50, keep_ratio: float = 0.9, allow_html: bool = False) -> str:
-    """Write body to path unless it is an error page or much shorter than the stored file. Returns 'written', 'unchanged' or a refusal reason."""
+def refusal_reason(path: str, body: bytes, *, min_bytes: int = 50, keep_ratio: float = 0.9, allow_html: bool = False) -> str | None:
     if len(body) < min_bytes:
         return f"refused: body {len(body)} bytes"
     if not allow_html and looks_like_html(body):
@@ -76,14 +81,52 @@ def write_if_good(path: str, body: bytes, *, min_bytes: int = 50, keep_ratio: fl
     old = os.path.getsize(path) if os.path.exists(path) else 0
     if old and len(body) < keep_ratio * old:
         return f"refused: body {len(body)} bytes vs stored {old}"
-    if old and sha256_file(path) == hashlib.sha256(body).hexdigest():
+    return None
+
+
+def atomic_write(path: str, body: bytes) -> None:
+    folder = os.path.dirname(path) or "."
+    os.makedirs(folder, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=folder, prefix=".part-")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(body)
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def write_if_good(path: str, body: bytes, **checks) -> str:
+    """Write data atomically after checking it can replace the stored version."""
+    refusal = refusal_reason(path, body, **checks)
+    if refusal:
+        return refusal
+    if os.path.isfile(path) and sha256_file(path) == hashlib.sha256(body).hexdigest():
         return "unchanged"
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".", prefix=".part-")
-    with os.fdopen(fd, "wb") as f:
-        f.write(body)
-    os.replace(tmp, path)
+    atomic_write(path, body)
     return "written"
+
+
+def write_json(path, value):
+    atomic_write(path, (json.dumps(value, indent=1, sort_keys=True) + "\n").encode())
+
+
+def csv_body(header, rows):
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(header)
+    writer.writerows(rows)
+    return buf.getvalue().encode()
+
+
+def write_csv(path, header, rows):
+    if not rows:
+        raise FetchError(f"no data rows for {os.path.basename(path)}")
+    status = write_if_good(path, csv_body(header, rows), min_bytes=1)
+    if status.startswith("refused"):
+        raise FetchError(f"{os.path.basename(path)}: {status}")
+    return status
 
 
 def sha256_file(path: str) -> str:
@@ -94,15 +137,24 @@ def sha256_file(path: str) -> str:
     return h.hexdigest()
 
 
-def download_to(url: str, path: str, *, user_agent: str = PLAIN_UA, timeout: int = 900, chunk: int = 1 << 20) -> str:
+def download_to(url: str, path: str, *, user_agent: str = PLAIN_UA, timeout: int = 45, chunk: int = 1 << 20) -> str:
     """Stream a large file (StatCan full-table zips run to hundreds of MB) to path."""
     req = urllib.request.Request(url, headers={"User-Agent": user_agent})
     with urllib.request.urlopen(req, timeout=timeout) as resp, open(path, "wb") as f:
+        if resp.status != 200:
+            raise FetchError(f"HTTP {resp.status} for {url}")
+        length = resp.headers.get("Content-Length")
+        end = time.monotonic() + 180
+        size = 0
         while True:
+            if time.monotonic() >= end:
+                raise FetchError(f"download exceeded 180 seconds for {url}")
             b = resp.read(chunk)
             if not b:
                 break
-            f.write(b)
+            size += f.write(b)
+        if not size or (length is not None and size != int(length)):
+            raise FetchError(f"incomplete download from {url}")
     return path
 
 

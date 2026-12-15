@@ -1,66 +1,49 @@
-# Undertow sources: one data pull, owned by Market Watch
+# Undertow source data
 
-Kevin, 2026-12-15: "No data pulls should be done outside of market watch frame work. I want 1 source of data pull."
+Market Watch owns public-source collection for Undertow. Undertow reads the resulting source files and market-state snapshots with its own pulls disabled.
 
-Undertow is Kevin's private trading layer on top of Market Watch. Until 2026-12-15 it downloaded a large set of public
-files itself (long history, the daily short end, FX, credit, macro, Statistics Canada, the regime data map and the central
-bank reader). Those downloads are now switched off in Undertow. This change puts every one of them inside Market Watch so
-Market Watch is the single source. Nothing here changes an existing Market Watch score, packet or workflow.
+The existing **Launch Market Watch** workflow produces both outputs on authorized live ACP launches on `main`. The workflow exports market data from the launch's frozen packet when available, or from its verified live acquisition if the launch stops before freeze. Trader Room acceptance is unnecessary. The export carries the launch ID, session, market-state digest and acquisition receipt or packet digest. Market Watch keeps its existing accepted datasets and frozen evidence.
 
-## What is in this change
+A separate read-only job restores the latest available source history, refreshes daily files and central-bank publications, and publishes history independently of the market-state export. It reuses a completed daily check on same-day reruns. Weekly sources and the regime maps refresh when seven days have elapsed. The monthly and quarterly stages handle workbooks and release vintages. A partial monthly or quarterly check retries only incomplete sources on later launches, with three attempts per period. Each cadence publishes before the next one starts, so a slow source can leave the earlier artifacts available. The action summary and manifests expose partial results and the check dates. Source failures retain prior valid files where available.
 
-| Piece | File | What it does |
+| Artifact | Contents | Retention |
 |---|---|---|
-| Catalog | `scripts/undertow_sources/catalog.json` | Every file Undertow pulled (526 entries): path, source kind, URL, cadence |
-| Collector | `scripts/undertow_sources/collect.py` | Runs the catalog by cadence, guarded writes, manifest, optional vintage copies |
-| HTTP helpers | `scripts/undertow_sources/fetch.py` | Plain client user agent, retries, refuses HTML error pages and short bodies |
-| Regime inputs | `scripts/undertow_sources/regime_{ca,us,au}.py` | Undertow's regime data map pulls, ported unchanged (spec: `docs/UNDERTOW_REGIME_INPUTS.md`) |
-| Central banks | `scripts/undertow_sources/central_banks.py` | Fed, BoC, RBA publications, speeches, papers, minutes, press conference Q&A, with text |
-| Australian yields | `scripts/asx_bond_futures.py`, `scripts/market_state.py` | Bridges the weekly RBA F2 file to the latest ASX session with YT/XT futures changes |
-| Tests | `tests/test_undertow_sources.py`, `tests/test_asx_bond_futures.py` | No network |
+| `undertow-market-state` | One launch's market data, including opportunities and tradable futures curves | 90 days |
+| `undertow-history-daily` | Current rolling public-source history and cadence manifests after the daily check | 7 days |
+| `undertow-history-weekly` | Rolling history after the weekly check | 30 days |
+| `undertow-history-monthly`, `undertow-history-quarterly` | Rolling history after the corresponding release check | 30 days |
 
-Catalog by kind: FRED 283, Bank of Canada Valet 192, RBA tables 17, StatCan vector extracts 10, Philadelphia Fed real-time
-workbooks 5, ALFRED vintages 4, StatCan release-vintage tables 2, CFTC TFF 1, Bank of Canada zero curves 1, derived 11.
-By cadence: daily 80 (yields, bills, policy rates, FX, credit, oil, equities, VIX, breakevens), weekly 417, monthly or
-quarterly 7, once 11 (closed historical workbooks).
+The first launch builds history from public sources. Missing or blocked sources appear in manifests and can leave first-run coverage incomplete. GitHub Actions artifacts hold only Market Watch's public-source inputs and are downloadable with an authenticated GitHub CLI account that has read access. They are a rolling handoff and recovery cache. Google Drive remains the canonical archive for raw evidence and long-term vintages.
 
-## Running it
+## Run Undertow with the latest Market Watch data
 
+Use the existing private Undertow checkout, existing history directory and normal output path. The authenticated `gh` session can be inherited from the agent environment. The command finds the latest usable history and up to ten recent Market Watch sessions, including artifacts from launches that stopped before acceptance. It prints the dates and selected history artifact ID.
+
+```bash
+set -euo pipefail
+MW=/absolute/path/to/market-watch-public-dashboard
+UNDERTOW=/absolute/path/to/Market-watch-private
+HDIR=/absolute/path/to/existing-undertow/history
+OUT=/absolute/path/to/undertow-output.json
+WORK=$(mktemp -d)
+gh auth status
+(
+  cd "$MW"
+  python3 -m scripts.undertow_sources.handoff materialize \
+    --market-watch "$MW" \
+    --out "$WORK/feed" \
+    --install-history "$HDIR"
+)
+test -d "$WORK/feed/market-watch"
+UNDERTOW_OWN_PULLS=0 python3 "$UNDERTOW/engine/run.py" "$WORK/feed/market-watch" "$HDIR" "$OUT"
 ```
-python -m scripts.undertow_sources.collect --out <dir> --cadence daily                     # every weekday
-python -m scripts.undertow_sources.collect --out <dir> --cadence weekly --groups files,regime,central_banks --keep-vintages
-python -m scripts.undertow_sources.collect --out <dir> --dry-run                           # lists what is due
-```
 
-The output folder has Undertow's own history layout (`fred_DGS10.csv`, `boc_yields.csv`, `credit/`, `fx/`, `curves/`,
-`macro/`, `macro2/`, `macro3/`, `regime/{ca,us,au}/`, `cb/raw/`), so Undertow reads it by pointing its history directory at
-it. A failed or suspicious pull never replaces a stored file; it is listed in `undertow_sources_manifest.json`.
-`--keep-vintages` copies every changed file to `_vintages/<UTC date>/`, which builds the first-published history the
-regime method asks for (retrieved_at for every series).
+The scratch overlay exposes the Market Watch checkout's other data through links. It retains accepted datasets and gives Undertow's reader the expected filename for sessions that only have market data. Those market-only records retain their own type and provenance, and are written only inside the overlay. The history install merges published source files into the existing directory, preserving unmatched private files, caches and the ledger and digest stored beside it. If no new history is available, the existing history remains usable. Check the reported market session and manifest dates before treating data as current. Remove the scratch directory after the reader finishes.
 
-## Decisions for review
+An agent using the GitHub connector can also list the artifacts of an authorized `Launch Market Watch` run on `main` and download the market and latest history ZIPs by artifact ID. Pass the saved paths as `--market-zip` and `--history-zip` to the same command. This works with previously downloaded artifacts without a signed-in CLI session.
 
-1. **Where the output lives.** This repository is public. The data is all public, but the folder is large (about 120 MB
-   today, the CFTC file alone 25 MB and the BoC zero curves 17 MB, plus StatCan vintage zips streamed at about 530 MB) and
-   it is Kevin's private layer's input set. Suggest a private store (the Drive evidence store or a private repo), not git here.
-2. **Wiring.** No workflow is added. The natural hook is the daily ingestion job: `--cadence daily` after the market
-   state collection, `--cadence weekly` once a week. Kevin's rule is that nothing runs without his approval.
-3. **Undertow also needs daily market data when a launch does not finalise.** Undertow reads
-   `data/overnight/runs/*/assembled_dataset.json`, which is only written for finalised launches; none was written Dec 12-15,
-   so Undertow's rates stopped at the last one. A daily market-only snapshot that does not wait on launch acceptance would
-   fix that; the `--cadence daily` files above cover the same ground for history.
-4. **Australian yields.** RBA F2 is weekly. `scripts/asx_bond_futures.py` extends F2 with the most-held ASX 3-year (YT)
-   and 10-year (XT) futures settlement changes (2Y with YT, 10Y with XT, 5Y with their average), never levels; F2 replaces
-   the bridged days once published; provenance is in `rates.AU.bridge` and the AU source note. Checked against F2 on
-   2026-12-08 and 12-09: 3-year -8.5bp vs -8.5bp and -1.0 vs -1.5; 10-year -8.0 vs -8.0 and -2.5 vs -2.6.
-5. **Canada.** Bank of Canada bond yields post 09:30-10:00 ET with a one-day lag, so a run before 10 AM has Canada one
-   session behind. No faster official source is used.
-6. **Central bank text.** Undertow's judgement (lean, phase, tone, the digest) stays in Undertow; this module stores the
-   raw listings and text. The Fed's site refused plain HTTP clients from Undertow's cloud sessions; Market Watch already
-   reads `federalreserve.gov` feeds, so it should work here. Bank of Canada press conferences are audio only: the module
-   records the mp3 link per decision date (`boc_decision_dates`), and downloading the audio is opt-in. Transcription
-   (Whisper) stays a downstream step.
-7. **To confirm on first run.** The Philadelphia Fed real-time workbook URLs follow its current pattern but were not
-   fetched from here; the StatCan release column in 36-10-0491 / 36-10-0431 is read as `Release`.
-8. **Left out on purpose.** Yahoo Finance (rate-limited from cloud IPs, and the SOFR contract history it served covered only
-   Jan-May 2020), web.archive.org copies of ICE BofA history (FRED serves only three years of ICE indexes now).
+## Source coverage
+
+`scripts/undertow_sources/catalog.json` registers the FRED and ALFRED series, Bank of Canada Valet series and zero curves, RBA tables, StatCan extracts and release vintages, Philadelphia Fed workbooks, and CFTC positioning. The collector preserves Undertow's existing paths, including `credit/`, `fx/`, `curves/`, `macro*/` and the root-level rate histories. The three regime collectors write `regime/{ca,us,au}/`. See [regime input definitions](UNDERTOW_REGIME_INPUTS.md). Central-bank listings and available source text go in `cb/raw/`. Interpretation and transcription stay in Undertow.
+
+Australian sovereign yields continue to use official RBA F2 observations and dates. The separate `rates.AU.bridge` block publishes ASX YT/XT settlement-based proxy estimates for some newer Sydney sessions. It identifies the contract and settlement dates used and is ineligible for trade marks. Canada follows the Bank of Canada's publication lag. Source dates and stale or unavailable feeds remain visible in the market-state output.

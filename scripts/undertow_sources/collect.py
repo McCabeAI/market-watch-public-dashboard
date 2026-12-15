@@ -23,11 +23,15 @@ Undertow reads it by pointing its history directory at it. Nothing else changes.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from itertools import chain
 import csv
 import datetime as dt
 import io
 import json
+import math
 import os
+import re
 import shutil
 import tempfile
 import time
@@ -39,6 +43,7 @@ from scripts.undertow_sources import fetch as F
 HERE = os.path.dirname(os.path.abspath(__file__))
 CATALOG = os.path.join(HERE, "catalog.json")
 CADENCE_ORDER = {"daily": 0, "weekly": 1, "monthly": 2, "quarterly": 3, "once": 4}
+ISSUES = ("failed", "refused", "partial", "skipped", "deferred")
 CFTC_WHERE = (
     "report_date_as_yyyy_mm_dd > '2010-01-01' AND ("
     "contract_market_name like '%AUSTRALIAN DOLLAR%' OR contract_market_name like '%CANADIAN DOLLAR%' OR "
@@ -51,8 +56,12 @@ _STATCAN_BASIS = (("2023-11-30", "2017"), ("2018-11-30", "2012"), ("0000-00-00",
 
 
 def load_catalog() -> list[dict[str, Any]]:
-    with open(CATALOG) as f:
-        return json.load(f)["files"]
+    with open(CATALOG, encoding="utf-8") as f:
+        catalog = json.load(f)
+    for entry in catalog["files"]:
+        if entry["kind"] == "statcan_vectors":
+            entry["seed"] = catalog["statcan_seeds"][os.path.basename(entry["path"])]
+    return catalog["files"]
 
 
 def due(entry: dict[str, Any], cadence: str, out: str) -> bool:
@@ -68,132 +77,300 @@ def due(entry: dict[str, Any], cadence: str, out: str) -> bool:
 
 # ------------------------------------------------------------------ kinds
 
-def _simple(entry, out, get):
+def _csv_rows(body):
+    return csv.reader(io.StringIO(body.decode("utf-8-sig")), strict=True)
+
+
+def _date_bounds(header, rows, *, check_numeric=False):
+    first = last = None
+    for row in rows:
+        if not row:
+            continue
+        if len(row) != len(header):
+            raise ValueError("unexpected CSV row width")
+        ref = dt.date.fromisoformat(row[0].strip())
+        if check_numeric:
+            for value in row[1:]:
+                if value not in ("", ".") and not math.isfinite(float(value)):
+                    raise ValueError("non-finite observation")
+        first = ref if first is None else min(ref, first)
+        last = ref if last is None else max(ref, last)
+    if first is None:
+        raise ValueError("no observations")
+    return first, last
+
+
+def _write_dated(path, body, bounds, parse):
+    if os.path.isfile(path):
+        try:
+            with open(path, "rb") as current:
+                old_bounds = parse(current.read())
+        except (ValueError, csv.Error, StopIteration):
+            pass  # A previously corrupt extract can be repaired.
+        else:
+            if bounds[0] > old_bounds[0] or bounds[1] < old_bounds[1]:
+                return f"refused: observation dates {bounds} would shorten stored coverage {old_bounds}"
+    return F.write_if_good(path, body, min_bytes=20)
+
+
+def _rba(entry, out, get):
     body = get(entry["url"])
+    if entry["path"].endswith((".xls", ".xlsx")):
+        if body.startswith(b"PK\x03\x04"):
+            with zipfile.ZipFile(io.BytesIO(body)) as z:
+                if "xl/workbook.xml" not in z.namelist() or z.testzip():
+                    return "refused: invalid RBA workbook"
+        elif not body.startswith(bytes.fromhex("D0CF11E0A1B11AE1")):
+            return "refused: not an RBA workbook"
+    else:
+        from scripts.undertow_sources.regime_au import pdate
+        rows = _csv_rows(body)
+        header = next((row for row in rows if row and row[0] == "Series ID"), [])
+        if len(header) < 2 or not any(row and pdate(row[0]) and any(row[1:]) for row in rows):
+            return "refused: no RBA series with observations"
     return F.write_if_good(os.path.join(out, entry["path"]), body)
 
 
+def _boc_csv(entry, out, get):
+    def bounds(body):
+        rows = _csv_rows(body)
+        head = next(rows)
+        if head[0].strip().lower() != "date" or not any(c.strip().startswith("ZC") for c in head[1:]):
+            raise ValueError("not a Bank of Canada zero-coupon curve CSV")
+        return _date_bounds(head, rows)
+
+    body = get(entry["url"], timeout=45)
+    return _write_dated(os.path.join(out, entry["path"]), body, bounds(body), bounds)
+
+
 def _fred(entry, out, get):
+    def bounds(body):
+        rows = _csv_rows(body)
+        head = next(rows, [])
+        if len(head) != 2 or head[0].lower() not in ("date", "observation_date"):
+            raise ValueError("not a FRED CSV")
+        sid = entry.get("id")
+        if sid and head[1] != sid:
+            raise ValueError(f"expected FRED series {sid}")
+        return _date_bounds(head, rows, check_numeric=True)
+
     body = get(entry["url"])
-    if not body[:40].lower().startswith((b"date", b"observation_date")):
-        return "refused: not a FRED csv"
-    return F.write_if_good(os.path.join(out, entry["path"]), body, min_bytes=40)
+    return _write_dated(os.path.join(out, entry["path"]), body, bounds(body), bounds)
 
 
 def _valet(entry, out, get):
+    def bounds(body):
+        rows = _csv_rows(body)
+        section = next((row for row in rows if row == ["OBSERVATIONS"]), None)
+        head = next(rows, []) if section else []
+        if len(head) < 2 or head[0].lower() != "date":
+            raise ValueError("Valet body without observations")
+        return _date_bounds(head, rows)
+
     body = get(entry["url"])
-    if b"OBSERVATIONS" not in body[:200000]:
-        return "refused: Valet body without OBSERVATIONS"
-    return F.write_if_good(os.path.join(out, entry["path"]), body, min_bytes=200)
+    return _write_dated(os.path.join(out, entry["path"]), body, bounds(body), bounds)
 
 
 def _cftc(entry, out, get):
-    body = get(entry["url"], params={"$limit": "50000", "$where": CFTC_WHERE, "$order": "report_date_as_yyyy_mm_dd"})
-    json.loads(body)
+    limit = 50000
+    body = get(entry["url"], params={"$limit": str(limit), "$where": CFTC_WHERE,
+                                  "$order": "report_date_as_yyyy_mm_dd"}, timeout=45)
+    rows = json.loads(body)
+    if not isinstance(rows, list) or not rows or len(rows) >= limit or not all(
+        isinstance(row, dict) and row.get("report_date_as_yyyy_mm_dd") and row.get("contract_market_name")
+        for row in rows
+    ):
+        return "refused: malformed, empty or capped CFTC result"
     return F.write_if_good(os.path.join(out, entry["path"]), body)
 
 
 def _statcan_vectors(entry, out, get, latest: int = 18):
-    """Merge the latest periods of each vector into the stored extract (full table CSV layout)."""
-    import pandas as pd
-
+    """Merge recent observations into a previously seeded full-table extract."""
     path = os.path.join(out, entry["path"])
-    if not os.path.exists(path):
-        return "skipped: no stored extract to merge into (seed it from Undertow's history once)"
-    x = pd.read_csv(path, low_memory=False, dtype=str)
-    vecs = sorted({int(v.lstrip("v")) for v in x["VECTOR"].dropna().unique()})
-    body = json.dumps([{"vectorId": v, "latestN": latest} for v in vecs]).encode()
-    res = json.loads(get(entry["url"], data=body, headers={"Content-Type": "application/json"}))
-    n0, add, done = len(x), [], 0
-    for item in res:
-        if item.get("status") != "SUCCESS":
-            continue
-        o = item["object"]
-        vid = "v" + str(o["vectorId"])
-        tmpl = x[x.VECTOR == vid]
-        if tmpl.empty:
-            continue
-        have = set(tmpl.REF_DATE)
-        for p in o.get("vectorDataPoint", []):
-            ref, val = str(p.get("refPer"))[:7], p.get("value")
-            if val is None:
+    seed = entry.get("seed")
+    initialize = not os.path.isfile(path)
+    if initialize:
+        if seed is None:
+            return "refused: no StatCan seed specification"
+        head = seed["columns"]
+        rows = []
+        templates = {int(row["VECTOR"].lstrip("v")): row for row in seed["vectors"]}
+        latest = 1000  # Includes the complete monthly history for each cataloged vector.
+    else:
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            reader = csv.DictReader(f)
+            head = reader.fieldnames or []
+            if not {"VECTOR", "REF_DATE", "VALUE"}.issubset(head):
+                return "refused: invalid StatCan seed header"
+            rows = list(reader)
+        templates = {int(row["VECTOR"].lstrip("v")): row for row in rows if row["VECTOR"]}
+    indexed = {}
+    for row in rows:
+        if row["VECTOR"]:
+            key = (int(row["VECTOR"].lstrip("v")), row["REF_DATE"])
+            indexed.setdefault(key, []).append(row)
+    vecs = sorted(templates)
+    if not vecs:
+        return "refused: no vectors in StatCan seed"
+    done = set()
+    for start in range(0, len(vecs), 100):
+        batch = vecs[start:start + 100]
+        payload = [{"vectorId": v, "latestN": latest} for v in batch]
+        res = json.loads(get(entry["url"], data=json.dumps(payload).encode(),
+                             headers={"Content-Type": "application/json"}))
+        for item in res:
+            if item.get("status") != "SUCCESS":
                 continue
-            if ref in have:
-                x.loc[(x.VECTOR == vid) & (x.REF_DATE == ref), "VALUE"] = str(val)
-            else:
-                row = tmpl.iloc[-1].copy()
-                row["REF_DATE"], row["VALUE"] = ref, str(val)
-                add.append(row)
-        done += 1
+            obj = item["object"]
+            vid = int(obj["vectorId"])
+            if vid not in batch or (initialize and obj.get("productId") != seed["table"]):
+                continue
+            for point in obj.get("vectorDataPoint", []):
+                ref, val = str(point.get("refPer", ""))[:7], point.get("value")
+                if val is None or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", ref) or not math.isfinite(float(val)):
+                    continue
+                key = (vid, ref)
+                if key not in indexed:
+                    row = dict(templates[vid], REF_DATE=ref, VALUE=str(val))
+                    for field in ("STATUS", "SYMBOL", "TERMINATED"):
+                        if field in head:
+                            row[field] = ""
+                    if "DECIMALS" in head:
+                        row["DECIMALS"] = point.get("decimals", "")
+                    indexed[key] = [row]
+                    rows.append(row)
+                else:
+                    for row in indexed[key]:
+                        row["VALUE"] = str(val)
+                done.add(vid)
     if not done:
-        return "refused: no vector returned"
-    if add:
-        x = pd.concat([x, pd.DataFrame(add)], ignore_index=True)
-    if len(x) < n0:
-        return "refused: merge lost rows"
-    return F.write_if_good(path, x.to_csv(index=False).encode())
+        return "refused: no observations from requested StatCan vectors"
+    if initialize and len(done) < len(vecs):
+        return f"refused: StatCan seed covers only {len(done)}/{len(vecs)} vectors"
+    if initialize:
+        rows.sort(key=lambda row: (row["REF_DATE"], row["VECTOR"]))
+    status = F.write_if_good(path, F.csv_body(head, ([row[k] for k in head] for row in rows)))
+    if status in ("written", "unchanged") and len(done) < len(vecs):
+        return f"partial: {status}, {len(done)}/{len(vecs)} vectors returned"
+    return status
 
 
-def _statcan_vintage_table(entry, out, get):
-    """Stream a StatCan release (vintage) table and keep the filtered rows (Canada, SAAR, chained dollars)."""
-    tmp = tempfile.mkdtemp(prefix="statcan-")
-    try:
-        z = F.download_to(entry["url"], os.path.join(tmp, entry["table"] + ".zip"))
-        flt = {k: (set(v) if isinstance(v, list) else {v}) for k, v in entry["filter"].items()}
-        series_key = "Estimates" if "Estimates" in flt else None
-        rows, seen = [], set()
-        with zipfile.ZipFile(z) as zf:
-            with zf.open(entry["table"] + ".csv") as f:
-                for r in csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig")):
-                    if not r.get("VALUE") or any(r.get(k) not in v for k, v in flt.items()):
+def _statcan_vintage_table(entry, out, get, *, details=None):
+    """Stream StatCan's CSV, retaining only the selected series and vintage dimensions."""
+    table = entry["table"]
+    path = os.path.join(out, entry["path"])
+    meta = os.path.join(os.path.dirname(entry["path"]), table + "_MetaData.csv")
+    filters = {k: set(v if isinstance(v, list) else [v]) for k, v in entry["filter"].items()}
+    series_key = "Estimates" if "Estimates" in filters else None
+    head = ["release", "release_iso", "ref_period"] + (["series"] if series_key else [])
+    head += ["value", "basis", "basis_reference_year_per_note", "status"]
+    rows = {}
+    releases = {}
+    with tempfile.TemporaryDirectory(prefix="statcan-") as tmp:
+        archive = F.download_to(entry["url"], os.path.join(tmp, table + ".zip"))
+        with zipfile.ZipFile(archive) as zf:
+            with zf.open(table + ".csv") as csv_file:
+                # Most of the monthly archive is unrelated industry data. Screen
+                # by label before decoding fields, then apply the full CSV filter.
+                first = next(csv_file).decode("utf-8-sig")
+                labels = [label.encode() for label in filters.get(series_key or
+                          "North American Industry Classification System (NAICS)", ())]
+                matching = (line.decode("utf-8") for line in csv_file
+                            if not labels or any(label in line for label in labels))
+                reader = csv.DictReader(chain((first,), matching), strict=True)
+                if not ({"REF_DATE", "VALUE"} | filters.keys()).issubset(reader.fieldnames or []):
+                    return "refused: unexpected StatCan vintage table columns"
+                for r in reader:
+                    if not r.get("VALUE") or any(r.get(k) not in v for k, v in filters.items()):
                         continue
                     rel = r.get("Release") or r.get("Releases") or ""
-                    try:
-                        iso = dt.datetime.strptime(rel, "%B %d, %Y").date().isoformat()
-                    except ValueError:
-                        iso = ""
+                    if rel not in releases:
+                        releases[rel] = dt.datetime.strptime(rel, "%B %d, %Y").date().isoformat()
+                    iso = releases[rel]
                     ref = r["REF_DATE"]
-                    if series_key:  # quarterly table: YYYY-MM -> YYYYQn
-                        y, m = ref[:4], int(ref[5:7])
-                        ref = f"{y}Q{(m - 1) // 3 + 1}"
-                    key = (iso, ref, r.get(series_key, "") if series_key else "")
-                    if key in seen:
-                        continue
-                    seen.add(key)
-                    basis_year = next(b for start, b in _STATCAN_BASIS if iso >= start)
-                    row = [rel, iso, ref] + ([r[series_key]] if series_key else []) + [r["VALUE"], r.get("Prices", ""), basis_year, r.get("STATUS", "")]
-                    rows.append(row)
-        head = ["release", "release_iso", "ref_period"] + (["series"] if series_key else []) + ["value", "basis", "basis_reference_year_per_note", "status"]
-        buf = io.StringIO()
-        w = csv.writer(buf)
-        w.writerow(head)
-        w.writerows(sorted(rows, key=lambda r: (r[1], r[2])))
-        return F.write_if_good(os.path.join(out, entry["path"]), buf.getvalue().encode())
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+                    month = dt.date.fromisoformat(ref + "-01")
+                    if series_key:
+                        ref = f"{month.year}Q{(month.month - 1) // 3 + 1}"
+                    series = [r[series_key]] if series_key else []
+                    key = (iso, ref, *series)
+                    basis = next(b for start, b in _STATCAN_BASIS if iso >= start)
+                    row = [rel, iso, ref, *series, r["VALUE"], r["Prices"], basis, r.get("STATUS", "")]
+                    # The quarterly table duplicates a set of vintages under
+                    # both labels. Prefer the release's actual reference basis.
+                    if key not in rows or f"({basis})" in r["Prices"]:
+                        rows[key] = row
+            meta_body = zf.read(os.path.basename(meta)) if os.path.basename(meta) in zf.namelist() else None
+    if not rows:
+        return "refused: StatCan vintage table yielded no matching observations"
+
+    carried = 0
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            if reader.fieldnames != head:
+                return "refused: unexpected stored StatCan vintage columns"
+            for r in reader:
+                key = (r["release_iso"], r["ref_period"], *([r["series"]] if series_key else []))
+                if key not in rows:
+                    rows[key] = [r[k] for k in head]
+                    carried += 1
+    status = F.write_if_good(path, F.csv_body(head, (rows[k] for k in sorted(rows))))
+    if status in ("written", "unchanged") and details is not None:
+        details[meta] = (F.write_if_good(os.path.join(out, meta), meta_body) if meta_body
+                         else "refused: StatCan archive missing table metadata")
+    return f"partial: {status}, retained {carried} rows absent from current table" if carried else status
 
 
-def _philly_workbook(entry, out, get):
-    status = _simple(entry, out, get)
-    if status != "written":
-        return status
-    # the csv beside it is the first sheet as text (DATE, vintage columns); '#N/A' marks values not yet published
+def _philly_workbook(entry, out, get, *, details=None):
     import openpyxl
 
-    wb = openpyxl.load_workbook(os.path.join(out, entry["path"]), read_only=True, data_only=True)
-    buf = io.StringIO()
-    w = csv.writer(buf)
-    for row in wb.worksheets[0].iter_rows(values_only=True):
-        w.writerow(["#N/A" if v is None else v for v in row])
-    F.write_if_good(os.path.join(out, entry["path"][:-5] + ".csv"), buf.getvalue().encode())
-    return status
+    path = entry["path"]
+    body = get(entry["url"])
+    workbook_data = io.BytesIO(body)
+    with zipfile.ZipFile(workbook_data) as zf:
+        if zf.testzip():
+            return "refused: corrupt Philadelphia Fed workbook"
+        # The official employment workbook has space-padded hours in
+        # document timestamps. Repair only the copy passed to openpyxl.
+        core = "docProps/core.xml"
+        if core in zf.namelist():
+            props = zf.read(core)
+            fixed = re.sub(rb"(\d{4}-\d\d-\d\dT) (\d:)", rb"\g<1>0\2", props)
+            if fixed != props:
+                workbook_data = io.BytesIO()
+                with zipfile.ZipFile(workbook_data, "w", compression=zipfile.ZIP_DEFLATED) as repaired:
+                    for name in zf.namelist():
+                        repaired.writestr(name, fixed if name == core else zf.read(name))
+    wb = openpyxl.load_workbook(workbook_data, read_only=True, data_only=True)
+    try:
+        rows = iter(wb.worksheets[0].iter_rows(values_only=True))
+        head = next(rows, ())
+        if len(head) < 2 or str(head[0]).strip().upper() != "DATE":
+            return "refused: missing DATE and vintage columns in Philadelphia Fed workbook"
+        values = [["#N/A" if v is None else v for v in row] for row in rows]
+        if not values or not any(any(v != "#N/A" for v in row[1:]) for row in values):
+            return "refused: no observations in Philadelphia Fed workbook"
+        csv_body = F.csv_body(head, values)
+    finally:
+        wb.close()
+
+    tables = [path[:-5] + ".csv", *entry.get("csv_aliases", [])]
+    files = {**dict.fromkeys(tables, csv_body), path: body}
+    for name, data in files.items():
+        refusal = F.refusal_reason(os.path.join(out, name), data)
+        if refusal:
+            return f"{refusal} for {name}"
+    statuses = {name: F.write_if_good(os.path.join(out, name), data) for name, data in files.items()}
+    if details is not None:
+        details.update({name: statuses[name] for name in tables})
+    return statuses[path]
 
 
 KINDS = {
     "fred": _fred,
     "boc_valet": _valet,
-    "rba_table": _simple,
-    "boc_csv": _simple,
+    "rba_table": _rba,
+    "boc_csv": _boc_csv,
     "alfred_vintage": _fred,
     "cftc_tff": _cftc,
     "statcan_vectors": _statcan_vectors,
@@ -202,40 +379,98 @@ KINDS = {
 }
 
 
-def collect_files(out, cadence="daily", only=None, dry_run=False, get=F.get, pause=0.3):
-    report = {}
+def collect_files(out, cadence="daily", only=None, dry_run=False, get=F.get, pause=0.3, *,
+                  after_cadence=None, skip_once=False, workers=4, retry_paths=None):
+    entries = []
     for entry in load_catalog():
-        if entry["kind"] not in KINDS or (only and not entry["path"].startswith(only)) or not due(entry, cadence, out):
+        if entry["kind"] not in KINDS:
             continue
-        if dry_run:
-            report[entry["path"]] = "due"
+        path = entry["path"]
+        related = [path, *entry.get("csv_aliases", [])]
+        if entry["kind"] == "philly_rtdsm":
+            related.append(path[:-5] + ".csv")
+        if entry["kind"] == "statcan_vintage_table":
+            related.append(os.path.join(os.path.dirname(path), entry["table"] + "_MetaData.csv"))
+        if only and not any(name.startswith(only) for name in related):
             continue
+        if retry_paths is not None and retry_paths.isdisjoint(related):
+            continue
+        if retry_paths is None and not due(entry, cadence, out):
+            continue
+        if skip_once and entry["cadence"] == "once":
+            continue
+        if after_cadence is not None and CADENCE_ORDER[entry["cadence"]] <= CADENCE_ORDER[after_cadence]:
+            continue
+        entries.append(entry)
+    if dry_run:
+        return {entry["path"]: "due" for entry in entries}
+
+    def collect_entry(entry):
+        path = entry["path"]
+        report = {}
         try:
-            report[entry["path"]] = KINDS[entry["kind"]](entry, out, get)
-        except Exception as exc:  # one failed source never stops the rest; the stored file stays
-            report[entry["path"]] = f"failed: {str(exc)[:200]}"
-        time.sleep(pause)
+            extra = {"details": report} if entry["kind"] in {"philly_rtdsm", "statcan_vintage_table"} else {}
+            report[path] = KINDS[entry["kind"]](entry, out, get, **extra)
+        except Exception as exc:  # one source must never stop the rest
+            report[path] = f"failed: {str(exc)[:200]}"
+        if pause:
+            time.sleep(pause)
+        return report
+
+    if not entries:
+        return {}
+    report = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for result in pool.map(collect_entry, entries):
+            report.update(result)
     return report
 
 
-def collect_regime(out, countries=("ca", "us", "au")):
+def collect_regime(out, countries=("ca", "us", "au"), *, retry_paths=None):
     from scripts.undertow_sources import regime_au, regime_ca, regime_us
 
     mods = {"ca": regime_ca, "us": regime_us, "au": regime_au}
-    report = {}
-    for c in countries:
+
+    def collect_country(c):
+        prefix = f"regime/{c}"
         try:
-            mods[c].main(out)
-            report[f"regime/{c}"] = "ran"
+            if retry_paths is None or prefix in retry_paths and not any(p.startswith(prefix + "/") for p in retry_paths):
+                manifest = mods[c].main(out)
+            else:
+                names = {p.removeprefix(prefix + "/") for p in retry_paths if p.startswith(prefix + "/")}
+                if not names:
+                    return {}
+                steps = set()
+                for name in names:
+                    if name.startswith("fomc_"):
+                        steps.add("decisions")
+                    elif name.startswith("media_"):
+                        steps.update(("media_statements", "decisions"))
+                    else:
+                        steps.add(name.removesuffix("_dates").removesuffix("_missing"))
+                manifest = mods[c].main(out, only=steps)
+            errors = manifest.get("errors", manifest.get("failed", {}))
+            report = {f"{prefix}/{name}": "ok" for name in manifest["files"]}
+            report.update({f"{prefix}/{name}": f"failed: {str(reason)[:200]}" for name, reason in errors.items()})
+            status = "partial" if report and errors else "ok"
+            if not manifest["files"]:
+                status = "failed: no regime steps completed"
+            report[prefix] = status
+            return report
         except Exception as exc:
-            report[f"regime/{c}"] = f"failed: {str(exc)[:200]}"
+            return {prefix: f"failed: {str(exc)[:200]}"}
+
+    report = {}
+    with ThreadPoolExecutor(max_workers=len(mods)) as pool:
+        for result in pool.map(collect_country, countries):
+            report.update(result)
     return report
 
 
 def keep_vintages(out, report):
     day = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     for path, status in report.items():
-        if status == "written" and os.path.isfile(os.path.join(out, path)):
+        if (status == "written" or status.startswith("partial: written")) and os.path.isfile(os.path.join(out, path)):
             dst = os.path.join(out, "_vintages", day, path)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy2(os.path.join(out, path), dst)
@@ -247,6 +482,11 @@ def main(argv=None):
     ap.add_argument("--cadence", default="daily", choices=["daily", "weekly", "monthly", "quarterly", "all"])
     ap.add_argument("--groups", default="files,central_banks", help="comma list of files, regime, central_banks")
     ap.add_argument("--only", default=None, help="only catalog paths starting with this prefix")
+    ap.add_argument("--after-cadence", choices=["daily", "weekly", "monthly", "quarterly"],
+                    help="exclude catalog files at this cadence or shorter")
+    ap.add_argument("--skip-once", action="store_true", help="exclude one-time catalog files")
+    ap.add_argument("--manifest", help="write the run manifest at this path")
+    ap.add_argument("--retry-from", help="retry incomplete sources from this run manifest")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--keep-vintages", action="store_true")
     a = ap.parse_args(argv)
@@ -254,23 +494,44 @@ def main(argv=None):
     groups = set(a.groups.split(","))
     started = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     report: dict[str, Any] = {}
+    retry_paths = None
+    attempt = 1
+    if a.retry_from:
+        with open(a.retry_from, encoding="utf-8") as f:
+            previous = json.load(f)
+        if previous["cadence"] != a.cadence or set(previous["groups"]) != groups:
+            ap.error("--retry-from must have the same cadence and groups as this run")
+        attempt = int(previous.get("attempt", 1)) + 1
+        report.update(previous["results"])
+        retry_paths = {path for path, status in report.items() if status.startswith(ISSUES)}
     if "files" in groups:
-        report.update(collect_files(a.out, a.cadence, a.only, a.dry_run))
+        report.update(collect_files(a.out, a.cadence, a.only, a.dry_run, after_cadence=a.after_cadence,
+                                    skip_once=a.skip_once, retry_paths=retry_paths))
     if "regime" in groups and not a.dry_run:
-        report.update(collect_regime(a.out))
+        if retry_paths is None:
+            report.update(collect_regime(a.out))
+        else:
+            retry = collect_regime(a.out, retry_paths=retry_paths)
+            for path in retry_paths:
+                if path.startswith("regime/") and path.count("/") > 1:
+                    country = path.rsplit("/", 1)[0]
+                    if country in retry and path not in retry:
+                        report.pop(path, None)
+            report.update(retry)
     if "central_banks" in groups and not a.dry_run:
         from scripts.undertow_sources import central_banks
 
         report.update(central_banks.collect(os.path.join(a.out, "cb", "raw")))
     if a.keep_vintages and not a.dry_run:
         keep_vintages(a.out, report)
+    bad = {k: v for k, v in report.items() if v.startswith(ISSUES)}
+    status = "partial" if bad else "complete"
     manifest = {"started": started, "finished": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "cadence": a.cadence, "groups": sorted(groups), "results": report}
+                "cadence": a.cadence, "groups": sorted(groups), "status": status, "attempt": attempt,
+                "checked": len(report), "problems": len(bad), "results": report}
     if not a.dry_run:
-        with open(os.path.join(a.out, "undertow_sources_manifest.json"), "w") as f:
-            json.dump(manifest, f, indent=1, sort_keys=True)
-    bad = {k: v for k, v in report.items() if str(v).startswith(("failed", "refused"))}
-    print(json.dumps({"checked": len(report), "problems": len(bad)}))
+        F.write_json(a.manifest or os.path.join(a.out, "undertow_sources_manifest.json"), manifest)
+    print(json.dumps({"status": status, "checked": len(report), "problems": len(bad)}))
     for k, v in sorted(bad.items()):
         print(f"  {k}: {v}")
     return 0

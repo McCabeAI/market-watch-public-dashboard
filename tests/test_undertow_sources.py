@@ -10,6 +10,7 @@ import tempfile
 import unittest
 import zipfile
 from datetime import date
+from unittest.mock import patch
 
 from scripts.undertow_sources import central_banks as CB
 from scripts.undertow_sources import collect as C
@@ -62,13 +63,102 @@ class CollectFilesTests(unittest.TestCase):
             if "DGS10" in url:
                 raise F.FetchError("HTTP 500")
             if "fred" in url:
-                return b"observation_date,X\n2026-12-11,1\n" * 5
+                return b"observation_date,DGS2\n2026-12-11,3.98\n"
             raise F.FetchError("not in this test")
 
         with tempfile.TemporaryDirectory() as out:
             rep = C.collect_files(out, "daily", only="fred_DGS", get=get, pause=0)
             self.assertTrue(rep["fred_DGS10.csv"].startswith("failed"))
             self.assertEqual(rep["fred_DGS2.csv"], "written")
+
+
+    def test_truncated_fred_keeps_coverage(self) -> None:
+        entry = {"path": "test.csv", "url": "https://fred.stlouisfed.org", "id": "EXAMPLE"}
+        old = b"observation_date,EXAMPLE\n2026-01-01,200\n2026-02-01,300\n2026-03-01,400\n"
+        new = b"observation_date,EXAMPLE\n2026-01-01,200.0\n2026-02-01,300.00000000000000000\n"
+        with tempfile.TemporaryDirectory() as out:
+            path = os.path.join(out, "test.csv")
+            F.atomic_write(path, old)
+            outcome = C._fred(entry, out, lambda url: new)
+            self.assertTrue(outcome.startswith("refused"))
+            with open(path, "rb") as f:
+                self.assertEqual(f.read(), old)
+
+    def test_daily_selection_can_exclude_initial_imports(self) -> None:
+        with tempfile.TemporaryDirectory() as out:
+            due = C.collect_files(out, "daily", dry_run=True, skip_once=True)
+            weekly = C.collect_files(out, "weekly", dry_run=True, after_cadence="daily", skip_once=True)
+            self.assertIn("fred_DGS10.csv", due)
+            self.assertNotIn("fred_DGS10.csv", weekly)
+            self.assertIn("macro/statcan_gdp_monthly.csv", weekly)
+            self.assertNotIn("rba_f11_hist_2018_2022.xls", due | weekly)
+
+    def test_initial_vector_extract_uses_public_history_and_records_unserved_vectors(self) -> None:
+        entry = {"path": "seed.csv", "url": "https://www.statcan.gc.ca", "seed": {
+            "table": 12345678, "columns": ["REF_DATE", "industry", "VECTOR", "VALUE"],
+            "vectors": [{"industry": "All industries", "VECTOR": "v42"}],
+        }}
+        def get(url, **kwargs):
+            self.assertEqual(json.loads(kwargs["data"]), [{"vectorId": 42, "latestN": 1000}])
+            return json.dumps([{"status": "SUCCESS", "object": {
+                "productId": 12345678, "vectorId": 42,
+                "vectorDataPoint": [{"refPer": "2026-01-01", "value": 1.2}],
+            }}]).encode()
+        with tempfile.TemporaryDirectory() as out:
+            self.assertEqual(C._statcan_vectors(entry, out, get), "written")
+            with open(os.path.join(out, entry["path"]), newline="", encoding="utf-8") as f:
+                self.assertEqual(list(csv.DictReader(f)), [
+                    {"REF_DATE": "2026-01", "industry": "All industries", "VECTOR": "v42", "VALUE": "1.2"},
+                ])
+
+    def test_retry_keeps_completed_file_results(self) -> None:
+        first = {"fred_DGS10.csv": "written", "fred_DGS2.csv": "failed: timeout"}
+        with tempfile.TemporaryDirectory() as out:
+            path = os.path.join(out, "manifest.json")
+            F.write_json(path, {"cadence": "weekly", "groups": ["files"], "results": first})
+            with patch.object(C, "collect_files", return_value={"fred_DGS2.csv": "written"}) as collect:
+                self.assertEqual(C.main(["--out", out, "--cadence", "weekly", "--groups", "files",
+                                         "--manifest", path, "--retry-from", path]), 0)
+            self.assertEqual(collect.call_args.kwargs["retry_paths"], {"fred_DGS2.csv"})
+            with open(path, encoding="utf-8") as f:
+                manifest = json.load(f)
+            self.assertEqual(manifest["attempt"], 2)
+            self.assertEqual(manifest["status"], "complete")
+            self.assertEqual(manifest["results"], {"fred_DGS10.csv": "written", "fred_DGS2.csv": "written"})
+
+    def test_partial_regime_is_visible_in_run_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as out:
+            report = {"regime/ca/lfs": "ok", "regime/ca/valet": "failed: source unavailable", "regime/ca": "partial"}
+            path = os.path.join(out, "regime-run.json")
+            with patch.object(C, "collect_regime", return_value=report):
+                self.assertEqual(C.main(["--out", out, "--groups", "regime", "--manifest", path]), 0)
+            with open(path, encoding="utf-8") as f:
+                self.assertEqual(json.load(f)["status"], "partial")
+
+
+class PhillyWorkbookTests(unittest.TestCase):
+    def test_recreates_csv_and_keeps_files_when_workbook_is_invalid(self) -> None:
+        import openpyxl
+
+        wb = openpyxl.Workbook()
+        wb.active.append(["DATE", "EXAMPLE26M1", "EXAMPLE26M2"])
+        wb.active.append(["2025:12", 123.4, None])
+        buf = io.BytesIO()
+        wb.save(buf)
+        entry = {"path": "macro3/example.xlsx", "url": "https://www.philadelphiafed.org", "csv_aliases": ["macro/example.csv"]}
+        with tempfile.TemporaryDirectory() as out:
+            details = {}
+            self.assertEqual(C._philly_workbook(entry, out, lambda url: buf.getvalue(), details=details), "written")
+            csv_path = os.path.join(out, "macro3", "example.csv")
+            os.unlink(csv_path)
+            self.assertEqual(C._philly_workbook(entry, out, lambda url: buf.getvalue(), details=details), "unchanged")
+            self.assertEqual(details["macro3/example.csv"], "written")
+            with self.assertRaises(zipfile.BadZipFile):
+                C._philly_workbook(entry, out, lambda url: b"invalid" * 2000)
+            with open(os.path.join(out, entry["path"]), "rb") as f:
+                self.assertEqual(f.read(), buf.getvalue())
+            with open(csv_path, encoding="utf-8", newline="") as f:
+                self.assertEqual(list(csv.reader(f))[1], ["2025:12", "123.4", "#N/A"])
 
 
 class StatcanVintageTests(unittest.TestCase):
@@ -114,6 +204,22 @@ class CentralBankTests(unittest.TestCase):
                          "https://www.rba.gov.au/speeches/2026/sp-gov-2026-12-11.html")
         self.assertEqual(CB.fed_presconf_pdfs(CAL)[0]["published"], "2026-12-09")
 
+    def test_rss_one_and_fed_conference_page(self) -> None:
+        rdf = b'<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/">' \
+              b'<channel/><item><title>Rates</title><link>https://example.org/rates</link><dc:date>2026-12-09T09:30:00+00:00</dc:date></item></rdf:RDF>'
+        self.assertEqual(CB.parse_rss(rdf)[0]["published"], "2026-12-09")
+        calendar = b'<a href="/monetarypolicy/fomcpresconf20261209.htm">Press Conference</a>'
+        with tempfile.TemporaryDirectory() as out, patch.object(CB, "FEEDS", {}):
+            def get(url, **kwargs):
+                if url == CB.FOMC_CALENDAR:
+                    return calendar
+                if url.endswith(".htm"):
+                    return CAL
+                return b"%PDF-1.4 transcript\n%%EOF\n"
+            report = CB.collect(out, get=get)
+            self.assertEqual(report["cb/new_items"], "1")
+            self.assertTrue(any(path.endswith(".pdf") and status == "written" for path, status in report.items()))
+
     def test_collect_stores_text_once(self) -> None:
         def get(url, **kw):
             if url.endswith(".xml") or url.endswith("/feed/"):
@@ -123,7 +229,7 @@ class CentralBankTests(unittest.TestCase):
             if url == CB.FOMC_CALENDAR:
                 return CAL
             if url.endswith(".pdf"):
-                return b"%PDF-1.4 transcript"
+                return b"%PDF-1.4 transcript\n%%EOF\n"
             return b"<html><body><nav>menu</nav><p>The outlook &amp; policy.</p></body></html>"
 
         with tempfile.TemporaryDirectory() as out:
@@ -137,6 +243,18 @@ class CentralBankTests(unittest.TestCase):
             self.assertEqual(len(audio), 1)
             again = CB.collect(out, get=get, today=date(2026, 12, 15))
             self.assertEqual(again["cb/new_items"], "0")
+
+
+    def test_truncated_pdf_does_not_count_as_collected(self) -> None:
+        with tempfile.TemporaryDirectory() as out:
+            with patch.object(CB, "FEEDS", {}):
+                def get(url, **kwargs):
+                    return CAL if url == CB.FOMC_CALENDAR else b"%PDF-1.4 without trailer"
+                report = CB.collect(out, get=get)
+            self.assertEqual(report["cb/new_items"], "0")
+            self.assertTrue(any(v.startswith("failed: invalid or incomplete PDF") for v in report.values()))
+            with open(os.path.join(out, "index.json"), encoding="utf-8") as f:
+                self.assertEqual(json.load(f)["seen"], {})
 
 
 if __name__ == "__main__":

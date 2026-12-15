@@ -1,4 +1,4 @@
-"""Ported from Undertow engine/datamap_fetch*.py (2026-12-15), unchanged except this line: run by scripts.undertow_sources.collect --groups regime.
+"""Ported from Undertow engine/datamap_fetch*.py (2026-12-15), run by scripts.undertow_sources.collect --groups regime.
 Pull the Canadian sources named in docs/Undertow-Regime-Data-Map.md into compact files.
 
     python3 datamap_fetch.py <history dir>      -> <history dir>/regime/ca/*.csv + manifest.json
@@ -8,7 +8,9 @@ listing (every fixed announcement date since December 2000). Nothing here is a m
 only stores what was published, with release dates where the source keeps them.
 Uses a plain client UA (StatCan and the Bank both refuse some browser strings).
 """
-import csv, io, json, os, re, subprocess, sys, time, zipfile, tempfile, glob
+import csv, io, json, os, re, subprocess, sys, time, zipfile, tempfile
+
+from scripts.undertow_sources import fetch as F
 
 UA = 'curl/8.5.0'
 SC = 'https://www150.statcan.gc.ca/n1/tbl/csv/%s-eng.zip'
@@ -23,15 +25,16 @@ VALET_IDS = ['INDINF_OUTGAPR_Q', 'INDINF_OUTGAPMPR_Q', 'INDINF_OUTGAPI_Q', 'INDI
 
 def get(url, path, tries=3):
     for i in range(tries):
-        r = subprocess.run(['curl', '-s', '-L', '-m', '400', '-A', UA, '-o', path, '-w', '%{http_code}', url], capture_output=True, text=True)
-        if r.stdout.strip() == '200' and os.path.getsize(path) > 200: return True
-        time.sleep(2 * (i + 1))
+        r = subprocess.run(['curl', '-s', '-L', '-m', '30', '-A', UA, '-o', path, '-w', '%{http_code}', url], capture_output=True, text=True)
+        if r.returncode == 0 and r.stdout.strip() == '200' and os.path.getsize(path) > 200: return True
+        if r.stdout.strip() in ('400', '404'): return False
+        if i + 1 < tries: time.sleep(1)
     return False
 
 
 def rows(tmp, pid):
     z = os.path.join(tmp, pid + '.zip')
-    if not get(SC % pid, z): raise RuntimeError('download failed ' + pid)
+    F.download_to(SC % pid, z)
     with zipfile.ZipFile(z) as zf:
         with zf.open(pid + '.csv') as f:
             yield from csv.DictReader(io.TextIOWrapper(f, encoding='utf-8-sig'))
@@ -40,17 +43,35 @@ def rows(tmp, pid):
 def wide(out, path, first='date'):
     """out: {date: {col: value}} -> csv, columns sorted, dates sorted."""
     cols = sorted({c for d in out.values() for c in d})
-    with open(path, 'w', newline='') as f:
-        w = csv.writer(f); w.writerow([first] + cols)
-        for d in sorted(out): w.writerow([d] + [out[d].get(c, '') for c in cols])
+    F.write_csv(path, [first] + cols, [
+        [day] + [out[day].get(col, '') for col in cols] for day in sorted(out)
+    ])
     return len(out), cols
 
 
-def main(hist):
+def main(hist, only=None):
     dst = os.path.join(hist, 'regime', 'ca'); os.makedirs(dst, exist_ok=True); man = {'pulled': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': {}, 'errors': {}}
-    tmp = tempfile.mkdtemp(prefix='datamap')
+    scratch = tempfile.TemporaryDirectory(prefix='datamap_ca')
+    tmp = scratch.name
+
+    if only:
+        manifest_path = os.path.join(dst, 'manifest.json')
+        if os.path.exists(manifest_path):
+            with open(manifest_path, encoding='utf-8') as f:
+                previous = json.load(f)
+            man['files'] = previous['files']
+            man['errors'] = {
+                key: reason for key, reason in previous.get('errors', {}).items()
+                if key not in only and not any(key.startswith(name + '_') for name in only)
+            }
+            if 'media_statements' in only:
+                man['errors'] = {key: reason for key, reason in man['errors'].items()
+                                    if not key.startswith('media_')}
 
     def step(name, fn):
+        if only and name not in only:
+            return
+        man['files'].pop(name, None)
         try:
             n, last = fn(); man['files'][name] = {'rows': n, 'last': last}; print('ok', name, n, last, flush=True)
         except Exception as e:
@@ -78,16 +99,17 @@ def main(hist):
         return go
 
     def core_vintages():
-        short = {'trim': 'trim', 'median': 'median', 'common': 'common'}; n = 0; last = ''
-        with open(os.path.join(dst, 'core_vintages.csv'), 'w', newline='') as f:
-            w = csv.writer(f); w.writerow(['ref', 'measure', 'release', 'value'])
-            for r in rows(tmp, '18100259'):
-                if not r['VALUE']: continue
-                m = next((v for k, v in short.items() if 'CPI-' + k in r['Alternative measures'] and 'percent change' in r['Alternative measures']), None)
-                if not m: continue
-                rel = time.strftime('%Y-%m-%d', time.strptime(r['Release'], '%B %d, %Y'))
-                w.writerow([r['REF_DATE'], m, rel, r['VALUE']]); n += 1; last = max(last, rel)
-        return n, last
+        values = []
+        for r in rows(tmp, '18100259'):
+            measure = r['Alternative measures']
+            if not r['VALUE'] or 'percent change' not in measure:
+                continue
+            name = next((key for key in ('trim', 'median', 'common') if 'CPI-' + key in measure), None)
+            if name:
+                release = time.strftime('%Y-%m-%d', time.strptime(r['Release'], '%B %d, %Y'))
+                values.append([r['REF_DATE'], name, release, r['VALUE']])
+        F.write_csv(os.path.join(dst, 'core_vintages.csv'), ['ref', 'measure', 'release', 'value'], values)
+        return len(values), max(row[2] for row in values)
 
     def weights():
         out = {}
@@ -97,23 +119,48 @@ def main(hist):
         n, _ = wide(out, os.path.join(dst, 'cpi_weights.csv'), 'basket'); return n, max(out)
 
     def valet():
-        out = {}; bad = []
+        path = os.path.join(dst, 'valet.csv')
+        out = {}
+        if os.path.isfile(path):
+            with open(path, newline='', encoding='utf-8-sig') as f:
+                out = {r.pop('date'): r for r in csv.DictReader(f)}
+        bad = []
         for sid in VALET_IDS:
             p = os.path.join(tmp, sid + '.csv')
-            if not get(VALET % sid, p, 2): bad.append(sid); continue
-            txt = open(p, encoding='utf-8-sig').read(); i = txt.find('"date"')
-            if i < 0: bad.append(sid); continue
-            for r in csv.DictReader(io.StringIO(txt[i:])):
-                v = r.get(sid)
-                if v not in (None, ''): out.setdefault(r['date'], {})[sid] = v
-        if bad: man['errors']['valet_missing'] = bad
-        n, _ = wide(out, os.path.join(dst, 'valet.csv')); return n, max(out)
+            if not get(VALET % sid, p, 2):
+                bad.append(sid)
+                continue
+            with open(p, encoding='utf-8-sig') as f:
+                txt = f.read()
+            i = txt.find('"date"')
+            values = {} if i < 0 else {
+                r['date']: r[sid] for r in csv.DictReader(io.StringIO(txt[i:])) if r.get(sid)
+            }
+            if not values:
+                bad.append(sid)
+                continue
+            for ref, value in values.items():
+                out.setdefault(ref, {})[sid] = value
+        if bad:
+            man['errors']['valet_missing'] = bad
+        if len(bad) == len(VALET_IDS):
+            raise RuntimeError('no Valet series returned')
+        n, _ = wide(out, path)
+        return n, max(out)
 
     def decisions():
-        seen = {}; empty = 0
+        path = os.path.join(dst, 'decisions_raw.csv')
+        seen = {}
+        if os.path.isfile(path):
+            with open(path, newline='', encoding='utf-8-sig') as f:
+                seen = {r['date']: (r['title'], r['url']) for r in csv.DictReader(f)}
+        previous = max(seen, default='')
+        # Scan only the latest release pages once the historical file exists.
+        empty = 0
         for page in range(1, 400):
             p = os.path.join(tmp, 'pr.html')
-            if not get('https://www.bankofcanada.ca/press/press-releases/?mt_page=%d' % page, p, 2): break
+            if not get('https://www.bankofcanada.ca/press/press-releases/?mt_page=%d' % page, p, 2):
+                raise RuntimeError(f'press releases page {page} unavailable')
             h = open(p, encoding='utf8', errors='ignore').read(); hit = 0
             for m in re.finditer(r'<a[^>]+href="(https://www\.bankofcanada\.ca/(\d{4})/(\d{2})/([^"/]+)/)"[^>]*>(.*?)</a>', h, flags=re.S):
                 url, y, mo, slug, txt = m.groups(); txt = re.sub('<[^>]+>', '', txt).strip(); hit += 1
@@ -123,12 +170,15 @@ def main(hist):
                 d = re.findall(r'((?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4})', ctx)
                 ds = re.search(r'(\d{4}-\d{2}-\d{2})$', slug)
                 date = ds.group(1) if ds else (time.strftime('%Y-%m-%d', time.strptime(d[0], '%B %d, %Y')) if d else None)
-                if date and date[:7] == '%s-%s' % (y, mo): seen[date] = (txt, url)
+                if date and date[:7] == '%s-%s' % (y, mo):
+                    seen[date] = (txt, url)
+            if previous and any(date <= previous and url in h for date, (_, url) in seen.items()):
+                break
             empty = empty + 1 if hit == 0 else 0
             if empty >= 2: break
-        with open(os.path.join(dst, 'decisions_raw.csv'), 'w', newline='') as f:
-            w = csv.writer(f); w.writerow(['date', 'title', 'url'])
-            for d in sorted(seen): w.writerow([d, seen[d][0], seen[d][1]])
+        else:
+            raise RuntimeError('press release history exceeded the page limit')
+        F.write_csv(path, ['date', 'title', 'url'], [[d, *seen[d]] for d in sorted(seen)])
         return len(seen), max(seen)
 
     step('lfs', lfs)
@@ -150,9 +200,9 @@ def main(hist):
     step('population', simple('17100009', 'population.csv', lambda r: 'pop', lambda r: r['GEO'] == 'Canada'))
     step('valet', valet)
     step('decisions', decisions)
-    json.dump(man, open(os.path.join(dst, 'manifest.json'), 'w'), indent=1)
-    for f in glob.glob(os.path.join(tmp, '*')): os.remove(f)
-    os.rmdir(tmp); print('errors', man['errors'])
+    F.write_json(os.path.join(dst, 'manifest.json'), man)
+    scratch.cleanup()
+    return man
 
 
 if __name__ == '__main__':

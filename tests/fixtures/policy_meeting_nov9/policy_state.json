@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-05T21:28:46Z",
+  "source_note": "Structured policy settings produced by scripts/policy_state.py from official central-bank decisions. Country Detail reads this file. It does not parse dashboard HTML, news cards, or headlines.",
+  "countries": {
+    "US": {
+      "central_bank": "Federal Reserve",
+      "instrument": "federal funds target range",
+      "rate_type": "range",
+      "status": "current",
+      "decisions": [
+        {
+          "lower": 3.75,
+          "upper": 4.0,
+          "decision_date": "2026-09-16",
+          "effective_date": "2026-09-17",
+          "source_name": "Federal Reserve",
+          "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+          "implementation_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a1.htm",
+          "retrieved_at": "2026-09-30T21:14:37Z",
+          "status": "superseded",
+          "provenance": "official_fomc_statement"
+        },
+        {
+          "lower": 3.75,
+          "upper": 4.0,
+          "decision_date": "2026-10-28",
+          "effective_date": "2026-10-29",
+          "source_name": "Federal Reserve",
+          "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+          "implementation_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm",
+          "retrieved_at": "2026-11-05T21:28:46Z",
+          "status": "current",
+          "provenance": "official_fomc_statement"
+        }
+      ],
+      "gap": null,
+      "last_refresh_error": null
+    },
+    "CA": {
+      "central_bank": "Bank of Canada",
+      "instrument": "target overnight rate",
+      "rate_type": "single",
+      "status": "current",
+      "decisions": [
+        {
+          "rate": 2.5,
+          "decision_date": "2026-11-04",
+          "effective_date": "2026-11-04",
+          "source_name": "Bank of Canada",
+          "source_url": "https://www.bankofcanada.ca/valet/observations/V39079/json?recent=30",
+          "retrieved_at": "2026-11-05T21:28:46Z",
+          "status": "current",
+          "provenance": "official_boc_target"
+        }
+      ],
+      "gap": null,
+      "last_refresh_error": null
+    },
+    "AU": {
+      "central_bank": "Reserve Bank of Australia",
+      "instrument": "cash rate target",
+      "rate_type": "single",
+      "status": "current",
+      "decisions": [
+        {
+          "rate": 4.85,
+          "decision_date": "2026-11-04",
+          "effective_date": "2026-11-04",
+          "source_name": "Reserve Bank of Australia",
+          "source_url": "https://www.rba.gov.au/statistics/tables/csv/a2-data.csv",
+          "retrieved_at": "2026-11-05T21:28:46Z",
+          "status": "current",
+          "provenance": "official_rba_cash_rate_target"
+        }
+      ],
+      "gap": null,
+      "last_refresh_error": null
+    },
+    "NZ": {
+      "central_bank": "Reserve Bank of New Zealand",
+      "instrument": "official cash rate",
+      "rate_type": "single",
+      "status": "unavailable",
+      "decisions": [],
+      "gap": "data/country_registry.json sets NZ has_policy_path to false, and no official OCR decision series is collected. This record does not invent a cash rate.",
+      "last_refresh_error": null
+    },
+    "EA": {
+      "central_bank": "European Central Bank",
+      "instrument": "deposit facility rate",
+      "rate_type": "single",
+      "status": "current",
+      "decisions": [
+        {
+          "rate": 2.5,
+          "decision_date": "2026-11-05",
+          "effective_date": "2026-11-05",
+          "source_name": "European Central Bank",
+          "source_url": "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?lastNObservations=5&format=csvdata",
+          "retrieved_at": "2026-11-05T21:28:46Z",
+          "status": "current",
+          "provenance": "official_ecb_dfr"
+        }
+      ],
+      "gap": null,
+      "last_refresh_error": null
+    },
+    "JP": {
+      "central_bank": "Bank of Japan",
+      "instrument": "uncollateralized overnight call rate target",
+      "rate_type": "single",
+      "status": "unavailable",
+      "decisions": [],
+      "gap": "No structured Bank of Japan policy-rate decision is collected. The JP rates bundle records the overnight call fixing and TONA futures, not the policy-rate decision. This record does not invent a rate.",
+      "last_refresh_error": "A later Bank of Japan decision is published only as a PDF, so the older HTML guideline is not used as the current target."
+    }
+  }
+}

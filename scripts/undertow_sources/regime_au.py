@@ -1,4 +1,4 @@
-"""Ported from Undertow engine/datamap_fetch*.py (2026-12-15), unchanged except this line: run by scripts.undertow_sources.collect --groups regime.
+"""Ported from Undertow engine/datamap_fetch*.py (2026-12-15), run by scripts.undertow_sources.collect --groups regime.
 Pull the Australian sources for the data-map regime read into compact files.
 
     python3 datamap_fetch_au.py <history dir>      -> <history dir>/regime/au/*.csv + manifest.json
@@ -9,7 +9,9 @@ the RBA media-release index (dates of every monetary policy decision statement) 
 historical forecasts archive (stored only; it is never an input). Nothing here is a model.
 Uses a plain client UA, three tries per request, and one failed source does not stop the pull.
 """
-import calendar, csv, datetime as dt, io, json, os, re, subprocess, sys, tempfile, time, glob
+import calendar, csv, datetime as dt, io, json, os, re, subprocess, sys, tempfile, time
+
+from scripts.undertow_sources import fetch as F
 
 UA = 'curl/8.5.0'
 RBA = 'https://www.rba.gov.au/statistics/tables/csv/%s-data.csv'
@@ -20,19 +22,20 @@ RBA_TABLES = ['g1', 'g2', 'g3', 'g4', 'h1', 'h2', 'h4', 'h5', 'f1.1', 'f2.1', 'f
 
 def get(url, path, tries=3, hdr=None):
     for i in range(tries):
-        cmd = ['curl', '-s', '-L', '-m', '400', '-A', UA, '-o', path, '-w', '%{http_code}']
+        cmd = ['curl', '-s', '-L', '-m', '30', '-A', UA, '-o', path, '-w', '%{http_code}']
         if hdr: cmd += ['-H', hdr]
         r = subprocess.run(cmd + [url], capture_output=True, text=True)
-        if r.stdout.strip() == '200' and os.path.getsize(path) > 200: return True
-        time.sleep(2 * (i + 1))
+        if r.returncode == 0 and r.stdout.strip() == '200' and os.path.getsize(path) > 200: return True
+        if r.stdout.strip() in ('400', '404'): return False
+        if i + 1 < tries: time.sleep(1)
     return False
 
 
 def wide(out, path, first='date'):
     cols = sorted({c for d in out.values() for c in d})
-    with open(path, 'w', newline='') as f:
-        w = csv.writer(f); w.writerow([first] + cols)
-        for d in sorted(out): w.writerow([d] + [out[d].get(c, '') for c in cols])
+    F.write_csv(path, [first] + cols, [
+        [day] + [out[day].get(col, '') for col in cols] for day in sorted(out)
+    ])
     return len(out), cols
 
 
@@ -49,12 +52,30 @@ def num(v):
     except ValueError: return None
 
 
-def main(hist):
+def main(hist, only=None):
     dst = os.path.join(hist, 'regime', 'au'); os.makedirs(dst, exist_ok=True)
     man = {'pulled': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': {}, 'failed': {}}
-    tmp = tempfile.mkdtemp(prefix='datamap_au')
+    scratch = tempfile.TemporaryDirectory(prefix='datamap_au')
+    tmp = scratch.name
+
+    if only:
+        manifest_path = os.path.join(dst, 'manifest.json')
+        if os.path.exists(manifest_path):
+            with open(manifest_path, encoding='utf-8') as f:
+                previous = json.load(f)
+            man['files'] = previous['files']
+            man['failed'] = {
+                key: reason for key, reason in previous.get('failed', {}).items()
+                if key not in only and not any(key.startswith(name + '_') for name in only)
+            }
+            if 'media_statements' in only:
+                man['failed'] = {key: reason for key, reason in man['failed'].items()
+                                    if not key.startswith('media_')}
 
     def step(name, fn):
+        if only and name not in only:
+            return
+        man['files'].pop(name, None)
         try:
             n, last = fn(); man['files'][name] = {'rows': n, 'last': last}; print('ok', name, n, last, flush=True)
         except Exception as e:
@@ -76,8 +97,8 @@ def main(hist):
                     if t == 'a2' and v.strip(): out.setdefault(d, {})[sid] = v.strip()      # A2 keeps text ('17.00 to 17.50')
                     elif num(v) is not None: out.setdefault(d, {})[sid] = v.strip()
             n, _ = wide(out, os.path.join(dst, 'rba_%s.csv' % t.replace('.', '_')))
-            with open(os.path.join(dst, 'rba_%s_titles.csv' % t.replace('.', '_')), 'w', newline='') as f:
-                w = csv.writer(f); w.writerow(['id', 'title']); [w.writerow([a, b]) for a, b in zip(ids, titles)]
+            F.write_csv(os.path.join(dst, 'rba_%s_titles.csv' % t.replace('.', '_')),
+                        ['id', 'title'], list(zip(ids, titles)))
             return n, max(out)
         return go
 
@@ -85,8 +106,6 @@ def main(hist):
     def rba_xls(name, fname):
         def go():
             import pandas as pd
-            try: import xlrd  # noqa
-            except ImportError: subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'xlrd'], check=False)
             p = os.path.join(tmp, name + '.xls')
             if not get(RBA_XLS % name, p): raise RuntimeError('download failed ' + name)
             d = pd.read_excel(p, sheet_name=0, header=None)
@@ -115,18 +134,26 @@ def main(hist):
 
     # ---------------- RBA media releases: every monetary policy decision statement
     def media():
-        seen = {}; this = dt.date.today().year
+        path = os.path.join(dst, 'media_statements.csv')
+        seen = {}
+        if os.path.isfile(path):
+            with open(path, newline='', encoding='utf-8-sig') as f:
+                seen = {r['date']: (r['title'], r['url']) for r in csv.DictReader(f)}
+        this = dt.date.today().year
+        years = {int(d[:4]) for d in seen}
         for y in range(1997, this + 1):
+            if y < this and y in years:
+                continue
             p = os.path.join(tmp, 'mr.html')
-            if not get('https://www.rba.gov.au/media-releases/%d/' % y, p, 3): continue
+            if not get('https://www.rba.gov.au/media-releases/%d/' % y, p, 2):
+                man['failed'][f'media_{y}'] = 'download failed'
+                continue
             h = open(p, encoding='utf8', errors='ignore').read()
             for u, t, d in re.findall(r'<a href="(/media-releases/[^"]+)"[^>]*>\s*<span itemprop="headline">(.*?)</span>.*?datetime="(\d{4}-\d{2}-\d{2})[^"]*"', h, re.S):
                 t = re.sub(r'\s+', ' ', t.replace('&nbsp;', ' ')).strip()
                 if re.search(r'^Statement by .*Monetary Policy', t, re.I) and not re.search(r'Semi-Annual|Statement on Monetary Policy', t, re.I):
                     seen[d] = (t, 'https://www.rba.gov.au' + u)
-        with open(os.path.join(dst, 'media_statements.csv'), 'w', newline='') as f:
-            w = csv.writer(f); w.writerow(['date', 'title', 'url'])
-            for d in sorted(seen): w.writerow([d, seen[d][0], seen[d][1]])
+        F.write_csv(path, ['date', 'title', 'url'], [[d, *seen[d]] for d in sorted(seen)])
         return len(seen), max(seen)
 
     def decisions():
@@ -134,8 +161,12 @@ def main(hist):
         the Board met on the first Tuesday of each month February to December and announced on the Wednesday morning.
         From December 2007 every decision has a statement: dates come from the media-release index. Unscheduled
         statements (not on a Tuesday from 2008, e.g. 19 March 2020) are dropped. Changes come from table A2."""
-        ms = list(csv.DictReader(open(os.path.join(dst, 'media_statements.csv'))))
-        a2 = list(csv.DictReader(open(os.path.join(dst, 'rba_a2.csv'))))
+        if any(key == 'media_statements' or key.startswith('media_') or key == 'rba_a2' for key in man['failed']):
+            raise RuntimeError('RBA media or rate history is incomplete')
+        with open(os.path.join(dst, 'media_statements.csv'), newline='') as f:
+            ms = list(csv.DictReader(f))
+        with open(os.path.join(dst, 'rba_a2.csv'), newline='') as f:
+            a2 = list(csv.DictReader(f))
         moves = []
         for r in a2:
             c = r.get('ARBAMPCCCR', '').replace('+', '')
@@ -164,9 +195,7 @@ def main(hist):
                 prev = [mv for mv in moves if mv[0] <= d]; lvl = prev[-1][2] if prev else lvl; chg = 0.0
             out.append([d.isoformat(), t, u, chg, lvl])
         unmatched = [(mv[0].isoformat(), mv[1]) for k, mv in enumerate(moves) if k not in used and mv[0] >= dt.date(1998, 1, 1) and mv[1] != 0]
-        with open(os.path.join(dst, 'decisions_raw.csv'), 'w', newline='') as f:
-            w = csv.writer(f); w.writerow(['date', 'title', 'url', 'chg', 'lev'])
-            for r in out: w.writerow(r)
+        F.write_csv(os.path.join(dst, 'decisions_raw.csv'), ['date', 'title', 'url', 'chg', 'lev'], out)
         man['decisions_unscheduled_moves'] = unmatched; man['decisions_dropped_statements'] = drop
         return len(out), out[-1][0]
 
@@ -184,8 +213,8 @@ def main(hist):
                 if not re.match(r'^\d{4}Q\d$', ev): continue
                 for fd, s, v in zip(dates, src, d.iloc[k, 1:]):
                     if num(v) is not None and v == v and hasattr(fd, 'year'): rows.append([sh, fd.strftime('%Y-%m-%d'), s, ev, v])
-        with open(os.path.join(dst, 'rba_forecasts.csv'), 'w', newline='') as f:
-            w = csv.writer(f); w.writerow(['variable', 'forecast_date', 'source', 'event_quarter', 'value']); w.writerows(rows)
+        F.write_csv(os.path.join(dst, 'rba_forecasts.csv'),
+                    ['variable', 'forecast_date', 'source', 'event_quarter', 'value'], rows)
         return len(rows), max(r[1] for r in rows)
 
     for t in RBA_TABLES: step('rba_' + t.replace('.', '_'), rba(t))
@@ -212,16 +241,15 @@ def main(hist):
         for cid, body in re.findall(r'<structure:Code id="([^"]+)"[^>]*>(.*?)</structure:Code>', x[i:j], re.S):
             n = re.search(r'<common:Name xml:lang="en">([^<]*)', body); pa = re.search(r'<structure:Parent>.*?id="([^"]+)"', body, re.S)
             rows.append([cid, n.group(1) if n else '', pa.group(1) if pa else ''])
-        with open(os.path.join(dst, 'abs_cpi_codes.csv'), 'w', newline='') as f:
-            w = csv.writer(f); w.writerow(['code', 'name', 'parent']); w.writerows(rows)
+        F.write_csv(os.path.join(dst, 'abs_cpi_codes.csv'), ['code', 'name', 'parent'], rows)
         return len(rows), ''
     step('abs_cpi_codes', hierarchy)
     step('media_statements', media)
     step('decisions', decisions)
     step('rba_forecasts', forecasts)
-    json.dump(man, open(os.path.join(dst, 'manifest.json'), 'w'), indent=1)
-    for f in glob.glob(os.path.join(tmp, '*')): os.remove(f)
-    os.rmdir(tmp); print('failed', man['failed'])
+    F.write_json(os.path.join(dst, 'manifest.json'), man)
+    scratch.cleanup()
+    return man
 
 
 if __name__ == '__main__':

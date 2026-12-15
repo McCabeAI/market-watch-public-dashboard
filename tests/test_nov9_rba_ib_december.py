@@ -16,6 +16,7 @@ from scripts.policy_meeting_pricing import (
 )
 
 REPO = Path(__file__).resolve().parents[1]
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "policy_meeting_nov9"
 EVIDENCE = (
     REPO
     / "data/overnight/runs/overnight-20261109/reviews/review-001/evidence_snapshot.json"
@@ -28,8 +29,8 @@ PACKET_SHA256 = (
 def _repriced_au() -> dict:
     snap = json.loads(EVIDENCE.read_text())
     pp = snap["families"]["market_state"]["data"]["policy_paths"]
-    ps = json.loads((REPO / "data/policy_state.json").read_text())
-    cal = json.loads((REPO / "data/policy_meetings.json").read_text())
+    ps = json.loads((FIXTURES / "policy_state.json").read_text())
+    cal = json.loads((FIXTURES / "policy_meetings.json").read_text())
     out = build_policy_meeting_prices(
         as_of=date(2026, 11, 9),
         calendar=cal,

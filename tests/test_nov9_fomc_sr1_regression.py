@@ -13,6 +13,7 @@ from scripts.policy_meeting_pricing import (
     build_policy_meeting_prices,
 )
 
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "policy_meeting_nov9"
 EVIDENCE = Path(
     "data/overnight/runs/overnight-20261109/reviews/review-001/evidence_snapshot.json"
 )
@@ -60,9 +61,9 @@ class Nov9FomcSr1RegressionTests(unittest.TestCase):
         cls.ms = cls.evidence["families"]["market_state"]["data"]
         cls.policy_paths = cls.ms["policy_paths"]
         cls.us_contracts = cls.policy_paths["countries"]["US"]["contracts_1m"]
-        with Path("data/policy_state.json").open(encoding="utf-8") as handle:
+        with (FIXTURES / "policy_state.json").open(encoding="utf-8") as handle:
             cls.policy_state = json.load(handle)
-        with Path("data/policy_meetings.json").open(encoding="utf-8") as handle:
+        with (FIXTURES / "policy_meetings.json").open(encoding="utf-8") as handle:
             cls.calendar = json.load(handle)
 
     def _snapshot(self) -> dict:
