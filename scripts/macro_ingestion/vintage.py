@@ -115,6 +115,9 @@ def _key_tuple(row: dict[str, Any]) -> tuple[str, str, str, str]:
 def find_observation(store: dict[str, Any], key: ObservationKey) -> dict[str, Any] | None:
     target = (key.series_id, key.period, key.transformation, key.raw_sha256)
     for row in store.get("observations", []):
+        # Legacy observations can contribute a prior value without a raw identity.
+        if not row.get("raw_sha256"):
+            continue
         if _key_tuple(row) == target:
             return row
     return None
