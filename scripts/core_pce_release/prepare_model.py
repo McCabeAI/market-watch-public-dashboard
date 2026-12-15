@@ -8,6 +8,7 @@ from pathlib import Path
 
 from scripts.core_pce_release.history import mom_percent, shift_month
 from scripts.core_pce_release.snapshot import REPO_ROOT
+from scripts.core_pce_release.supplemental import positive, verified_alias
 
 METHOD_VERSION = "nowcast_repair_v1"
 DEFAULT_HISTORY = (
@@ -343,6 +344,19 @@ def build_baseline(
                     input_basis = "approximate_rounded_mom"
                     assumption = _rounded_nsa_assumption(target_period)
 
+        if (central is None and corrected and forecast_policy and target_period >= "2026-11"
+                and line not in IMPLICIT_LINES and line not in line_to_series
+                and nsa_admitted.get(line, {}).get("reason") != "duplicate_series"):
+            alias = verified_alias(row, indexes, cpi_points, target_period)
+            if alias:
+                series_id, central = alias
+                seasonal_status_output = "bls_sa" if series_id.startswith("CUSR") else "bls_nsa_direct"
+                method = "observed_" + seasonal_status_output
+                reliability = "observed"
+                input_basis = "exact_index"
+                source_identity = {"series_id": series_id, "identity_months": [prior_period, anchor_period]}
+                assumption = f"{series_id} exact CPI indexes, verified against two prior BEA changes."
+
         if central is None:
             if last is not None:
                 method = "baseline_last_published_mom"
@@ -389,13 +403,17 @@ def build_baseline(
         }
         if corrected and input_basis is not None:
             entry["input_basis"] = input_basis
+        if corrected and forecast_policy and row.get("nipa_code") == "DAITRC":
+            # Freeze only the BEA pairs needed at PPI time.
+            months = [shift_month(target_period, -lag) for lag in (12, 13, 24, 25, 36, 37)]
+            entry["air_bea_indexes"] = {m: indexes[m] for m in months if m in indexes}
         draft[line] = entry
 
     components_by_line = {int(row["line"]): row for row in components}
     apply_policy = corrected and forecast_policy is not None
     if apply_policy:
         from scripts.core_pce_release.forecast_policy import (
-            FROZEN_RULES,
+            rule_for_component,
             POLICY_VERSION,
             population_for_source_family,
             predict_full_window,
@@ -417,7 +435,7 @@ def build_baseline(
                 continue
             component = components_by_line[line]
             population = population_for_source_family(component.get("source_family"))
-            rule = FROZEN_RULES[population]
+            rule = rule_for_component(component)
             carry_mom = entry["_central_dec"]
             if rule == "last_published_mom":
                 if population == "cpi_acquisition_gap":
@@ -427,12 +445,19 @@ def build_baseline(
                 continue
             bucket = _bea_line_bucket(history, line)
             indexes = (bucket or {}).get("indexes") or {}
+            if population == "mixed_composite" and not all(
+                positive(indexes.get(shift_month(target_period, -k))) for k in range(1, 14)
+            ):
+                entry["input_status"] = "carried_insufficient_history"
+                continue
             predicted = predict_full_window(indexes, target_period=target_period, rule=rule)
             if predicted is None:
                 entry["input_status"] = "carried_insufficient_history"
                 continue
             entry["carry_mom_percent"] = _mom_string(carry_mom)
             entry["forecast_rule"] = rule
+            if population == "mixed_composite":
+                entry["assumption"] = f"{rule} of prior BEA changes, pending complete source legs."
             entry["forecast_prior_mom_count"] = prior_mom_count(indexes, target_period=target_period)
             entry["input_status"] = "forecast"
             entry["method"] = f"forecast_{rule}"

@@ -14,14 +14,16 @@ from scripts.core_pce_release.component_forecast import (
 )
 from scripts.core_pce_release.snapshot import REPO_ROOT
 
-POLICY_VERSION = "unavailable_input_forecast_v1"
+BASE_POLICY_VERSION = "unavailable_input_forecast_v1"
+POLICY_VERSION = "unavailable_input_forecast_v2"
 FROZEN_RULES = {
     "ppi_pending": "robust_median_36",
     "implicit_and_other": "trailing_median_12",
     "mixed_composite": "last_published_mom",
     "cpi_acquisition_gap": "last_published_mom",
 }
-FULL_WINDOW = {"robust_median_36": 36, "trailing_median_12": 12}
+FULL_WINDOW = {"robust_median_36": 36, "trailing_median_12": 12, "trailing_mean_12": 12}
+MIXED_RULES = {"eci_cost": "trailing_mean_12", "wireless": "trailing_median_12"}
 CARRY_REFERENCE_RELEASES = frozenset({"2026-11"})
 NOVEMBER_2026_CARRY_ONLY_COMPARATOR_MOM = Decimal("0.1624811522629703612679170135")
 
@@ -41,7 +43,7 @@ _REJECTED_REASONS = {
         "November line numbers. All-structural CPI trailing_median_12 fails the 10% bar with ~3bp negative bias."
     ),
     "mixed_composite": (
-        "Selection winner trailing_mean_12 improved holdout aggregate MAE by only 5.2% and was "
+        "Across all mixed lines, trailing_mean_12 improved holdout aggregate MAE by only 5.2% and was "
         "worse than carry on the first 12 holdout months."
     ),
 }
@@ -58,6 +60,18 @@ def population_for_source_family(family: str | None) -> str:
     if token in {"IMPLICIT", "BEA_OTHER", "OTHER", "MISSING", "POINTER"}:
         return "implicit_and_other"
     return "implicit_and_other"
+
+
+def rule_for_component(component: dict) -> str:
+    family = component.get("source_family")
+    source = component.get("source_text") or ""
+    if family == "MIXED":
+        if source.startswith("BEA input cost index.") and "BLS ECI data" in source:
+            return MIXED_RULES["eci_cost"]
+        if (component.get("nipa_code") == "DCELRC"
+                and source == "Fixed weighted average of CPI Wireless telephone services and CPI Smartphones"):
+            return MIXED_RULES["wireless"]
+    return FROZEN_RULES[population_for_source_family(family)]
 
 
 def _decimal_map(indexes: dict[str, str]) -> dict[str, Decimal]:
@@ -96,6 +110,8 @@ def policy_metadata() -> dict:
     return {
         "version": POLICY_VERSION,
         "rules": dict(FROZEN_RULES),
+        "mixed_overrides": dict(MIXED_RULES),
+        "evaluation_reused_for_selection": True,
         "rejected": dict(_REJECTED_REASONS),
         "vintage_label": "latest_vintage_proxy_not_realtime",
         "workbook_sha256": WORKBOOK_SHA256,

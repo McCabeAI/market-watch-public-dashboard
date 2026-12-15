@@ -43,7 +43,7 @@ FIXTURE_RESEARCH = ROOT / "tests" / "core_pce_release" / "fixtures" / "november_
 FIXTURE_ZIP = ROOT / "tests" / "core_pce_release" / "fixtures" / "november_2026_api_retry_audit.zip"
 FIXTURE_HTML = ROOT / "tests" / "core_pce_release" / "fixtures" / "november_2026_official_bls_html.json"
 CATALOG_UNRESOLVED = {68, 110, 135, 139, 167, 310, 312, 313, 314}
-POLICY_CENTRAL = Decimal("0.2291808128823447408519867739")
+POLICY_CENTRAL = Decimal("0.2095987690247954113141273461")
 CARRY_COMPARATOR = Decimal("0.1624811522629703612679170135")
 
 
@@ -145,7 +145,7 @@ class LiveCpiPacketPathTests(unittest.TestCase):
         )
         self.assertAlmostEqual(
             Decimal(sa_only["central_mom_percent"]),
-            Decimal("0.3377289719373089331227643209"),
+            Decimal("0.3181469280797596035849048931"),
             places=24,
         )
 

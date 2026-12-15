@@ -34,6 +34,7 @@ from scripts.core_pce_release.prepare_model import load_component_history, load_
 from scripts.core_pce_release.release_bundle import parse_issue_title, parse_release_month, resolve_release
 from scripts.core_pce_release.report import render_detailed, render_flash
 from scripts.core_pce_release.snapshot import REPO_ROOT, load_snapshot, residual_weight
+from scripts.core_pce_release.supplemental import AIR, AIR_LINE, positive, ppi_plan
 
 EXACT_ISSUE_TITLE = "[run-ppi] 2026-09"
 TARGET_RELEASE = "2026-09"
@@ -847,7 +848,14 @@ def run_oneshot(
         return _finish_without_fetch(out_dir, "baseline_not_ready", baseline, release=release)
 
     registry = load_registry()
-    planned = fetch_plan(registry, "ppi")
+    planned = ppi_plan(fetch_plan(registry, "ppi"), release)
+    if AIR in planned and not any(r["series_id"] == AIR for r in registry["verified"]):
+        air = {
+            "series_id": AIR, "source_family": "PPI", "role": "pce_component",
+            "pce_lines": [AIR_LINE], "bls_seasonal": "U", "usable_as_pce_rate": False,
+            "not_a_pce_rate_because": "Domestic air requires a seasonal transformation.",
+        }
+        registry = {**registry, "verified": [*registry["verified"], air]}
     if not planned or len(planned) > ONESHOT_SERIES_CAP:
         audit = _base_audit(baseline, availability=AVAILABILITY_ERROR, reason="source_validation_failed", release=release)
         audit["series"]["requested"] = list(planned)
@@ -870,7 +878,7 @@ def run_oneshot(
     else:
         fetched = fetch_series(
             planned,
-            start_year=anchor[:4],
+            start_year=str(int(anchor[:4]) - 3) if AIR in planned else anchor[:4],
             end_year=release[:4],
             timeout=ONESHOT_TIMEOUT_SECONDS,
             max_requests=ONESHOT_MAX_REQUESTS,
@@ -943,6 +951,8 @@ def run_oneshot(
         return _error("bls_status", series_errors=errors)
 
     points = fetched.get("points") or {}
+    if AIR in points:
+        points = {**points, AIR: {k: v for k, v in points[AIR].items() if positive(v)}}
     planned_set = set(planned)
     assessments = [
         _assess_series(series_id, points.get(series_id) or {}, release=release, anchor=anchor)
@@ -1040,6 +1050,9 @@ def run_oneshot(
                 "cpi_points": load_cpi_cache(release_bundle["cpi_cache"])["points"],
                 "registry": load_registry(release_bundle["registry"]),
             }
+    for obs in usable:
+        if obs.get("series_id") == AIR and obs["period"] == release:
+            obs["air_indexes"] = points[AIR]
     revised_full = calculate(
         snapshot["components"],
         snapshot["levels"],

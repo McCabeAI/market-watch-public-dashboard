@@ -9,6 +9,7 @@ from scripts.core_pce_release.history import shift_month
 from scripts.core_pce_release.observations import accept_observation, raw_source_mom
 from scripts.core_pce_release.prepare_model import IMPLICIT_LINES, OFFSET_PRIMARY
 from scripts.core_pce_release.uncertainty import scenario_bounds
+from scripts.core_pce_release.supplemental import AIR, AIR_LINE, AIR_METHOD, air_projection
 
 MOM_AGREE = Decimal("0.0000001")
 HOSPITAL_SERIES = "PCU622---622---"
@@ -373,6 +374,40 @@ def apply_observations(
         if not lines:
             continue
         component = components_by_line.get(lines[0])
+
+        # Never let the generic news bridge or raw proxy consume airline PPI.
+        if series_id == AIR:
+            row = rows_by_line.get(AIR_LINE)
+            if not row or row["replaced_by_observation"] or _is_observed_bls(row["method"]):
+                continue
+            if (lines != [AIR_LINE] or not target_group or len(target_group) != 1
+                    or sample.get("source_family") != "PPI" or sample.get("role") != "raw_bls_reference"
+                    or sample.get("seasonal_status") != "BLS_NSA" or sample.get("simulated")):
+                reject({"series_id": AIR, "reason": "air_source_unverified"})
+                continue
+            projection = air_projection(
+                component or {}, row.get("air_bea_indexes") or {}, sample.get("air_indexes") or {}, target_period,
+            )
+            raw = raw_source_mom(sample)
+            if (not projection or raw is None
+                    or abs(raw - Decimal(projection["raw_mom_percent"])) > MOM_AGREE):
+                reject({"series_id": AIR, "reason": "air_history_missing_or_inconsistent"})
+                continue
+            updated = Decimal(projection["mom_percent"])
+            prior = original_baseline_mom[AIR_LINE]
+            low, high = _scenario_pair(Decimal(row["weight_share"]), prior, updated)
+            _preserve_cpi_time_provenance(row)
+            row.update(
+                method=AIR_METHOD, reliability="transformed", input_status="transformed",
+                seasonal_status_output="modeled_not_bea_sa", replaced_by_observation=True,
+                mom_percent=_fmt(updated), low_mom_percent=_fmt(low), high_mom_percent=_fmt(high),
+                assumption="Domestic air PPI times median same-month BEA/PPI relative over three prior years.",
+                source_identity={"series_id": AIR, **projection},
+            )
+            _refresh_contributions(row)
+            record_attribution(AIR_LINE, AIR, target_period, prior, updated, AIR_METHOD)
+            touch_ppi(AIR_LINE)
+            continue
 
         def period_mom(period: str) -> Decimal | None:
             if (series_id, period) in rejected_series_period:
