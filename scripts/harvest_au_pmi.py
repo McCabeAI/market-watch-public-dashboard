@@ -336,7 +336,8 @@ def parse_headline_composite(text: str, reference_period: str | None) -> float |
     patterns = [
         r"Composite\s+PMI\s+Output\s+Index:\s*([\d.]+)",
         r"Composite Output Index moved back.{0,220}?post(?:ing|ed)\s+([\d.]+)\s+from",
-        r"Composite Output Index posted\s+(?:at\s+)?([\d.]+)\s+in\s+"
+        r"Composite (?:PMI )?Output Index\s*[®*]?\s+"
+        r"(?:posted\s+(?:at\s+)?|(?:fell|rose|declined|increased|decreased)\s+to\s+)([\d.]+)\s+in\s+"
         r"(January|February|March|April|May|June|July|August|September|October|November|December)",
         r"Composite Output Index[^\n]{0,50}posted\s+([\d.]+)\s+in\s+"
         r"(January|February|March|April|May|June|July|August|September|October|November|December)",

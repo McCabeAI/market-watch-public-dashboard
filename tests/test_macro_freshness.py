@@ -226,7 +226,7 @@ class LedgerFreshnessTests(unittest.TestCase):
         self.assertIn("US", result["stale_countries"])
         self.assertNotIn("AU", result["stale_countries"])
         self.assertNotIn("NZ", result["stale_countries"])
-        self.assertEqual(result["status"], "fresh")
+        self.assertEqual(result["status"], "stale")
         families = _families(result)
         assert_action_allowed("OPEN", families, seat="cross-merchant", instrument="AUDNZD", asset_class="spot_fx")
         assert_action_allowed("OPEN", families, seat="rate-hawk", instrument="AONIA_2026-11", asset_class="rates")

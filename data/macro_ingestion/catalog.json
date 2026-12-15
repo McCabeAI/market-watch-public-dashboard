@@ -900,8 +900,15 @@
       "release_rule": {
         "kind": "country_local_schedule_required",
         "timezone": "America/Toronto",
-        "dates": [],
-        "note": "Country worker must pin the publisher's local release calendar. Do not substitute the PR #108 12-business-day quiet window."
+        "dates": [
+          "2026-11-04T09:30:00-05:00",
+          "2026-12-03T09:30:00-05:00"
+        ],
+        "expected_periods": {
+          "2026-11-04T09:30:00-05:00": "2026-10",
+          "2026-12-03T09:30:00-05:00": "2026-11"
+        },
+        "schedule_source": "https://www.pmi.spglobal.com/Public/Home/PDF/UK_Rel_Dates"
       },
       "metadata_availability": {
         "actual": true,
@@ -1132,13 +1139,28 @@
         "timezone": "Australia/Sydney",
         "dates": [
           "2026-09-30T11:30:00+10:00",
-          "2026-10-28T11:30:00+11:00"
+          "2026-10-28T11:30:00+11:00",
+          "2026-11-25T11:30:00+11:00",
+          "2027-01-06T11:30:00+11:00",
+          "2027-01-27T11:30:00+11:00",
+          "2027-02-24T11:30:00+11:00",
+          "2027-03-24T11:30:00+11:00",
+          "2027-04-28T11:30:00+10:00",
+          "2027-05-26T11:30:00+10:00"
         ],
         "expected_periods": {
           "2026-09-30T11:30:00+10:00": "2026-08",
-          "2026-10-28T11:30:00+11:00": "2026-09"
+          "2026-10-28T11:30:00+11:00": "2026-09",
+          "2026-11-25T11:30:00+11:00": "2026-10",
+          "2027-01-06T11:30:00+11:00": "2026-11",
+          "2027-01-27T11:30:00+11:00": "2026-12",
+          "2027-02-24T11:30:00+11:00": "2027-01",
+          "2027-03-24T11:30:00+11:00": "2027-02",
+          "2027-04-28T11:30:00+10:00": "2027-03",
+          "2027-05-26T11:30:00+10:00": "2027-04"
         },
-        "schedule_source": "tests/macro_ingestion/fixtures/au/abs_release_schedule_excerpt.txt"
+        "schedule_source": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia",
+        "calendar_coverage_ends": "2027-05-26T11:30:00+10:00"
       },
       "metadata_availability": {
         "actual": true,
@@ -1185,13 +1207,28 @@
         "timezone": "Australia/Sydney",
         "dates": [
           "2026-09-30T11:30:00+10:00",
-          "2026-10-28T11:30:00+11:00"
+          "2026-10-28T11:30:00+11:00",
+          "2026-11-25T11:30:00+11:00",
+          "2027-01-06T11:30:00+11:00",
+          "2027-01-27T11:30:00+11:00",
+          "2027-02-24T11:30:00+11:00",
+          "2027-03-24T11:30:00+11:00",
+          "2027-04-28T11:30:00+10:00",
+          "2027-05-26T11:30:00+10:00"
         ],
         "expected_periods": {
           "2026-09-30T11:30:00+10:00": "2026-08",
-          "2026-10-28T11:30:00+11:00": "2026-09"
+          "2026-10-28T11:30:00+11:00": "2026-09",
+          "2026-11-25T11:30:00+11:00": "2026-10",
+          "2027-01-06T11:30:00+11:00": "2026-11",
+          "2027-01-27T11:30:00+11:00": "2026-12",
+          "2027-02-24T11:30:00+11:00": "2027-01",
+          "2027-03-24T11:30:00+11:00": "2027-02",
+          "2027-04-28T11:30:00+10:00": "2027-03",
+          "2027-05-26T11:30:00+10:00": "2027-04"
         },
-        "schedule_source": "tests/macro_ingestion/fixtures/au/abs_release_schedule_excerpt.txt"
+        "schedule_source": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia",
+        "calendar_coverage_ends": "2027-05-26T11:30:00+10:00"
       },
       "metadata_availability": {
         "actual": true,
@@ -1301,9 +1338,15 @@
         "kind": "country_local_schedule_required",
         "timezone": "Australia/Sydney",
         "dates": [
-          "2026-11-19T11:30:00+11:00"
+          "2026-11-18T11:30:00+11:00",
+          "2027-02-23T11:30:00+11:00"
         ],
-        "schedule_source": "tests/macro_ingestion/fixtures/au/abs_release_schedule_excerpt.txt"
+        "schedule_source": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/wage-price-index-australia",
+        "expected_periods": {
+          "2026-11-18T11:30:00+11:00": "2026-Q3",
+          "2027-02-23T11:30:00+11:00": "2026-Q4"
+        },
+        "calendar_coverage_ends": "2027-02-23T11:30:00+11:00"
       },
       "metadata_availability": {
         "actual": true,
@@ -1413,9 +1456,19 @@
         "kind": "country_local_schedule_required",
         "timezone": "Australia/Sydney",
         "dates": [
-          "2026-12-02T11:30:00+11:00"
+          "2026-12-02T11:30:00+11:00",
+          "2027-03-03T11:30:00+11:00",
+          "2027-06-02T11:30:00+10:00",
+          "2027-09-01T11:30:00+10:00"
         ],
-        "schedule_source": "tests/macro_ingestion/fixtures/au/abs_release_schedule_excerpt.txt"
+        "schedule_source": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product",
+        "expected_periods": {
+          "2026-12-02T11:30:00+11:00": "2026-Q3",
+          "2027-03-03T11:30:00+11:00": "2026-Q4",
+          "2027-06-02T11:30:00+10:00": "2027-Q1",
+          "2027-09-01T11:30:00+10:00": "2027-Q2"
+        },
+        "calendar_coverage_ends": "2027-09-01T11:30:00+10:00"
       },
       "metadata_availability": {
         "actual": true,
@@ -1461,9 +1514,14 @@
         "kind": "country_local_schedule_required",
         "timezone": "Australia/Sydney",
         "dates": [
-          "2026-09-24T23:00:00+10:00"
+          "2026-11-04T09:00:00+11:00",
+          "2026-12-03T09:00:00+11:00"
         ],
-        "schedule_source": "S&P Global release calendar (flash ~23:00 UTC prior day; finals via PMI listing)"
+        "expected_periods": {
+          "2026-11-04T09:00:00+11:00": "2026-10",
+          "2026-12-03T09:00:00+11:00": "2026-11"
+        },
+        "schedule_source": "https://www.pmi.spglobal.com/Public/Home/PDF/UK_Rel_Dates"
       },
       "metadata_availability": {
         "actual": true,
@@ -1555,9 +1613,19 @@
         "kind": "country_local_schedule_required",
         "timezone": "Australia/Sydney",
         "dates": [
-          "2026-12-02T11:30:00+11:00"
+          "2026-12-02T11:30:00+11:00",
+          "2027-03-03T11:30:00+11:00",
+          "2027-06-02T11:30:00+10:00",
+          "2027-09-01T11:30:00+10:00"
         ],
-        "schedule_source": "tests/macro_ingestion/fixtures/au/abs_release_schedule_excerpt.txt"
+        "schedule_source": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product",
+        "expected_periods": {
+          "2026-12-02T11:30:00+11:00": "2026-Q3",
+          "2027-03-03T11:30:00+11:00": "2026-Q4",
+          "2027-06-02T11:30:00+10:00": "2027-Q1",
+          "2027-09-01T11:30:00+10:00": "2027-Q2"
+        },
+        "calendar_coverage_ends": "2027-09-01T11:30:00+10:00"
       },
       "metadata_availability": {
         "actual": true,
@@ -1603,12 +1671,27 @@
         "kind": "country_local_schedule_required",
         "timezone": "Australia/Sydney",
         "dates": [
-          "2026-09-30T11:30:00+10:00"
+          "2026-09-30T11:30:00+10:00",
+          "2026-11-04T11:30:00+11:00",
+          "2026-11-30T11:30:00+11:00",
+          "2027-01-12T11:30:00+11:00",
+          "2027-02-09T11:30:00+11:00",
+          "2027-02-26T11:30:00+11:00",
+          "2027-03-31T11:30:00+11:00",
+          "2027-04-30T11:30:00+10:00"
         ],
         "expected_periods": {
-          "2026-09-30T11:30:00+10:00": "2026-08"
+          "2026-09-30T11:30:00+10:00": "2026-08",
+          "2026-11-04T11:30:00+11:00": "2026-09",
+          "2026-11-30T11:30:00+11:00": "2026-10",
+          "2027-01-12T11:30:00+11:00": "2026-11",
+          "2027-02-09T11:30:00+11:00": "2026-12",
+          "2027-02-26T11:30:00+11:00": "2027-01",
+          "2027-03-31T11:30:00+11:00": "2027-02",
+          "2027-04-30T11:30:00+10:00": "2027-03"
         },
-        "schedule_source": "tests/macro_ingestion/fixtures/au/abs_release_schedule_excerpt.txt"
+        "schedule_source": "https://www.abs.gov.au/statistics/economy/finance/monthly-household-spending-indicator",
+        "calendar_coverage_ends": "2027-04-30T11:30:00+10:00"
       },
       "metadata_availability": {
         "actual": true,
@@ -1824,7 +1907,7 @@
       "role": "scored",
       "weight": 0.2,
       "series_id": "LCIQ.SD53Z9",
-      "canonical_name": "Labour Cost Index \u2013 all salary and wage rates",
+      "canonical_name": "Labour Cost Index – all salary and wage rates",
       "publisher": "Stats NZ",
       "distributor": "Stats NZ",
       "classification": "official",
@@ -1918,7 +2001,7 @@
       "role": "scored",
       "weight": 0.6,
       "series_id": "SNEQ.SG01RSC01B01PC",
-      "canonical_name": "Real GDP \u2013 production measure",
+      "canonical_name": "Real GDP – production measure",
       "publisher": "Stats NZ",
       "distributor": "Stats NZ",
       "classification": "official",
@@ -2877,7 +2960,7 @@
       "verification_state": "held_in_temperature_history",
       "freshness_state": "pending_daily_check",
       "blocked_reason": null,
-      "history_notes": "Nominal total cash earnings (\u73fe\u91d1\u7d66\u4e0e\u7dcf\u984d), includes scheduled and non-scheduled pay; overtime-sensitive versus contractual/scheduled-only series also published in the same table set.",
+      "history_notes": "Nominal total cash earnings (現金給与総額), includes scheduled and non-scheduled pay; overtime-sensitive versus contractual/scheduled-only series also published in the same table set.",
       "score_weight_policy": "existing_calibration_weight"
     },
     {
@@ -2923,7 +3006,7 @@
       "verification_state": "held_in_temperature_history",
       "freshness_state": "pending_daily_check",
       "blocked_reason": null,
-      "history_notes": "Employed persons level is published in \u4e07\u4eba (ten-thousand persons); mom_change_thousands_sa = (level_t - level_t-1) * 10.",
+      "history_notes": "Employed persons level is published in 万人 (ten-thousand persons); mom_change_thousands_sa = (level_t - level_t-1) * 10.",
       "score_weight_policy": "existing_calibration_weight"
     },
     {
@@ -3062,7 +3145,7 @@
       "verification_state": "held_in_temperature_history",
       "freshness_state": "pending_daily_check",
       "blocked_reason": null,
-      "history_notes": "Preliminary Current Survey of Commerce workbook DB_YYYYMMS.xlsx is discovered from the official METI statistics index and the current \u901f\u5831 page. A pinned month URL is not the current release.",
+      "history_notes": "Preliminary Current Survey of Commerce workbook DB_YYYYMMS.xlsx is discovered from the official METI statistics index and the current 速報 page. A pinned month URL is not the current release.",
       "score_weight_policy": "existing_calibration_weight"
     },
     {
@@ -3108,7 +3191,7 @@
       "verification_state": "held_in_temperature_history",
       "freshness_state": "pending_daily_check",
       "blocked_reason": null,
-      "history_notes": "FIES Table 2 long-term series (e-Stat statInfId=000040270658): worker households among two-or-more-person households; \u5b9f\u53ce\u5165 nominal y/y.",
+      "history_notes": "FIES Table 2 long-term series (e-Stat statInfId=000040270658): worker households among two-or-more-person households; 実収入 nominal y/y.",
       "score_weight_policy": "existing_calibration_weight"
     },
     {
@@ -5046,9 +5129,19 @@
         "kind": "country_local_schedule_required",
         "timezone": "Australia/Sydney",
         "dates": [
-          "2026-12-02T11:30:00+11:00"
+          "2026-12-02T11:30:00+11:00",
+          "2027-03-03T11:30:00+11:00",
+          "2027-06-02T11:30:00+10:00",
+          "2027-09-01T11:30:00+10:00"
         ],
-        "schedule_source": "tests/macro_ingestion/fixtures/au/abs_release_schedule_excerpt.txt"
+        "schedule_source": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product",
+        "expected_periods": {
+          "2026-12-02T11:30:00+11:00": "2026-Q3",
+          "2027-03-03T11:30:00+11:00": "2026-Q4",
+          "2027-06-02T11:30:00+10:00": "2027-Q1",
+          "2027-09-01T11:30:00+10:00": "2027-Q2"
+        },
+        "calendar_coverage_ends": "2027-09-01T11:30:00+10:00"
       },
       "metadata_availability": {
         "actual": "when_primary_retrieved",
@@ -6520,7 +6613,7 @@
       "weight": 0.0,
       "series_id": "ZEW_DE_EXPECTATIONS",
       "canonical_name": "Germany ZEW Indicator of Economic Sentiment (expectations balance)",
-      "publisher": "ZEW \u2014 Leibniz Centre for European Economic Research",
+      "publisher": "ZEW — Leibniz Centre for European Economic Research",
       "distributor": null,
       "classification": "official",
       "endpoint": "https://www.zew.de/en/press/latest-press-releases",
@@ -6567,7 +6660,7 @@
       "weight": 0.0,
       "series_id": "ZEW_DE_CURRENT_SITUATION",
       "canonical_name": "Germany ZEW assessment of the current economic situation (balance)",
-      "publisher": "ZEW \u2014 Leibniz Centre for European Economic Research",
+      "publisher": "ZEW — Leibniz Centre for European Economic Research",
       "distributor": null,
       "classification": "official",
       "endpoint": "https://www.zew.de/en/press/latest-press-releases",
@@ -6614,7 +6707,7 @@
       "weight": 0.0,
       "series_id": "ZEW_EA_EXPECTATIONS",
       "canonical_name": "Eurozone ZEW Indicator of Economic Sentiment (expectations balance)",
-      "publisher": "ZEW \u2014 Leibniz Centre for European Economic Research",
+      "publisher": "ZEW — Leibniz Centre for European Economic Research",
       "distributor": null,
       "classification": "official",
       "endpoint": "https://www.zew.de/en/press/latest-press-releases",

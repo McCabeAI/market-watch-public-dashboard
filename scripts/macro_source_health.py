@@ -12,7 +12,7 @@ import math
 import re
 from typing import Any
 
-from scripts.market_watch_launch.contract import BLOCKING_SERIES_STATUSES, VERIFIED_OBSERVATION_STATUSES
+from scripts.market_watch_launch.contract import VERIFIED_OBSERVATION_STATUSES
 
 _TRANSIENT_RE = re.compile(
     r"timed out|timeout|time-out|http\s*\d{3}|connection|source outage|"
@@ -30,6 +30,78 @@ RESEARCH_STATUS_PREVIOUS = "previous release retained"
 RESEARCH_STATUS_UNAVAILABLE = "unavailable"
 
 
+def _period_before(a: Any, b: Any) -> bool:
+    """Compare like-for-like ISO reference periods without assuming a cadence."""
+    return (
+        isinstance(a, str)
+        and isinstance(b, str)
+        and re.sub(r"\d", "0", a) == re.sub(r"\d", "0", b)
+        and a < b
+    )
+
+
+def release_verification(row: dict[str, Any]) -> str:
+    """Describe what the latest check establishes for this component's data."""
+    status = str(row.get("status") or "")
+    observed = row.get("observation_period")
+    source = row.get("source_period")
+    due = row.get("publisher_due_period") or row.get("due_period")
+    scored = row.get("scored_period")
+    if row.get("cadence_backstop_due") or status == "due_missing":
+        return "missing_release"
+    if due and (effective_release_due(row) or row.get("publisher_due_period")):
+        if not observed or _period_before(observed, due) or _period_before(source, due):
+            return "missing_release"
+        if _period_before(scored, due):
+            return "score_behind"
+    if status not in VERIFIED_OBSERVATION_STATUSES:
+        if status == "calendar_unparsed":
+            return "unverified_schedule"
+        if row.get("attempts") == 0:
+            return "not_checked"
+        return "unavailable" if status in {"license_gap", "not_applicable"} else "source_check_failed"
+    if not observed or (row.get("checked_at") and not source):
+        return "unverified_observation"
+    if _period_before(source, observed):
+        return "unverified_observation"
+    if _period_before(observed, source):
+        return "not_stored"
+    if "scored_period" in row and (scored is None or _period_before(scored, observed)):
+        return "score_behind"
+    if (
+        row.get("release_schedule_exhausted")
+        and not row.get("publisher_due_period")
+        and not _period_before(due, source)
+    ):
+        return "unverified_schedule"
+    if effective_release_due(row) and not due:
+        return "unverified_schedule"
+    if row.get("provenance") == "canonical_history_fixture":
+        return "fixture"
+    return "current"
+
+
+def _with_score_lineage(row: dict[str, Any], score_state: dict[str, Any]) -> dict[str, Any]:
+    out = dict(row)
+    parts = str(row.get("series_id") or "").split(".")
+    if score_state and len(parts) == 3:
+        country, dimension, component = parts
+        score = (((score_state.get("countries") or {}).get(country) or {}).get(dimension) or {})
+        states = score.get("component_state") or {}
+        if component in states:
+            state = states[component]
+            out["scored_period"] = state.get("as_of") if state.get("observed") else None
+            out["scored_release_date"] = state.get("release_date")
+            out["scored_retrieved_at"] = state.get("retrieved_at")
+    return _attach_research_status(out)
+
+
+def verify_component_releases(
+    rows: list[dict[str, Any]], score_state: dict[str, Any]
+) -> list[dict[str, Any]]:
+    return [_with_score_lineage(row, score_state) for row in rows]
+
+
 def effective_release_due(row: dict[str, Any]) -> bool:
     """Calendar backstop marks an older held print as no longer the current release."""
     if row.get("cadence_backstop_due"):
@@ -45,27 +117,17 @@ def _has_research_prior(row: dict[str, Any]) -> bool:
 
 
 def research_status_for_row(row: dict[str, Any]) -> str:
-    status = str(row.get("status") or "")
-    if status in BLOCKING_SERIES_STATUSES:
-        if carried_forward(row) or _has_research_prior(row):
-            return RESEARCH_STATUS_PREVIOUS
-        return RESEARCH_STATUS_UNAVAILABLE
-    if carried_forward(row) or (
-        status in VERIFIED_OBSERVATION_STATUSES and row.get("cadence_backstop_due")
-    ):
-        return RESEARCH_STATUS_PREVIOUS
-    if status in VERIFIED_OBSERVATION_STATUSES:
+    if release_verification(row) in {"current", "fixture"}:
         return RESEARCH_STATUS_CURRENT
-    if status in {"license_gap", "not_applicable", "calendar_unparsed"}:
-        if row.get("observation_period") and status == "calendar_unparsed":
-            return RESEARCH_STATUS_PREVIOUS
-        return RESEARCH_STATUS_UNAVAILABLE
+    if row.get("observation_period") or row.get("scored_period") or _has_research_prior(row):
+        return RESEARCH_STATUS_PREVIOUS
     return RESEARCH_STATUS_UNAVAILABLE
 
 
 def _attach_research_status(row: dict[str, Any]) -> dict[str, Any]:
     status_label = research_status_for_row(row)
     row["research_status"] = status_label
+    row["release_verification"] = release_verification(row)
     health = row.get("source_health")
     if isinstance(health, dict):
         merged = dict(health)

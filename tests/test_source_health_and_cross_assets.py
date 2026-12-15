@@ -73,8 +73,9 @@ class SourceHealthGateTests(unittest.TestCase):
         self.assertTrue(result["source_health"][0]["carried_forward"])
         self.assertFalse(result["source_health"][0]["blocks_new_risk"])
         macro = apply_macro_overlay({"macro_hard": {"notes": []}}, [row, ca])["macro_hard"]
-        self.assertIn("US", macro["fresh_countries"])
-        self.assertNotIn("US", macro["stale_countries"])
+        self.assertNotIn("US", macro["fresh_countries"])
+        self.assertIn("US", macro["stale_countries"])
+        self.assertEqual(macro["components"][0]["release_verification"], "source_check_failed")
 
     def test_due_release_still_fails_closed(self) -> None:
         row = annotate_row(

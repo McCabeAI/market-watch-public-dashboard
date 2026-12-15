@@ -8,6 +8,8 @@ import re
 from calendar import monthrange
 from datetime import date, datetime
 from typing import Any, Callable
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 
 from scripts.australia_housing_data import collect_australia_housing
 from scripts.macro_ingestion.calendar import latest_due_release
@@ -19,13 +21,10 @@ from scripts.macro_ingestion.au_labor_qa import (
 )
 from scripts.harvest_au_pmi import (
     PMI_LISTING_URL,
-    SEED_GUIDS,
-    choose_observations,
     discover_australia_listing,
-    is_flash_release,
     parse_release_artifact,
-    press_release_url,
 )
+from scripts.macro_ingestion.pmi import fetch_composite_pmi
 
 COUNTRY = "AU"
 
@@ -116,6 +115,27 @@ _ABS_REGISTRY_WORKBOOK_HREF_RE = re.compile(
     re.IGNORECASE,
 )
 _MONTHLY_PERIOD_RE = re.compile(r"(20\d{2})-(\d{2})")
+_QUARTERLY_PERIOD_RE = re.compile(r"(20\d{2})-Q([1-4])")
+_ABS_RELEASE_CLOCK_RE = re.compile(
+    r'Release date and time</div>\s*<div class="field__item">\s*'
+    r'(\d{1,2}/\d{1,2}/\d{4})\s+(\d{1,2}:\d{2}(?:am|pm))\s+(AEDT|AEST)',
+    re.IGNORECASE,
+)
+_ABS_REFERENCE_PERIOD_RE = re.compile(
+    r'Reference period</div>\s*<div class="field__item">\s*([A-Z][a-z]+ \d{4})\s*</div>',
+)
+_DISCOVER_ABS_WORKBOOK_IDS = {
+    "AU.Inflation.headline",
+    "AU.Inflation.underlying",
+    "AU.Labor.wages",
+    "AU.Activity.gdp_domestic_demand",
+    "AU.Activity.domestic_final_demand",
+    "AU.Consumer.income",
+    "AU.Consumer.spending",
+}
+# Backfill recent points from the verified workbook, with its publication date
+# as the vintage. Older values in that workbook may have been revised.
+_ABS_RECENT_WORKBOOK_POINTS = {"monthly": 4, "quarterly": 3}
 
 
 def _month_slug_sort_key(mon_slug: str, year: int) -> tuple[int, int] | None:
@@ -167,28 +187,60 @@ def choose_newest_abs_registry_workbook_url(
     return static_url
 
 
-def _resolve_workbook_url_from_registry(
+def _published_workbook_from_release(
     spec: dict[str, Any],
-    url: str,
+    workbook_url: str,
     *,
     opener: Callable[..., dict[str, Any]],
     timeout: float,
-) -> str:
-    registry_urls = list(spec.get("registry_urls") or [])
-    if not registry_urls or not url:
-        return url
-    listing_url = str(registry_urls[0])
+    now: datetime,
+) -> tuple[str, str, datetime] | None:
+    """Find the named workbook on the official release and verify its publication time."""
+    registry_urls = spec.get("registry_urls") or []
+    if not registry_urls:
+        return None
+    topic = str(registry_urls[0]).rstrip("/")
+    topic_url = urlsplit(topic)
+    if topic_url.scheme != "https" or topic_url.netloc != "www.abs.gov.au":
+        return None
     try:
-        page = opener(listing_url, timeout=timeout)
+        page = opener(f"{topic}/latest-release", timeout=timeout)
     except Exception:
-        # The pinned workbook remains the source when the landing page is down.
-        return url
+        return None
     if not isinstance(page, dict) or not page.get("ok"):
-        return url
+        return None
     html = (page.get("body") or b"").decode("utf-8", errors="replace")
-    workbook_name = url.rsplit("/", 1)[-1]
-    discovered = discover_abs_registry_workbook_urls(html, workbook_name=workbook_name)
-    return choose_newest_abs_registry_workbook_url(url, discovered)
+    clock = _ABS_RELEASE_CLOCK_RE.search(html)
+    reference = _ABS_REFERENCE_PERIOD_RE.search(html)
+    if clock is None or reference is None:
+        return None
+    try:
+        month = datetime.strptime(reference.group(1), "%B %Y")
+        released = datetime.strptime(
+            f"{clock.group(1)} {clock.group(2).upper()}", "%d/%m/%Y %I:%M%p"
+        ).replace(tzinfo=ZoneInfo("Australia/Sydney"))
+    except ValueError:
+        return None
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=ZoneInfo("UTC"))
+    if released.tzname() != clock.group(3).upper() or released > now:
+        return None
+
+    filename = workbook_url.rsplit("/", 1)[-1]
+    for url in discover_abs_registry_workbook_urls(html, workbook_name=filename):
+        if not url.startswith(f"{topic}/"):
+            continue
+        key = _workbook_url_month_key(url)
+        if key != (month.year, month.month):
+            continue
+        if spec.get("cadence") == "quarterly":
+            if month.month % 3 != 0:
+                continue
+            period = f"{month.year}-Q{month.month // 3}"
+        else:
+            period = month.strftime("%Y-%m")
+        return url, period, released
+    return None
 
 
 def _sha256(data: bytes) -> str:
@@ -435,11 +487,16 @@ def _national_accounts_workbook_url(url: str, series_id: str) -> str:
 
 
 def _month_slug_for_period(period: str) -> str | None:
-    match = _MONTHLY_PERIOD_RE.fullmatch(period.strip())
-    if not match:
+    value = period.strip()
+    match = _MONTHLY_PERIOD_RE.fullmatch(value)
+    quarter = _QUARTERLY_PERIOD_RE.fullmatch(value)
+    if match:
+        year, month = (int(part) for part in match.groups())
+    elif quarter:
+        year, number = (int(part) for part in quarter.groups())
+        month = number * 3
+    else:
         return None
-    year = int(match.group(1))
-    month = int(match.group(2))
     if month < 1 or month > 12:
         return None
     return f"{_ENGLISH_MONTH_SLUGS[month - 1]}-{year}"
@@ -452,8 +509,8 @@ def _resolve_abs_workbook_endpoint(
 ) -> tuple[str | None, str | None, bool]:
     """Return (url, expected_period, release_due_unresolved).
 
-    When a monthly release is due with a bound YYYY-MM period, resolve the official
-    `{mon-yyyy}` workbook URL. Otherwise keep the catalog static endpoint.
+    Resolve the official dated workbook URL for a bound month or quarter.
+    Otherwise keep the catalog static endpoint.
     """
     spec_id = str(spec.get("id") or "")
     static = spec.get("endpoint") or _CONTEXT_SERIES_ENDPOINTS.get(spec_id)
@@ -465,7 +522,7 @@ def _resolve_abs_workbook_endpoint(
         return static, None, False
 
     period = str(due.get("period") or "")
-    if not _MONTHLY_PERIOD_RE.fullmatch(period):
+    if not period:
         return static, None, False
 
     slug = _month_slug_for_period(period)
@@ -585,24 +642,23 @@ def _fetch_abs_workbook_series(
             error="missing_series_or_endpoint",
         )
 
-    if str(spec.get("id") or "") == "AU.Consumer.spending":
-        url = _resolve_workbook_url_from_registry(spec, url, opener=opener, timeout=timeout)
     url = _national_accounts_workbook_url(url, series_id)
-    # A landing page can name a later dated workbook than the last catalogued
-    # expected period. Score that workbook's month instead of the older schedule.
-    workbook_key = _workbook_url_month_key(url)
-    if (
-        expected_period
-        and workbook_key
-        and _MONTHLY_PERIOD_RE.fullmatch(expected_period)
-    ):
-        workbook_period = f"{workbook_key[0]}-{workbook_key[1]:02d}"
-        if workbook_period > expected_period:
-            expected_period = workbook_period
+    spec_id = str(spec.get("id") or "")
+    due = latest_due_release(spec, now) if now is not None else None
+    released = due["instant"] if due and expected_period else None
+    publisher_due_period = None
+    if now is not None and spec_id in _DISCOVER_ABS_WORKBOOK_IDS:
+        discovered = _published_workbook_from_release(
+            spec, url, opener=opener, timeout=timeout, now=now,
+        )
+        if discovered and (expected_period is None or discovered[1] >= expected_period):
+            url, expected_period, released = discovered
+            publisher_due_period = expected_period
 
     fetched = _fetch_workbook_bytes(url, opener=opener, timeout=timeout)
+    ledger_extra = {"publisher_due_period": publisher_due_period} if publisher_due_period else {}
     if not fetched.get("ok"):
-        return _base_payload(**{k: fetched[k] for k in fetched if k != "url"})
+        return _base_payload(**{k: fetched[k] for k in fetched if k != "url"}, ledger_extra=ledger_extra)
 
     cadence = str(spec.get("cadence") or "monthly")
     if cadence == "ceased":
@@ -646,6 +702,7 @@ def _fetch_abs_workbook_series(
                 error=(
                     f"release_due_stale_workbook:expected={expected_period}:observed={observed}"
                 ),
+                ledger_extra=ledger_extra,
                 raw_sha256=fetched.get("raw_sha256"),
                 body=fetched.get("body") or b"",
                 http_status=fetched.get("http_status"),
@@ -693,17 +750,34 @@ def _fetch_abs_workbook_series(
                     http_status=fetched.get("http_status"),
                 )
 
+    points = [point]
+    if released is not None:
+        release_day = released.astimezone(ZoneInfo("Australia/Sydney")).date().isoformat()
+        point["release_date"] = release_day
+        if spec_id in _DISCOVER_ABS_WORKBOOK_IDS:
+            older = [(period, value) for period, value in series if period < point["period"]]
+            for period, value in reversed(older[-(_ABS_RECENT_WORKBOOK_POINTS[cadence] - 1):]):
+                points.append({
+                    "period": period,
+                    "value": value,
+                    "transformation": transform,
+                    "revision_status": "revised",
+                    "latest_release_vintage": release_day,
+                    "source_url": url,
+                })
+
     extra: dict[str, Any] = {}
     if _is_labour_table1_workbook_url(url):
         extra["methodology_note"] = AU_LFS_MODERNISATION_METHODOLOGY_NOTE
 
     return _base_payload(
         ok=True,
-        points=[point],
+        points=points,
         vintage="latest_available",
         raw_sha256=fetched.get("raw_sha256"),
         http_status=fetched.get("http_status"),
         body=fetched.get("body") or b"",
+        ledger_extra=ledger_extra,
         **extra,
     )
 
@@ -743,143 +817,6 @@ def _fetch_housing_context(
         vintage="latest_available",
         raw_sha256=_sha256(repr(block).encode()),
         points=[],
-    )
-
-
-def _fetch_pmi(
-    spec: dict[str, Any],
-    *,
-    opener: Callable[..., dict[str, Any]],
-    now: datetime,
-    timeout: float,
-    flash_only: bool,
-    finals_only: bool,
-) -> dict[str, Any]:
-    attempted_urls: list[str] = []
-    listing = opener(spec.get("endpoint") or PMI_LISTING_URL, timeout=timeout)
-    listing_body = listing.get("body") or b""
-    if _looks_like_challenge(listing_body, expect="pdf") or listing.get("http_status") in {403, 202}:
-        return _base_payload(
-            ok=False,
-            status="license_gap",
-            challenge_page=True,
-            http_status=listing.get("http_status"),
-            error="pmi_listing_challenge",
-            raw_sha256=_sha256(listing_body) if listing_body else None,
-            body=listing_body,
-        )
-
-    html = listing_body.decode("utf-8", errors="replace") if listing_body else ""
-    discovered = discover_australia_listing(html) if html else []
-    guids: list[str] = []
-    for guid in SEED_GUIDS:
-        if guid not in guids:
-            guids.append(guid)
-    for row in discovered:
-        guid = row.get("guid")
-        if guid and guid not in guids:
-            guids.append(guid)
-
-    parsed_releases: list[dict[str, Any]] = []
-    last_body = listing_body
-    last_status = listing.get("http_status")
-
-    for guid in guids:
-        url = press_release_url(guid)
-        attempted_urls.append(url)
-        resp = opener(url, timeout=timeout)
-        body = resp.get("body") or b""
-        last_body = body or last_body
-        last_status = resp.get("http_status")
-        if _looks_like_challenge(body, expect="pdf"):
-            return _base_payload(
-                ok=False,
-                status="license_gap",
-                challenge_page=True,
-                http_status=resp.get("http_status"),
-                error="pmi_release_challenge",
-                raw_sha256=_sha256(body) if body else None,
-                body=body,
-            )
-        if body[:4] != b"%PDF":
-            continue
-        meta = parse_release_artifact(body)
-        flash = bool(meta.get("is_flash"))
-        if flash_only and not flash:
-            continue
-        if finals_only and flash:
-            continue
-        parsed_releases.append(
-            {
-                "source_url": url,
-                "release_date": meta.get("release_date"),
-                "reference_period": meta.get("reference_period"),
-                "composite_value": meta.get("composite_value"),
-                "is_flash": flash,
-                "restated_priors": meta.get("restated_priors"),
-                "body": body,
-            }
-        )
-
-    if not parsed_releases:
-        return _base_payload(
-            ok=False,
-            status="license_gap",
-            challenge_page=True,
-            http_status=last_status,
-            error="pmi_no_primary_pdf",
-            raw_sha256=_sha256(last_body) if last_body else None,
-            body=last_body,
-        )
-
-    retrieved_at = now.astimezone().isoformat()
-    chosen = choose_observations(
-        [
-            {
-                "source_url": rel["source_url"],
-                "release_date": rel.get("release_date"),
-                "reference_period": rel.get("reference_period"),
-                "composite_value": rel.get("composite_value"),
-                "is_flash": rel.get("is_flash"),
-                "restated_priors": rel.get("restated_priors"),
-            }
-            for rel in parsed_releases
-        ],
-        retrieved_at=retrieved_at,
-    )
-    if not chosen:
-        return _base_payload(
-            ok=False,
-            status="source_failed",
-            error="pmi_no_observation_in_window",
-            body=parsed_releases[-1].get("body") or b"",
-            raw_sha256=_sha256(parsed_releases[-1].get("body") or b""),
-        )
-
-    latest_period = sorted(chosen.keys())[-1]
-    obs = chosen[latest_period]
-    revision = obs.get("revision_status") or "final"
-    if flash_only:
-        revision = "flash"
-
-    point = {
-        "period": latest_period,
-        "value": float(obs["value"]),
-        "transformation": spec.get("transform"),
-        "revision_status": revision,
-        "source_url": obs.get("source_url"),
-    }
-    pdf_body = next(
-        (rel.get("body") for rel in parsed_releases if rel.get("source_url") == obs.get("source_url")),
-        parsed_releases[-1].get("body") or b"",
-    )
-    return _base_payload(
-        ok=True,
-        points=[point],
-        vintage="latest_available",
-        raw_sha256=_sha256(pdf_body),
-        http_status=200,
-        body=pdf_body,
     )
 
 
@@ -1020,11 +957,18 @@ def fetch_series(
     if spec.get("retrieval_method") == "existing_australia_housing_data":
         return _fetch_housing_context(spec, opener=opener, now=now, timeout=timeout)
 
-    if spec_id == "AU.Activity.business_surveys":
-        return _fetch_pmi(spec, opener=opener, now=now, timeout=timeout, flash_only=False, finals_only=True)
-
-    if spec_id == "AU.Activity.flash_composite_pmi":
-        return _fetch_pmi(spec, opener=opener, now=now, timeout=timeout, flash_only=True, finals_only=False)
+    if spec_id in {"AU.Activity.business_surveys", "AU.Activity.flash_composite_pmi"}:
+        return fetch_composite_pmi(
+            spec,
+            opener=opener,
+            now=now,
+            timeout=timeout,
+            country=COUNTRY,
+            flash=spec_id == "AU.Activity.flash_composite_pmi",
+            listing_url=PMI_LISTING_URL,
+            discover=discover_australia_listing,
+            parse=parse_release_artifact,
+        )
 
     max_period: str | None = None
     if spec_id in {"AU.Consumer.retail", "AU.Consumer.retail_ceased"}:

@@ -9,7 +9,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from scripts.macro_ingestion.calendar import latest_due_release, release_due as calendar_release_due
+from scripts.macro_ingestion.calendar import (
+    cadence_backstop_due,
+    latest_due_release,
+    next_scheduled_release,
+    release_due as calendar_release_due,
+)
 from scripts.macro_ingestion.contract import calibration_as_of, index_series_rows, load_catalog
 from scripts.macro_ingestion.retries import DEFAULT_ATTEMPTS
 from scripts.macro_ingestion.ledger import load_latest, write_ledger
@@ -23,6 +28,7 @@ from scripts.macro_ingestion.windows import cutoff_class
 from scripts.macro_ingestion.vintage import latest_period_in_store, load_store
 from scripts.market_watch_launch.contract import COUNTRIES, stage_receipt
 from scripts.market_watch_launch.lineage import stage_verified_lineage
+from scripts.run_state.identity import scored_reference_period
 from scripts.temperature_level import HISTORY_DIR, load_history
 
 _STAGE = "01_ingest"
@@ -113,9 +119,15 @@ def _enrich_row(
     due_info = latest_due_release(spec, when)
     due_period = str(due_info["period"]) if due_info and due_info.get("period") else None
     is_due = calendar_release_due(spec, when)
+    next_release = next_scheduled_release(spec, when)
 
     if observation_period is None and observations_dir is not None:
         store = load_store(country, observations_dir)
+        if transform == "mom_sa_pct_and_qoq_sa_pct":
+            store["observations"] = [
+                obs for obs in store.get("observations", [])
+                if scored_reference_period(series_id, str(obs.get("period") or ""))
+            ]
         observation_period = latest_period_in_store(store, obs_series, transform)
 
     row = {
@@ -126,6 +138,10 @@ def _enrich_row(
         "release_due": bool(is_due),
         "observation_period": observation_period,
         "due_period": due_period,
+        "due_release_at": _utc_iso(due_info["instant"]) if due_info else None,
+        "next_release_at": _utc_iso(next_release["instant"]) if next_release else None,
+        "next_release_period": next_release["period"] if next_release else None,
+        "checked_at": raw.get("checked_at"),
         "weight": spec.get("weight"),
         "provenance": provenance or raw.get("provenance"),
         "error": raw.get("error"),
@@ -134,6 +150,14 @@ def _enrich_row(
         row["release_due"] = False
         if observation_period and not row["due_period"]:
             row["due_period"] = observation_period
+    elif next_release is None and due_period:
+        # A historical slot stops being evidence that the publisher is up to date
+        # once the configured cadence has elapsed with no later slot on file.
+        row["release_schedule_exhausted"] = cadence_backstop_due(
+            {**spec, "release_rule": None},
+            latest_period=due_period,
+            when=when,
+        )
     mismatch = raw.get("contract_mismatch")
     if isinstance(mismatch, dict):
         row["contract_mismatch"] = mismatch
@@ -144,6 +168,10 @@ def _enrich_row(
         "raw_sha256",
         "attempt_history",
         "scheduler_events",
+        "source_period",
+        "source_release_date",
+        "source_url",
+        "publisher_due_period",
     ):
         if key in raw:
             row[key] = raw[key]
@@ -207,11 +235,14 @@ def _canonical_history_dir(root: Path) -> Path:
 
 
 def _row_fetch_attempts(row: dict[str, Any], *, configured_attempts: int = DEFAULT_ATTEMPTS) -> int:
+    reported = row.get("attempts")
+    if isinstance(reported, int):
+        return reported
     error = str(row.get("error") or "")
     status = str(row.get("status") or "")
-    if error == "budget_deferred":
+    if error in {"budget_deferred", "host_deferred"}:
         return 0
-    if status in {"incomplete_country", "calendar_unparsed"} and not error:
+    if status == "incomplete_country":
         return 0
     return configured_attempts
 
@@ -325,6 +356,10 @@ def _build_source_matrix(
                 "error": error,
                 "attempts": row.get("attempts", _row_fetch_attempts(row)),
                 "endpoint": spec.get("endpoint") if spec else None,
+                "source_url": row.get("source_url"),
+                "source_period": row.get("source_period"),
+                "observation_period": row.get("observation_period"),
+                "due_period": row.get("due_period"),
                 "http_403": "HTTP 403" in error_text,
             }
         )

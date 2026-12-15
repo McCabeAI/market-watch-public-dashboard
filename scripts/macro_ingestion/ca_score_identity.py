@@ -116,6 +116,10 @@ def _raw_file_for_sha256(raw_dir: Path, raw_sha256: str) -> Path | None:
 
 
 def _vector_values_for_period(payload: Any, period: str) -> dict[int, float]:
+    # Full-table CSV fallback stores an extract with the archive hash and
+    # publication time. Its vector rows use the same schema as WDS.
+    if isinstance(payload, dict) and "archive_sha256" in payload:
+        payload = payload.get("vectors")
     blocks = payload if isinstance(payload, list) else [payload]
     out: dict[int, float] = {}
     for block in blocks:

@@ -38,7 +38,7 @@ LISTING_ROW_RE = re.compile(
 )
 GUID_RE = re.compile(r"/PressRelease/([a-f0-9]{32})", re.IGNORECASE)
 EMBARGO_RE = re.compile(
-    r"Embargoed until\s+0930\s+EDT\s+(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})",
+    r"Embargoed until\s+0930\s+E[DS]T\s+(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})",
     re.IGNORECASE,
 )
 HEADLINE_MONTH_RE = re.compile(
@@ -66,14 +66,26 @@ GUID_TO_LOCAL_PDF = {
     "b28d51a7ae54422e9e991e6ea2b06643": RAW_DIR / "sp_canada_composite_2026-07.pdf",
     "8b925a72bf154a35becc7364eb6e7e58": RAW_DIR / "sp_canada_composite_2026-08.pdf",
 }
+COMPOSITE_LABEL = (
+    r"\b(?:S&P Global Canada Composite PMI(?:\s*[®*])?(?:\s+Output Index)?"
+    r"|Composite (?:PMI )?Output Index)(?:\s*[®*])?"
+)
 COMPOSITE_VALUE_RE = re.compile(
-    r"S&P Global Canada Composite PMI.{0,400}?"
-    r"(?:recorded|recording|registering|registered)\s+(\d+(?:\.\d+)?)",
+    COMPOSITE_LABEL
+    # Keep the value in the composite clause. The document prominently displays
+    # the Services PMI elsewhere and often quotes a prior value first.
+    + r"(?:(?![.?!]\s|(?:compared to|down from|up from)\s*\d).){0,180}?"
+    r"(?:[:=]|record(?:ed|ing)|register(?:ed|ing)|post(?:ed|ing)"
+    r"|(?:fell|rose|declined|increased|decreased|edged (?:up|down))\s+to)"
+    r"\s*(\d+(?:\.\d+)?)\b",
     re.IGNORECASE | re.DOTALL,
 )
-COMPOSITE_VALUE_ALT_RE = re.compile(
-    r"Composite PMI Output Index\*?\s+recorded\s+(\d+(?:\.\d+)?)",
-    re.IGNORECASE,
+COMPOSITE_FOLLOWING_PRIOR_RE = re.compile(
+    COMPOSITE_LABEL
+    + r"\s+(?:fell|rose|declined|increased|decreased)"
+    r"\s+from\s+\d+(?:\.\d+)?(?:\s+in\s+\w+)?"
+    r"\s+to\s+(\d+(?:\.\d+)?)\b",
+    re.IGNORECASE | re.DOTALL,
 )
 
 MONTH_MAP = {
@@ -281,7 +293,7 @@ def parse_headline_reference_period(text: str) -> str | None:
 
 
 def parse_composite_output_index(text: str) -> float | None:
-    for pattern in (COMPOSITE_VALUE_RE, COMPOSITE_VALUE_ALT_RE):
+    for pattern in (COMPOSITE_FOLLOWING_PRIOR_RE, COMPOSITE_VALUE_RE):
         match = pattern.search(text)
         if match:
             return float(match.group(1))

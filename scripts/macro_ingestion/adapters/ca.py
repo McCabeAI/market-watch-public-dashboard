@@ -5,10 +5,12 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timezone
+from math import isfinite
 from typing import Any, Callable
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 from scripts.canada_energy_data import (
     AER_OIL_UNITS,
@@ -33,6 +35,9 @@ from scripts.harvest_ca_pmi import (
     parse_release_artifact,
 )
 from scripts.macro_source_refresh import parse_statcan_vector_payload
+from scripts.macro_ingestion.adapters.ca_cpi_bulk import fetch_cpi_csv
+from scripts.macro_ingestion.calendar import latest_due_release
+from scripts.macro_ingestion.pmi import fetch_composite_pmi
 from scripts.macro_ingestion.runner import live_opener
 from scripts.temperature_level import month_before
 
@@ -44,6 +49,7 @@ STATCAN_WDS_URL = (
 
 # Vectors proven in data/temperature_history/ca.json (not guessed).
 _TRIM_MEDIAN_VECTOR_IDS = (108785715, 108785714)
+_CPI_SCORE_IDS = {"CA.Inflation.headline", "CA.Inflation.underlying"}
 # Published q/q percent series (not levels) on StatCan WDS.
 _DIRECT_QOQ_VECTOR_IDS = frozenset({1594571755, 1594571783})
 
@@ -130,7 +136,7 @@ def _statcan_wds_fetch(
             return {
                 "ok": False,
                 "url": url,
-                "http_status": None,
+                "http_status": exc.code if isinstance(exc, HTTPError) else None,
                 "body": b"",
                 "error": str(exc),
             }
@@ -428,6 +434,123 @@ def _payload_ok(
     }
 
 
+def _statcan_cpi_points(
+    spec: dict[str, Any],
+    vectors: dict[int, list[dict[str, Any]]],
+    *,
+    source_url: str,
+    cutoff: datetime,
+    archive_vintage: datetime | None = None,
+) -> list[dict[str, Any]]:
+    series_id = spec["series_id"]
+    vector_ids = _vector_ids_for_spec(spec)
+    local = ZoneInfo("America/Toronto")
+    cutoff_day = cutoff.astimezone(local).date().isoformat()
+    due = latest_due_release(spec, cutoff)
+    expected_period = due.get("period") if due else None
+    levels = {vid: dict(_levels_monthly(vectors.get(vid, []))) for vid in vector_ids}
+    if not all(levels.values()):
+        raise ValueError("missing one or more required CPI vectors")
+    if any(
+        not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", period)
+        or not isfinite(value)
+        or (series_id != "CPI_trim_and_median_yoy" and value <= 0)
+        for monthly in levels.values()
+        for period, value in monthly.items()
+    ):
+        raise ValueError("malformed CPI observation")
+    latest_periods = {max(monthly) for monthly in levels.values()}
+    if len(latest_periods) != 1:
+        raise ValueError("CPI vectors have different latest reference periods")
+    latest = latest_periods.pop()
+    if expected_period and latest < expected_period:
+        raise ValueError(f"stale CPI release: expected {expected_period}, observed {latest}")
+    if latest >= cutoff_day[:7] or (expected_period and latest > expected_period):
+        raise ValueError(f"CPI release {latest} is outside the published release calendar as of cutoff")
+
+    # Revisit the previous two releases so missed months or publisher revisions
+    # can fill their original periods. The latest archive is never first-vintage
+    # proof for any older observation.
+    common = sorted(set.intersection(*(set(monthly) for monthly in levels.values())))
+    points = []
+    for period in common[-3:]:
+        if series_id == "CPI_trim_and_median_yoy":
+            value = sum(monthly[period] for monthly in levels.values()) / len(vector_ids)
+        else:
+            monthly = levels[vector_ids[0]]
+            headline = _yoy_from_monthly_levels(sorted((m, v) for m, v in monthly.items() if m <= period))
+            if not headline:
+                if period == latest:
+                    raise ValueError("headline CPI missing year-ago index")
+                continue
+            _, value = headline
+
+        inputs = {period}
+        if series_id != "CPI_trim_and_median_yoy":
+            inputs.add(f"{int(period[:4]) - 1:04d}{period[4:]}")
+        vintages = []
+        if not archive_vintage:
+            for vid in vector_ids:
+                for wire_point in vectors[vid]:
+                    raw = wire_point.get("releaseTime")
+                    if not raw or _month_period(str(wire_point.get("refPer") or "")) not in inputs:
+                        continue
+                    instant = datetime.fromisoformat(raw)
+                    vintages.append(instant.replace(tzinfo=local) if instant.tzinfo is None else instant)
+        vintage_at = archive_vintage or max(vintages, default=None)
+        if vintage_at and vintage_at > cutoff:
+            raise ValueError(f"CPI vintage {vintage_at.isoformat()} is after cutoff")
+        vintage = vintage_at.astimezone(local).date().isoformat() if vintage_at else None
+        first_release = due["instant"].astimezone(local).date().isoformat() if due and period == expected_period else None
+        current = period == latest and (not vintage or first_release == vintage)
+        point = _make_point(
+            period, value, transform=spec["transform"], source_url=source_url,
+            revision_status="final" if current else "revised",
+        )
+        if current and first_release:
+            point["release_date"] = first_release
+        if vintage:
+            point["latest_release_vintage"] = vintage
+        points.append(point)
+    return points
+
+
+def _fetch_statcan_cpi(
+    spec: dict[str, Any], *, opener: Callable[..., dict[str, Any]], now: datetime, timeout: float
+) -> dict[str, Any]:
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    vector_ids = _vector_ids_for_spec(spec)
+    fetched = _statcan_wds_fetch(vector_ids, opener=opener, timeout=timeout, latest_n=15)
+    wds_error = fetched.get("error") or "statcan_wds_failed"
+    if fetched.get("ok"):
+        try:
+            body = fetched["body"]
+            url = str(spec.get("endpoint") or STATCAN_WDS_URL)
+            points = _statcan_cpi_points(
+                spec, _wds_points_by_vector(json.loads(body)), source_url=url, cutoff=now
+            )
+            return _payload_ok(body=body, http_status=fetched.get("http_status"), points=points, source_url=url)
+        except (KeyError, TypeError, ValueError) as exc:
+            wds_error = str(exc)
+
+    try:
+        vectors, evidence, url, vintage = fetch_cpi_csv(
+            vector_ids, now=now, opener=None if opener is live_opener else opener, timeout=timeout
+        )
+        points = _statcan_cpi_points(
+            spec, vectors, source_url=url, cutoff=now, archive_vintage=vintage
+        )
+        return _payload_ok(body=evidence, http_status=200, points=points, source_url=url)
+    except (KeyError, ValueError) as exc:
+        return {
+            "ok": False,
+            "status": "source_failed",
+            "error": f"StatCan CPI WDS: {wds_error}. CSV fallback: {exc}",
+            "http_status": fetched.get("http_status"),
+        }
+
+
 def _fetch_statcan_series(
     spec: dict[str, Any],
     *,
@@ -497,84 +620,6 @@ def _opener_bytes(
     if not result.get("ok"):
         return None, result.get("http_status"), result.get("error") or "fetch_failed"
     return result.get("body") or b"", result.get("http_status"), None
-
-
-def _fetch_sp_global_pmi(
-    spec: dict[str, Any],
-    *,
-    opener: Callable[..., dict[str, Any]],
-    timeout: float,
-) -> dict[str, Any]:
-    body, http_status, err = _opener_bytes(opener, PMI_LISTING_URL, timeout=timeout)
-    if body is None:
-        return {
-            "ok": False,
-            "status": "license_gap",
-            "error": err or "pmi_listing_unreachable",
-            "http_status": http_status,
-            "challenge_page": http_status in {403, 202, 401},
-        }
-    if b"releaseTitle" not in body and body[:4] != b"%PDF":
-        return {
-            "ok": False,
-            "status": "license_gap",
-            "error": "pmi_listing_challenge_or_empty",
-            "http_status": http_status,
-            "challenge_page": True,
-            "raw_sha256": _sha256(body),
-            "body": body,
-        }
-    listing = body.decode("utf-8", errors="replace")
-    rows = discover_canada_services_listing(listing)
-    if not rows:
-        return {
-            "ok": False,
-            "status": "license_gap",
-            "error": "no_canada_services_pmi_in_listing",
-            "http_status": http_status,
-            "raw_sha256": _sha256(body),
-            "body": body,
-        }
-    latest = rows[0]
-    pdf_body, pdf_status, pdf_err = _opener_bytes(
-        opener, latest["source_url"], timeout=timeout
-    )
-    if pdf_body is None or pdf_body[:4] != b"%PDF":
-        return {
-            "ok": False,
-            "status": "license_gap",
-            "error": pdf_err or "pmi_press_release_not_pdf",
-            "http_status": pdf_status or http_status,
-            "challenge_page": True,
-            "raw_sha256": _sha256(pdf_body or body),
-            "body": pdf_body or body,
-        }
-    parsed = parse_release_artifact(pdf_body)
-    period = parsed.get("reference_period")
-    value = parsed.get("composite_value")
-    if not period or value is None:
-        return {
-            "ok": False,
-            "status": "source_failed",
-            "error": "pmi_pdf_missing_composite_value",
-            "http_status": pdf_status,
-            "raw_sha256": _sha256(pdf_body),
-            "body": pdf_body,
-        }
-    transform = str(spec.get("transform") or "diffusion_index")
-    point = _make_point(
-        str(period),
-        float(value),
-        transform=transform,
-        source_url=latest["source_url"],
-        revision_status="final",
-    )
-    return _payload_ok(
-        body=pdf_body,
-        http_status=pdf_status,
-        points=[point],
-        source_url=latest["source_url"],
-    )
 
 
 def _fetch_housing_nhpi(
@@ -852,7 +897,17 @@ def fetch_series(
         "s_p_global_services_pmi_pdf_composite_section",
         "existing_harvest_ca_pmi",
     } or str(spec.get("series_id") or "") == "SP_GLOBAL_CA_COMPOSITE":
-        return _fetch_sp_global_pmi(spec, opener=opener, timeout=timeout)
+        return fetch_composite_pmi(
+            spec,
+            opener=opener,
+            now=now,
+            timeout=timeout,
+            country=COUNTRY,
+            flash=False,
+            listing_url=PMI_LISTING_URL,
+            discover=discover_canada_services_listing,
+            parse=parse_release_artifact,
+        )
 
     if method == "statcan_wds_vectors":
         if spec.get("series_id") is None:
@@ -862,6 +917,8 @@ def fetch_series(
                 "error": f"{spec_id}: vector id unpinned in catalog fragment",
                 "http_status": None,
             }
+        if spec_id in _CPI_SCORE_IDS:
+            return _fetch_statcan_cpi(spec, opener=opener, now=now, timeout=timeout)
         return _fetch_statcan_series(spec, opener=opener, timeout=timeout)
 
     return {

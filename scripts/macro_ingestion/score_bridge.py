@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from scripts.macro_ingestion.ca_score_identity import expand_equal_mean_points
 from scripts.macro_ingestion.canonical_bridge import merge_scored_points, persist_if_changed
 from scripts.macro_ingestion.semantic_guards import (
     is_nz_employment_qoq_point,
@@ -182,10 +183,13 @@ def recompute_scores_after_observation(
     working_histories = histories if histories is not None else load_history(history_dir)
 
     if points is None:
-        obs_dir = observations_dir or OBSERVATIONS_DIR
-        points = points_from_observation_stores(observations_dir=obs_dir, checked_at=stamp)
+        observations_dir = observations_dir or OBSERVATIONS_DIR
+        points = points_from_observation_stores(observations_dir=observations_dir, checked_at=stamp)
     else:
         points = _filter_semantically_valid_points(list(points))
+
+    if observations_dir is not None:
+        points = expand_equal_mean_points(points, observations_dir=observations_dir, checked_at=stamp)
 
     merge_result = merge_scored_points(working_histories, cal, points, checked_at=stamp)
 

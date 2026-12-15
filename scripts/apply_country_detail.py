@@ -32,6 +32,9 @@ from scripts.country_detail.render import (
 )
 from scripts.country_registry import dashboard_keys, load_country_registry, stale_after_days
 from scripts.market_watch_launch.publication_issues import record_diagnostic
+from scripts.overnight.errors import SchemaError
+from scripts.overnight.publish import load_assembled
+from scripts.overnight.store import OvernightStore
 from scripts.country_detail.temperature_history_panel import temperature_chart_script
 from scripts.temperature_level import load_calibration, load_history, load_state
 from scripts.temperature_trends import (
@@ -68,6 +71,18 @@ def _scores_path(root: Path) -> Path:
 def _ny_today() -> str:
     """Calendar day in America/New_York for the dashboard card clock."""
     return datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+
+
+def _published_release_checks(root: Path) -> list[dict]:
+    try:
+        dataset = load_assembled(OvernightStore(root=root))
+    except (OSError, ValueError, SchemaError):
+        return []
+    macro = ((dataset or {}).get("core") or {}).get("macro_hard") or {}
+    return [
+        row for row in macro.get("components") or []
+        if isinstance(row, dict) and row.get("role") == "scored" and row.get("release_verification")
+    ]
 
 
 def load_country_detail_context(
@@ -107,6 +122,7 @@ def load_country_detail_context(
         "projection": projection,
         "attention": attention,
         "scores": scores,
+        "release_checks": _published_release_checks(root),
         "score_windows": _score_windows(root, scores),
     }
 
@@ -203,6 +219,7 @@ def render_dashboard_sections(
                 policy_meetings=meetings,
                 stir_strips=stir,
                 temperature_view=_temperature_view_for_country(paths_doc, snapshots, names, code),
+                release_checks=ctx.get("release_checks"),
             )
         except Exception as exc:
             if errors is None:
@@ -433,6 +450,7 @@ def apply_country_detail(
                     policy_meetings=meetings,
                     stir_strips=stir,
                     temperature_view=_temperature_view_for_country(paths_doc, snapshots, names, code),
+                    release_checks=ctx.get("release_checks"),
                 )
             except Exception as exc:
                 render_errors[code] = f"{type(exc).__name__}: {exc}"
