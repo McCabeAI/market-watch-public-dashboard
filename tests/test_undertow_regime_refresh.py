@@ -103,21 +103,33 @@ class RegimeRefreshTests(unittest.TestCase):
         self.assertFalse(result['failed'])
         self.assertEqual(result['files']['vint_pcepilfe']['rows'], 13)
 
-    def test_alfred_caps_old_gap_retries_and_keeps_polling_new_vintages(self):
-        old, new = '2021-01-31', '2026-11-30'
+    def test_alfred_backs_off_old_gaps_and_keeps_polling_new_vintages(self):
+        old = [f'2021-{month:02d}-28' for month in range(1, 9)]
+        new = '2026-11-30'
         requests = []
 
-        def missing(url, destination, tries, timeout):
-            requests.append(url.rsplit('=', 1)[1].split(','))
-            return False
+        def incomplete(url, destination, tries, timeout):
+            chunk = url.rsplit('=', 1)[1].split(',')
+            requests.append((chunk, timeout))
+            if chunk == [new]:
+                return False
+            Path(destination).write_text('observation_date,PCEPILFE_20200131\n2020-01-01,100\n')
+            return True
 
-        with patch.object(regime_us, 'get', missing), patch.object(
-            regime_us, 'month_ends', return_value=[old, new]
+        with patch.object(regime_us, 'get', incomplete), patch.object(
+            regime_us, 'month_ends', return_value=[*old, new]
         ), patch.object(regime_us.time, 'sleep'):
             for day in range(15, 19):
                 report = regime_us.main(self.root, ['vint_pcepilfe'], refresh=self.refresh(date(2026, 12, day)))
-        self.assertEqual(requests, [[old, new], [old, new], [old, new], [new]])
-        self.assertIn('1 older gaps exhausted', report['failed']['vint_pcepilfe_dates'])
+            self.assertIn('8 old gaps awaiting monthly retry', report['failed']['vint_pcepilfe_dates'])
+            self.assertIn('8 date missing from response', report['failed']['vint_pcepilfe_dates'])
+            self.assertIn('1 request failed', report['failed']['vint_pcepilfe_dates'])
+            regime_us.main(self.root, ['vint_pcepilfe'], refresh=self.refresh(date(2027, 1, 16)))
+        self.assertEqual(
+            requests, [([*old, new], 10), ([new], 25), (old[:6], 25), (old[6:], 25),
+                       ([new], 25), (old[:6], 25), (old[6:], 25), ([new], 25),
+                       ([new], 25), (old[:6], 25), (old[6:], 25)]
+        )
         self.assertFalse((self.root / 'regime/us/vint_pcepilfe.csv').exists())
 
     def test_statcan_daily_metadata_drives_refresh_and_retains_good_extract(self):

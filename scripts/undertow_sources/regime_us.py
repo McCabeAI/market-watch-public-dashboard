@@ -169,9 +169,14 @@ def main(hist, only=None, *, refresh=None):
             recent = (as_of - timedelta(days=93)).isoformat()
             day = as_of.isoformat()
 
-            def eligible(vintage):
+            def deferred(vintage):
                 state = attempts.get(vintage, {})
-                return state.get('last') != day and (vintage >= recent or state.get('count', 0) < 3)
+                return vintage < recent and state.get('count', 0) >= 3 and (
+                    as_of - date.fromisoformat(state['last'])
+                ).days < 30
+
+            def eligible(vintage):
+                return attempts.get(vintage, {}).get('last') != day and not deferred(vintage)
 
             def save_vintages():
                 F.write_csv(path, ['vintage', 'ref', 'value'], [
@@ -179,26 +184,54 @@ def main(hist, only=None, *, refresh=None):
                     for ref, value in sorted(storage[v].items())
                 ])
 
+            def parse_vintages(p, chunk):
+                with open(p, encoding='utf-8-sig', newline='') as f:
+                    rows = list(csv.reader(f, strict=True))
+                if not rows or not rows[0] or rows[0][0] not in ('observation_date', 'DATE'):
+                    raise ValueError('invalid ALFRED CSV header')
+                parsed = {}
+                for j, col in enumerate(rows[0][1:], start=1):
+                    match = re.fullmatch(re.escape(sid) + r'_(\d{4})(\d{2})(\d{2})', col)
+                    if not match:
+                        continue
+                    vintage = '-'.join(match.groups())
+                    if vintage not in chunk:
+                        continue
+                    obs = [(r[0][:7], r[j]) for r in rows[1:] if len(r) > j and r[j] not in ('', '.')]
+                    if obs and all(re.fullmatch(r'\d{4}-\d{2}', ref) and math.isfinite(float(value))
+                                   for ref, value in obs):
+                        parsed[vintage] = dict(obs[-KEEP:])
+                return parsed
+
             requested = [v for v in gaps if eligible(v)]
-            for i in range(0, len(requested), 12):
-                chunk = requested[i:i + 12]
-                p = os.path.join(tmp, 'alf.csv')
-                ok = get(ALFRED % (','.join([sid] * len(chunk)), ','.join(chunk)), p, 1, 10)
-                if ok:
-                    with open(p, encoding='utf-8-sig', newline='') as f:
-                        rows = list(csv.reader(f))
-                    if rows and rows[0] and rows[0][0] in ('observation_date', 'DATE'):
-                        for j, col in enumerate(rows[0][1:], start=1):
-                            match = re.fullmatch(re.escape(sid) + r'_(\d{4})(\d{2})(\d{2})', col)
-                            if not match:
-                                continue
-                            vintage = '-'.join(match.groups())
-                            if vintage not in chunk:
-                                continue
-                            obs = [(r[0][:7], r[j]) for r in rows[1:] if len(r) > j and r[j] not in ('', '.')]
-                            if obs and all(re.fullmatch(r'\d{4}-\d{2}', ref) and math.isfinite(float(value))
-                                           for ref, value in obs):
-                                storage[vintage] = dict(obs[-KEEP:])
+            resuming = bool(storage or attempts)
+            if resuming:
+                # Fetch new month-ends before retrying historical gaps.
+                requested = sorted(requested, key=lambda v: (v < recent, v in attempts, v))
+            while requested:
+                retry = requested[0] in attempts
+                size = 6 if retry else 12
+                timeout = 25 if retry else 10
+                chunk = requested[:size]
+                older = chunk[0] < recent
+                for index, vintage in enumerate(chunk):
+                    same_attempt = (vintage in attempts) == retry
+                    same_priority = not resuming or (vintage < recent) == older
+                    if not (same_attempt and same_priority):
+                        chunk = chunk[:index]
+                        break
+                requested = requested[len(chunk):]
+                path_tmp = os.path.join(tmp, 'alf.csv')
+                url = ALFRED % (','.join([sid] * len(chunk)), ','.join(chunk))
+                reason = 'request failed'
+                if get(url, path_tmp, 1, timeout):
+                    try:
+                        parsed = parse_vintages(path_tmp, chunk)
+                    except (ValueError, csv.Error, UnicodeError):
+                        reason = 'invalid CSV'
+                    else:
+                        storage.update(parsed)
+                        reason = 'date missing from response'
                 if any(v in storage for v in chunk):
                     save_vintages()
                 if refresh is not None:
@@ -207,15 +240,19 @@ def main(hist, only=None, *, refresh=None):
                             attempts.pop(vintage, None)
                         else:
                             count = attempts.get(vintage, {}).get('count', 0) + 1
-                            attempts[vintage] = {'last': day, 'count': count}
+                            attempts[vintage] = {'last': day, 'count': count, 'reason': reason}
                     F.write_json(mp, man)
                 time.sleep(0.3)
             missing = [v for v in gaps if v not in storage]
             if missing:
-                exhausted = sum(v < recent and attempts.get(v, {}).get('count', 0) >= 3 for v in missing)
+                reasons = {}
+                for vintage in missing:
+                    reason = attempts.get(vintage, {}).get('reason', 'no recorded attempt')
+                    reasons[reason] = reasons.get(reason, 0) + 1
+                details = ', '.join(f'{n} {reason}' for reason, n in sorted(reasons.items()))
                 man['failed']['vint_%s_dates' % sid.lower()] = (
-                    f'{len(missing)} month-ends unavailable ({missing[0]} to {missing[-1]}), '
-                    f'{exhausted} older gaps exhausted automatic retries'
+                    f'{len(missing)} unavailable month-ends ({missing[0]} to {missing[-1]}), '
+                    f'{sum(map(deferred, missing))} old gaps awaiting monthly retry ({details})'
                 )
             if not storage:
                 raise ValueError('no valid ALFRED vintage observations')
