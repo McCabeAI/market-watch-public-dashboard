@@ -9,7 +9,8 @@ file (the Fed staff's own estimate, benchmark only), and FOMC meeting dates from
 Nothing here is a model: it only stores what was published.
 Uses a plain client UA (FRED resets HTTP/2 for browser strings). Polite: one request at a time, short sleeps.
 """
-import csv, io, json, os, re, subprocess, sys, time, tempfile
+import csv, io, json, math, os, re, subprocess, sys, time, tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 from scripts.undertow_sources import fetch as F
 from datetime import date, timedelta
@@ -60,28 +61,95 @@ def month_ends(start, end):
         out.append(d.isoformat()); y, m = ny, nm
 
 
-def main(hist, only=None):
+def main(hist, only=None, *, refresh=None):
     dst = os.path.join(hist, 'regime', 'us'); fdir = os.path.join(dst, 'fred'); os.makedirs(fdir, exist_ok=True)
-    man = {'pulled': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': {}, 'failed': {}}
+    man = {'pulled': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': {}, 'failed': {}, 'vintage_attempts': {}}
     scratch = tempfile.TemporaryDirectory(prefix='datamap_us')
     tmp = scratch.name
 
+    mp = os.path.join(dst, 'manifest.json')
+    if refresh is not None and os.path.isfile(mp):
+        with open(mp, encoding='utf-8') as f:
+            previous = json.load(f)
+        man['files'].update(previous['files'])
+        man['failed'].update(previous.get('failed', {}))
+        man['vintage_attempts'].update(previous.get('vintage_attempts', {}))
+
+    def related(name, key):
+        return key == name or key.startswith(name + '_') or (
+            name == 'decisions' and key.startswith('fomc_')
+        )
+
+    def due(name):
+        if refresh is None or name not in man['files'] or any(related(name, k) for k in man['failed']):
+            return True
+        if name.startswith('fred_'):
+            path = os.path.join(fdir, name.removeprefix('fred_') + '.csv')
+        else:
+            path = os.path.join(dst, ('decisions_raw' if name == 'decisions' else name) + '.csv')
+        if not os.path.isfile(path):
+            return True
+        # These discontinued FRED series have no new releases.
+        interval = 36500 if name == 'greenbook_gap' else 90 if name in {
+            'fred_DFEDTAR', 'fred_PPILFE', 'fred_TWEXBMTH',
+        } else 1
+        return refresh.should_run(f'regime/us/{name}', interval_days=interval)
+
     def step(name, fn):
-        man['files'].pop(name, None)
+        if not due(name):
+            return
+        key = f'regime/us/{name}'
+        for error in list(man['failed']):
+            if related(name, error):
+                man['failed'].pop(error)
         try:
-            n, last = fn(); man['files'][name] = {'rows': n, 'last': last}; print('ok', name, n, last, flush=True)
+            n, last = fn()
+            man['files'][name] = {'rows': n, 'last': last}
+            if refresh is not None and not any(related(name, k) for k in man['failed']):
+                refresh.record(key, [n, last])
+            print('ok', name, n, last, flush=True)
         except Exception as e:
-            man['failed'][name] = repr(e)[:200]; print('FAILED', name, repr(e)[:200], flush=True)
+            man['failed'][name] = repr(e)[:200]
+            print('FAILED', name, repr(e)[:200], flush=True)
+        F.write_json(mp, man)
+
 
     def fred(sid):
         def go():
             p = os.path.join(tmp, sid + '.csv')
-            if not get(FRED % sid, p): raise RuntimeError('download failed ' + sid)
-            txt = open(p, encoding='utf-8-sig').read()
-            if not txt.startswith('observation_date'): raise RuntimeError('not a FRED csv ' + sid)
-            rows = [r for r in csv.reader(io.StringIO(txt))][1:]; rows = [r for r in rows if len(r) == 2 and r[1] not in ('', '.')]
-            F.write_csv(os.path.join(fdir, sid + '.csv'), ['date', 'value'], rows)
-            return len(rows), rows[-1][0]
+            path = os.path.join(fdir, sid + '.csv')
+            previous = {}
+            if refresh is not None and os.path.isfile(path):
+                with open(path, encoding='utf-8', newline='') as f:
+                    previous = {r['date']: r['value'] for r in csv.DictReader(f)}
+            url = FRED % sid
+            if previous:
+                start = date.fromisoformat(max(previous)) - timedelta(days=5 * 366)
+                url = url.replace('1960-01-01', max(start.isoformat(), '1960-01-01'))
+            if not get(url, p): raise RuntimeError('download failed ' + sid)
+            with open(p, encoding='utf-8-sig', newline='') as f:
+                reader = csv.reader(f, strict=True)
+                if next(reader, None) != ['observation_date', sid]:
+                    raise ValueError('unexpected FRED series ' + sid)
+                rows = {}
+                for row in reader:
+                    obs_date, value = row
+                    if date.fromisoformat(obs_date).isoformat() != obs_date or obs_date in rows:
+                        raise ValueError('invalid or duplicate FRED date ' + obs_date)
+                    if value in ('', '.'):
+                        continue
+                    if not math.isfinite(float(value)):
+                        raise ValueError('non-finite FRED observation ' + sid)
+                    rows[obs_date] = value
+            if not rows:
+                raise ValueError('missing or truncated FRED observations ' + sid)
+            if previous:
+                overlap = {day for day in previous if day >= start.isoformat()}
+                if min(rows) > min(overlap) or max(previous) not in rows or len(overlap.intersection(rows)) < len(overlap) * 0.9:
+                    raise ValueError('missing or truncated FRED observations ' + sid)
+            previous.update(rows)
+            F.write_csv(path, ['date', 'value'], sorted(previous.items()))
+            return len(previous), max(previous)
         return go
 
     def vintages(sid, first):
@@ -95,36 +163,100 @@ def main(hist, only=None):
                 with open(path, encoding='utf-8-sig', newline='') as f:
                     for r in csv.DictReader(f):
                         storage.setdefault(r['vintage'], {})[r['ref']] = r['value']
-            requested = [d for d in month_ends(first, date.today()) if d not in storage]
-            for i in range(0, len(requested), 12):
-                chunk = requested[i:i + 12]
-                p = os.path.join(tmp, 'alf.csv')
-                ok = get(ALFRED % (','.join([sid] * len(chunk)), ','.join(chunk)), p, 1, 10)
-                if not ok:
-                    continue
+            as_of = refresh.today if refresh is not None else date.today()
+            gaps = [d for d in month_ends(first, as_of) if d not in storage]
+            attempts = man['vintage_attempts'].setdefault(sid, {})
+            recent = (as_of - timedelta(days=93)).isoformat()
+            day = as_of.isoformat()
+
+            def deferred(vintage):
+                state = attempts.get(vintage, {})
+                return vintage < recent and state.get('count', 0) >= 3 and (
+                    as_of - date.fromisoformat(state['last'])
+                ).days < 30
+
+            def eligible(vintage):
+                return attempts.get(vintage, {}).get('last') != day and not deferred(vintage)
+
+            def save_vintages():
+                F.write_csv(path, ['vintage', 'ref', 'value'], [
+                    (v, ref, value) for v in sorted(storage)
+                    for ref, value in sorted(storage[v].items())
+                ])
+
+            def parse_vintages(p, chunk):
                 with open(p, encoding='utf-8-sig', newline='') as f:
-                    rows = list(csv.reader(f))
+                    rows = list(csv.reader(f, strict=True))
                 if not rows or not rows[0] or rows[0][0] not in ('observation_date', 'DATE'):
-                    continue
+                    raise ValueError('invalid ALFRED CSV header')
+                parsed = {}
                 for j, col in enumerate(rows[0][1:], start=1):
-                    m = re.fullmatch(re.escape(sid) + r'_(\d{4})(\d{2})(\d{2})', col)
-                    if not m:
+                    match = re.fullmatch(re.escape(sid) + r'_(\d{4})(\d{2})(\d{2})', col)
+                    if not match:
                         continue
-                    vintage = '-'.join(m.groups())
+                    vintage = '-'.join(match.groups())
                     if vintage not in chunk:
                         continue
                     obs = [(r[0][:7], r[j]) for r in rows[1:] if len(r) > j and r[j] not in ('', '.')]
-                    if obs:
-                        storage[vintage] = dict(obs[-KEEP:])
+                    if obs and all(re.fullmatch(r'\d{4}-\d{2}', ref) and math.isfinite(float(value))
+                                   for ref, value in obs):
+                        parsed[vintage] = dict(obs[-KEEP:])
+                return parsed
+
+            requested = [v for v in gaps if eligible(v)]
+            resuming = bool(storage or attempts)
+            if resuming:
+                # Fetch new month-ends before retrying historical gaps.
+                requested = sorted(requested, key=lambda v: (v < recent, v in attempts, v))
+            while requested:
+                retry = requested[0] in attempts
+                size = 6 if retry else 12
+                timeout = 25 if retry else 10
+                chunk = requested[:size]
+                older = chunk[0] < recent
+                for index, vintage in enumerate(chunk):
+                    same_attempt = (vintage in attempts) == retry
+                    same_priority = not resuming or (vintage < recent) == older
+                    if not (same_attempt and same_priority):
+                        chunk = chunk[:index]
+                        break
+                requested = requested[len(chunk):]
+                path_tmp = os.path.join(tmp, 'alf.csv')
+                url = ALFRED % (','.join([sid] * len(chunk)), ','.join(chunk))
+                reason = 'request failed'
+                if get(url, path_tmp, 1, timeout):
+                    try:
+                        parsed = parse_vintages(path_tmp, chunk)
+                    except (ValueError, csv.Error, UnicodeError):
+                        reason = 'invalid CSV'
+                    else:
+                        storage.update(parsed)
+                        reason = 'date missing from response'
+                if any(v in storage for v in chunk):
+                    save_vintages()
+                if refresh is not None:
+                    for vintage in chunk:
+                        if vintage in storage:
+                            attempts.pop(vintage, None)
+                        else:
+                            count = attempts.get(vintage, {}).get('count', 0) + 1
+                            attempts[vintage] = {'last': day, 'count': count, 'reason': reason}
+                    F.write_json(mp, man)
                 time.sleep(0.3)
-            bad = [d for d in requested if d not in storage]
-            if bad:
+            missing = [v for v in gaps if v not in storage]
+            if missing:
+                reasons = {}
+                for vintage in missing:
+                    reason = attempts.get(vintage, {}).get('reason', 'no recorded attempt')
+                    reasons[reason] = reasons.get(reason, 0) + 1
+                details = ', '.join(f'{n} {reason}' for reason, n in sorted(reasons.items()))
                 man['failed']['vint_%s_dates' % sid.lower()] = (
-                    f'{len(bad)} month-ends not served (first {bad[0]}, last {bad[-1]})'
+                    f'{len(missing)} unavailable month-ends ({missing[0]} to {missing[-1]}), '
+                    f'{sum(map(deferred, missing))} old gaps awaiting monthly retry ({details})'
                 )
-            out = [(v, ref, value) for v in sorted(storage) for ref, value in sorted(storage[v].items())]
-            F.write_csv(path, ['vintage', 'ref', 'value'], out)
-            return len(out), max(storage)
+            if not storage:
+                raise ValueError('no valid ALFRED vintage observations')
+            return sum(map(len, storage.values())), max(storage)
         return go
 
     def greenbook():
@@ -176,6 +308,8 @@ def main(hist, only=None):
                 rows[dd] = (sched, t, FOMC_OLD % yr)
             if not any(r[2] == FOMC_OLD % yr for r in rows.values()):
                 man['failed']['fomc_%d' % yr] = 'no historical meeting dates parsed'
+            elif refresh is not None:
+                F.write_csv(path, ['date', 'scheduled', 'title', 'url'], [[d, *rows[d]] for d in sorted(rows)])
             time.sleep(0.3)
         p = os.path.join(tmp, 'cal.html')
         if not get(FOMC_NOW, p): raise RuntimeError('download failed calendar')
@@ -212,7 +346,15 @@ def main(hist, only=None):
                 and not ('decisions' in only and k.startswith('fomc_'))
             }
         plan = [(n, fn) for n, fn in plan if n in only]
-    for name, fn in plan: step(name, fn)
+    if refresh is not None:
+        # Series write distinct files. Keep manifest and checkpoints on this thread.
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            pending = [(name, pool.submit(fn)) for name, fn in plan if name.startswith('fred_') and due(name)]
+            for name, future in pending:
+                step(name, future.result)
+        plan = [(name, fn) for name, fn in plan if not name.startswith('fred_')]
+    for name, fn in plan:
+        step(name, fn)
     F.write_json(os.path.join(dst, 'manifest.json'), man)
     scratch.cleanup()
     return man
@@ -220,3 +362,4 @@ def main(hist, only=None):
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2].split(',') if len(sys.argv) > 2 else None)     # optional: comma-separated step names, e.g. decisions,greenbook_gap
+

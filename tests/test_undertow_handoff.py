@@ -202,11 +202,15 @@ class UndertowHandoffTests(unittest.TestCase):
              "quarterly": True, "quarterly_retry": False},
         )
         for manifest in ("undertow_sources_manifest", "weekly-manifest", "monthly-manifest", "quarterly-manifest"):
-            write_json(history / f"{manifest}.json", {"started": "2026-12-16T02:20:00Z"})
+            write_json(history / f"{manifest}.json", {"started": "2026-12-16T02:20:00Z", "completed": {}})
         self.assertEqual(
             handoff.history_plan(history, date(2026, 12, 15)),
             dict.fromkeys(("daily", "weekly", "monthly", "monthly_retry", "quarterly", "quarterly_retry"), False),
         )
+        self.assertTrue(handoff.history_plan(history, date(2026, 12, 16))["weekly"])
+        weekly = history / "weekly-manifest.json"
+        write_json(weekly, {"started": "2026-12-16T02:20:00Z", "interrupted": True, "completed": {}})
+        self.assertTrue(handoff.history_plan(history, date(2026, 12, 15))["weekly"])
         plan = handoff.history_plan(history, date(2026, 12, 22))
         self.assertEqual(plan, {"daily": True, "weekly": True, "monthly": False, "monthly_retry": False,
                                 "quarterly": False, "quarterly_retry": False})
@@ -239,3 +243,4 @@ class UndertowHandoffTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

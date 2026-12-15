@@ -23,8 +23,9 @@ Undertow reads it by pointing its history directory at it. Nothing else changes.
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from itertools import chain
+from threading import Lock
 import csv
 import datetime as dt
 import io
@@ -380,7 +381,7 @@ KINDS = {
 
 
 def collect_files(out, cadence="daily", only=None, dry_run=False, get=F.get, pause=0.3, *,
-                  after_cadence=None, skip_once=False, workers=4, retry_paths=None):
+                  after_cadence=None, skip_once=False, workers=4, retry_paths=None, refresh=None):
     entries = []
     for entry in load_catalog():
         if entry["kind"] not in KINDS:
@@ -405,17 +406,64 @@ def collect_files(out, cadence="daily", only=None, dry_run=False, get=F.get, pau
     if dry_run:
         return {entry["path"]: "due" for entry in entries}
 
+    requests = {}
+    request_lock = Lock()
+
+    def get_series(url, **kwargs):
+        # Several Undertow paths are aliases backed by the same public CSV.
+        # Coalesce identical in-flight requests even across independent workers.
+        key = (url, tuple(sorted(kwargs.items())))
+        with request_lock:
+            result = requests.get(key)
+            owner = result is None
+            if owner:
+                result = requests[key] = Future()
+        if owner:
+            try:
+                result.set_result(get(url, **kwargs))
+            except Exception as exc:
+                result.set_exception(exc)
+        return result.result()
+
     def collect_entry(entry):
         path = entry["path"]
         report = {}
+        key = f"catalog/{path}"
+        fetch = get_series if entry["kind"] in {"fred", "boc_valet"} else get
+
+        def fetch_entry():
+            status = None
+            if refresh is not None:
+                from scripts.undertow_sources import catalog_collect
+
+                status = catalog_collect.refresh(entry, out, fetch, cftc_where=CFTC_WHERE)
+            if status is None:
+                extra = {"details": report} if entry["kind"] in {"philly_rtdsm", "statcan_vintage_table"} else {}
+                status = KINDS[entry["kind"]](entry, out, fetch, **extra)
+            report[path] = status
+            if pause:
+                time.sleep(pause)
+            return report
+
         try:
-            extra = {"details": report} if entry["kind"] in {"philly_rtdsm", "statcan_vintage_table"} else {}
-            report[path] = KINDS[entry["kind"]](entry, out, get, **extra)
+            if refresh is None:
+                return fetch_entry()
+            range_supported = entry["kind"] in {"fred", "boc_valet", "cftc_tff", "statcan_vectors"}
+            interval = 7 if entry["cadence"] == "weekly" and not range_supported else 1
+            if os.path.isfile(os.path.join(out, path)) and not refresh.should_run(key, interval_days=interval):
+                prior = refresh.run(key, fetch_entry, interval_days=interval)
+                return dict.fromkeys(prior, "retained")
+            result = fetch_entry()
+            if any(status.startswith(ISSUES) for status in result.values()):
+                refresh.report(result)
+            else:
+                refresh.record(key, result)
+            return result
         except Exception as exc:  # one source must never stop the rest
             report[path] = f"failed: {str(exc)[:200]}"
-        if pause:
-            time.sleep(pause)
-        return report
+            if refresh is not None:
+                refresh.report(report)
+            return report
 
     if not entries:
         return {}
@@ -426,7 +474,7 @@ def collect_files(out, cadence="daily", only=None, dry_run=False, get=F.get, pau
     return report
 
 
-def collect_regime(out, countries=("ca", "us", "au"), *, retry_paths=None):
+def collect_regime(out, countries=("ca", "us", "au"), *, retry_paths=None, refresh=None):
     from scripts.undertow_sources import regime_au, regime_ca, regime_us
 
     mods = {"ca": regime_ca, "us": regime_us, "au": regime_au}
@@ -434,8 +482,9 @@ def collect_regime(out, countries=("ca", "us", "au"), *, retry_paths=None):
     def collect_country(c):
         prefix = f"regime/{c}"
         try:
+            args = {"refresh": refresh} if refresh is not None else {}
             if retry_paths is None or prefix in retry_paths and not any(p.startswith(prefix + "/") for p in retry_paths):
-                manifest = mods[c].main(out)
+                manifest = mods[c].main(out, **args)
             else:
                 names = {p.removeprefix(prefix + "/") for p in retry_paths if p.startswith(prefix + "/")}
                 if not names:
@@ -448,7 +497,7 @@ def collect_regime(out, countries=("ca", "us", "au"), *, retry_paths=None):
                         steps.update(("media_statements", "decisions"))
                     else:
                         steps.add(name.removesuffix("_dates").removesuffix("_missing"))
-                manifest = mods[c].main(out, only=steps)
+                manifest = mods[c].main(out, only=steps, **args)
             errors = manifest.get("errors", manifest.get("failed", {}))
             report = {f"{prefix}/{name}": "ok" for name in manifest["files"]}
             report.update({f"{prefix}/{name}": f"failed: {str(reason)[:200]}" for name, reason in errors.items()})
@@ -487,6 +536,7 @@ def main(argv=None):
     ap.add_argument("--skip-once", action="store_true", help="exclude one-time catalog files")
     ap.add_argument("--manifest", help="write the run manifest at this path")
     ap.add_argument("--retry-from", help="retry incomplete sources from this run manifest")
+    ap.add_argument("--resume", action="store_true", help="persist successful source checks for subsequent runs")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--keep-vintages", action="store_true")
     ap.add_argument("--latest-boc-audio", action="store_true", help="capture the latest Bank of Canada decision audio")
@@ -505,20 +555,43 @@ def main(argv=None):
         attempt = int(previous.get("attempt", 1)) + 1
         report.update(previous["results"])
         retry_paths = {path for path, status in report.items() if status.startswith(ISSUES)}
-    if "files" in groups:
-        report.update(collect_files(a.out, a.cadence, a.only, a.dry_run, after_cadence=a.after_cadence,
-                                    skip_once=a.skip_once, retry_paths=retry_paths))
+    output = a.manifest or os.path.join(a.out, "undertow_sources_manifest.json")
+    refresh = None
+    if a.resume and not a.dry_run:
+        from scripts.undertow_sources.progress import Refresh
+
+        refresh = Refresh(output, a.cadence, groups)
+    def regime():
+        return collect_regime(a.out, retry_paths=retry_paths, refresh=refresh)
+
+    def files():
+        if "files" not in groups:
+            return {}
+        return collect_files(a.out, a.cadence, a.only, a.dry_run, after_cadence=a.after_cadence,
+                             skip_once=a.skip_once, retry_paths=retry_paths, refresh=refresh,
+                             workers=8 if refresh is not None and a.cadence == "weekly" else 4)
+
     if "regime" in groups and not a.dry_run:
-        if retry_paths is None:
-            report.update(collect_regime(a.out))
+        if refresh is not None:
+            # Independent output files and a shared, locked progress manifest.
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                pending_regime = pool.submit(regime)
+                report.update(files())
+                updated = pending_regime.result()
         else:
-            retry = collect_regime(a.out, retry_paths=retry_paths)
+            updated = regime()
+            report.update(files())
+        if retry_paths is not None:
             for path in retry_paths:
                 if path.startswith("regime/") and path.count("/") > 1:
                     country = path.rsplit("/", 1)[0]
-                    if country in retry and path not in retry:
+                    if country in updated and path not in updated:
                         report.pop(path, None)
-            report.update(retry)
+        report.update(updated)
+        if refresh is not None:
+            refresh.report(updated)
+    else:
+        report.update(files())
     if "central_banks" in groups and not a.dry_run:
         from scripts.undertow_sources import central_banks
 
@@ -530,8 +603,10 @@ def main(argv=None):
     manifest = {"started": started, "finished": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "cadence": a.cadence, "groups": sorted(groups), "status": status, "attempt": attempt,
                 "checked": len(report), "problems": len(bad), "results": report}
-    if not a.dry_run:
-        F.write_json(a.manifest or os.path.join(a.out, "undertow_sources_manifest.json"), manifest)
+    if refresh is not None:
+        refresh.finish(manifest)
+    elif not a.dry_run:
+        F.write_json(output, manifest)
     print(json.dumps({"status": status, "checked": len(report), "problems": len(bad)}))
     for k, v in sorted(bad.items()):
         print(f"  {k}: {v}")
@@ -540,3 +615,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

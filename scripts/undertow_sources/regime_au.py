@@ -52,7 +52,7 @@ def num(v):
     except ValueError: return None
 
 
-def main(hist, only=None):
+def main(hist, only=None, *, refresh=None):
     dst = os.path.join(hist, 'regime', 'au'); os.makedirs(dst, exist_ok=True)
     man = {'pulled': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': {}, 'failed': {}}
     scratch = tempfile.TemporaryDirectory(prefix='datamap_au')
@@ -72,14 +72,40 @@ def main(hist, only=None):
                 man['failed'] = {key: reason for key, reason in man['failed'].items()
                                     if not key.startswith('media_')}
 
+    mp = os.path.join(dst, 'manifest.json')
+    if refresh is not None and os.path.isfile(mp):
+        with open(mp, encoding='utf-8') as f:
+            previous = json.load(f)
+        man['files'].update(previous['files'])
+        man['failed'].update(previous.get('failed', {}))
+
     def step(name, fn):
         if only and name not in only:
             return
-        man['files'].pop(name, None)
+        def related(key):
+            return key == name or key.startswith(name + '_') or (
+                name in ('decisions', 'media_statements') and key.startswith(('fomc_', 'media_'))
+            )
+        key = f'regime/au/{name}'
+        interval = 36500 if name in {'rba_f2_hist', 'rba_f11_hist'} else (7 if name == 'abs_cpi_codes' else 1)
+        path = os.path.join(dst, ({'decisions': 'decisions_raw', 'abs_jv': 'abs_jv'}.get(name, name)) + '.csv')
+        if (refresh is not None and name in man['files'] and os.path.isfile(path)
+                and not any(related(k) for k in man['failed'])
+                and not refresh.should_run(key, interval_days=interval)):
+            return
+        for error in list(man['failed']):
+            if related(error):
+                man['failed'].pop(error)
         try:
-            n, last = fn(); man['files'][name] = {'rows': n, 'last': last}; print('ok', name, n, last, flush=True)
+            n, last = fn()
+            man['files'][name] = {'rows': n, 'last': last}
+            if refresh is not None and not any(related(k) for k in man['failed']):
+                refresh.record(key, [n, last])
+            print('ok', name, n, last, flush=True)
         except Exception as e:
-            man['failed'][name] = repr(e)[:200]; print('FAILED', name, repr(e)[:200], flush=True)
+            man['failed'][name] = repr(e)[:200]
+            print('FAILED', name, repr(e)[:200], flush=True)
+        F.write_json(mp, man)
 
     # ---------------- RBA statistical tables: one tidy wide file per table, columns = RBA series ids
     def rba(t):
@@ -123,13 +149,25 @@ def main(hist, only=None):
     def abs_(flow, key, fname, colfn, extra=''):
         def go():
             p = os.path.join(tmp, flow + '.csv')
-            if not get(ABS % (flow, key) + extra, p, hdr='Accept: application/vnd.sdmx.data+csv'): raise RuntimeError('download failed %s %s' % (flow, key))
+            path = os.path.join(dst, fname)
+            previous = {}
+            if refresh is not None and os.path.isfile(path):
+                with open(path, encoding='utf-8', newline='') as f:
+                    previous = {r.pop('date'): r for r in csv.DictReader(f)}
+            url = ABS % (flow, key) + extra
+            if previous:
+                start = int(max(previous)[:4]) - 5
+                url += ('&' if '?' in url else '?') + f'startPeriod={start}'
+            if not get(url, p, hdr='Accept: application/vnd.sdmx.data+csv'): raise RuntimeError('download failed %s %s' % (flow, key))
             out = {}
             for r in csv.DictReader(open(p, encoding='utf-8-sig')):
                 c = colfn(r)
                 if c and r['OBS_VALUE'] not in ('', None): out.setdefault(r['TIME_PERIOD'], {})[c] = r['OBS_VALUE']
             if not out: raise RuntimeError('no rows ' + flow)
-            n, _ = wide(out, os.path.join(dst, fname)); return n, max(out)
+            for period, observations in out.items():
+                previous.setdefault(period, {}).update(observations)
+            n, _ = wide(previous, path)
+            return n, max(previous)
         return go
 
     # ---------------- RBA media releases: every monetary policy decision statement
@@ -153,6 +191,8 @@ def main(hist, only=None):
                 t = re.sub(r'\s+', ' ', t.replace('&nbsp;', ' ')).strip()
                 if re.search(r'^Statement by .*Monetary Policy', t, re.I) and not re.search(r'Semi-Annual|Statement on Monetary Policy', t, re.I):
                     seen[d] = (t, 'https://www.rba.gov.au' + u)
+            if seen and refresh is not None:
+                F.write_csv(path, ['date', 'title', 'url'], [[d, *seen[d]] for d in sorted(seen)])
         F.write_csv(path, ['date', 'title', 'url'], [[d, *seen[d]] for d in sorted(seen)])
         return len(seen), max(seen)
 
@@ -254,3 +294,4 @@ def main(hist, only=None):
 
 if __name__ == '__main__':
     main(sys.argv[1])
+

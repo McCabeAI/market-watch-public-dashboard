@@ -32,6 +32,19 @@ def get(url, path, tries=3):
     return False
 
 
+def statcan_validator(pid):
+    result = subprocess.run(
+        ['curl', '--fail', '--silent', '--location', '--head', '--max-time', '12', '-A', UA, SC % pid],
+        capture_output=True, text=True,
+    )
+    if result.returncode:
+        return None
+    # Curl includes redirect/proxy headers. Use the final response only.
+    response = re.split(r'(?m)^HTTP/[^\n]+\n', result.stdout)[-1]
+    headers = {key.lower(): value.strip() for key, value in re.findall(r'(?m)^([^:\n]+): ([^\n]+)', response)}
+    return headers.get('etag') or headers.get('last-modified')
+
+
 def rows(tmp, pid):
     z = os.path.join(tmp, pid + '.zip')
     F.download_to(SC % pid, z)
@@ -42,6 +55,8 @@ def rows(tmp, pid):
 
 def wide(out, path, first='date'):
     """out: {date: {col: value}} -> csv, columns sorted, dates sorted."""
+    if not out:
+        raise ValueError('no observations to write')
     cols = sorted({c for d in out.values() for c in d})
     F.write_csv(path, [first] + cols, [
         [day] + [out[day].get(col, '') for col in cols] for day in sorted(out)
@@ -49,7 +64,7 @@ def wide(out, path, first='date'):
     return len(out), cols
 
 
-def main(hist, only=None):
+def main(hist, only=None, *, refresh=None):
     dst = os.path.join(hist, 'regime', 'ca'); os.makedirs(dst, exist_ok=True); man = {'pulled': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': {}, 'errors': {}}
     scratch = tempfile.TemporaryDirectory(prefix='datamap_ca')
     tmp = scratch.name
@@ -68,14 +83,52 @@ def main(hist, only=None):
                 man['errors'] = {key: reason for key, reason in man['errors'].items()
                                     if not key.startswith('media_')}
 
-    def step(name, fn):
+    mp = os.path.join(dst, 'manifest.json')
+    man['statcan'] = {}
+    if refresh is not None and os.path.isfile(mp):
+        with open(mp, encoding='utf-8') as f:
+            previous = json.load(f)
+        man['files'].update(previous['files'])
+        man['errors'].update(previous.get('errors', {}))
+        man['statcan'].update(previous.get('statcan', {}))
+
+    def step(name, fn, *, table=None):
         if only and name not in only:
             return
-        man['files'].pop(name, None)
+        def related(key):
+            return key == name or key.startswith(name + '_') or (
+                name in ('decisions', 'media_statements') and key.startswith(('fomc_', 'media_'))
+            )
+        key = f'regime/ca/{name}'
+        path = os.path.join(dst, ('decisions_raw' if name == 'decisions' else name) + '.csv')
+        if (refresh is not None and name in man['files'] and os.path.isfile(path)
+                and not any(related(k) for k in man['errors'])
+                and not refresh.should_run(key)):
+            return
+        for error in list(man['errors']):
+            if related(error):
+                man['errors'].pop(error)
         try:
-            n, last = fn(); man['files'][name] = {'rows': n, 'last': last}; print('ok', name, n, last, flush=True)
+            validator = statcan_validator(table) if refresh is not None and table else None
+            cached = man['files'].get(name)
+            if validator and cached and os.path.isfile(path) and man['statcan'].get(table) == validator:
+                n, last = cached['rows'], cached['last']
+            else:
+                n, last = fn()
+                if table:
+                    if validator:
+                        man['statcan'][table] = validator
+                    else:
+                        man['statcan'].pop(table, None)
+            man['files'][name] = {'rows': n, 'last': last}
+            if refresh is not None and not any(related(k) for k in man['errors']):
+                refresh.record(key, [n, last])
+            print('ok', name, n, last, flush=True)
         except Exception as e:
-            man['errors'][name] = repr(e)[:200]; print('FAILED', name, repr(e)[:200], flush=True)
+            man['errors'][name] = repr(e)[:200]
+            print('FAILED', name, repr(e)[:200], flush=True)
+        F.write_json(mp, man)
+
 
     def lfs():
         want = {('Unemployment rate', '15 years and over'): 'ur', ('Employment rate', '25 to 54 years'): 'er_prime', ('Employment rate', '15 years and over'): 'er',
@@ -108,6 +161,8 @@ def main(hist, only=None):
             if name:
                 release = time.strftime('%Y-%m-%d', time.strptime(r['Release'], '%B %d, %Y'))
                 values.append([r['REF_DATE'], name, release, r['VALUE']])
+        if not values:
+            raise ValueError('no core CPI vintages to write')
         F.write_csv(os.path.join(dst, 'core_vintages.csv'), ['ref', 'measure', 'release', 'value'], values)
         return len(values), max(row[2] for row in values)
 
@@ -127,7 +182,13 @@ def main(hist, only=None):
         bad = []
         for sid in VALET_IDS:
             p = os.path.join(tmp, sid + '.csv')
-            if not get(VALET % sid, p, 2):
+            url = VALET % sid
+            stored = [ref for ref, series in out.items() if series.get(sid)]
+            if refresh is not None and stored:
+                from datetime import date, timedelta
+                start = date.fromisoformat(max(stored)) - timedelta(days=5 * 366)
+                url = url.replace('1980-01-01', max(start.isoformat(), '1980-01-01'))
+            if not get(url, p, 2):
                 bad.append(sid)
                 continue
             with open(p, encoding='utf-8-sig') as f:
@@ -156,14 +217,37 @@ def main(hist, only=None):
                 seen = {r['date']: (r['title'], r['url']) for r in csv.DictReader(f)}
         previous = max(seen, default='')
         # Scan only the latest release pages once the historical file exists.
-        empty = 0
-        for page in range(1, 400):
+        pages_seen = set()
+        bootstrap = os.path.join(dst, 'decisions-bootstrap.json')
+        completed = os.path.isfile(bootstrap)
+        resume = 1
+        if completed:
+            with open(bootstrap, encoding='utf-8') as f:
+                state = json.load(f)
+            completed = state['complete']
+            # Revisit a little overlap because new publications can move the page boundary.
+            resume = max(1, state.get('next_page', 1) - 2)
+        # Pull the head page even when an interrupted backfill is deep in the archive.
+        budget = 75 if refresh is not None else 400
+        deadline = time.monotonic() + 180
+        pages = range(resume, resume + budget)
+        if resume > 1:
+            pages = (1, *pages)
+        for page in pages:
             p = os.path.join(tmp, 'pr.html')
             if not get('https://www.bankofcanada.ca/press/press-releases/?mt_page=%d' % page, p, 2):
                 raise RuntimeError(f'press releases page {page} unavailable')
-            h = open(p, encoding='utf8', errors='ignore').read(); hit = 0
-            for m in re.finditer(r'<a[^>]+href="(https://www\.bankofcanada\.ca/(\d{4})/(\d{2})/([^"/]+)/)"[^>]*>(.*?)</a>', h, flags=re.S):
-                url, y, mo, slug, txt = m.groups(); txt = re.sub('<[^>]+>', '', txt).strip(); hit += 1
+            with open(p, encoding='utf8', errors='ignore') as f:
+                h = f.read()
+            if not re.search(r'Press releases', h, re.I):
+                raise RuntimeError(f'Bank of Canada page {page} did not contain the press releases listing')
+            links = list(re.finditer(r'<a[^>]+href="(https://www\.bankofcanada\.ca/(\d{4})/(\d{2})/([^"/]+)/)"[^>]*>(.*?)</a>', h, flags=re.S))
+            fingerprint = tuple(m.group(1) for m in links)
+            if fingerprint and fingerprint in pages_seen:
+                raise RuntimeError('Bank of Canada repeated a press releases page')
+            pages_seen.add(fingerprint)
+            for m in links:
+                url, y, mo, slug, txt = m.groups(); txt = re.sub('<[^>]+>', '', txt).strip()
                 if not ('fad-press-release' in slug or re.search(r'overnight rate|bank rate|policy rate|policy interest rate', txt, re.I)): continue
                 if re.search(r'schedule|announces dates|dates for|publication dates', txt, re.I): continue
                 ctx = h[max(0, m.start() - 600):m.end() + 600]
@@ -172,32 +256,45 @@ def main(hist, only=None):
                 date = ds.group(1) if ds else (time.strftime('%Y-%m-%d', time.strptime(d[0], '%B %d, %Y')) if d else None)
                 if date and date[:7] == '%s-%s' % (y, mo):
                     seen[date] = (txt, url)
-            if previous and any(date <= previous and url in h for date, (_, url) in seen.items()):
+            if seen:
+                F.write_csv(path, ['date', 'title', 'url'], [[d, *seen[d]] for d in sorted(seen)])
+            if completed and previous and any(date <= previous and url in h for date, (_, url) in seen.items()):
                 break
-            empty = empty + 1 if hit == 0 else 0
-            if empty >= 2: break
+            next_page = re.search(r'class="next page-numbers"[^>]*href="[^"]*mt_page=(\d+)', h)
+            if not next_page:
+                break
+            if int(next_page.group(1)) != page + 1:
+                raise RuntimeError(f'Bank of Canada page {page} returned an unexpected next page')
+            if not completed and refresh is not None and page >= resume:
+                F.write_json(bootstrap, {'complete': False, 'next_page': page + 1})
+                if time.monotonic() >= deadline and page > resume + 2:
+                    raise RuntimeError('Bank of Canada bootstrap paused at its time budget')
         else:
-            raise RuntimeError('press release history exceeded the page limit')
+            raise RuntimeError('Bank of Canada history paused at the page budget')
+        if not seen:
+            raise RuntimeError('no Bank of Canada decisions parsed')
+        if refresh is not None:
+            F.write_json(bootstrap, {'complete': True})
         F.write_csv(path, ['date', 'title', 'url'], [[d, *seen[d]] for d in sorted(seen)])
         return len(seen), max(seen)
 
-    step('lfs', lfs)
-    step('vacancies', simple('14100432', 'vacancies.csv', lambda r: {'Job vacancies': 'vac', 'Payroll employees': 'payroll', 'Job vacancy rate': 'vac_rate'}.get(r['Statistics']), lambda r: r['GEO'] == 'Canada'))
-    step('core_vintages', core_vintages)
+    step('lfs', lfs, table='14100287')
+    step('vacancies', simple('14100432', 'vacancies.csv', lambda r: {'Job vacancies': 'vac', 'Payroll employees': 'payroll', 'Job vacancy rate': 'vac_rate'}.get(r['Statistics']), lambda r: r['GEO'] == 'Canada'), table='14100432')
+    step('core_vintages', core_vintages, table='18100259')
     def core_key(r):
         a = r['Alternative measures']
         if 'percent change' in a: return next((v for k, v in {'CPI-trim': 'trim', 'CPI-median': 'median', 'CPI-common': 'common'}.items() if k in a), None)
         if 'excluding eight' in a: return ('cpix' if 'indirect taxes' in a else 'cpi_ex8') + ('_sa' if 'seasonally adjusted' in a else '')
         return None
-    step('core_current', simple('18100256', 'core_current.csv', core_key, lambda r: r['GEO'] == 'Canada' and r['REF_DATE'] >= '1984'))
-    step('cpi_sa', simple('18100006', 'cpi_sa.csv', lambda r: r['Products and product groups'], lambda r: r['GEO'] == 'Canada'))
-    step('cpi_parts', simple('18100004', 'cpi_parts.csv', lambda r: r['Products and product groups'], lambda r: r['GEO'] == 'Canada' and r['UOM'] == '2002=100' and r['REF_DATE'] >= '1984'))
-    step('cpi_weights', weights)
-    step('ippi', simple('18100265', 'ippi.csv', lambda r: r['North American Product Classification System (NAPCS)'] if r['North American Product Classification System (NAPCS)'].startswith('Total') else None, lambda r: r.get('GEO', 'Canada') == 'Canada'))
-    step('rmpi', simple('18100268', 'rmpi.csv', lambda r: r['North American Product Classification System (NAPCS)'] if r['North American Product Classification System (NAPCS)'].startswith(('Total', 'Crude energy')) else None, lambda r: r.get('GEO', 'Canada') == 'Canada'))
-    step('retail', simple('20100067', 'retail.csv', lambda r: {'Retail sales in current prices': 'nominal', 'Retail sales Chained Fisher volume index (scaled to equal 100 in 2017)': 'volume'}.get(r['Sales, price and volume']), lambda r: r['GEO'] == 'Canada' and r['North American Industry Classification System (NAICS)'].startswith('Retail trade [44')))
-    step('accounts', simple('36100104', 'accounts.csv', lambda r: r['Estimates'], lambda r: r['GEO'] == 'Canada' and r['Prices'] == 'Chained (2017) dollars' and r['Seasonal adjustment'] == 'Seasonally adjusted at annual rates'))
-    step('population', simple('17100009', 'population.csv', lambda r: 'pop', lambda r: r['GEO'] == 'Canada'))
+    step('core_current', simple('18100256', 'core_current.csv', core_key, lambda r: r['GEO'] == 'Canada' and r['REF_DATE'] >= '1984'), table='18100256')
+    step('cpi_sa', simple('18100006', 'cpi_sa.csv', lambda r: r['Products and product groups'], lambda r: r['GEO'] == 'Canada'), table='18100006')
+    step('cpi_parts', simple('18100004', 'cpi_parts.csv', lambda r: r['Products and product groups'], lambda r: r['GEO'] == 'Canada' and r['UOM'] == '2002=100' and r['REF_DATE'] >= '1984'), table='18100004')
+    step('cpi_weights', weights, table='18100007')
+    step('ippi', simple('18100265', 'ippi.csv', lambda r: r['North American Product Classification System (NAPCS)'] if r['North American Product Classification System (NAPCS)'].startswith('Total') else None, lambda r: r.get('GEO', 'Canada') == 'Canada'), table='18100265')
+    step('rmpi', simple('18100268', 'rmpi.csv', lambda r: r['North American Product Classification System (NAPCS)'] if r['North American Product Classification System (NAPCS)'].startswith(('Total', 'Crude energy')) else None, lambda r: r.get('GEO', 'Canada') == 'Canada'), table='18100268')
+    step('retail', simple('20100067', 'retail.csv', lambda r: {'Retail sales in current prices': 'nominal', 'Retail sales Chained Fisher volume index (scaled to equal 100 in 2017)': 'volume'}.get(r['Sales, price and volume']), lambda r: r['GEO'] == 'Canada' and r['North American Industry Classification System (NAICS)'].startswith('Retail trade [44')), table='20100067')
+    step('accounts', simple('36100104', 'accounts.csv', lambda r: r['Estimates'], lambda r: r['GEO'] == 'Canada' and r['Prices'] == 'Chained (2017) dollars' and r['Seasonal adjustment'] == 'Seasonally adjusted at annual rates'), table='36100104')
+    step('population', simple('17100009', 'population.csv', lambda r: 'pop', lambda r: r['GEO'] == 'Canada'), table='17100009')
     step('valet', valet)
     step('decisions', decisions)
     F.write_json(os.path.join(dst, 'manifest.json'), man)
@@ -207,3 +304,4 @@ def main(hist, only=None):
 
 if __name__ == '__main__':
     main(sys.argv[1])
+

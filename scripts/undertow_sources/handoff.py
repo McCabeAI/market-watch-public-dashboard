@@ -207,10 +207,13 @@ def _extract_history(archive: ZipFile, destination: Path) -> None:
         raise ValueError("Undertow history artifact exceeds its uncompressed size limit")
     if not members:
         raise ValueError("empty Undertow history artifact")
+    paths = set()
     for member in members:
         path = PurePosixPath(member.filename)
-        if path.is_absolute() or ".." in path.parts or stat.S_ISLNK(member.external_attr >> 16):
-            raise ValueError("invalid path in Undertow history")
+        if (not path.parts or path.is_absolute() or ".." in path.parts or "\\" in member.filename
+                or path in paths or stat.S_ISLNK(member.external_attr >> 16)):
+            raise ValueError("invalid or duplicate path in Undertow history")
+        paths.add(path)
         if member.is_dir():
             continue
         output = destination.joinpath(*path.parts)
@@ -453,19 +456,21 @@ def history_plan(history: Path, today: date) -> dict[str, bool]:
     def calendar_due(cadence: str, partition) -> tuple[bool, bool]:
         state = manifest(f"{cadence}-manifest.json")
         started = _manifest_day(state)
-        if partition(started) < partition(today):
+        if partition(started) < partition(today) or state.get("interrupted"):
             return True, False
         _, failures = _manifest_summary(state)
         retry = started < today and failures > 0 and state.get("attempt", 1) < MAX_CALENDAR_ATTEMPTS
         return retry, retry
 
-    daily = _manifest_day(manifest("undertow_sources_manifest.json"))
-    weekly = _manifest_day(manifest("weekly-manifest.json"))
+    daily = manifest("undertow_sources_manifest.json")
+    # Keep the existing weekly artifact name. Regime inputs refresh daily,
+    # while weekly catalog sources retain their per-file seven-day cadence.
+    weekly = manifest("weekly-manifest.json")
     monthly, retry_monthly = calendar_due("monthly", lambda d: (d.year, d.month))
     quarterly, retry_quarterly = calendar_due("quarterly", lambda d: (d.year, (d.month - 1) // 3))
     return {
-        "daily": daily < today,
-        "weekly": (today - weekly).days >= 7,
+        "daily": _manifest_day(daily) < today or bool(daily.get("interrupted")),
+        "weekly": _manifest_day(weekly) < today or bool(weekly.get("interrupted")) or "completed" not in weekly,
         "monthly": monthly,
         "monthly_retry": retry_monthly,
         "quarterly": quarterly,
@@ -531,3 +536,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
