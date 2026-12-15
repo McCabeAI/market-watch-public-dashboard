@@ -137,21 +137,31 @@ def sha256_file(path: str) -> str:
     return h.hexdigest()
 
 
-def download_to(url: str, path: str, *, user_agent: str = PLAIN_UA, timeout: int = 45, chunk: int = 1 << 20) -> str:
+def download_to(
+    url: str, path: str, *, user_agent: str = PLAIN_UA, timeout: int = 45, chunk: int = 1 << 20,
+    max_bytes: int | None = None, total_timeout: int = 180, media_type: str | None = None,
+) -> str:
     """Stream a large file (StatCan full-table zips run to hundreds of MB) to path."""
     req = urllib.request.Request(url, headers={"User-Agent": user_agent})
     with urllib.request.urlopen(req, timeout=timeout) as resp, open(path, "wb") as f:
         if resp.status != 200:
             raise FetchError(f"HTTP {resp.status} for {url}")
         length = resp.headers.get("Content-Length")
-        end = time.monotonic() + 180
+        if media_type and resp.headers.get_content_type() != media_type:
+            raise FetchError(f"expected {media_type} from {url}")
+        if max_bytes is not None and length is not None and int(length) > max_bytes:
+            raise FetchError(f"download size exceeds {max_bytes} bytes for {url}")
+        end = time.monotonic() + total_timeout
         size = 0
         while True:
             if time.monotonic() >= end:
-                raise FetchError(f"download exceeded 180 seconds for {url}")
-            b = resp.read(chunk)
+                raise FetchError(f"download exceeded {total_timeout} seconds for {url}")
+            limit = chunk if max_bytes is None else min(chunk, max_bytes - size + 1)
+            b = resp.read(limit)
             if not b:
                 break
+            if max_bytes is not None and size + len(b) > max_bytes:
+                raise FetchError(f"download size exceeds {max_bytes} bytes for {url}")
             size += f.write(b)
         if not size or (length is not None and size != int(length)):
             raise FetchError(f"incomplete download from {url}")

@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from scripts.overnight.store import read_json, sha256_json, write_json
+from scripts.overnight.store import read_json, sha256_file, sha256_json, write_json
 from scripts.undertow_sources import handoff
 
 LAUNCH = "mwl-20261215T090244Z-1c49f22f"
@@ -35,24 +35,48 @@ class UndertowHandoffTests(unittest.TestCase):
             "digest": sha256_json(self.market), "data": self.market,
             "notes": ["acquisition note only"],
         }
+        self.scores = {
+            "as_of": "2026-09-21",
+            "calibration_anchor_date": "2026-09-21",
+            "score_inputs_last_ingested_at": "2026-12-15T09:02:44Z",
+            "countries": {"US": {"Inflation": {"score": 58}}},
+        }
+        staged_scores = self.launch_dir / "lineage/temperature_scores.json"
+        write_json(staged_scores, self.scores)
+        self.score_digest = sha256_file(staged_scores)
+        ingest = {
+            "stage": "01_ingest", "status": "succeeded", "mode": "live", "overnight_run_id": RUN,
+            "lineage": {"score_state_sha256": self.score_digest},
+        }
         written = {
             "stage": "02_acquire", "status": "succeeded", "offline": False,
-            "overnight_run_id": RUN, "families": {"market_state": {"digest": self.family["digest"]}},
+            "overnight_run_id": RUN,
+            "families": {
+                "market_state": {"digest": self.family["digest"]},
+                "macro_hard": {"digest": self.score_digest},
+            },
         }
         self.launch = {
             "launch_id": LAUNCH, "overnight_run_id": RUN, "session_date": "2026-12-15",
             "request": {"mode": "live", "provider": "acp"},
             "stages": {
                 "00_authenticate": {"status": "succeeded"},
+                "01_ingest": {"status": "succeeded", "output_sha256": sha256_json(ingest)},
                 "02_acquire": {"status": "succeeded", "output_sha256": sha256_json(written)},
                 "03_quality_gate": {"status": "blocked"},
                 "04_freeze": {"status": "pending"},
             },
         }
+        write_json(self.launch_dir / "artifacts/01_ingest.json", ingest)
         write_json(self.launch_dir / "artifacts/02_acquire.json", written)
         write_json(self.launch_dir / "launch.json", self.launch)
         write_json(self.run_dir / "collect.json", {
-            "families": {"market_state": self.family, "research": {"restricted": "private research"}},
+            "overnight_run_id": RUN,
+            "families": {
+                "market_state": self.family, "macro_hard": {"digest": self.score_digest},
+                "research": {"restricted": "private research"},
+            },
+            "temperature_scores": self.scores,
         })
 
     def export(self):
@@ -65,9 +89,50 @@ class UndertowHandoffTests(unittest.TestCase):
         self.assertEqual(snapshot["type"], handoff.MARKET_TYPE)
         self.assertEqual(snapshot["source"]["stage"], "02_acquire")
         self.assertEqual(snapshot["core"]["market_state"]["data"], self.market)
+        self.assertEqual(snapshot["core"]["temperature_scores"], self.scores)
+        self.assertEqual(snapshot["source"]["score_state_sha256"], self.score_digest)
+        self.assertEqual(snapshot["source"]["temperature_scores_sha256"], sha256_json(self.scores))
         self.assertNotIn("notes", snapshot["core"]["market_state"])
         self.assertNotIn("private research", str(snapshot))
         self.assertFalse((self.run_dir / "assembled_dataset.json").exists())
+
+    def test_export_uses_frozen_scores_when_collected_copy_differs(self):
+        collected = read_json(self.run_dir / "collect.json")
+        frozen = {
+            "type": "OVERNIGHT_EVIDENCE_SNAPSHOT", "review_id": "review-001",
+            "overnight_run_id": RUN, "families": collected["families"],
+            "temperature_scores": self.scores, "prior_books": {"private": "books"},
+        }
+        frozen["packet_sha256"] = sha256_json(frozen)
+        write_json(self.run_dir / "reviews/review-001/evidence_snapshot.json", frozen)
+        self.launch["review_id"] = "review-001"
+        self.launch["base_packet_sha256"] = frozen["packet_sha256"]
+        self.launch["stages"]["04_freeze"] = {
+            "status": "succeeded", "details": {"score_state_sha256": self.score_digest},
+        }
+        write_json(self.launch_dir / "launch.json", self.launch)
+        collected["temperature_scores"]["score_inputs_last_ingested_at"] = "2026-12-14T09:02:44Z"
+        write_json(self.run_dir / "collect.json", collected)
+        snapshot = self.export()
+        self.assertEqual(snapshot["source"]["stage"], "04_freeze")
+        self.assertEqual(snapshot["core"]["temperature_scores"], self.scores)
+        self.assertNotIn("prior_books", snapshot["core"])
+
+    def test_market_remains_available_when_score_copy_is_from_a_different_launch(self):
+        collect = self.run_dir / "collect.json"
+        collected = read_json(collect)
+        collected["temperature_scores"]["score_inputs_last_ingested_at"] = "2026-12-14T09:02:44Z"
+        write_json(collect, collected)
+        snapshot = self.export()
+        self.assertEqual(snapshot["source"]["temperature_scores_status"], "unavailable")
+        self.assertNotIn("temperature_scores", snapshot["core"])
+        self.assertEqual(snapshot["core"]["market_state"]["data"], self.market)
+
+    def test_market_archive_rejects_tampered_temperature_scores(self):
+        snapshot = self.export()
+        snapshot["core"]["temperature_scores"]["countries"]["US"]["Inflation"]["score"] = 70
+        with self.assertRaisesRegex(ValueError, "invalid temperature score"):
+            handoff._valid_snapshot(snapshot)
 
     def test_export_refuses_fixture_or_unbound_market_data(self):
         output = self.scratch / handoff.MARKET_FILE

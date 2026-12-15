@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import csv
 import io
+from email.message import Message
 import json
 import os
+from pathlib import Path
 import tempfile
 import unittest
 import zipfile
@@ -136,6 +138,31 @@ class CollectFilesTests(unittest.TestCase):
                 self.assertEqual(json.load(f)["status"], "partial")
 
 
+class StreamDownloadTests(unittest.TestCase):
+    def test_rejects_excess_bytes_and_unexpected_content_type(self) -> None:
+        class Response(io.BytesIO):
+            status = 200
+
+            def __init__(self, body, mime, length):
+                super().__init__(body)
+                self.headers = Message()
+                self.headers["Content-Type"] = mime
+                if length is not None:
+                    self.headers["Content-Length"] = str(length)
+
+        cases = (
+            (Response(b"fake", "text/html", 4), "expected audio/mpeg"),
+            (Response(b"abcd", "audio/mpeg", 4), "download size exceeds"),
+            (Response(b"abcd", "audio/mpeg", None), "download size exceeds"),
+        )
+        with tempfile.TemporaryDirectory() as out:
+            path = os.path.join(out, "audio.mp3")
+            for response, error in cases:
+                with self.subTest(error=error), patch.object(F.urllib.request, "urlopen", return_value=response):
+                    with self.assertRaisesRegex(F.FetchError, error):
+                        F.download_to("https://example.test/audio", path, max_bytes=3, media_type="audio/mpeg")
+
+
 class PhillyWorkbookTests(unittest.TestCase):
     def test_recreates_csv_and_keeps_files_when_workbook_is_invalid(self) -> None:
         import openpyxl
@@ -244,6 +271,40 @@ class CentralBankTests(unittest.TestCase):
             again = CB.collect(out, get=get, today=date(2026, 12, 15))
             self.assertEqual(again["cb/new_items"], "0")
 
+
+    def test_only_latest_boc_decision_audio_is_fetched_and_last_good_survives_failure(self) -> None:
+        calls = []
+        audio = b"\xff\xfb\x90\x00" + bytes(65536)
+
+        def decision(day):
+            url = CB.BOC_AUDIO.format(y=day.year, m=day.month, d=day.day)
+            return url, ("boc", "policy release", {
+                "kind": "press_conference_audio", "published": day.isoformat(), "url": url,
+            })
+
+        def download(url, path, **limits):
+            calls.append(url)
+            self.assertEqual(limits["max_bytes"], CB.BOC_AUDIO_LIMIT)
+            self.assertEqual(limits["media_type"], "audio/mpeg")
+            Path(path).write_bytes(audio if "12-09" in url else b"<html>not audio</html>")
+            return path
+
+        with tempfile.TemporaryDirectory() as out:
+            root = Path(out)
+            allowed = dict(decision(day) for day in [date(2026, 10, 28), date(2026, 12, 9), date(2027, 1, 27)])
+            self.assertEqual(CB._latest_boc_audio(root, allowed, date(2026, 12, 15), download), "written")
+            self.assertEqual(calls, [decision(date(2026, 12, 9))[0]])
+            self.assertEqual(CB._latest_boc_audio(root, allowed, date(2026, 12, 16), download), "unchanged")
+            self.assertEqual(len(calls), 1)
+
+            newer = CB._latest_boc_audio(root, allowed, date(2027, 1, 27), download)
+            self.assertTrue(newer.startswith("failed: invalid Bank of Canada MP3"))
+            manifest = json.loads((root / "boc" / CB.BOC_AUDIO_MANIFEST).read_text())
+            self.assertEqual(manifest["latest_decision_date"], "2027-01-27")
+            self.assertEqual(manifest["status"], "unavailable")
+            self.assertEqual(manifest["audio"]["published"], "2026-12-09")
+            self.assertEqual((root / "boc" / CB.BOC_AUDIO_FILE).read_bytes(), audio)
+            self.assertEqual(len(list((root / "boc").glob("*.mp3"))), 1)
 
     def test_truncated_pdf_does_not_count_as_collected(self) -> None:
         with tempfile.TemporaryDirectory() as out:

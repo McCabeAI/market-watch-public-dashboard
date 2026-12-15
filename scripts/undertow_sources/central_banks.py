@@ -8,8 +8,8 @@ itself each morning. This module collects the same sources inside Market Watch:
   or the raw PDF, retrieved_at, and which listing it came from;
 * press conference Q&A: Fed transcript PDFs linked from the FOMC calendar, RBA
   press conference transcripts (they are on the speeches index), and the Bank of
-  Canada's press conference audio link (mp3; transcription stays a downstream
-  step). Audio is not downloaded unless download_audio=True.
+  Canada's press conference audio links. With download_audio=True, Market Watch
+  keeps one verified recording for the latest decision. Transcription is downstream.
 
 Output: <out>/<bank>/<item id>.json (+ .pdf when the item is a PDF) and
 <out>/index.json with every URL seen. Undertow's digest (its own judgement of
@@ -21,10 +21,13 @@ from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import email.utils
 import hashlib
+import http.client
 import html
 import json
 import os
 import re
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 from typing import Any, Callable
 from urllib.parse import urljoin, urlsplit
@@ -63,6 +66,10 @@ RBA_INDEX_LINK = re.compile(r'href="(/(?:media-releases|speeches|monetary-policy
 FED_PRESSCONF = re.compile(r'href=["\']((?:https://www\.federalreserve\.gov)?/mediacenter/files/FOMCpress?conf(\d{8})\.pdf)["\']', re.I)
 FED_PRESSCONF_PAGE = re.compile(r'href=["\']((?:https://www\.federalreserve\.gov)?/monetarypolicy/fomcpress?conf(\d{8})\.htm)["\']', re.I)
 MAX_NEW_PER_RUN = 60
+BOC_AUDIO_FILE = "latest-decision.mp3"
+BOC_AUDIO_MANIFEST = "latest-decision-audio.json"
+BOC_AUDIO_LIMIT = 64 * 1024 * 1024
+BOC_AUDIO_REPORT = f"cb/raw/boc/{BOC_AUDIO_MANIFEST}"
 
 
 def _text(page: str) -> str:
@@ -128,8 +135,93 @@ def _item_id(bank: str, url: str) -> str:
     return f"{bank}-{hashlib.sha1(url.encode()).hexdigest()[:10]}-{slug}"
 
 
+def _has_mp3_frame(path: Path) -> bool:
+    if not 64 * 1024 <= path.stat().st_size <= BOC_AUDIO_LIMIT:
+        return False
+    with path.open("rb") as recording:
+        header = recording.read(10)
+        if header.startswith(b"ID3"):
+            length = 0
+            for octet in header[6:10]:
+                if octet >= 128:
+                    return False
+                length = (length << 7) + octet
+            footer = 10 if header[3] == 4 and header[5] & 0x10 else 0
+            recording.seek(10 + length + footer)
+            header = recording.read(4)
+    return (
+        len(header) >= 4 and header[0] == 0xFF and header[1] & 0xE0 == 0xE0
+        and header[1] & 0x18 != 0x08 and header[1] & 0x06 != 0
+        and header[2] >> 4 not in (0, 15) and header[2] & 0x0C != 0x0C
+    )
+
+
+def _latest_boc_audio(out: Path, listed: dict, today: dt.date, download) -> str:
+    folder = out / "boc"
+    folder.mkdir(parents=True, exist_ok=True)
+    audio_path = folder / BOC_AUDIO_FILE
+    manifest_path = folder / BOC_AUDIO_MANIFEST
+    previous = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
+    last_good = previous.get("audio")
+    if last_good and (
+        not isinstance(last_good, dict)
+        or not audio_path.is_file()
+        or audio_path.stat().st_size != last_good.get("bytes")
+        or F.sha256_file(str(audio_path)) != last_good.get("sha256")
+    ):
+        last_good = None
+
+    candidates = []
+    for _, listing, item in listed.values():
+        if item.get("kind") != "press_conference_audio":
+            continue
+        published = dt.date.fromisoformat(item["published"])
+        official_url = BOC_AUDIO.format(y=published.year, m=published.month, d=published.day)
+        if published <= today and item["url"] == official_url:
+            candidates.append((published.isoformat(), official_url, listing))
+
+    expected_day = previous.get("latest_decision_date") or ""
+    status = "unavailable"
+    if not candidates or max(candidates)[0] < expected_day:
+        result = "skipped: latest Bank of Canada decision audio was not listed"
+    else:
+        expected_day, url, listing = max(candidates)
+        if last_good and last_good.get("published") == expected_day and last_good.get("url") == url:
+            status, result = "available", "unchanged"
+        else:
+            try:
+                with TemporaryDirectory(dir=folder, prefix=".boc-audio-") as tmp:
+                    raw = Path(tmp) / BOC_AUDIO_FILE
+                    download(url, str(raw), timeout=12, max_bytes=BOC_AUDIO_LIMIT, total_timeout=45,
+                             media_type="audio/mpeg")
+                    if not _has_mp3_frame(raw):
+                        raise ValueError("invalid Bank of Canada MP3")
+                    audio = {
+                        "file": BOC_AUDIO_FILE,
+                        "published": expected_day,
+                        "url": url,
+                        "listing": listing,
+                        "retrieved_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        "sha256": F.sha256_file(str(raw)),
+                        "bytes": raw.stat().st_size,
+                    }
+                    raw.replace(audio_path)
+                last_good = audio
+                status, result = "available", "written"
+            except (F.FetchError, OSError, ValueError, http.client.HTTPException) as exc:
+                result = f"failed: {str(exc)[:160]}"
+
+    F.write_json(str(manifest_path), {
+        "latest_decision_date": expected_day or None,
+        "status": status,
+        "audio": last_good,
+    })
+    return result
+
+
 def collect(out: str, *, get: Callable[..., bytes] = F.get, today: dt.date | None = None,
-            boc_decision_dates: list[str] | None = None, download_audio: bool = False) -> dict[str, str]:
+            boc_decision_dates: list[str] | None = None, download_audio: bool = False,
+            audio_downloader: Callable[..., str] = F.download_to) -> dict[str, str]:
     today = today or dt.datetime.now(dt.timezone.utc).date()
     os.makedirs(out, exist_ok=True)
     idx_path = os.path.join(out, "index.json")
@@ -197,7 +289,7 @@ def collect(out: str, *, get: Callable[..., bytes] = F.get, today: dt.date | Non
         rec = dict(it, bank=bank, listing=source, retrieved_at=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
         ext = ""
         try:
-            if it.get("kind") == "press_conference_audio" and not download_audio:
+            if it.get("kind") == "press_conference_audio":
                 rec["stored"] = "link only"
             else:
                 agent = F.BROWSER_UA if bank == "rba" else F.PLAIN_UA
@@ -254,4 +346,9 @@ def collect(out: str, *, get: Callable[..., bytes] = F.get, today: dt.date | Non
     if deferred > 0:
         report["cb/pending_items"] = f"deferred: {deferred} publications beyond the per-run limit"
     report["cb/new_items"] = str(new)
+    if download_audio:
+        try:
+            report[BOC_AUDIO_REPORT] = _latest_boc_audio(Path(out), listed, today, audio_downloader)
+        except (OSError, ValueError) as exc:
+            report[BOC_AUDIO_REPORT] = f"failed: {str(exc)[:160]}"
     return report

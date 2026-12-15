@@ -1,4 +1,4 @@
-"""Publish Market Watch market data and read it through Undertow's existing loader."""
+"""Publish Market Watch data and read it through Undertow's existing loader."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from zipfile import BadZipFile, ZipFile
 from zoneinfo import ZoneInfo
 
 from scripts.overnight.errors import SchemaError
-from scripts.overnight.store import OvernightStore, read_json, sha256_json, write_json
+from scripts.overnight.store import OvernightStore, read_json, sha256_file, sha256_json, write_json
 
 REPOSITORY = "McCabeAI/market-watch-public-dashboard"
 MARKET_ARTIFACT = "undertow-market-state"
@@ -55,6 +55,40 @@ def _validate_market(family: dict) -> None:
         raise ValueError("Market Watch market-state digest mismatch")
 
 
+def _bound_temperature_scores(
+    launch_dir: Path,
+    stages: dict,
+    run_id: str,
+    evidence: dict,
+    bound_digest: str | None,
+) -> tuple[dict, str]:
+    """Check that the published score document belongs to this launch's evidence."""
+    from scripts.market_watch_launch.lineage import staged_scores_path
+
+    ingest_stage = stages.get("01_ingest") or {}
+    if ingest_stage.get("status") != "succeeded":
+        raise ValueError("no successful score ingestion receipt")
+    ingest = read_json(launch_dir / "artifacts/01_ingest.json")
+    ingest_digest = (ingest.get("lineage") or {}).get("score_state_sha256")
+    if (
+        ingest.get("mode") != "live"
+        or ingest.get("overnight_run_id") != run_id
+        or sha256_json(ingest) != ingest_stage.get("output_sha256")
+        or evidence.get("overnight_run_id") != run_id
+        or not bound_digest
+        or ingest_digest != bound_digest
+        or (evidence["families"].get("macro_hard") or {}).get("digest") != bound_digest
+    ):
+        raise ValueError("score vintage does not match the launch's ingestion and market evidence")
+    staged = staged_scores_path(launch_dir)
+    scores = evidence.get("temperature_scores")
+    if not isinstance(scores, dict) or not isinstance(scores.get("countries"), dict) or not scores["countries"]:
+        raise ValueError("no usable temperature scores in the launch evidence")
+    if sha256_file(staged) != bound_digest or read_json(staged) != scores:
+        raise ValueError("launch evidence temperature scores do not match the staged score file")
+    return scores, bound_digest
+
+
 def export_market(root: Path, launch_id: str, output: Path) -> bool:
     """Read this launch's own acquisition or frozen evidence without mutating either."""
     if not LAUNCH_ID.fullmatch(launch_id):
@@ -79,7 +113,8 @@ def export_market(root: Path, launch_id: str, output: Path) -> bool:
         packet = require_snapshot(store, run_id, launch["review_id"])
         if packet["packet_sha256"] != launch["base_packet_sha256"]:
             raise ValueError("frozen packet does not belong to this launch")
-        family = packet["families"]["market_state"]
+        document = packet
+        score_digest = (stages["04_freeze"].get("details") or {}).get("score_state_sha256")
         evidence = {"stage": "04_freeze", "packet_sha256": packet["packet_sha256"]}
     else:
         receipt = read_json(launch_dir / "artifacts/02_acquire.json")
@@ -89,13 +124,27 @@ def export_market(root: Path, launch_id: str, output: Path) -> bool:
             or sha256_json(receipt) != stages["02_acquire"]["output_sha256"]
         ):
             raise ValueError("acquisition receipt does not belong to this live launch")
-        collect = store.read_artifact(run_id, "collect.json")
-        family = collect["families"]["market_state"]
-        if receipt["families"]["market_state"]["digest"] != family.get("digest"):
+        document = store.read_artifact(run_id, "collect.json")
+        if receipt["families"]["market_state"]["digest"] != document["families"]["market_state"].get("digest"):
             raise ValueError("collected market state does not match the launch receipt")
+        score_digest = (receipt["families"].get("macro_hard") or {}).get("digest")
         evidence = {"stage": "02_acquire", "receipt_sha256": stages["02_acquire"]["output_sha256"]}
 
+    family = document["families"]["market_state"]
     _validate_market(family)
+    core = {"market_state": {key: family[key] for key in ("status", "as_of", "digest", "data")}}
+    try:
+        scores, staged_digest = _bound_temperature_scores(launch_dir, stages, run_id, document, score_digest)
+    except (OSError, SchemaError, ValueError) as problem:
+        evidence["temperature_scores_status"] = "unavailable"
+        print(f"Undertow temperature scores unavailable ({problem})", file=sys.stderr)
+    else:
+        core["temperature_scores"] = scores
+        evidence.update({
+            "temperature_scores_status": "available",
+            "score_state_sha256": staged_digest,
+            "temperature_scores_sha256": sha256_json(scores),
+        })
     write_json(output, {
         "schema_version": 1,
         "type": MARKET_TYPE,
@@ -103,7 +152,7 @@ def export_market(root: Path, launch_id: str, output: Path) -> bool:
         "session_date": session.isoformat(),
         "overnight_run_id": run_id,
         "source": evidence,
-        "core": {"market_state": {key: family[key] for key in ("status", "as_of", "digest", "data")}},
+        "core": core,
     })
     return True
 
@@ -244,7 +293,20 @@ def _valid_snapshot(snapshot: dict) -> bool:
         return False
     if run_id != f"overnight-{date.fromisoformat(snapshot['session_date']):%Y%m%d}":
         return False
-    _validate_market(snapshot["core"]["market_state"])
+    core = snapshot["core"]
+    _validate_market(core["market_state"])
+    source = snapshot.get("source") or {}
+    scores = core.get("temperature_scores")
+    if scores is not None or source.get("temperature_scores_status") == "available":
+        if (
+            not isinstance(scores, dict)
+            or not isinstance(scores.get("countries"), dict)
+            or not scores["countries"]
+            or source.get("temperature_scores_status") != "available"
+            or not re.fullmatch(r"[0-9a-f]{64}", str(source.get("score_state_sha256") or ""))
+            or source.get("temperature_scores_sha256") != sha256_json(scores)
+        ):
+            raise ValueError("market-state artifact has invalid temperature score lineage or digest")
     return True
 
 

@@ -408,7 +408,7 @@ jobs:
           set -euo pipefail
           timeout --kill-after=15s 8m python -m scripts.undertow_sources.collect \
             --out "${RUNNER_TEMP}/undertow-history" --cadence daily \
-            --groups files,central_banks --skip-once
+            --groups files,central_banks --skip-once --latest-boc-audio
 
       - name: Upload Undertow daily history
         if: steps.daily.outcome == 'success'

@@ -489,6 +489,7 @@ def main(argv=None):
     ap.add_argument("--retry-from", help="retry incomplete sources from this run manifest")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--keep-vintages", action="store_true")
+    ap.add_argument("--latest-boc-audio", action="store_true", help="capture the latest Bank of Canada decision audio")
     a = ap.parse_args(argv)
     os.makedirs(a.out, exist_ok=True)
     groups = set(a.groups.split(","))
@@ -521,7 +522,7 @@ def main(argv=None):
     if "central_banks" in groups and not a.dry_run:
         from scripts.undertow_sources import central_banks
 
-        report.update(central_banks.collect(os.path.join(a.out, "cb", "raw")))
+        report.update(central_banks.collect(os.path.join(a.out, "cb", "raw"), download_audio=a.latest_boc_audio))
     if a.keep_vintages and not a.dry_run:
         keep_vintages(a.out, report)
     bad = {k: v for k, v in report.items() if v.startswith(ISSUES)}
