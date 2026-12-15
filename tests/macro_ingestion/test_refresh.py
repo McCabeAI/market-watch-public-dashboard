@@ -116,7 +116,9 @@ class MacroRefreshTests(unittest.TestCase):
         self.perform("live")
         self.assertTrue((self.macro / "observations/au.json").is_file())
         paths = json.loads((self.history / "score_paths.json").read_text(encoding="utf-8"))
-        self.assertEqual(paths["published_snapshots"], self.snapshots)
+        prior, refreshed = paths["published_snapshots"]
+        self.assertEqual([prior], self.snapshots)
+        self.assertEqual(refreshed["last_refresh_date"], json.loads(self.scores.read_bytes())["last_refresh_date"])
         self.assertIn("paths", paths)
         self.assertNotEqual((self.history / "au.json").read_bytes(), self.before[Path("data/temperature_history/au.json")])
         self.assertEqual(self.scores.read_bytes(), (self.output / "temperature_scores.json").read_bytes())

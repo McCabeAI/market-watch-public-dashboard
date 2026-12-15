@@ -5096,6 +5096,125 @@
         }
       },
       "note": "Observed published score state. Not a reconstructed monthly path and not a historical real-time vintage of earlier months."
+    },
+    {
+      "kind": "published",
+      "source": "data/temperature_scores.json",
+      "observed_from": "current_published_state",
+      "scoring_cutoff": "2026-12",
+      "score_inputs_latest_reference_period": "2026-12",
+      "last_refresh_date": "2026-12-15",
+      "countries": {
+        "US": {
+          "Inflation": {
+            "level": 70.32,
+            "as_of": "2026-10"
+          },
+          "Labor": {
+            "level": 53.8,
+            "as_of": "2026-11"
+          },
+          "Activity": {
+            "level": 59.53,
+            "as_of": "2026-11"
+          },
+          "Consumer": {
+            "level": 51.3,
+            "as_of": "2026-12"
+          }
+        },
+        "CA": {
+          "Inflation": {
+            "level": 50.66,
+            "as_of": "2026-11"
+          },
+          "Labor": {
+            "level": 42.33,
+            "as_of": "2026-11"
+          },
+          "Activity": {
+            "level": 43.15,
+            "as_of": "2026-10"
+          },
+          "Consumer": {
+            "level": 47.45,
+            "as_of": "2026-09"
+          }
+        },
+        "AU": {
+          "Inflation": {
+            "level": 71.75,
+            "as_of": "2026-10"
+          },
+          "Labor": {
+            "level": 44.1,
+            "as_of": "2026-10"
+          },
+          "Activity": {
+            "level": 44.68,
+            "as_of": "2026-11"
+          },
+          "Consumer": {
+            "level": 41.42,
+            "as_of": "2026-10"
+          }
+        },
+        "NZ": {
+          "Inflation": {
+            "level": 64.25,
+            "as_of": "2026-Q2"
+          },
+          "Labor": {
+            "level": 36.51,
+            "as_of": "2026-Q2"
+          },
+          "Activity": {
+            "level": 52.23,
+            "as_of": "2026-10"
+          },
+          "Consumer": {
+            "level": 48.26,
+            "as_of": "2026-08"
+          }
+        },
+        "EA": {
+          "Inflation": {
+            "level": 61.5,
+            "as_of": "2026-11"
+          },
+          "Labor": {
+            "level": 45.95,
+            "as_of": "2026-10"
+          },
+          "Activity": {
+            "level": 55.8,
+            "as_of": "2026-Q3"
+          },
+          "Consumer": {
+            "level": 44.84,
+            "as_of": "2026-11"
+          }
+        },
+        "JP": {
+          "Inflation": {
+            "level": 52.5,
+            "as_of": "2026-09"
+          },
+          "Labor": {
+            "level": 54.78,
+            "as_of": "2026-09"
+          },
+          "Activity": {
+            "level": 57.46,
+            "as_of": "2026-08"
+          },
+          "Consumer": {
+            "level": 33.22,
+            "as_of": "2026-10"
+          }
+        }
+      },
+      "note": "Observed published score state. Not a reconstructed monthly path and not a historical real-time vintage of earlier months."
     }
   ]
 }
