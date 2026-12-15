@@ -9,7 +9,8 @@ file (the Fed staff's own estimate, benchmark only), and FOMC meeting dates from
 Nothing here is a model: it only stores what was published.
 Uses a plain client UA (FRED resets HTTP/2 for browser strings). Polite: one request at a time, short sleeps.
 """
-import csv, io, json, os, re, subprocess, sys, time, tempfile
+import csv, io, json, math, os, re, subprocess, sys, time, tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 from scripts.undertow_sources import fetch as F
 from datetime import date, timedelta
@@ -60,28 +61,94 @@ def month_ends(start, end):
         out.append(d.isoformat()); y, m = ny, nm
 
 
-def main(hist, only=None):
+def main(hist, only=None, *, refresh=None):
     dst = os.path.join(hist, 'regime', 'us'); fdir = os.path.join(dst, 'fred'); os.makedirs(fdir, exist_ok=True)
     man = {'pulled': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': {}, 'failed': {}}
     scratch = tempfile.TemporaryDirectory(prefix='datamap_us')
     tmp = scratch.name
 
+    mp = os.path.join(dst, 'manifest.json')
+    if refresh is not None and os.path.isfile(mp):
+        with open(mp, encoding='utf-8') as f:
+            previous = json.load(f)
+        man['files'].update(previous['files'])
+        man['failed'].update(previous.get('failed', {}))
+
+    def related(name, key):
+        return key == name or key.startswith(name + '_') or (
+            name == 'decisions' and key.startswith('fomc_')
+        )
+
+    def due(name):
+        if refresh is None or name not in man['files'] or any(related(name, k) for k in man['failed']):
+            return True
+        if name.startswith('fred_'):
+            path = os.path.join(fdir, name.removeprefix('fred_') + '.csv')
+        else:
+            path = os.path.join(dst, ('decisions_raw' if name == 'decisions' else name) + '.csv')
+        if not os.path.isfile(path):
+            return True
+        # These discontinued FRED series have no new releases.
+        interval = 36500 if name == 'greenbook_gap' else 90 if name in {
+            'fred_DFEDTAR', 'fred_PPILFE', 'fred_TWEXBMTH',
+        } else 1
+        return refresh.should_run(f'regime/us/{name}', interval_days=interval)
+
     def step(name, fn):
-        man['files'].pop(name, None)
+        if not due(name):
+            return
+        key = f'regime/us/{name}'
+        for error in list(man['failed']):
+            if related(name, error):
+                man['failed'].pop(error)
         try:
-            n, last = fn(); man['files'][name] = {'rows': n, 'last': last}; print('ok', name, n, last, flush=True)
+            n, last = fn()
+            man['files'][name] = {'rows': n, 'last': last}
+            if refresh is not None and not any(related(name, k) for k in man['failed']):
+                refresh.record(key, [n, last])
+            print('ok', name, n, last, flush=True)
         except Exception as e:
-            man['failed'][name] = repr(e)[:200]; print('FAILED', name, repr(e)[:200], flush=True)
+            man['failed'][name] = repr(e)[:200]
+            print('FAILED', name, repr(e)[:200], flush=True)
+        F.write_json(mp, man)
+
 
     def fred(sid):
         def go():
             p = os.path.join(tmp, sid + '.csv')
-            if not get(FRED % sid, p): raise RuntimeError('download failed ' + sid)
-            txt = open(p, encoding='utf-8-sig').read()
-            if not txt.startswith('observation_date'): raise RuntimeError('not a FRED csv ' + sid)
-            rows = [r for r in csv.reader(io.StringIO(txt))][1:]; rows = [r for r in rows if len(r) == 2 and r[1] not in ('', '.')]
-            F.write_csv(os.path.join(fdir, sid + '.csv'), ['date', 'value'], rows)
-            return len(rows), rows[-1][0]
+            path = os.path.join(fdir, sid + '.csv')
+            previous = {}
+            if refresh is not None and os.path.isfile(path):
+                with open(path, encoding='utf-8', newline='') as f:
+                    previous = {r['date']: r['value'] for r in csv.DictReader(f)}
+            url = FRED % sid
+            if previous:
+                start = date.fromisoformat(max(previous)) - timedelta(days=5 * 366)
+                url = url.replace('1960-01-01', max(start.isoformat(), '1960-01-01'))
+            if not get(url, p): raise RuntimeError('download failed ' + sid)
+            with open(p, encoding='utf-8-sig', newline='') as f:
+                reader = csv.reader(f, strict=True)
+                if next(reader, None) != ['observation_date', sid]:
+                    raise ValueError('unexpected FRED series ' + sid)
+                rows = {}
+                for row in reader:
+                    obs_date, value = row
+                    if date.fromisoformat(obs_date).isoformat() != obs_date or obs_date in rows:
+                        raise ValueError('invalid or duplicate FRED date ' + obs_date)
+                    if value in ('', '.'):
+                        continue
+                    if not math.isfinite(float(value)):
+                        raise ValueError('non-finite FRED observation ' + sid)
+                    rows[obs_date] = value
+            if not rows:
+                raise ValueError('missing or truncated FRED observations ' + sid)
+            if previous:
+                overlap = {day for day in previous if day >= start.isoformat()}
+                if min(rows) > min(overlap) or max(previous) not in rows or len(overlap.intersection(rows)) < len(overlap) * 0.9:
+                    raise ValueError('missing or truncated FRED observations ' + sid)
+            previous.update(rows)
+            F.write_csv(path, ['date', 'value'], sorted(previous.items()))
+            return len(previous), max(previous)
         return go
 
     def vintages(sid, first):
@@ -114,8 +181,14 @@ def main(hist, only=None):
                     if vintage not in chunk:
                         continue
                     obs = [(r[0][:7], r[j]) for r in rows[1:] if len(r) > j and r[j] not in ('', '.')]
-                    if obs:
+                    if obs and all(re.fullmatch(r'\d{4}-\d{2}', ref) and math.isfinite(float(value))
+                                   for ref, value in obs):
                         storage[vintage] = dict(obs[-KEEP:])
+                if storage:
+                    F.write_csv(path, ['vintage', 'ref', 'value'], [
+                        (v, ref, value) for v in sorted(storage)
+                        for ref, value in sorted(storage[v].items())
+                    ])
                 time.sleep(0.3)
             bad = [d for d in requested if d not in storage]
             if bad:
@@ -176,6 +249,8 @@ def main(hist, only=None):
                 rows[dd] = (sched, t, FOMC_OLD % yr)
             if not any(r[2] == FOMC_OLD % yr for r in rows.values()):
                 man['failed']['fomc_%d' % yr] = 'no historical meeting dates parsed'
+            elif refresh is not None:
+                F.write_csv(path, ['date', 'scheduled', 'title', 'url'], [[d, *rows[d]] for d in sorted(rows)])
             time.sleep(0.3)
         p = os.path.join(tmp, 'cal.html')
         if not get(FOMC_NOW, p): raise RuntimeError('download failed calendar')
@@ -212,7 +287,15 @@ def main(hist, only=None):
                 and not ('decisions' in only and k.startswith('fomc_'))
             }
         plan = [(n, fn) for n, fn in plan if n in only]
-    for name, fn in plan: step(name, fn)
+    if refresh is not None:
+        # Series write distinct files. Keep manifest and checkpoints on this thread.
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            pending = [(name, pool.submit(fn)) for name, fn in plan if name.startswith('fred_') and due(name)]
+            for name, future in pending:
+                step(name, future.result)
+        plan = [(name, fn) for name, fn in plan if not name.startswith('fred_')]
+    for name, fn in plan:
+        step(name, fn)
     F.write_json(os.path.join(dst, 'manifest.json'), man)
     scratch.cleanup()
     return man
@@ -220,3 +303,4 @@ def main(hist, only=None):
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2].split(',') if len(sys.argv) > 2 else None)     # optional: comma-separated step names, e.g. decisions,greenbook_gap
+
