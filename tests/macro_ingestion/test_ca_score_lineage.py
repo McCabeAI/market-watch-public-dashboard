@@ -88,21 +88,23 @@ OCT20_PROMOTED_CPI_ROWS: tuple[dict, ...] = (
     },
 )
 
-_PROMOTED_CPI_MATCH_KEYS = {
-    (row["component"], row["series_id"], row["reference_period"], row["transformation"])
+_PROMOTED_CPI_MATCH_VALUES = {
+    (row["component"], row["series_id"], row["reference_period"], row["transformation"]): row["value"]
     for row in OCT20_PROMOTED_CPI_ROWS
 }
 
 
 def _drop_cpi_after_september(histories: dict) -> dict:
-    """October and later CPI prints must not block a September forward merge."""
+    """Use the vintages available at the October 20 replay boundary."""
     work = copy.deepcopy(histories)
+    cutoff_day = CHECKED_AT_OCT20[:10]
     for key in ("Inflation.headline", "Inflation.underlying"):
         component = work["CA"]["components"][key]
         component["observations"] = [
             row
             for row in component.get("observations") or []
             if str(row.get("reference_period") or "") <= "2026-09"
+            and str(row.get("latest_release_vintage") or row.get("release_date") or "")[:10] <= cutoff_day
         ]
     return work
 
@@ -121,7 +123,8 @@ def _pre_promotion_ca_histories(histories: dict) -> tuple[dict, list[dict]]:
                 obs.get("reference_period"),
                 obs.get("transformation"),
             )
-            if key in _PROMOTED_CPI_MATCH_KEYS:
+            expected = _PROMOTED_CPI_MATCH_VALUES.get(key)
+            if expected is not None and values_close(float(obs["value"]), expected):
                 removed.append(
                     {
                         "component": comp_key,

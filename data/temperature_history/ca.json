@@ -4,7 +4,7 @@
     "start": "2025-09-21",
     "end": "2026-09-21"
   },
-  "retrieved_at": "2026-12-14T15:49:00Z",
+  "retrieved_at": "2026-12-15T11:45:28Z",
   "notes": "Canada G0 temperature source backfill via StatCan WDS vectors; headline CPI y/y and wage y/y derived from official levels; retail via table 20-10-0056.",
   "live_ledger_cross_check": {
     "source": "data/temperature_scores.json",
@@ -226,6 +226,20 @@
           "retrieved_at": "2026-11-17T10:39:57Z",
           "series_id": "CPI_all_items_index_v41690973",
           "revision_status": "final",
+          "source_series_id": "v41690973_derived_yoy"
+        },
+        {
+          "reference_period": "2026-11",
+          "value": 2.3579201934703864,
+          "units": "percent",
+          "transformation": "yoy_pct",
+          "publisher": "Statistics Canada",
+          "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+          "vintage": "latest_available:1029e5cb18aa",
+          "retrieved_at": "2026-12-15T11:45:28Z",
+          "series_id": "CPI_all_items_index_v41690973",
+          "revision_status": "final",
+          "release_date": "2026-12-14",
           "source_series_id": "v41690973_derived_yoy"
         }
       ],
@@ -597,6 +611,48 @@
           "retrieved_at": "2026-11-17T10:39:57Z",
           "series_id": "CPI_median_yoy_v108785714",
           "revision_status": "final",
+          "source_series_id": "CPI_trim_and_median_yoy"
+        },
+        {
+          "reference_period": "2026-11",
+          "value": 1.7,
+          "units": "percent",
+          "transformation": "yoy_pct",
+          "publisher": "Statistics Canada",
+          "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810025601",
+          "vintage": "latest_available:8b762b5410a2",
+          "retrieved_at": "2026-12-15T11:45:28Z",
+          "series_id": "CPI_trim_yoy_v108785715",
+          "revision_status": "final",
+          "release_date": "2026-12-14",
+          "source_series_id": "CPI_trim_and_median_yoy"
+        },
+        {
+          "reference_period": "2026-11",
+          "value": 2.0,
+          "units": "percent",
+          "transformation": "yoy_pct",
+          "publisher": "Statistics Canada",
+          "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810025601",
+          "vintage": "latest_available:8b762b5410a2",
+          "retrieved_at": "2026-12-15T11:45:28Z",
+          "series_id": "CPI_median_yoy_v108785714",
+          "revision_status": "final",
+          "release_date": "2026-12-14",
+          "source_series_id": "CPI_trim_and_median_yoy"
+        },
+        {
+          "reference_period": "2026-09",
+          "value": 2.0,
+          "units": "percent",
+          "transformation": "yoy_pct",
+          "publisher": "Statistics Canada",
+          "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810025601",
+          "vintage": "latest_available:8b762b5410a2",
+          "retrieved_at": "2026-12-15T11:45:28Z",
+          "series_id": "CPI_median_yoy_v108785714",
+          "revision_status": "revised",
+          "latest_release_vintage": "2026-11-16",
           "source_series_id": "CPI_trim_and_median_yoy"
         }
       ],

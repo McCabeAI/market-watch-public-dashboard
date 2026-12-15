@@ -24,7 +24,12 @@ from scripts.market_watch_launch.quality_gate import (
     fold_observation_quarantines,
     run as quality_gate_run,
 )
-from scripts.temperature_level import CALIBRATION_PATH, build_score_state, compute_state, load_calibration, load_history
+from scripts.temperature_level import build_score_state, compute_state, load_calibration, load_history
+from tests.dec1_lineage_fixture import (
+    CALIBRATION_PATH as FIXTURE_CALIBRATION_PATH,
+    HISTORY_DIR as FIXTURE_HISTORY_DIR,
+    verify_fixture,
+)
 
 HISTORY_DIR = ROOT / "data" / "temperature_history"
 SCORES_PATH = ROOT / "data" / "temperature_scores.json"
@@ -74,14 +79,22 @@ def _history_has_period(
 class ObservationQuarantineTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        # November is deliberately a new release in these scenarios. The
+        # pinned Dec 1 fixture ends in October for both unemployment series.
+        # Verify the snapshot rather than copying an advancing live history.
+        verify_fixture()
         cls.canonical_before = {
             "history": _sha256_dir(HISTORY_DIR),
             "scores": hashlib.sha256(SCORES_PATH.read_bytes()).hexdigest(),
         }
 
+    @classmethod
+    def tearDownClass(cls) -> None:
+        verify_fixture()
+
     def test_wrong_series_quarantines_ca_retains_us_append(self) -> None:
-        cal = load_calibration(CALIBRATION_PATH)
-        baseline_hist = load_history(HISTORY_DIR)
+        cal = load_calibration(FIXTURE_CALIBRATION_PATH)
+        baseline_hist = load_history(FIXTURE_HISTORY_DIR)
         baseline_scores = build_score_state(cal, compute_state(cal, baseline_hist))
         ca_as_of_before = _ca_unemployment_as_of(baseline_scores)
 
@@ -107,7 +120,7 @@ class ObservationQuarantineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             canonical = tmp_path / "canonical"
-            shutil.copytree(HISTORY_DIR, canonical)
+            shutil.copytree(FIXTURE_HISTORY_DIR, canonical)
             launch_dir = tmp_path / "launch"
             launch_dir.mkdir()
 
@@ -115,7 +128,7 @@ class ObservationQuarantineTests(unittest.TestCase):
                 launch_dir=launch_dir,
                 checked_at=CHECKED_AT,
                 canonical_history_dir=canonical,
-                calibration_path=CALIBRATION_PATH,
+                calibration_path=FIXTURE_CALIBRATION_PATH,
                 points=[bad_ca, good_us],
                 mode="fixture",
             )
@@ -195,14 +208,14 @@ class ObservationQuarantineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             canonical = tmp_path / "canonical"
-            shutil.copytree(HISTORY_DIR, canonical)
+            shutil.copytree(FIXTURE_HISTORY_DIR, canonical)
             launch_dir = tmp_path / "launch"
             launch_dir.mkdir()
             result = stage_verified_lineage(
                 launch_dir=launch_dir,
                 checked_at=CHECKED_AT,
                 canonical_history_dir=canonical,
-                calibration_path=CALIBRATION_PATH,
+                calibration_path=FIXTURE_CALIBRATION_PATH,
                 points=[bad_ca, good_us],
                 mode="fixture",
             )
@@ -234,7 +247,7 @@ class ObservationQuarantineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             canonical = tmp_path / "canonical"
-            shutil.copytree(HISTORY_DIR, canonical)
+            shutil.copytree(FIXTURE_HISTORY_DIR, canonical)
             canonical_frozen = _sha256_dir(canonical)
 
             launch1 = tmp_path / "launch1"
@@ -243,7 +256,7 @@ class ObservationQuarantineTests(unittest.TestCase):
                 launch_dir=launch1,
                 checked_at=CHECKED_AT,
                 canonical_history_dir=canonical,
-                calibration_path=CALIBRATION_PATH,
+                calibration_path=FIXTURE_CALIBRATION_PATH,
                 points=points,
                 mode="fixture",
             )
@@ -256,7 +269,7 @@ class ObservationQuarantineTests(unittest.TestCase):
                 launch_dir=launch2,
                 checked_at=CHECKED_AT,
                 canonical_history_dir=canonical,
-                calibration_path=CALIBRATION_PATH,
+                calibration_path=FIXTURE_CALIBRATION_PATH,
                 points=points,
                 mode="fixture",
             )
@@ -266,11 +279,7 @@ class ObservationQuarantineTests(unittest.TestCase):
             self.assertEqual(_sha256_dir(canonical), canonical_frozen)
 
             canonical_after = tmp_path / "canonical_merged"
-            shutil.copytree(HISTORY_DIR, canonical_after)
-            shutil.rmtree(canonical_after)
-            shutil.copytree(canonical, canonical_after)
             staged_hist = launch1 / "lineage" / "history"
-            shutil.rmtree(canonical_after)
             shutil.copytree(staged_hist, canonical_after)
 
             launch3 = tmp_path / "launch3"
@@ -279,7 +288,7 @@ class ObservationQuarantineTests(unittest.TestCase):
                 launch_dir=launch3,
                 checked_at=CHECKED_AT,
                 canonical_history_dir=canonical_after,
-                calibration_path=CALIBRATION_PATH,
+                calibration_path=FIXTURE_CALIBRATION_PATH,
                 points=points,
                 mode="fixture",
             )
@@ -310,7 +319,7 @@ class ObservationQuarantineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             canonical = tmp_path / "canonical"
-            shutil.copytree(HISTORY_DIR, canonical)
+            shutil.copytree(FIXTURE_HISTORY_DIR, canonical)
 
             for label, pts in (("alone", [future_only]), ("mixed", [wrong, future_only])):
                 with self.subTest(case=label):
@@ -320,7 +329,7 @@ class ObservationQuarantineTests(unittest.TestCase):
                         launch_dir=launch_dir,
                         checked_at=CHECKED_AT,
                         canonical_history_dir=canonical,
-                        calibration_path=CALIBRATION_PATH,
+                        calibration_path=FIXTURE_CALIBRATION_PATH,
                         points=pts,
                         mode="fixture",
                     )
@@ -349,14 +358,14 @@ class ObservationQuarantineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             canonical = tmp_path / "canonical"
-            shutil.copytree(HISTORY_DIR, canonical)
+            shutil.copytree(FIXTURE_HISTORY_DIR, canonical)
             launch_dir = tmp_path / "launch"
             launch_dir.mkdir()
             result = stage_verified_lineage(
                 launch_dir=launch_dir,
                 checked_at=CHECKED_AT,
                 canonical_history_dir=canonical,
-                calibration_path=CALIBRATION_PATH,
+                calibration_path=FIXTURE_CALIBRATION_PATH,
                 points=[malformed],
                 mode="fixture",
             )
@@ -436,7 +445,7 @@ class ObservationQuarantineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             canonical = tmp_path / "canonical"
-            shutil.copytree(HISTORY_DIR, canonical)
+            shutil.copytree(FIXTURE_HISTORY_DIR, canonical)
             obs = tmp_path / "observations"
             obs.mkdir()
             (obs / "us.json").write_text(
@@ -462,7 +471,7 @@ class ObservationQuarantineTests(unittest.TestCase):
                 launch_dir=launch_dir,
                 checked_at=CHECKED_AT,
                 canonical_history_dir=canonical,
-                calibration_path=CALIBRATION_PATH,
+                calibration_path=FIXTURE_CALIBRATION_PATH,
                 points=[bad_us, good_ca],
                 observations_dir=obs,
                 mode="fixture",

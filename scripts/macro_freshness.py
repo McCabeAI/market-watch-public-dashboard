@@ -759,8 +759,10 @@ def rollup_macro_family(
     blocking_rows = [row for row in components if row["status"] in _BLOCKING_COMPONENT_STATUSES and row.get("weight")]
     if not catalog:
         status = "missing"
-    elif fresh_countries:
+    elif not stale_countries:
         status = "fresh"
+    elif fresh_countries:
+        status = "stale"
     elif blocking_rows and all(row["status"] == "unavailable" for row in blocking_rows):
         status = "unavailable"
     elif any(row["status"] == "invalid" for row in components):

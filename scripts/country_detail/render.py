@@ -397,6 +397,53 @@ def _empty_evidence_line(country_code: str) -> str:
     return lines.get(country_code, f"{country_code} Country Evidence has no projection rows.")
 
 
+_RELEASE_CHECK_LABELS = {
+    "missing_release": "Expected release missing",
+    "score_behind": "New release missing from score",
+    "not_stored": "New release missing from ledger",
+    "unverified_schedule": "Release calendar unverified",
+    "source_check_failed": "Source check failed",
+    "not_checked": "Source check deferred",
+    "unverified_observation": "Source period unverified",
+    "unavailable": "Source unavailable",
+}
+
+
+def _render_release_check_notice(
+    country_code: str, score_state: Mapping[str, Any], release_checks: list[dict] | None
+) -> str:
+    checks: list[str] = []
+    for row in release_checks or []:
+        if row.get("country") != country_code:
+            continue
+        label = _RELEASE_CHECK_LABELS.get(row.get("release_verification"))
+        parts = str(row.get("series_id") or "").split(".")
+        if not label or len(parts) != 3:
+            continue
+        _, dimension, component = parts
+        component_state = _dimension_spec(score_state, country_code, dimension).get("component_state") or {}
+        period = (component_state.get(component) or {}).get("as_of")
+        if period != row.get("scored_period"):
+            continue  # The dashboard may already use a score from a newer refresh.
+        due = row.get("publisher_due_period") or row.get("due_period")
+        checked = str(row.get("checked_at") or "")[:10]
+        name = _COMPONENT_NAMES.get(component, component.replace("_", " ").capitalize())
+        details = [f"{dimension} · {name}", label]
+        if period:
+            details.append(f"Using {_pretty_vintage(period)}")
+        if due and due != period:
+            details.append(f"Expected {_pretty_vintage(due)}")
+        if checked and row.get("release_verification") != "not_checked":
+            details.append(f"Checked {checked}")
+        checks.append(f"<li>{_esc(' · '.join(details))}</li>")
+    if not checks:
+        return ""
+    return (
+        '<details class="cd-legend" data-macro-release-checks>'
+        f'<summary>Macro release checks incomplete ({len(checks)})</summary><ul>{"".join(checks)}</ul></details>'
+    )
+
+
 def _render_score_compact(country_code: str, score_state: Mapping[str, Any]) -> str:
     parts: list[str] = ['<div class="score-compact">']
     for dimension in SCORE_DIMENSIONS:
@@ -1274,6 +1321,7 @@ def render_country_detail(
     policy_meetings: Mapping | None = None,
     stir_strips: Mapping[str, Any] | None = None,
     temperature_view: Mapping[str, Any] | None = None,
+    release_checks: list[dict] | None = None,
 ) -> str:
     """Render the Country Detail fragment for one economy."""
     code = str(country_code)
@@ -1289,6 +1337,7 @@ def render_country_detail(
     if isinstance(temperature_view, Mapping):
         chunks.append(render_temperature_history_panel(temperature_view))
     chunks.append(_render_score_compact(code, score_state))
+    chunks.append(_render_release_check_notice(code, score_state, release_checks))
     if policy_meetings is not None:
         prices_root = policy_meetings.get("prices") if isinstance(policy_meetings, Mapping) else None
         calendar_root = policy_meetings.get("calendar") if isinstance(policy_meetings, Mapping) else None

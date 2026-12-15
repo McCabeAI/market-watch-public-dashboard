@@ -406,6 +406,14 @@ def _split_scored_kind(projection: SourceProjection) -> str:
     return "M" if str(projection.score_transformation).startswith("mom_") else "Q"
 
 
+def scored_reference_period(concept_id: str, period: str) -> bool:
+    """Identify the scored periods in a publisher feed with multiple frequencies."""
+    projection = projection_for(concept_id)
+    if projection is None or projection.kind != "frequency_split":
+        return True
+    return _period_kind(period) == _split_scored_kind(projection)
+
+
 def _normalize_frequency_split(
     point: dict[str, Any],
     projection: SourceProjection,

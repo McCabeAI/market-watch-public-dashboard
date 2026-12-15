@@ -137,7 +137,10 @@
       "latest_release_vintage": null,
       "revision_status": "final",
       "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
-      "prior": null
+      "prior": null,
+      "raw_sha256_aliases": [
+        "1029e5cb18aa0415a65d23fbd72e2ffdc8d5d27cae0944f5d8aace7aae98da78"
+      ]
     },
     {
       "series_id": "CPI_trim_and_median_yoy",
@@ -9518,7 +9521,10 @@
       "latest_release_vintage": null,
       "revision_status": "final",
       "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
-      "prior": null
+      "prior": null,
+      "raw_sha256_aliases": [
+        "1029e5cb18aa0415a65d23fbd72e2ffdc8d5d27cae0944f5d8aace7aae98da78"
+      ]
     },
     {
       "series_id": "CPI_trim_and_median_yoy",
@@ -9533,7 +9539,10 @@
       "latest_release_vintage": null,
       "revision_status": "final",
       "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810025601",
-      "prior": null
+      "prior": null,
+      "raw_sha256_aliases": [
+        "8b762b5410a2d4337de5b7ff40d9ff148e6c735a4492541ad5a6e97dcfc9d71f"
+      ]
     },
     {
       "series_id": "CA.Housing.new_housing_price_index",
@@ -10813,10 +10822,10 @@
       "value": 2.3579201934703864,
       "raw_sha256": "1029e5cb18aa0415a65d23fbd72e2ffdc8d5d27cae0944f5d8aace7aae98da78",
       "retrieved_at": "2026-12-15T09:02:44Z",
-      "release_date": null,
+      "release_date": "2026-12-14",
       "vintage": "latest_available:1029e5cb18aa",
-      "earliest_release_vintage": null,
-      "latest_release_vintage": null,
+      "earliest_release_vintage": "2026-12-14",
+      "latest_release_vintage": "2026-12-14",
       "revision_status": "final",
       "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
       "prior": null
@@ -10828,10 +10837,10 @@
       "value": 1.85,
       "raw_sha256": "8b762b5410a2d4337de5b7ff40d9ff148e6c735a4492541ad5a6e97dcfc9d71f",
       "retrieved_at": "2026-12-15T09:02:44Z",
-      "release_date": null,
+      "release_date": "2026-12-14",
       "vintage": "latest_available:8b762b5410a2",
-      "earliest_release_vintage": null,
-      "latest_release_vintage": null,
+      "earliest_release_vintage": "2026-12-14",
+      "latest_release_vintage": "2026-12-14",
       "revision_status": "final",
       "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810025601",
       "prior": null
@@ -10947,6 +10956,21 @@
       "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610001301",
       "prior": null,
       "units": "millions of 2017 dollars"
+    },
+    {
+      "series_id": "CPI_trim_and_median_yoy",
+      "period": "2026-09",
+      "transformation": "yoy_pct",
+      "value": 1.95,
+      "raw_sha256": "8b762b5410a2d4337de5b7ff40d9ff148e6c735a4492541ad5a6e97dcfc9d71f",
+      "retrieved_at": "2026-12-15T11:45:28Z",
+      "release_date": null,
+      "vintage": "latest_available:8b762b5410a2",
+      "earliest_release_vintage": null,
+      "latest_release_vintage": "2026-11-16",
+      "revision_status": "revised",
+      "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810025601",
+      "prior": null
     }
   ]
 }

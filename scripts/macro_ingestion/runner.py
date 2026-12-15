@@ -44,7 +44,7 @@ from scripts.macro_ingestion.source_health_summary import build_source_health_su
 from scripts.macro_ingestion.us_employment.contract import BLS_API_URL
 from scripts.macro_ingestion.us_employment.fred_alternate import bls_series_for_fred
 from scripts.macro_ingestion.windows import POST_FREEZE_DIR, cutoff_class, write_post_freeze_delta
-from scripts.run_state.identity import classify_point_transform
+from scripts.run_state.identity import classify_point_transform, scored_reference_period
 
 DEFAULT_TIMEOUT_SECONDS = 20
 DEFAULT_COUNTRY_BUDGET_SECONDS = 8 * 60
@@ -449,7 +449,8 @@ def _classify_points(
     if had_new:
         return "new_observation", changed, None, persist_provenance
 
-    calendar_unparsed = not schedule_parseable(spec.get("release_rule"))
+    publisher_due_period = (payload.get("ledger_extra") or {}).get("publisher_due_period")
+    calendar_unparsed = not publisher_due_period and not schedule_parseable(spec.get("release_rule"))
     backstop = cadence_backstop_due(
         spec,
         latest_period=latest_period_in_store(store, series_id, transform),
@@ -481,7 +482,7 @@ def _classify_points(
         return "calendar_unparsed", [], None, persist_provenance
 
     due = latest_due_release(spec, when)
-    if due is None:
+    if due is None and not publisher_due_period:
         status, unchanged, error, _persist = _checked_unchanged_or_stale(payload)
         return status, unchanged, error, persist_provenance
 
@@ -490,7 +491,7 @@ def _classify_points(
     if fixture_period and not _confirms_period(points, store, series_id, transform, fixture_period):
         return "due_missing", [], None, persist_provenance
 
-    bound = due.get("period")
+    bound = publisher_due_period or (due or {}).get("period")
     if bound:
         if _confirms_period(points, store, series_id, transform, str(bound)):
             status, unchanged, error, _persist = _checked_unchanged_or_stale(payload)
@@ -737,7 +738,11 @@ def _fetch_once(
 ) -> int:
     """Fetch one series. Retries stay inside this series and cannot skip siblings."""
 
+    fetch_attempts = 0
+
     def _fetch() -> dict[str, Any]:
+        nonlocal fetch_attempts
+        fetch_attempts += 1
         return fetch_fn(spec, opener=opener, now=now, timeout=timeout_seconds)
 
     call_attempts = extra_attempts if replace_index is not None else 1
@@ -754,6 +759,7 @@ def _fetch_once(
             calibration_as_of=cal_as_of,
             cutoff_class=cutoff,
             error=str(exc),
+            extra={"attempts": fetch_attempts},
         )
         with rows_lock:
             if replace_index is None:
@@ -775,7 +781,24 @@ def _fetch_once(
     with store_lock:
         status, changed, error, persist_provenance = _classify_points(spec, payload, store, now)
         vintage = payload.get("vintage")
-        ledger_extra = payload.get("ledger_extra")
+        ledger_extra = dict(payload.get("ledger_extra") or {})
+        ledger_extra["attempts"] = fetch_attempts
+        points = payload.get("points") or []
+        if payload.get("ok") and status not in {"source_failed", "transform_mismatch"}:
+            transform = str(spec.get("transform") or "")
+            matching = [
+                point for point in points
+                if point.get("period")
+                and (point.get("transformation") or transform) == transform
+                and scored_reference_period(spec["id"], str(point["period"]))
+            ]
+            if matching:
+                latest = max(matching, key=lambda point: point["period"])
+                ledger_extra.update(
+                    source_period=latest["period"],
+                    source_release_date=_point_release_date(latest),
+                    source_url=latest.get("source_url"),
+                )
         row = ledger_row(
             series_id=spec["id"],
             status=status,
@@ -784,7 +807,7 @@ def _fetch_once(
             calibration_as_of=cal_as_of,
             cutoff_class=cutoff,
             error=error,
-            extra=ledger_extra if isinstance(ledger_extra, dict) else None,
+            extra=ledger_extra,
         )
         if changed or persist_provenance:
             save_store(store, obs_dir)

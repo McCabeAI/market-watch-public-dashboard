@@ -121,6 +121,16 @@ def latest_due_release(spec: dict[str, Any], when: datetime) -> dict[str, Any] |
     return latest
 
 
+def next_scheduled_release(spec: dict[str, Any], when: datetime) -> dict[str, Any] | None:
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=ZoneInfo("UTC"))
+    return min(
+        (slot for slot in _release_slots(spec) if slot["instant"] > when and slot["period"]),
+        key=lambda slot: slot["instant"],
+        default=None,
+    )
+
+
 def release_due(spec: dict[str, Any], when: datetime) -> bool:
     """True when `when` is at or after a scheduled release instant for the series."""
     release_rule = spec.get("release_rule") or {}

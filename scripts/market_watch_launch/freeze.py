@@ -73,9 +73,9 @@ def apply_macro_overlay(
         from scripts.market_watch_launch import quality_gate as qg
 
         if hasattr(qg, "apply_macro_overlay") and isinstance(rows, list):
-            out = qg.apply_macro_overlay(families, rows)
             if launch_dir is not None and lineage_summary:
-                out = apply_lineage_to_macro_hard(out, launch_dir, lineage_summary)
+                families = apply_lineage_to_macro_hard(families, launch_dir, lineage_summary)
+            out = qg.apply_macro_overlay(families, rows)
             return _attach_au_labor_leading(out, launch)
     except Exception:
         pass

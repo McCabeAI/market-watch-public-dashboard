@@ -780,7 +780,10 @@ def persist_if_changed(
     _write_json(scores_path, state)
 
     if paths_path is not None:
-        paths_doc = build_paths(cal, histories)
+        prior_paths = json.loads(paths_path.read_text(encoding="utf-8")) if paths_path.is_file() else {}
+        from scripts.temperature_trends import paths_with_published_snapshot
+
+        paths_doc = paths_with_published_snapshot(build_paths(cal, histories), state, prior_paths)
         _write_json(paths_path, paths_doc)
 
     cal_after = calibration_path.read_bytes()

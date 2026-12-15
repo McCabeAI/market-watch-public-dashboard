@@ -19,7 +19,12 @@ from scripts.market_watch_launch.contract import (
     VERIFIED_OBSERVATION_STATUSES,
     stage_receipt,
 )
-from scripts.macro_source_health import carried_forward, effective_release_due, source_health_entries
+from scripts.macro_source_health import (
+    carried_forward,
+    effective_release_due,
+    source_health_entries,
+    verify_component_releases,
+)
 from scripts.market_watch_launch.acquire import read_collect_families
 from scripts.market_watch_launch.ingest import load_ingestion_rows
 from scripts.run_state.policy import evaluate_policy
@@ -946,57 +951,36 @@ def evaluate_gate_canonical(
 
 
 def apply_macro_overlay(families: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """Overlay live rows using the same due-aware country logic as the quality gate."""
+    """Report release coverage independently of the eligibility decision."""
     out = copy.deepcopy(families)
     macro = dict(out.get("macro_hard") or {})
     notes = list(macro.get("notes") or [])
-
-    if not rows:
-        macro["status"] = "stale"
-        macro["fresh_countries"] = []
-        macro["stale_countries"] = []
-        macro["research_coverage_countries"] = list(COUNTRIES)
-        notes.append("macro ingestion rows empty")
-    else:
-        fresh_countries: list[str] = []
-        research_coverage_countries: list[str] = []
-        for code in COUNTRIES:
-            verified = _country_has_verified_scored(rows, code)
-            due_block = _country_release_due_blocking(rows, code)
-            if verified and not due_block:
-                fresh_countries.append(code)
-            else:
-                research_coverage_countries.append(code)
-
-        macro["fresh_countries"] = fresh_countries
-        macro["research_coverage_countries"] = research_coverage_countries
-        # Research coverage gaps are informational; they must not block trading legs.
-        macro["stale_countries"] = []
-        if fresh_countries:
-            macro["status"] = "fresh"
-        elif research_coverage_countries:
-            macro["status"] = "stale"
+    score_state = (macro.get("extra") or {}).get("temperature_scores") or macro.get("temperature_scores") or {}
+    rows = verify_component_releases(rows, score_state)
+    fresh_countries: list[str] = []
+    stale_countries: list[str] = []
+    for code in COUNTRIES:
+        scored = [row for row in rows if row.get("country") == code and _is_scored_row(row)]
+        if scored and all(row["release_verification"] in {"current", "fixture"} for row in scored):
+            fresh_countries.append(code)
         else:
-            macro["status"] = "invalid"
-        if research_coverage_countries:
-            notes.append(
-                "country-specific macro research coverage gaps: "
-                + ", ".join(research_coverage_countries)
-            )
-        carried = sorted({str(row.get("country")) for row in rows if carried_forward(row) and row.get("country")})
-        if carried:
-            macro["source_health_countries"] = carried
-            research_set = set(research_coverage_countries)
-            carried_not_stale = [code for code in carried if code not in research_set]
-            if carried_not_stale:
-                notes.append(
-                    "source-health carry-forward (not-due, prior vintage kept): "
-                    + ", ".join(carried_not_stale)
-                )
+            stale_countries.append(code)
 
+    macro["fresh_countries"] = fresh_countries
+    macro["stale_countries"] = stale_countries
+    macro["research_coverage_countries"] = stale_countries
+    macro["status"] = "stale" if stale_countries else "fresh"
+    if stale_countries:
+        notes.append("Country-specific macro research coverage gaps: " + ", ".join(stale_countries))
+    checked_at = [str(row["checked_at"]) for row in rows if row.get("checked_at")]
+    if checked_at:
+        macro["release_checks_as_of"] = max(checked_at)
+    macro["source_health_countries"] = sorted({
+        str(row["country"]) for row in rows if row.get("country") and carried_forward(row)
+    })
     macro["notes"] = notes
     macro["source_health"] = source_health_entries(rows)
-    macro["components"] = [dict(row) for row in rows]
+    macro["components"] = rows
     out["macro_hard"] = macro
     return out
 
