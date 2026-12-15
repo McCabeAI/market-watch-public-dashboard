@@ -466,11 +466,19 @@ def history_plan(history: Path, today: date) -> dict[str, bool]:
     # Keep the existing weekly artifact name. Regime inputs refresh daily,
     # while weekly catalog sources retain their per-file seven-day cadence.
     weekly = manifest("weekly-manifest.json")
+    fresh_weekly = _manifest_day(weekly) < today or bool(weekly.get("interrupted")) or "completed" not in weekly
+    from scripts.undertow_sources.collect import ISSUES
+
+    weekly_retry = not fresh_weekly and any(
+        status.startswith(ISSUES) for path, status in weekly.get("results", {}).items()
+        if path != "collector" and not path.startswith("regime/")
+    )
     monthly, retry_monthly = calendar_due("monthly", lambda d: (d.year, d.month))
     quarterly, retry_quarterly = calendar_due("quarterly", lambda d: (d.year, (d.month - 1) // 3))
     return {
         "daily": _manifest_day(daily) < today or bool(daily.get("interrupted")),
-        "weekly": _manifest_day(weekly) < today or bool(weekly.get("interrupted")) or "completed" not in weekly,
+        "weekly": fresh_weekly or weekly_retry,
+        "weekly_retry": weekly_retry,
         "monthly": monthly,
         "monthly_retry": retry_monthly,
         "quarterly": quarterly,

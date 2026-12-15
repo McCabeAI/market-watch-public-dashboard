@@ -38,8 +38,9 @@ import tempfile
 import time
 import zipfile
 from typing import Any
+from pathlib import Path
 
-from scripts.undertow_sources import fetch as F
+from scripts.undertow_sources import catalog_collect, fetch as F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CATALOG = os.path.join(HERE, "catalog.json")
@@ -151,6 +152,9 @@ def _fred(entry, out, get):
         if len(head) != 2 or head[0].lower() not in ("date", "observation_date"):
             raise ValueError("not a FRED CSV")
         sid = entry.get("id")
+        if entry.get("kind") == "alfred_vintage":
+            vintage = dt.date.fromisoformat(entry["vintage_date"])
+            sid = f"{sid}_{vintage:%Y%m%d}"
         if sid and head[1] != sid:
             raise ValueError(f"expected FRED series {sid}")
         return _date_bounds(head, rows, check_numeric=True)
@@ -160,16 +164,19 @@ def _fred(entry, out, get):
 
 
 def _valet(entry, out, get):
-    def bounds(body):
-        rows = _csv_rows(body)
-        section = next((row for row in rows if row == ["OBSERVATIONS"]), None)
-        head = next(rows, []) if section else []
-        if len(head) < 2 or head[0].lower() != "date":
-            raise ValueError("Valet body without observations")
-        return _date_bounds(head, rows)
-
+    path = Path(out, entry["path"])
+    series = entry["id"].split(",")
     body = get(entry["url"])
-    return _write_dated(os.path.join(out, entry["path"]), body, bounds(body), bounds)
+    _, header, rows = catalog_collect.observations(body, "boc_valet", series)
+    if path.is_file():
+        try:
+            _, prior_header, prior = catalog_collect.observations(path.read_bytes(), "boc_valet", series)
+        except (ValueError, csv.Error, UnicodeError):
+            pass  # A valid full response can repair a previously corrupt seed.
+        else:
+            if header[0].lower() != prior_header[0].lower() or prior.keys() - rows.keys():
+                return "refused: Valet snapshot would remove stored observation keys"
+    return F.write_if_good(path, body, min_bytes=20)
 
 
 def _cftc(entry, out, get):
@@ -429,13 +436,11 @@ def collect_files(out, cadence="daily", only=None, dry_run=False, get=F.get, pau
         path = entry["path"]
         report = {}
         key = f"catalog/{path}"
-        fetch = get_series if entry["kind"] in {"fred", "boc_valet"} else get
+        fetch = get_series if entry["kind"] in {"fred", "boc_valet", "alfred_vintage"} else get
 
         def fetch_entry():
             status = None
             if refresh is not None:
-                from scripts.undertow_sources import catalog_collect
-
                 status = catalog_collect.refresh(entry, out, fetch, cftc_where=CFTC_WHERE)
             if status is None:
                 extra = {"details": report} if entry["kind"] in {"philly_rtdsm", "statcan_vintage_table"} else {}
@@ -448,7 +453,7 @@ def collect_files(out, cadence="daily", only=None, dry_run=False, get=F.get, pau
         try:
             if refresh is None:
                 return fetch_entry()
-            range_supported = entry["kind"] in {"fred", "boc_valet", "cftc_tff", "statcan_vectors"}
+            range_supported = catalog_collect.supports_update(entry, Path(out, path))
             interval = 7 if entry["cadence"] == "weekly" and not range_supported else 1
             if os.path.isfile(os.path.join(out, path)) and not refresh.should_run(key, interval_days=interval):
                 prior = refresh.run(key, fetch_entry, interval_days=interval)
@@ -536,11 +541,14 @@ def main(argv=None):
     ap.add_argument("--skip-once", action="store_true", help="exclude one-time catalog files")
     ap.add_argument("--manifest", help="write the run manifest at this path")
     ap.add_argument("--retry-from", help="retry incomplete sources from this run manifest")
+    ap.add_argument("--retry-catalog-only", action="store_true", help="retry incomplete catalog entries only")
     ap.add_argument("--resume", action="store_true", help="persist successful source checks for subsequent runs")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--keep-vintages", action="store_true")
     ap.add_argument("--latest-boc-audio", action="store_true", help="capture the latest Bank of Canada decision audio")
     a = ap.parse_args(argv)
+    if a.retry_catalog_only and not a.retry_from:
+        ap.error("--retry-catalog-only requires --retry-from")
     os.makedirs(a.out, exist_ok=True)
     groups = set(a.groups.split(","))
     started = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -571,7 +579,7 @@ def main(argv=None):
                              skip_once=a.skip_once, retry_paths=retry_paths, refresh=refresh,
                              workers=8 if refresh is not None and a.cadence == "weekly" else 4)
 
-    if "regime" in groups and not a.dry_run:
+    if "regime" in groups and not a.dry_run and not a.retry_catalog_only:
         if refresh is not None:
             # Independent output files and a shared, locked progress manifest.
             with ThreadPoolExecutor(max_workers=1) as pool:
@@ -592,7 +600,7 @@ def main(argv=None):
             refresh.report(updated)
     else:
         report.update(files())
-    if "central_banks" in groups and not a.dry_run:
+    if "central_banks" in groups and not a.dry_run and not a.retry_catalog_only:
         from scripts.undertow_sources import central_banks
 
         report.update(central_banks.collect(os.path.join(a.out, "cb", "raw"), download_audio=a.latest_boc_audio))
