@@ -374,6 +374,19 @@ def _philly_workbook(entry, out, get, *, details=None):
     return statuses[path]
 
 
+def _cme_fx_futures(entry, out, get):
+    """Append verified CME FX futures settlements; see scripts/rates/cme_fx.py."""
+    from zoneinfo import ZoneInfo
+
+    from scripts.rates import cme_fx
+
+    if get is F.get:
+        # CME needs the same browser-style client as Market Watch's other CME settlement pulls.
+        from scripts.market_state import fetch_bytes as get
+    now = dt.datetime.now(ZoneInfo("America/New_York"))
+    return cme_fx.append_history(os.path.join(out, entry["path"]), get, today=now.date(), now=now)
+
+
 KINDS = {
     "fred": _fred,
     "boc_valet": _valet,
@@ -384,6 +397,7 @@ KINDS = {
     "statcan_vectors": _statcan_vectors,
     "statcan_vintage_table": _statcan_vintage_table,
     "philly_rtdsm": _philly_workbook,
+    "cme_fx_futures": _cme_fx_futures,
 }
 
 

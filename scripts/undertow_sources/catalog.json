@@ -1022,6 +1022,13 @@
    "cadence": "daily"
   },
   {
+   "path": "fx/cme_fx_futures.csv",
+   "kind": "cme_fx_futures",
+   "url": "https://www.cmegroup.com/CmeWS/mvc/Settlements/Futures/Settlements/",
+   "cadence": "daily",
+   "comment": "Official CME settlements of the 6E, 6J, 6B, 6S, 6C, 6A and 6N quarterly contracts (scripts/rates/cme_fx.py). Append-only: one row per session, currency and contract."
+  },
+  {
    "path": "fx/fred_DEXCAUS.csv",
    "kind": "fred",
    "id": "DEXCAUS",
