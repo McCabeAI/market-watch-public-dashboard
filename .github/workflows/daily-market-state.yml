@@ -72,36 +72,6 @@ jobs:
       - name: Install generator dependency
         run: python -m pip install --disable-pip-version-check -r requirements-market-state.txt
 
-      - name: Verify corrected CME FX collection for PR 426
-        if: github.event_name == 'pull_request' && github.event.pull_request.number == 426
-        continue-on-error: true
-        timeout-minutes: 3
-        run: |
-          set -euo pipefail
-          export MARKET_WATCH_CME_FX_SETTLEMENTS="${RUNNER_TEMP}/cme-fx/settlements.json"
-          PYTHONPATH=. timeout 120s python -m scripts.rates.cme_fx --session 2026-12-15 --verify --output "$MARKET_WATCH_CME_FX_SETTLEMENTS"
-          export FX_PROBE_HISTORY="${RUNNER_TEMP}/cme-fx-history"
-          PYTHONPATH=. python - <<'PY_PROBE'
-          import os
-          from pathlib import Path
-          from scripts.rates.cme_fx import read_staged_settlements, carry_pairs
-          from scripts.undertow_sources.collect import collect_files
-
-          staged = read_staged_settlements(Path(os.environ["MARKET_WATCH_CME_FX_SETTLEMENTS"]))
-          for currency, block in staged["currencies"].items():
-              assert block["session_date"] == "2026-12-15", currency
-              assert block["roll"]["days"] == 91, currency
-          # The fixed date tests the source precisely. The live morning replay
-          # separately tests research eligibility with a matching clock.
-          history = Path(os.environ["FX_PROBE_HISTORY"])
-          report = collect_files(str(history), "daily", only="fx/cme_fx", pause=0)
-          assert report == {"fx/cme_fx_futures.csv": "written"}, report
-          count = len((history / "fx/cme_fx_futures.csv").read_text().splitlines()) - 1
-          expected = sum(len(block["contracts"]) for block in staged["currencies"].values())
-          assert count == expected
-          print(f"Verified one staged packet for seven currencies and {count} history rows")
-          PY_PROBE
-
       - name: CME ESR runner probe
         if: github.event_name == 'pull_request'
         continue-on-error: true
