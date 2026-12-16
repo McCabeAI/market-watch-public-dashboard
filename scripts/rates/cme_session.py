@@ -152,7 +152,7 @@ def _freshness_from_publication_status(
             return "fresh"
         return "unavailable"
 
-    if curve_key in ("ESR", "ZQ", "EURIBOR", "EUS"):
+    if curve_key in ("ESR", "ZQ", "EURIBOR", "EUS", "CME_FX"):
         if status["execution_eligible"]:
             return "fresh"
         if status["research_eligible"]:

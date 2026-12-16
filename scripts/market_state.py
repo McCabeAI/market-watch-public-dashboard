@@ -15,6 +15,7 @@ import csv
 import io
 import json
 import math
+import os
 import re
 import statistics
 import sys
@@ -1780,6 +1781,33 @@ def build_snapshot(
                 "purpose": "policy expectations context before sovereign-curve/RV trade construction",
             },
         }
+    if include_policy_paths:
+        # Official CME FX futures settlements beside the other CME settlement
+        # products. Non-blocking: an unavailable currency is reported in the block.
+        try:
+            from scripts.rates.cme_fx import (
+                STAGED_SETTLEMENTS_ENV, carry_pairs, collect_fx_futures, read_staged_settlements,
+            )
+
+            staged = os.environ.get(STAGED_SETTLEMENTS_ENV)
+            if staged is not None:
+                fx_futures = read_staged_settlements(Path(staged))
+            else:
+                fx_futures = collect_fx_futures(
+                    fetch_bytes,
+                    today=today,
+                    now=None if caller_supplied_today else datetime.now(timezone.utc),
+                )
+            fx_futures["pairs"] = carry_pairs(fx_futures, pairs=fx_pair_names())
+        except Exception as exc:
+            fx_futures = {"version": 1, "status": "unavailable", "error": str(exc), "currencies": {}}
+    else:
+        fx_futures = {
+            "version": 1,
+            "status": "unavailable",
+            "error": "CME FX futures collection disabled for this invocation",
+            "currencies": {},
+        }
     tradable_rate_curves = build_tradable_rate_curves(policy_paths)
     if include_policy_paths and tradable_rate_curves.get("status") != "ok":
         from scripts.country_registry import required_tradable_curve_ids
@@ -2011,6 +2039,7 @@ def build_snapshot(
         "futures_basis": policy_paths.get("futures_basis")
         if isinstance(policy_paths, dict)
         else {"status": "unavailable", "reason": "policy paths missing", "curves": {}},
+        "fx_futures": fx_futures,
         "policy_meeting_prices": policy_meeting_prices,
         "tradable_rate_curves": tradable_rate_curves,
         "official_curves": official_curves,

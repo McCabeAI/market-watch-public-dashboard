@@ -63,6 +63,7 @@ jobs:
       issue_title: ${{ steps.decide.outputs.issue_title }}
       issue_url: ${{ steps.decide.outputs.issue_url }}
       repository_permission: ${{ steps.decide.outputs.repository_permission }}
+      cme_fx_ready: ${{ steps.cme-fx-upload.outcome == 'success' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -186,6 +187,45 @@ jobs:
           echo "issue_url=$issue_url" >> "$GITHUB_OUTPUT"
           echo "repository_permission=$repository_permission" >> "$GITHUB_OUTPUT"
 
+      - name: Set up Python for shared CME FX settlements
+        id: cme-fx-python
+        if: >-
+          steps.decide.outputs.proceed == 'true' &&
+          steps.decide.outputs.mode == 'live' &&
+          steps.decide.outputs.provider == 'acp' &&
+          github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Collect shared CME FX settlements
+        id: cme-fx
+        if: steps.cme-fx-python.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          SESSION_DATE: ${{ steps.decide.outputs.session_date }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check -r requirements-market-state.txt
+          args=()
+          if [ -n "${SESSION_DATE:-}" ]; then args+=(--session "$SESSION_DATE"); fi
+          PYTHONPATH=. python3 -m scripts.rates.cme_fx "${args[@]}" --output "${RUNNER_TEMP}/cme-fx/settlements.json"
+
+      - name: Upload shared CME FX settlements
+        id: cme-fx-upload
+        if: ${{ !cancelled() && steps.cme-fx.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-watch-cme-fx-settlements
+          path: ${{ runner.temp }}/cme-fx/settlements.json
+          overwrite: true
+          retention-days: 1
+          if-no-files-found: error
+
   orchestrate:
     name: Orchestrate manual launch
     needs: guard
@@ -205,6 +245,15 @@ jobs:
 
       - name: Install market-state dependencies
         run: python -m pip install --disable-pip-version-check -r requirements-market-state.txt
+
+      - name: Download shared CME FX settlements
+        if: needs.guard.outputs.cme_fx_ready == 'true'
+        continue-on-error: true
+        timeout-minutes: 1
+        uses: actions/download-artifact@v4
+        with:
+          name: market-watch-cme-fx-settlements
+          path: ${{ runner.temp }}/cme-fx
 
       - name: Run launch CLI
         id: launch
@@ -248,6 +297,9 @@ jobs:
             ARGS+=(--source github_issue --issue-number "$ISSUE_NUMBER" --issue-title "$ISSUE_TITLE" --issue-url "$ISSUE_URL")
           else
             ARGS+=(--source workflow_dispatch)
+          fi
+          if [ "$MODE" = "live" ] && [ "$PROVIDER" = "acp" ]; then
+            export MARKET_WATCH_CME_FX_SETTLEMENTS="${RUNNER_TEMP}/cme-fx/settlements.json"
           fi
           set +e
           export LAUNCH_RESULT="${RUNNER_TEMP}/launch-result.json"
@@ -391,6 +443,15 @@ jobs:
       - name: Install public source collector dependencies
         run: python -m pip install --disable-pip-version-check -r requirements-undertow-sources.txt
 
+      - name: Download shared CME FX settlements
+        if: needs.guard.outputs.cme_fx_ready == 'true'
+        continue-on-error: true
+        timeout-minutes: 1
+        uses: actions/download-artifact@v4
+        with:
+          name: market-watch-cme-fx-settlements
+          path: ${{ runner.temp }}/cme-fx
+
       - name: Restore previous history and determine due cadences
         id: plan
         env:
@@ -405,14 +466,28 @@ jobs:
         id: daily
         if: steps.plan.outputs.daily == 'true'
         continue-on-error: true
+        env:
+          MARKET_WATCH_CME_FX_SETTLEMENTS: ${{ runner.temp }}/cme-fx/settlements.json
         run: |
           set -euo pipefail
           timeout --kill-after=15s 8m python -m scripts.undertow_sources.collect \
             --out "${RUNNER_TEMP}/undertow-history" --cadence daily \
             --groups files,central_banks --skip-once --latest-boc-audio --resume
 
+      - name: Append shared CME FX settlements on a same-day refresh
+        id: same-day-fx
+        if: steps.plan.outputs.daily == 'false' && needs.guard.outputs.cme_fx_ready == 'true'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python -m scripts.undertow_sources.handoff append-staged-fx \
+            --history "${RUNNER_TEMP}/undertow-history" --staged "${RUNNER_TEMP}/cme-fx/settlements.json"
+
       - name: Upload Undertow daily history
-        if: steps.daily.outcome == 'success' || steps.daily.outcome == 'failure'
+        if: >-
+          !cancelled() &&
+          (steps.daily.outcome == 'success' || steps.daily.outcome == 'failure' ||
+           steps.same-day-fx.outcome == 'success')
         uses: actions/upload-artifact@v4
         with:
           name: undertow-history-daily
@@ -767,6 +842,7 @@ jobs:
             tests.test_undertow_incremental_files \
             tests.test_undertow_regime_refresh \
             tests.test_undertow_progress \
+            tests.test_cme_fx \
             tests.test_asx_bond_futures \
             tests.test_mw_launch_persist_boundary \
             tests.test_mw_launch_pages_recovery \

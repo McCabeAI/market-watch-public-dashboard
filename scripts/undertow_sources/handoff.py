@@ -500,6 +500,28 @@ def history_summary(history: Path) -> str:
     return "\n".join(lines)
 
 
+def append_staged_fx(history: Path, staged: Path) -> None:
+    """Add a later CME mark on a same-day rerun without refreshing other sources."""
+    from scripts.rates.cme_fx import append_history, read_staged_settlements
+    from scripts.undertow_sources.collect import ISSUES
+
+    manifest_path = history / HISTORY_MANIFESTS[0]
+    manifest = read_json(manifest_path)
+    relative_path = "fx/cme_fx_futures.csv"
+    status = append_history(str(history / relative_path), read_staged_settlements(staged))
+    results = manifest["results"]
+    results[relative_path] = status
+    problems = sum(value.startswith(ISSUES) for value in results.values())
+    manifest.update(
+        finished=datetime.now(NY).isoformat(timespec="seconds"),
+        checked=len(results),
+        problems=problems + bool(manifest.get("interrupted")),
+        status="partial" if problems or manifest.get("interrupted") else "complete",
+    )
+    write_json(manifest_path, manifest)
+    print(f"{relative_path}: {status}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -510,6 +532,9 @@ def main(argv: list[str] | None = None) -> int:
     restore = commands.add_parser("restore-history")
     restore.add_argument("--repository", default=REPOSITORY)
     restore.add_argument("--out", type=Path, required=True)
+    fx = commands.add_parser("append-staged-fx")
+    fx.add_argument("--history", type=Path, required=True)
+    fx.add_argument("--staged", type=Path, required=True)
     plan = commands.add_parser("history-plan")
     plan.add_argument("--history", type=Path, required=True)
     summary = commands.add_parser("history-summary")
@@ -529,6 +554,8 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "restore-history":
         artifact = restore_history(args.repository, args.out)
         print(json.dumps({"artifact_id": artifact["id"] if artifact else None}))
+    elif args.command == "append-staged-fx":
+        append_staged_fx(args.history, args.staged)
     elif args.command == "history-plan":
         for cadence, due in history_plan(args.history, datetime.now(NY).date()).items():
             print(f"{cadence}={str(due).lower()}")

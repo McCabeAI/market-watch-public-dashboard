@@ -34,7 +34,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_core_rate_files_are_daily(self) -> None:
         by_path = {e["path"]: e for e in C.load_catalog()}
-        for p in ("fred_DGS10.csv", "fred_DGS2.csv", "boc_yields.csv", "boc_tbills.csv", "rba_f2.csv", "fx/fred_DEXCAUS.csv", "credit/fred_BAA10Y.csv"):
+        for p in ("fred_DGS10.csv", "fred_DGS2.csv", "boc_yields.csv", "boc_tbills.csv", "rba_f2.csv", "fx/fred_DEXCAUS.csv", "fx/cme_fx_futures.csv", "credit/fred_BAA10Y.csv"):
             self.assertEqual(by_path[p]["cadence"], "daily", p)
 
     def test_due(self) -> None:

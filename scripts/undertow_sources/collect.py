@@ -374,6 +374,15 @@ def _philly_workbook(entry, out, get, *, details=None):
     return statuses[path]
 
 
+def _cme_fx_futures(entry, out, get):
+    """Append the shared settlement packet staged by the launch workflow."""
+    from scripts.rates.cme_fx import STAGED_SETTLEMENTS_ENV, append_history, read_staged_settlements
+
+    staged = os.environ.get(STAGED_SETTLEMENTS_ENV)
+    if not staged or not Path(staged).is_file():
+        return "failed: no shared CME FX settlement artifact"
+    return append_history(os.path.join(out, entry["path"]), read_staged_settlements(Path(staged)))
+
 KINDS = {
     "fred": _fred,
     "boc_valet": _valet,
@@ -384,6 +393,7 @@ KINDS = {
     "statcan_vectors": _statcan_vectors,
     "statcan_vintage_table": _statcan_vintage_table,
     "philly_rtdsm": _philly_workbook,
+    "cme_fx_futures": _cme_fx_futures,
 }
 
 
@@ -455,7 +465,8 @@ def collect_files(out, cadence="daily", only=None, dry_run=False, get=F.get, pau
                 return fetch_entry()
             range_supported = catalog_collect.supports_update(entry, Path(out, path))
             interval = 7 if entry["cadence"] == "weekly" and not range_supported else 1
-            if os.path.isfile(os.path.join(out, path)) and not refresh.should_run(key, interval_days=interval):
+            if (entry["kind"] != "cme_fx_futures" and os.path.isfile(os.path.join(out, path))
+                    and not refresh.should_run(key, interval_days=interval)):
                 prior = refresh.run(key, fetch_entry, interval_days=interval)
                 return dict.fromkeys(prior, "retained")
             result = fetch_entry()
