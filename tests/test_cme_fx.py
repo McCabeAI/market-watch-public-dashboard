@@ -219,12 +219,59 @@ class AcquireTests(unittest.TestCase):
         json.dumps(block)  # serialisable into market state
 
 
+class MatchedCarryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        fetch = _fake_fetch({PRODUCTS[c]["product_id"]: body for c, body in BODIES.items()})
+        self.payload = collect_fx_futures(fetch, today=SESSION, now=AcquireTests.NOW)
+
+    def test_missing_quarter_is_rejected(self) -> None:
+        rows = _parse("EUR")
+        self.assertEqual(compute_roll("EUR", [rows[0], rows[2]], SESSION)["status"], "unavailable")
+
+    def test_cross_uses_correctly_matched_inverted_and_direct_legs(self) -> None:
+        pairs = cme_fx.carry_pairs(self.payload, pairs=("EURCAD", "CADEUR"))
+        window = pairs["EURCAD"]["forward_windows"][0]
+        self.assertEqual(window["start_value_date"], "2027-03-17")
+        self.assertEqual(window["end_value_date"], "2027-06-16")
+        self.assertAlmostEqual(window["start_outright"], 1.1785 / _parse("CAD")[1]["settlement"])
+        self.assertAlmostEqual(window["long_base_carry_pct"],
+                               -pairs["CADEUR"]["forward_windows"][0]["long_base_carry_pct"])
+        self.assertIsNotNone(pairs["EURCAD"]["forward_carry_slope_bps"])
+        self.assertEqual(pairs["EURCAD"]["spot_carry"]["status"], "unavailable")
+
+    def test_cross_fails_on_different_session_or_missing_quarter(self) -> None:
+        leg = self.payload["currencies"]["CAD"]
+        leg["session_date"] = "2026-12-14"
+        rejected = cme_fx.carry_pairs(self.payload, pairs=("EURCAD",))
+        self.assertEqual(rejected["EURCAD"]["status"], "unavailable")
+        leg["session_date"] = "2026-12-15"
+        leg["contracts"] = [row for row in leg["contracts"] if row["named_month"] != "2027-06"]
+        rejected = cme_fx.carry_pairs(self.payload, pairs=("EURCAD",))
+        self.assertEqual(rejected["EURCAD"]["forward_windows"], [])
+
+    def test_spot_requires_matching_intraday_fix_and_actual_value_date(self) -> None:
+        valid = {
+            "mark_time": "2026-12-15T14:00:00-06:00", "source": "matched fixture",
+            "value_date": "2026-12-16", "outright": 1.47,
+        }
+        accepted = cme_fx.carry_pairs(self.payload, pairs=("USDCAD",), spots={"USDCAD": valid})
+        spot = accepted["USDCAD"]["spot_carry"]
+        self.assertEqual(spot["status"], "ok")
+        self.assertEqual(spot["start_value_date"], "2026-12-16")
+        self.assertEqual(spot["end_value_date"], "2027-03-17")
+        self.assertGreater(spot["long_base_carry_pct"], 0)
+        early = {**valid, "mark_time": "2026-12-15T14:10:00+01:00"}
+        rejected = cme_fx.carry_pairs(self.payload, pairs=("USDCAD",), spots={"USDCAD": early})
+        self.assertEqual(rejected["USDCAD"]["spot_carry"]["status"], "unavailable")
+
+
 class HistoryTests(unittest.TestCase):
     def test_append_only_history(self) -> None:
         fetch = _fake_fetch({"58": BODIES["EUR"], "69": BODIES["JPY"]})
+        payload = collect_fx_futures(fetch, today=SESSION, now=AcquireTests.NOW, currencies=("EUR", "JPY"))
         with tempfile.TemporaryDirectory() as out:
             path = os.path.join(out, "fx", "cme_fx_futures.csv")
-            status = append_history(path, fetch, today=SESSION, currencies=("EUR", "JPY"))
+            status = append_history(path, payload)
             self.assertEqual(status, "written")
             with open(path, newline="") as f:
                 rows = list(csv.DictReader(f))
@@ -234,39 +281,34 @@ class HistoryTests(unittest.TestCase):
             self.assertEqual(eur_front["roll_leg"], "front")
             self.assertEqual(eur_front["session_date"], "2026-12-15")
             original = Path(path).read_bytes()
-            # Second run: session already stored, nothing refetched or rewritten.
             calls_before = len(fetch.calls)
-            self.assertEqual(append_history(path, fetch, today=SESSION, currencies=("EUR", "JPY")), "unchanged")
+            self.assertEqual(append_history(path, payload), "unchanged")
             self.assertEqual(len(fetch.calls), calls_before)
-            # A later session with a failing source keeps every stored row.
-            status = append_history(path, _fake_fetch({}), today=date(2026, 12, 16), currencies=("EUR",))
-            self.assertEqual(status, "unchanged")
             self.assertEqual(Path(path).read_bytes(), original)
 
     def test_no_data_is_failed_not_written(self) -> None:
         with tempfile.TemporaryDirectory() as out:
             path = os.path.join(out, "cme_fx_futures.csv")
-            status = append_history(path, _fake_fetch({}), today=SESSION, currencies=("EUR",))
+            status = append_history(path, {"currencies": {}})
             self.assertTrue(status.startswith("failed"))
             self.assertFalse(os.path.exists(path))
-            idle = _fake_fetch({"58": BODIES["EUR"]})
-            status = append_history(path, idle, today=SESSION, currencies=("EUR",), budget_seconds=-1)
-            self.assertTrue(status.startswith("failed"))
-            self.assertEqual(idle.calls, [])
 
-    def test_catalog_entry_routes_to_handler(self) -> None:
+    def test_catalog_entry_requires_shared_packet(self) -> None:
         entry = next(e for e in C.load_catalog() if e["path"] == "fx/cme_fx_futures.csv")
         self.assertEqual(entry["kind"], "cme_fx_futures")
         self.assertEqual(entry["cadence"], "daily")
-        fetch = _fake_fetch({})
-        with tempfile.TemporaryDirectory() as out, mock.patch.object(
-            cme_fx, "append_history", return_value="written"
-        ) as handler:
-            report = C.collect_files(out, "daily", only="fx/cme_fx", get=fetch, pause=0)
-        self.assertEqual(report, {"fx/cme_fx_futures.csv": "written"})
-        handler.assert_called_once()
-        self.assertEqual(handler.call_args.args[0], os.path.join(out, "fx/cme_fx_futures.csv"))
-        self.assertIs(handler.call_args.args[1], fetch)
+        fetch = _fake_fetch({"58": BODIES["EUR"]})
+        payload = collect_fx_futures(fetch, today=SESSION, now=AcquireTests.NOW, currencies=("EUR",))
+        with tempfile.TemporaryDirectory() as out:
+            shared = Path(out, "shared.json")
+            with mock.patch.dict(os.environ, {cme_fx.STAGED_SETTLEMENTS_ENV: str(shared)}):
+                initial = C.collect_files(out, "daily", only="fx/cme_fx", get=fetch, pause=0)
+                self.assertTrue(initial[entry["path"]].startswith("failed"))
+                shared.write_text(json.dumps(payload))
+                calls_before = len(fetch.calls)
+                report = C.collect_files(out, "daily", only="fx/cme_fx", get=fetch, pause=0)
+                self.assertEqual(report, {entry["path"]: "written"})
+                self.assertEqual(len(fetch.calls), calls_before)
 
 if __name__ == "__main__":
     unittest.main()

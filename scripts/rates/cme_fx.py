@@ -55,11 +55,13 @@ from __future__ import annotations
 import csv
 import io
 import json
+import math
 import os
-import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
+from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
+from zoneinfo import ZoneInfo
 
 from scripts.rates.cme_esr import (
     MONTHS,
@@ -72,7 +74,11 @@ from scripts.rates.cme_esr import (
     _settlement_price,
     third_wednesday,
 )
-from scripts.rates.cme_session import FRESH_MAX_AGE_DAYS, stamp_cme_publication_fields
+from scripts.rates.cme_session import (
+    FRESH_MAX_AGE_DAYS,
+    latest_publishable_official_session,
+    stamp_cme_publication_fields,
+)
 
 FetchBytes = Callable[..., bytes]
 
@@ -85,6 +91,7 @@ CME_FX_PAGE = "https://www.cmegroup.com/markets/fx.html"
 QUARTERLY = frozenset({"MAR", "JUN", "SEP", "DEC"})
 ROLL_SWITCH_SESSIONS = 5
 LOOKBACK_DAYS = 8
+STAGED_SETTLEMENTS_ENV = "MARKET_WATCH_CME_FX_SETTLEMENTS"
 METHOD = "CME FX futures settlements API"
 
 _LAST_TRADE_TWO_DAYS = (
@@ -304,6 +311,8 @@ def compute_roll(currency: str, contracts: Sequence[Mapping[str, Any]], session_
     near, far = contracts[offset], contracts[offset + 1]
     f_near, f_far = float(near["settlement"]), float(far["settlement"])
     days = (date.fromisoformat(far["value_date"]) - date.fromisoformat(near["value_date"])).days
+    if not _adjacent_quarterlies(near["value_date"], far["value_date"]):
+        return {"status": "unavailable", "reason": "missing or invalid adjacent quarterly settlement"}
     p_near, p_far = (1.0 / f_near, 1.0 / f_far) if spec["inverted"] else (f_near, f_far)
     return {
         "status": "ok",
@@ -324,6 +333,157 @@ def compute_roll(currency: str, contracts: Sequence[Mapping[str, Any]], session_
         "implied_rate_gap_pct": round((f_far / f_near - 1.0) * 360.0 / days * 100.0, 6),
         "implied_rate_gap_sign": "USD minus foreign",
     }
+
+
+def _adjacent_quarterlies(start: str, end: str) -> bool:
+    near, far = date.fromisoformat(start), date.fromisoformat(end)
+    return (
+        near.month in (3, 6, 9, 12)
+        and (far.year - near.year) * 12 + far.month - near.month == 3
+        and near == third_wednesday(near.year, near.month)
+        and far == third_wednesday(far.year, far.month)
+    )
+
+
+def _carry_window(start: str, end: str, near: float, far: float, pip: float) -> dict:
+    """Annualised log carry for long base, short quote, in percentage points."""
+    days = (date.fromisoformat(end) - date.fromisoformat(start)).days
+    return {
+        "start_value_date": start,
+        "end_value_date": end,
+        "days": days,
+        "start_outright": near,
+        "end_outright": far,
+        "points_pips": round((far - near) / pip, 4),
+        "long_base_carry_pct": round(math.log(near / far) * 360 / days * 100, 6),
+    }
+
+
+def _spot_window(
+    *, spot: Mapping[str, Any], session: str, front_date: str, forward: float, pip: float
+) -> dict:
+    """Accept a spot mark matched to the CME settlement fixing with a sourced value date."""
+    try:
+        # CME settlement is marked at 14:00 Chicago time. A date label by itself
+        # cannot establish synchronisation. In particular the ECB fix is earlier.
+        mark = datetime.fromisoformat(spot["mark_time"])
+        mark_cme = mark.astimezone(ZoneInfo("America/Chicago"))
+        value = date.fromisoformat(spot["value_date"])
+        outright = float(spot["outright"])
+        expiry = date.fromisoformat(front_date)
+        if (
+            mark.tzinfo is None
+            or mark_cme.isoformat(timespec="seconds")[:19] != session + "T14:00:00"
+            or not spot.get("source")
+            or not math.isfinite(outright)
+            or outright <= 0
+            or not date.fromisoformat(session) <= value < expiry
+        ):
+            raise ValueError
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return {
+            "status": "unavailable",
+            "reason": "no synchronized spot settlement and verified spot value date",
+        }
+    return {
+        "status": "ok",
+        **_carry_window(value.isoformat(), front_date, outright, forward, pip),
+        "spot_source": spot["source"],
+        "spot_mark_time": mark.isoformat(),
+    }
+
+
+def carry_pairs(
+    fx_futures: Mapping[str, Any],
+    *,
+    pairs: Sequence[str],
+    spots: Mapping[str, Mapping[str, Any]] | None = None,
+) -> dict[str, dict]:
+    """Pair outrights are quote per base, with one common CME session and value date."""
+    blocks = fx_futures.get("currencies", {})
+    session = fx_futures.get("session_date")
+    output = {}
+    for pair in pairs:
+        base, quote = pair[:3], pair[3:]
+        if any(ccy != "USD" and ccy not in PRODUCTS for ccy in (base, quote)):
+            continue
+        legs = {ccy: blocks.get(ccy, {}) for ccy in (base, quote) if ccy != "USD"}
+        if not session or any(
+            leg.get("session_date") != session
+            or not (leg.get("publication_status") or {}).get("research_eligible")
+            or not leg.get("trade_date_verified")
+            for leg in legs.values()
+        ):
+            output[pair] = {"status": "unavailable", "reason": "missing common eligible settlement session"}
+            continue
+        curves = {
+            ccy: {
+                row["value_date"]: row for row in leg["contracts"]
+                if row["observation_date"] == session and row.get("trade_date_verified")
+            }
+            for ccy, leg in legs.items()
+        }
+        common_dates = sorted(set.intersection(*(set(curve) for curve in curves.values())))
+        if not common_dates:
+            output[pair] = {"status": "unavailable", "reason": "missing common IMM value date"}
+            continue
+        # Spot carry must use the first live common maturity even when the
+        # calendar-roll switch moves the forward-start reporting to later dates.
+        outright = {
+            day: (curves[base][day]["settlement"] if base != "USD" else 1.0)
+            / (curves[quote][day]["settlement"] if quote != "USD" else 1.0)
+            for day in common_dates
+        }
+        pip = 0.01 if quote == "JPY" else 0.0001
+        first = common_dates[0]
+        spot_front = next((
+            day for day in common_dates if all(curve[day]["last_trade_date"] > session for curve in curves.values())
+        ), None)
+        if spot_front is None:
+            spot_carry = {"status": "unavailable", "reason": "no live common future after the spot mark"}
+        else:
+            spot_carry = _spot_window(
+                spot=(spots or {}).get(pair, {}), session=session,
+                front_date=spot_front, forward=outright[spot_front], pip=pip,
+            )
+        # Apply the roll switch to both legs as a unit. Do not substitute each
+        # single-currency roll since that can combine different delivery dates.
+        start = 0
+        if any(
+            business_days_to(date.fromisoformat(session), date.fromisoformat(curve[first]["last_trade_date"]))
+            <= ROLL_SWITCH_SESSIONS
+            or curve[first].get("volume") == 0
+            for curve in curves.values()
+        ):
+            start = 1
+        windows = []
+        for near, far in zip(common_dates[start:start + 2], common_dates[start + 1:start + 3]):
+            if not _adjacent_quarterlies(near, far):
+                break
+            windows.append({
+                **_carry_window(near, far, outright[near], outright[far], pip),
+                "contracts": {
+                    ccy: [
+                        {key: curve[day].get(key) for key in ("code", "volume", "open_interest")}
+                        for day in (near, far)
+                    ]
+                    for ccy, curve in curves.items()
+                },
+            })
+        slope = None
+        if len(windows) == 2:
+            slope = round((windows[1]["long_base_carry_pct"] - windows[0]["long_base_carry_pct"]) * 100, 4)
+        output[pair] = {
+            "status": "ok" if windows or spot_carry["status"] == "ok" else "unavailable",
+            "session_date": session,
+            "first_common_value_date": first,
+            "spot_carry": spot_carry,
+            "forward_windows": windows,
+            "forward_unavailable_reason": None if windows else "no adjacent common IMM settlements after roll switch",
+            "forward_carry_slope_bps": slope,
+            "long_base_carry_convention": "Long base, short quote, annualised log ACT/360. Research mark.",
+        }
+    return output
 
 
 def _currency_meta(currency: str) -> dict[str, Any]:
@@ -351,7 +511,8 @@ def acquire_currency(
     attempts: list[dict[str, Any]] = []
     last_error: Exception | None = None
     if sessions is None:
-        sessions = [today - timedelta(days=n) for n in range(LOOKBACK_DAYS)]
+        latest = latest_publishable_official_session(today=today, now=now) if now else today
+        sessions = [latest - timedelta(days=n) for n in range(LOOKBACK_DAYS)]
     for session in sessions:
         if session.weekday() >= 5:
             continue
@@ -415,10 +576,14 @@ def collect_fx_futures(
     today: date,
     now: datetime | None = None,
     currencies: Sequence[str] = tuple(PRODUCTS),
+    sessions: Sequence[date] | None = None,
 ) -> dict[str, Any]:
     """Market-state block ``fx_futures``: one verified session per currency."""
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        results = pool.map(lambda ccy: acquire_currency(fetch_bytes, ccy, today=today, now=now), currencies)
+    with ThreadPoolExecutor(max_workers=max(1, len(currencies))) as pool:
+        results = pool.map(
+            lambda ccy: acquire_currency(fetch_bytes, ccy, today=today, now=now, sessions=sessions),
+            currencies,
+        )
         blocks = dict(zip(currencies, results))
     sessions = sorted({b["session_date"] for b in blocks.values() if b.get("session_date")})
     session = sessions[-1] if sessions else None
@@ -427,12 +592,18 @@ def collect_fx_futures(
             block["session_mismatch"] = True
             if block["status"] == "ok":
                 block["status"] = "stale"
-    ok = [ccy for ccy, b in blocks.items() if b["status"] == "ok"]
-    status = "ok" if len(ok) == len(blocks) else "partial" if any(b.get("contracts") for b in blocks.values()) else "unavailable"
+    ok = [ccy for ccy, b in blocks.items()
+          if b["session_date"] == session and b.get("publication_status", {}).get("research_eligible")]
+    eligible = [b for b in blocks.values() if b.get("contracts") and b.get("session_date") == session]
+    status = "ok" if blocks and len(ok) == len(blocks) else "partial" if eligible else "unavailable"
     return {
         "version": 1,
         "status": status,
         "session_date": session,
+        "research_eligible_currencies": sorted(ok),
+        "execution_eligible_currencies": sorted(
+            ccy for ccy in ok if blocks[ccy]["publication_status"]["execution_eligible"]
+        ),
         "source": METHOD,
         "mark_kind": "official_settlement",
         "timing": "CME daily settlement, about 2 p.m. Chicago; published later the same evening",
@@ -474,57 +645,24 @@ def _read_history(path: str) -> dict[tuple[str, str, str], list[str]]:
     return stored
 
 
-def append_history(
-    path: str,
-    fetch_bytes: FetchBytes,
-    *,
-    today: date,
-    now: datetime | None = None,
-    currencies: Sequence[str] = tuple(PRODUCTS),
-    budget_seconds: float = 180.0,
-) -> str:
-    """Append verified sessions to the append-only history CSV.
-
-    For each currency, sessions in the lookback window are checked newest
-    first and the walk stops at the first session already stored, so a missed
-    day is filled on the next run. Stored rows are never changed or removed.
-    Requests stop after *budget_seconds* so an unreachable CME cannot hold
-    the daily collector; unchecked currencies are reported. Returns a
-    collector status string.
-    """
+def append_history(path: str, payload: Mapping[str, Any]) -> str:
+    """Append official marks already collected by Market Watch, without a network call."""
     from scripts.undertow_sources import fetch as F
 
     try:
         stored = _read_history(path)
     except (ValueError, csv.Error, UnicodeError) as exc:
         return f"refused: {exc}"
-    have = {(key[0], key[1]) for key in stored}
-    added: dict[tuple[str, str, str], list[str]] = {}
+    added = {}
     missing = []
-    deadline = time.monotonic() + budget_seconds
-    for ccy in currencies:
-        found = False
-        for n in range(LOOKBACK_DAYS):
-            session = today - timedelta(days=n)
-            if session.weekday() >= 5:
-                continue
-            if (session.isoformat(), ccy) in have:
-                found = True
-                break
-            if time.monotonic() > deadline:
-                break
-            block = acquire_currency(fetch_bytes, ccy, today=today, now=now, sessions=[session])
-            if block["status"] == "unavailable":
-                continue
-            found = True
-            for row in history_rows(block):
-                added.setdefault((row[0], row[1], row[3]), row)
-        if not found:
-            missing.append(ccy)
+    for currency, block in payload["currencies"].items():
+        if not block.get("trade_date_verified") or not block.get("contracts"):
+            missing.append(currency)
+            continue
+        for row in history_rows(block):
+            added.setdefault((row[0], row[1], row[3]), row)
     if not added:
-        if stored and not missing:
-            return "unchanged"
-        return f"failed: no verified CME FX settlement for {','.join(missing) or 'any currency'}"
+        return "failed: shared collection contains no verified CME FX settlements"
     merged = {**added, **stored}
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator="\n")
@@ -534,3 +672,54 @@ def append_history(
     if missing and not status.startswith("refused"):
         return f"partial: {status}, unavailable {','.join(missing)}"
     return status
+
+
+def read_staged_settlements(path: Path) -> dict[str, Any]:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("version") != 1 or not isinstance(payload.get("currencies"), dict):
+        raise ValueError("invalid shared CME FX settlement artifact")
+    return payload
+
+
+def main() -> int:
+    """Collect or verify a CME FX settlement packet with the production adapter."""
+    import argparse
+
+    from scripts.market_state import fetch_bytes
+    from scripts.undertow_sources.fetch import write_json
+
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument("--session", type=date.fromisoformat, help="market session date")
+    parser.add_argument("--output", type=Path, help="write the shared settlement JSON")
+    parser.add_argument("--verify", action="store_true", help="require all seven verified strips on one session")
+    args = parser.parse_args()
+    now = datetime.now(ZoneInfo("America/New_York"))
+    today = args.session or now.date()
+    payload = collect_fx_futures(
+        fetch_bytes, today=today, now=now if today == now.date() else None,
+        sessions=[args.session] if args.verify and args.session else None,
+    )
+    if args.output:
+        write_json(args.output, payload)
+    for ccy, block in payload["currencies"].items():
+        print(json.dumps({
+            "currency": ccy,
+            "product": block["product"],
+            "session": block.get("session_date"),
+            "status": block["status"],
+            "contracts": len(block["contracts"]),
+            "roll": block.get("roll"),
+            "error": block.get("error"),
+        }))
+    if args.verify:
+        return int(not payload["session_date"] or not all(
+            block.get("trade_date_verified")
+            and block.get("session_date") == payload["session_date"]
+            and block["roll"]["status"] == "ok"
+            for block in payload["currencies"].values()
+        ))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

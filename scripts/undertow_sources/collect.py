@@ -375,17 +375,13 @@ def _philly_workbook(entry, out, get, *, details=None):
 
 
 def _cme_fx_futures(entry, out, get):
-    """Append verified CME FX futures settlements; see scripts/rates/cme_fx.py."""
-    from zoneinfo import ZoneInfo
+    """Append the shared settlement packet staged by the launch workflow."""
+    from scripts.rates.cme_fx import STAGED_SETTLEMENTS_ENV, append_history, read_staged_settlements
 
-    from scripts.rates import cme_fx
-
-    if get is F.get:
-        # CME needs the same browser-style client as Market Watch's other CME settlement pulls.
-        from scripts.market_state import fetch_bytes as get
-    now = dt.datetime.now(ZoneInfo("America/New_York"))
-    return cme_fx.append_history(os.path.join(out, entry["path"]), get, today=now.date(), now=now)
-
+    staged = os.environ.get(STAGED_SETTLEMENTS_ENV)
+    if not staged or not Path(staged).is_file():
+        return "failed: no shared CME FX settlement artifact"
+    return append_history(os.path.join(out, entry["path"]), read_staged_settlements(Path(staged)))
 
 KINDS = {
     "fred": _fred,
@@ -469,7 +465,8 @@ def collect_files(out, cadence="daily", only=None, dry_run=False, get=F.get, pau
                 return fetch_entry()
             range_supported = catalog_collect.supports_update(entry, Path(out, path))
             interval = 7 if entry["cadence"] == "weekly" and not range_supported else 1
-            if os.path.isfile(os.path.join(out, path)) and not refresh.should_run(key, interval_days=interval):
+            if (entry["kind"] != "cme_fx_futures" and os.path.isfile(os.path.join(out, path))
+                    and not refresh.should_run(key, interval_days=interval)):
                 prior = refresh.run(key, fetch_entry, interval_days=interval)
                 return dict.fromkeys(prior, "retained")
             result = fetch_entry()

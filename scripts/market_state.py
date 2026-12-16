@@ -15,6 +15,7 @@ import csv
 import io
 import json
 import math
+import os
 import re
 import statistics
 import sys
@@ -1784,13 +1785,20 @@ def build_snapshot(
         # Official CME FX futures settlements beside the other CME settlement
         # products. Non-blocking: an unavailable currency is reported in the block.
         try:
-            from scripts.rates.cme_fx import collect_fx_futures
-
-            fx_futures = collect_fx_futures(
-                fetch_bytes,
-                today=today,
-                now=None if caller_supplied_today else datetime.now(timezone.utc),
+            from scripts.rates.cme_fx import (
+                STAGED_SETTLEMENTS_ENV, carry_pairs, collect_fx_futures, read_staged_settlements,
             )
+
+            staged = os.environ.get(STAGED_SETTLEMENTS_ENV)
+            if staged is not None:
+                fx_futures = read_staged_settlements(Path(staged))
+            else:
+                fx_futures = collect_fx_futures(
+                    fetch_bytes,
+                    today=today,
+                    now=None if caller_supplied_today else datetime.now(timezone.utc),
+                )
+            fx_futures["pairs"] = carry_pairs(fx_futures, pairs=fx_pair_names())
         except Exception as exc:
             fx_futures = {"version": 1, "status": "unavailable", "error": str(exc), "currencies": {}}
     else:
