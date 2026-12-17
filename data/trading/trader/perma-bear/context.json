@@ -40,7 +40,7 @@
       ]
     }
   ],
-  "as_of": "2026-12-16T04:05:37.279365-05:00",
+  "as_of": "2026-12-17T04:06:37.702912-05:00",
   "calibration": {
     "average_holding_seconds": 1736000,
     "average_realized_pnl_usd": 27739.58,
@@ -105,7 +105,7 @@
     "repeated_error_escalations": []
   },
   "learning_obligations": [],
-  "memory_context_sha256": "a114a6822df4d4f6cbf25aaf805c423a4b2f457f7aa904629b53944f26c427ab",
+  "memory_context_sha256": "5cbb2e0b638fec41d4df9442e47bb9b86b54576969b20eb6165f06ca7ef549ff",
   "open_positions": [
     {
       "asset_class": "spot_fx",
@@ -121,11 +121,11 @@
         "entry_mark": 1.0907,
         "expected_mark_direction": null,
         "framing": "tactical",
-        "full_size_hold_requires_reunderwrite": false,
+        "full_size_hold_requires_reunderwrite": true,
         "giveback_usd": 0.0,
-        "holding_seconds": 1253620,
-        "horizon_elapsed_fraction": 0.9673,
-        "horizon_status": "within",
+        "holding_seconds": 1340081,
+        "horizon_elapsed_fraction": 1.034,
+        "horizon_status": "expired",
         "instrument": "EURUSD",
         "intended_horizon_days": 15,
         "mae_usd": -0.0,
@@ -140,9 +140,11 @@
         "recorded_mfe_usd": 11918.95,
         "retained_mfe_fraction": 1.0,
         "review_move_bp": null,
-        "review_required": false,
+        "review_required": true,
         "review_threshold_usd": 100000.0,
-        "review_triggers": [],
+        "review_triggers": [
+          "horizon_expired"
+        ],
         "risk_context": "legacy_or_spot",
         "side": "short",
         "total_pnl_usd": 11918.95,
@@ -166,7 +168,9 @@
     "obligations_due": [],
     "order_policy": "review_only",
     "question": "If flat today, would you initiate this exact trade at this exact size and level?",
-    "review_required_position_ids": []
+    "review_required_position_ids": [
+      "pos-c6463dda918b"
+    ]
   },
   "psychology": {
     "active_flags": [],
