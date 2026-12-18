@@ -32,6 +32,9 @@ FetchBytes = Callable[..., bytes]
 BOC_CORRA_PAGE = "https://www.bankofcanada.ca/rates/interest-rates/corra/"
 BOC_CORRA_JSON = "https://www.bankofcanada.ca/valet/observations/group/CORRA/json?recent=45"
 MX_EXPECTATIONS_URL = "https://www.m-x.ca/en/trading/tools/canadian-interest-rate-expectations"
+# Official end-of-day file (one row per contract per trade date: settlement, volume, open interest).
+MX_HISTORICAL_URL = "https://www.m-x.ca/en/trading/data/historical"
+MX_SETTLEMENT_LOOKBACK_DAYS = 10
 NYFED_SOFR_URL = "https://markets.newyorkfed.org/api/rates/secured/sofr/last/90.json"
 NYFED_SOFR_PAGE = "https://www.newyorkfed.org/markets/reference-rates/sofr"
 CME_SOFR_URL = "https://www.cmegroup.com/markets/interest-rates/stirs/one-month-sofr.quotes.html"
@@ -326,6 +329,64 @@ def parse_mx_expectations_html(text: str, *, benchmark: float) -> dict[str, Any]
     for family in contracts:
         contracts[family].sort(key=lambda row: row["expiry"])
     return contracts
+
+
+_FUTURES_MONTH_CODES = {code: month for month, code in enumerate("FGHJKMNQUVXZ", start=1)}
+
+
+def mx_settlement_url(root: str, start: date, end: date) -> str:
+    return f"{MX_HISTORICAL_URL}?symbol={root}&from={start.isoformat()}&to={end.isoformat()}&dnld=1"
+
+
+def parse_mx_settlement_csv(text: str, *, root: str, benchmark: float) -> tuple[str, list[dict[str, Any]]]:
+    """Latest trade date's settlements for one MX futures root (CRA or COA).
+
+    Returns (trade_date, rows). Each row is named for its contract month, the month the
+    contract's reference period starts (CRAZ26 -> 2026-12), as on the expectations page.
+    """
+    by_day: dict[str, list[dict[str, Any]]] = {}
+    for record in csv.DictReader(io.StringIO(text.lstrip("\ufeff"))):
+        symbol = str(record.get("Symbol") or "").strip().upper()
+        day = str(record.get("Date") or "").strip()
+        match = re.fullmatch(re.escape(root) + r"([FGHJKMNQUVXZ])(\d{2})", symbol)
+        if not match or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+            continue
+        settlement = _num(record.get("Settlement Price"))
+        if settlement is None or not 90.0 < settlement < 100.5:
+            continue
+        expiry = f"20{match.group(2)}-{_FUTURES_MONTH_CODES[match.group(1)]:02d}"
+        by_day.setdefault(day, []).append(
+            _contract_row(
+                expiry=expiry,
+                code=symbol,
+                price=settlement,
+                benchmark=benchmark,
+                source="MX_CORRA_SETTLEMENT",
+                volume=_num(record.get("Volume")),
+                open_interest=_num(record.get("Open Interest")),
+                observation_date=day,
+                as_of=day,
+                source_url=MX_HISTORICAL_URL,
+            )
+        )
+    if not by_day:
+        raise ValueError(f"MX settlement file has no {root} settlement rows")
+    trade_date = max(by_day)
+    rows = sorted(by_day[trade_date], key=lambda row: row["expiry"])
+    return trade_date, rows
+
+
+def fetch_mx_corra_settlements(fetch_bytes: FetchBytes, *, today: date, benchmark: float) -> dict[str, Any]:
+    """CRA and COA settlements for the latest trade date both roots share."""
+    start = today - timedelta(days=MX_SETTLEMENT_LOOKBACK_DAYS)
+    found = {}
+    for family, root in (("3m", "CRA"), ("1m", "COA")):
+        text = fetch_bytes(mx_settlement_url(root, start, today)).decode("utf-8", errors="replace")
+        found[family] = parse_mx_settlement_csv(text, root=root, benchmark=benchmark)
+    days = {family: day for family, (day, _) in found.items()}
+    if days["3m"] != days["1m"]:
+        raise ValueError(f"MX CRA and COA settlements are on different trade dates: {days}")
+    return {"trade_date": days["3m"], "3m": found["3m"][1], "1m": found["1m"][1]}
 
 
 def parse_nyfed_sofr_json(text: str) -> dict[str, Any]:
@@ -1509,21 +1570,33 @@ def collect_policy_paths(
     try:
         corra_json = fetch_bytes(BOC_CORRA_JSON).decode("utf-8", errors="replace")
         corra = parse_boc_corra_json(corra_json)
-        mx_html = fetch_bytes(MX_EXPECTATIONS_URL).decode("utf-8", errors="replace")
-        mx = parse_mx_expectations_html(mx_html, benchmark=float(corra["rate"]))
+        settlement_error = None
+        try:
+            mx = fetch_mx_corra_settlements(fetch_bytes, today=today, benchmark=float(corra["rate"]))
+            contracts_source, path_url, contracts_as_of = "mx_settlement_file", MX_HISTORICAL_URL, mx["trade_date"]
+        except Exception as exc:
+            # The expectations page has prices but no trade date, volume or open interest.
+            settlement_error = str(exc)[:300]
+            mx_html = fetch_bytes(MX_EXPECTATIONS_URL).decode("utf-8", errors="replace")
+            mx = parse_mx_expectations_html(mx_html, benchmark=float(corra["rate"]))
+            contracts_source, path_url, contracts_as_of = "mx_expectations_page", MX_EXPECTATIONS_URL, None
         preferred = mx["1m"] if mx["1m"] else mx["3m"]
         countries["CA"] = {
             "status": "ok",
             "benchmark": {"name": "CORRA", **corra},
             "contracts_1m": mx["1m"],
             "contracts_3m": mx["3m"],
+            "contracts_as_of": contracts_as_of,
+            "contracts_source": contracts_source,
             "terminal": _terminal_summary(preferred or mx["3m"]),
-            "method": "100 minus public MX CORRA futures price; research/reference path, not meeting probabilities",
+            "method": "100 minus MX CORRA futures settlement price; research/reference path, not meeting probabilities",
         }
+        if settlement_error:
+            countries["CA"]["contracts_settlement_error"] = settlement_error
         sources["CA_policy"] = {
             "status": "ok",
             "benchmark_url": BOC_CORRA_PAGE,
-            "path_url": MX_EXPECTATIONS_URL,
+            "path_url": path_url,
         }
     except Exception as exc:
         countries["CA"] = {"status": "unavailable", "error": str(exc)}
@@ -1942,6 +2015,9 @@ def build_tradable_rate_curves(policy_paths: dict[str, Any]) -> dict[str, Any]:
             "source_url": source_url,
             "mark_convention": "implied_rate = 100 - futures price",
         }
+        if curve_id == "CORRA":
+            curve_block["as_of"] = block.get("contracts_as_of")
+            curve_block["provenance"] = block.get("contracts_source")
         if curve_id == "AONIA" and country == "AU":
             ib_status = block.get("contracts_1m_status")
             curve_block["as_of"] = block.get("contracts_1m_as_of")

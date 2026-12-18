@@ -258,3 +258,25 @@ class UndertowHandoffTests(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
+
+
+class HistoryPublisherTests(unittest.TestCase):
+    def _open(self, path, event):
+        run = {"path": f"{path}@refs/heads/main", "event": event}
+        with patch.object(handoff, "_gh_json", return_value=run), patch.object(handoff.subprocess, "run") as fetch:
+            fetch.side_effect = RuntimeError("download attempted")
+            with handoff._download("o/r", {"id": 1, "workflow_run": {"id": 2}}):
+                pass
+
+    def test_afternoon_boc_refresh_may_publish_history(self):
+        with self.assertRaisesRegex(RuntimeError, "download attempted"):
+            self._open(handoff.AFTERNOON_WORKFLOW, "workflow_dispatch")
+        with self.assertRaisesRegex(RuntimeError, "download attempted"):
+            self._open(".github/workflows/launch-market-watch.yml", "issues")
+
+    def test_other_workflows_may_not_publish_history(self):
+        for path, event in ((".github/workflows/other.yml", "workflow_dispatch"),
+                            (".github/workflows/launch-market-watch.yml", "workflow_dispatch"),
+                            (handoff.AFTERNOON_WORKFLOW, "push")):
+            with self.assertRaisesRegex(ValueError, "Market Watch history workflow"):
+                self._open(path, event)

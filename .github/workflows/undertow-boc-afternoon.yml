@@ -1,0 +1,99 @@
+name: Undertow Bank of Canada afternoon refresh
+
+# The morning launch collects Undertow history at about 4 AM ET, before the Bank of Canada
+# posts the previous business day's yields, T-bills, CORRA and target rate (its daily
+# interest-rate window is 12:15 to 12:30 PM ET). This run re-pulls only those Valet files
+# after the window and re-publishes the daily history artifact, so Canadian rates read
+# through the previous session instead of two sessions back. On Fridays it also re-pulls
+# the Bank's zero-coupon curves, which the Bank posts on Thursdays about two weeks behind.
+# It never launches Market Watch and calls no model.
+#
+# Dispatch only, like every Market Watch workflow (no cron): start it after 12:45 PM ET,
+# by hand or from the Undertow afternoon task.
+
+on:
+  workflow_dispatch:
+    inputs:
+      zero_curve:
+        description: "Also re-pull the Bank of Canada zero-coupon curves"
+        type: boolean
+        default: false
+
+concurrency:
+  group: undertow-boc-afternoon
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  refresh:
+    name: Re-pull Bank of Canada rates for Undertow
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install public source collector dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-undertow-sources.txt
+
+      - name: Restore the latest published history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m scripts.undertow_sources.handoff restore-history \
+            --repository "$GITHUB_REPOSITORY" --out "${RUNNER_TEMP}/undertow-history"
+
+      - name: Re-pull Bank of Canada daily files
+        id: daily
+        run: |
+          set -euo pipefail
+          history="${RUNNER_TEMP}/undertow-history"
+          timeout --kill-after=15s 5m python -m scripts.undertow_sources.collect \
+            --out "$history" --cadence daily --groups files --only boc_ \
+            --manifest "$history/boc-afternoon-manifest.json"
+          python - "$history/boc-afternoon-manifest.json" <<'PY'
+          import json, sys
+          results = json.load(open(sys.argv[1]))["results"]
+          for name in ("boc_yields.csv", "boc_tbills.csv", "boc_policy.csv"):
+              status = results.get(name, "missing")
+              if not status.startswith(("written", "unchanged")):
+                  sys.exit(f"{name}: {status}")
+          PY
+
+      - name: Re-pull Bank of Canada zero-coupon curves (Fridays or on request)
+        if: steps.daily.outcome == 'success'
+        continue-on-error: true
+        env:
+          ZERO_CURVE: ${{ inputs.zero_curve }}
+        run: |
+          set -euo pipefail
+          if [ "${ZERO_CURVE}" != true ] && [ "$(TZ=America/New_York date +%u)" != 5 ]; then
+            echo "Zero curves are re-pulled on Fridays, or when zero_curve is set."
+            exit 0
+          fi
+          history="${RUNNER_TEMP}/undertow-history"
+          timeout --kill-after=15s 5m python -m scripts.undertow_sources.collect \
+            --out "$history" --cadence weekly --groups files --only curves/boc_zero \
+            --manifest "$history/boc-afternoon-zero-manifest.json"
+
+      - name: Publish refreshed daily history
+        if: steps.daily.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: undertow-history-daily
+          path: ${{ runner.temp }}/undertow-history/
+          retention-days: 30
+          overwrite: true
+          if-no-files-found: error
