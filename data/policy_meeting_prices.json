@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "banks": {
     "AU": {
       "anchor": 4.85,
       "basis_bp": 0.0,
       "calendar_retrieved_at": null,
       "fixing": 4.85,
-      "futures_as_of": "2026-12-17",
+      "futures_as_of": "2026-12-18",
       "meetings": [],
       "reason": null,
       "status": "ok"
@@ -14,13 +14,13 @@
     "CA": {
       "anchor": 2.5,
       "basis_bp": 25.0,
-      "calendar_retrieved_at": "2026-12-18T09:22:55Z",
+      "calendar_retrieved_at": "2026-12-19T09:21:19Z",
       "fixing": 2.75,
       "futures_as_of": null,
       "meetings": [
         {
-          "chg_1d_bp": 1.75,
-          "chg_1w_bp": 1.74,
+          "chg_1d_bp": 0.0,
+          "chg_1w_bp": 1.75,
           "contracts": [
             {
               "code": "COAF27",
@@ -57,14 +57,14 @@
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 0.09,
-          "chg_1w_bp": -4.88,
+          "chg_1d_bp": 2.76,
+          "chg_1w_bp": -2.12,
           "contracts": [
             {
               "code": "COAH27",
               "expiry": "2027-03",
-              "implied_rate": 2.85,
-              "price": 97.15,
+              "implied_rate": 2.875,
+              "price": 97.125,
               "product": "COA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
@@ -81,178 +81,178 @@
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 11.03,
+          "cumulative_bp": 13.79,
           "decision_date": "2027-03-03",
           "effective_date": "2027-03-04",
           "estimate_note": "Realized daily CORRA fixings were not stripped; this is not a fixing-adjusted step.",
-          "incremental_bp": -43.49,
+          "incremental_bp": -40.73,
           "instrument_id": "PM:CA:2027-03-03",
           "method": "estimated",
-          "overnight_post": 2.8047,
+          "overnight_post": 2.8323,
           "overnight_pre": 3.2396,
-          "post_rate": 2.6103,
+          "post_rate": 2.6379,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 1.06,
-          "chg_1w_bp": 1.29,
+          "chg_1d_bp": 4.57,
+          "chg_1w_bp": 2.15,
           "contracts": [
             {
               "code": "CRAH27",
               "expiry": "2027-03",
-              "implied_rate": 2.915,
-              "price": 97.085,
+              "implied_rate": 2.955,
+              "price": 97.045,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 25.93,
+          "cumulative_bp": 30.5,
           "decision_date": "2027-04-28",
           "effective_date": "2027-04-29",
-          "incremental_bp": 14.9,
+          "incremental_bp": 16.71,
           "instrument_id": "PM:CA:2027-04-28",
           "method": "equal_step",
-          "overnight_post": 2.9537,
-          "overnight_pre": 2.8047,
-          "post_rate": 2.7593,
+          "overnight_post": 2.9994,
+          "overnight_pre": 2.8323,
+          "post_rate": 2.805,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 2.05,
-          "chg_1w_bp": 7.47,
+          "chg_1d_bp": 6.37,
+          "chg_1w_bp": 6.43,
           "contracts": [
             {
               "code": "CRAH27",
               "expiry": "2027-03",
-              "implied_rate": 2.915,
-              "price": 97.085,
+              "implied_rate": 2.955,
+              "price": 97.045,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 40.84,
+          "cumulative_bp": 47.21,
           "decision_date": "2027-06-02",
           "effective_date": "2027-06-03",
-          "incremental_bp": 14.9,
+          "incremental_bp": 16.71,
           "instrument_id": "PM:CA:2027-06-02",
           "method": "equal_step",
-          "overnight_post": 3.1027,
-          "overnight_pre": 2.9537,
-          "post_rate": 2.9084,
+          "overnight_post": 3.1664,
+          "overnight_pre": 2.9994,
+          "post_rate": 2.9721,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 1.59,
-          "chg_1w_bp": -1.08,
+          "chg_1d_bp": 4.27,
+          "chg_1w_bp": 4.61,
           "contracts": [
             {
               "code": "CRAM27",
               "expiry": "2027-06",
-              "implied_rate": 3.04,
-              "price": 96.96,
+              "implied_rate": 3.09,
+              "price": 96.91,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 29.79,
+          "cumulative_bp": 34.06,
           "decision_date": "2027-07-21",
           "effective_date": "2027-07-22",
-          "incremental_bp": -11.05,
+          "incremental_bp": -13.15,
           "instrument_id": "PM:CA:2027-07-21",
           "method": "equal_step",
-          "overnight_post": 2.9922,
-          "overnight_pre": 3.1027,
-          "post_rate": 2.7979,
+          "overnight_post": 3.0349,
+          "overnight_pre": 3.1664,
+          "post_rate": 2.8406,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 1.13,
-          "chg_1w_bp": -9.62,
+          "chg_1d_bp": 2.17,
+          "chg_1w_bp": 2.8,
           "contracts": [
             {
               "code": "CRAM27",
               "expiry": "2027-06",
-              "implied_rate": 3.04,
-              "price": 96.96,
+              "implied_rate": 3.09,
+              "price": 96.91,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 18.74,
+          "cumulative_bp": 20.91,
           "decision_date": "2027-09-08",
           "effective_date": "2027-09-09",
-          "incremental_bp": -11.05,
+          "incremental_bp": -13.15,
           "instrument_id": "PM:CA:2027-09-08",
           "method": "equal_step",
-          "overnight_post": 2.8818,
-          "overnight_pre": 2.9922,
-          "post_rate": 2.6874,
+          "overnight_post": 2.9035,
+          "overnight_pre": 3.0349,
+          "post_rate": 2.7091,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 6.33,
-          "chg_1w_bp": 14.54,
+          "chg_1d_bp": 7.71,
+          "chg_1w_bp": 14.39,
           "contracts": [
             {
               "code": "CRAU27",
               "expiry": "2027-09",
-              "implied_rate": 3.13,
-              "price": 96.87,
+              "implied_rate": 3.185,
+              "price": 96.815,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 58.55,
+          "cumulative_bp": 66.26,
           "decision_date": "2027-10-27",
           "effective_date": "2027-10-28",
-          "incremental_bp": 39.81,
+          "incremental_bp": 45.35,
           "instrument_id": "PM:CA:2027-10-27",
           "method": "equal_step",
-          "overnight_post": 3.2798,
-          "overnight_pre": 2.8818,
-          "post_rate": 3.0855,
+          "overnight_post": 3.3569,
+          "overnight_pre": 2.9035,
+          "post_rate": 3.1626,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         },
         {
-          "chg_1d_bp": 11.53,
-          "chg_1w_bp": 38.7,
+          "chg_1d_bp": 13.26,
+          "chg_1w_bp": 25.97,
           "contracts": [
             {
               "code": "CRAU27",
               "expiry": "2027-09",
-              "implied_rate": 3.13,
-              "price": 96.87,
+              "implied_rate": 3.185,
+              "price": 96.815,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_FUTURES",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 98.35,
+          "cumulative_bp": 111.61,
           "decision_date": "2027-12-08",
           "effective_date": "2027-12-09",
-          "incremental_bp": 39.81,
+          "incremental_bp": 45.35,
           "instrument_id": "PM:CA:2027-12-08",
           "method": "equal_step",
-          "overnight_post": 3.6779,
-          "overnight_pre": 3.2798,
-          "post_rate": 3.4835,
+          "overnight_post": 3.8104,
+          "overnight_pre": 3.3569,
+          "post_rate": 3.6161,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing observation_date, open_interest, volume"
         }
@@ -264,9 +264,9 @@
     "EA": {
       "anchor": 2.5,
       "basis_bp": -5.7,
-      "calendar_retrieved_at": "2026-12-18T09:22:55Z",
+      "calendar_retrieved_at": "2026-12-19T09:21:19Z",
       "fixing": 2.443,
-      "futures_as_of": "2026-12-16",
+      "futures_as_of": "2026-12-17",
       "meetings": [
         {
           "chg_1d_bp": null,
@@ -484,7 +484,7 @@
     "JP": {
       "anchor": null,
       "basis_bp": null,
-      "calendar_retrieved_at": "2026-12-18T09:22:55Z",
+      "calendar_retrieved_at": "2026-12-19T09:21:19Z",
       "fixing": 1.228,
       "futures_as_of": null,
       "meetings": [
@@ -612,10 +612,10 @@
     },
     "US": {
       "anchor": 3.875,
-      "basis_bp": 30.5,
-      "calendar_retrieved_at": "2026-12-18T09:22:55Z",
-      "fixing": 4.18,
-      "futures_as_of": "2026-12-18",
+      "basis_bp": 29.5,
+      "calendar_retrieved_at": "2026-12-19T09:21:19Z",
+      "fixing": 4.17,
+      "futures_as_of": "2026-12-19",
       "meetings": [
         {
           "chg_1d_bp": null,
