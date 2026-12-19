@@ -33,6 +33,11 @@ def _period(label, kind):
     return date.fromisoformat(label)
 
 
+def _valet_section(row):
+    """A Valet CSV section title such as REVISIONS or ERRORS: one upper-case cell."""
+    return len(row) == 1 and re.fullmatch(r"[A-Z][A-Z _]*", row[0].strip()) is not None
+
+
 def observations(body, kind, series):
     records = list(csv.reader(io.StringIO(body.decode("utf-8-sig")), strict=True))
     start = records.index(["OBSERVATIONS"]) + 1 if kind == "boc_valet" else 0
@@ -45,6 +50,8 @@ def observations(body, kind, series):
     for row in records[start + 1:]:
         if not row:
             continue
+        if kind == "boc_valet" and _valet_section(row):
+            break  # Valet appends REVISIONS or ERRORS blocks after the observations.
         label = row[0].strip()
         key = label if keyed else _period(label, kind)
         if len(row) != len(head) or not key or key in rows:

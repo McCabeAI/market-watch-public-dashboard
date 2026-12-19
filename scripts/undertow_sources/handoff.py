@@ -26,6 +26,13 @@ DAILY_ARTIFACT = "undertow-history-daily"
 WEEKLY_ARTIFACT = "undertow-history-weekly"
 MONTHLY_ARTIFACT = "undertow-history-monthly"
 QUARTERLY_ARTIFACT = "undertow-history-quarterly"
+# Workflows (path, event) allowed to publish Undertow history: the live issue launch and the
+# afternoon Bank of Canada refresh, which re-publishes the daily history once the Bank posts.
+AFTERNOON_WORKFLOW = ".github/workflows/undertow-boc-afternoon.yml"
+HISTORY_PUBLISHERS = frozenset({
+    (".github/workflows/launch-market-watch.yml", "issues"),
+    (AFTERNOON_WORKFLOW, "workflow_dispatch"),
+})
 MARKET_FILE = "market-state.json"
 HISTORY_FILE = "history"
 MARKET_TYPE = "MARKET_WATCH_UNDERTOW_MARKET_STATE"
@@ -182,8 +189,8 @@ def _artifacts(repository: str, names: tuple[str, ...]) -> list[dict]:
 def _download(repository: str, artifact: dict):
     """An artifact is usable as soon as its upload completes, even if the workflow fails."""
     run = _gh_json(f"repos/{repository}/actions/runs/{artifact['workflow_run']['id']}")
-    if run["path"].split("@")[0] != ".github/workflows/launch-market-watch.yml" or run["event"] != "issues":
-        raise ValueError("artifact was not uploaded by the live Market Watch launch workflow")
+    if (run["path"].split("@")[0], run["event"]) not in HISTORY_PUBLISHERS:
+        raise ValueError("artifact was not uploaded by a Market Watch history workflow")
     with TemporaryDirectory(prefix="undertow-artifact-") as temp:
         archive = Path(temp) / "artifact.zip"
         with archive.open("wb") as out:
