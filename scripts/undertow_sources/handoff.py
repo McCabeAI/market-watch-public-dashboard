@@ -32,6 +32,7 @@ AFTERNOON_WORKFLOW = ".github/workflows/undertow-boc-afternoon.yml"
 HISTORY_PUBLISHERS = frozenset({
     (".github/workflows/launch-market-watch.yml", "issues"),
     (AFTERNOON_WORKFLOW, "workflow_dispatch"),
+    (AFTERNOON_WORKFLOW, "schedule"),
 })
 MARKET_FILE = "market-state.json"
 HISTORY_FILE = "history"
@@ -191,7 +192,8 @@ def _download(repository: str, artifact: dict):
     run = _gh_json(f"repos/{repository}/actions/runs/{artifact['workflow_run']['id']}")
     origin = (run["path"].split("@")[0], run["event"])
     if origin not in HISTORY_PUBLISHERS or (
-        origin[0] == AFTERNOON_WORKFLOW and artifact.get("name") != DAILY_ARTIFACT
+        origin[0] == AFTERNOON_WORKFLOW
+        and (artifact.get("name") != DAILY_ARTIFACT or run.get("head_branch") != "main")
     ):
         raise ValueError("artifact was not uploaded by a Market Watch workflow authorized for its artifact name")
     with TemporaryDirectory(prefix="undertow-artifact-") as temp:

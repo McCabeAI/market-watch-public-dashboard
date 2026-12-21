@@ -8,10 +8,12 @@ name: Undertow Bank of Canada afternoon refresh
 # the Bank's zero-coupon curves, which the Bank posts on Thursdays about two weeks behind.
 # It never launches Market Watch and calls no model.
 #
-# Dispatch only, like every Market Watch workflow (no cron): start it after 12:45 PM ET,
-# by hand or from the Undertow afternoon task.
+# Approved weekday schedule for the Undertow history artifact. Manual dispatch remains available.
 
 on:
+  schedule:
+    - cron: '0 13 * * 1-5'
+      timezone: America/New_York
   workflow_dispatch:
     inputs:
       zero_curve:

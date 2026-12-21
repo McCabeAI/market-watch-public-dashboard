@@ -255,32 +255,42 @@ class UndertowHandoffTests(unittest.TestCase):
         self.assertEqual(read_json(dest / "macro/new-source.json"), {"public": [1, 2, 3]})
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
-
 class HistoryPublisherTests(unittest.TestCase):
-    def _open(self, path, event, name=handoff.DAILY_ARTIFACT):
-        run = {"path": f"{path}@refs/heads/main", "event": event}
+    def _open(self, path, event, name=handoff.DAILY_ARTIFACT, branch="main"):
+        run = {"path": f"{path}@refs/heads/{branch}", "event": event, "head_branch": branch}
         with patch.object(handoff, "_gh_json", return_value=run), patch.object(handoff.subprocess, "run") as fetch:
             fetch.side_effect = RuntimeError("download attempted")
             with handoff._download("o/r", {"id": 1, "name": name, "workflow_run": {"id": 2}}):
                 pass
 
     def test_afternoon_boc_refresh_may_publish_history(self):
-        with self.assertRaisesRegex(RuntimeError, "download attempted"):
-            self._open(handoff.AFTERNOON_WORKFLOW, "workflow_dispatch")
+        for event in ("workflow_dispatch", "schedule"):
+            with self.subTest(event=event), self.assertRaisesRegex(RuntimeError, "download attempted"):
+                self._open(handoff.AFTERNOON_WORKFLOW, event)
         with self.assertRaisesRegex(RuntimeError, "download attempted"):
             self._open(".github/workflows/launch-market-watch.yml", "issues")
 
     def test_other_workflows_may_not_publish_history(self):
         for path, event in ((".github/workflows/other.yml", "workflow_dispatch"),
+                            (".github/workflows/other.yml", "schedule"),
+                            (".github/workflows/launch-market-watch.yml", "schedule"),
                             (".github/workflows/launch-market-watch.yml", "workflow_dispatch"),
                             (handoff.AFTERNOON_WORKFLOW, "push")):
             with self.assertRaisesRegex(ValueError, "workflow authorized"):
                 self._open(path, event)
 
-    def test_afternoon_boc_refresh_cannot_supply_market_snapshot(self):
-        with self.assertRaisesRegex(ValueError, "workflow authorized"):
-            self._open(handoff.AFTERNOON_WORKFLOW, "workflow_dispatch", handoff.MARKET_ARTIFACT)
+    def test_afternoon_boc_refresh_may_publish_only_daily_history(self):
+        for event in ("workflow_dispatch", "schedule"):
+            for name in (handoff.MARKET_ARTIFACT, handoff.WEEKLY_ARTIFACT,
+                         handoff.MONTHLY_ARTIFACT, handoff.QUARTERLY_ARTIFACT):
+                with self.subTest(event=event, name=name), self.assertRaisesRegex(ValueError, "workflow authorized"):
+                    self._open(handoff.AFTERNOON_WORKFLOW, event, name)
+
+    def test_afternoon_boc_refresh_requires_main(self):
+        for event in ("workflow_dispatch", "schedule"):
+            with self.subTest(event=event), self.assertRaisesRegex(ValueError, "workflow authorized"):
+                self._open(handoff.AFTERNOON_WORKFLOW, event, branch="feature")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -6,9 +6,11 @@ Source of truth for implementation is current `main` after PR #109 and PR #110, 
 
 ## Operator intent
 
-The only new trading-day trigger is Kevin saying **"launch market watch"** (or an equivalent authenticated explicit manual GitHub command). Once launched, deterministic and provider stages run in order, on **one** immutable session/review identity, with no independent weekday stage clocks, scheduled provider call, automatic data refresh or timed Pages publishing. PR validation and event-driven output acceptance remain allowed because they are consequences of the operator-triggered run. No model call is authorized merely by the passage of time.
+The only new trading-day trigger is Kevin saying **"launch market watch"** (or an equivalent authenticated explicit manual GitHub command). Once launched, deterministic and provider stages run in order, on **one** immutable session/review identity, with no independent weekday stage clocks, scheduled provider call, launch-data refresh or timed Pages publishing. PR validation and event-driven output acceptance remain allowed because they are consequences of the operator-triggered run. No model call is authorized merely by the passage of time.
 
 ACP schedule `market-watch-weekday-0205` was disabled in ACP PR #147 without changing ACP's shared provider-control infrastructure. Market Watch PR #110 retires independent collection/overnight/Pages triggers while preserving manual stage dispatch and CI. The new macro-ingestion workflow introduced by PR #109 is already `workflow_dispatch` only.
+
+The data-only Undertow Bank of Canada afternoon refresh is an approved exception. The workflow `.github/workflows/undertow-boc-afternoon.yml` runs on weekdays at 1:00 p.m. Eastern and can publish only `undertow-history-daily`.
 
 ## Required orchestration DAG
 
