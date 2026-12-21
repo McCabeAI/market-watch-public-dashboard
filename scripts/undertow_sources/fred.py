@@ -1,10 +1,11 @@
 """Official FRED transports for the Undertow catalog and US regime collector."""
 
 from concurrent.futures import Future
-from datetime import date
+from datetime import date, datetime
 import csv
 import io
 import json
+import logging
 import math
 import os
 from pathlib import Path
@@ -19,10 +20,15 @@ from scripts.undertow_sources import fetch
 API = "https://api.stlouisfed.org/fred/series/observations"
 GRAPH = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 TABLE = "https://fred.stlouisfed.org/data/{series}.txt"
+TREASURY = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all"
+TREASURY_COLUMNS = {"DGS2": "2 Yr", "DGS10": "10 Yr"}
+BLS = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+BLS_UNRATE = "LNS14000000"
 HTTP_STATUS = re.compile(r"\bHTTP(?: Error)? (\d{3})\b")
 SERIES = re.compile(r"[A-Za-z0-9_]+")
 OBSERVATION = re.compile(r"\d{4}-\d{2}-\d{2}")
 API_LIMIT = 100_000
+LOG = logging.getLogger(__name__)
 
 
 def is_official_graph(url):
@@ -91,6 +97,52 @@ def _describe_error(exc):
     return f"HTTP {match[1]}" if match else type(exc).__name__
 
 
+def _treasury_rows(body, year):
+    reader = csv.reader(io.StringIO(body.decode("utf-8-sig")), strict=True)
+    header = next(reader)
+    required = ("Date", *TREASURY_COLUMNS.values())
+    if any(header.count(name) != 1 for name in required):
+        raise ValueError("unexpected Treasury curve columns")
+    date_column, *columns = (header.index(name) for name in required)
+    rows = {series: {} for series in TREASURY_COLUMNS}
+    for row in reader:
+        if len(row) != len(header):
+            raise ValueError("unexpected Treasury curve row")
+        day = datetime.strptime(row[date_column], "%m/%d/%Y").date()
+        if day.year != year:
+            raise ValueError("unexpected Treasury curve year")
+        for series, column in zip(rows, columns):
+            value = row[column].strip()
+            _observation(day.isoformat(), "" if value == "N/A" else value, rows[series])
+    if any(not any(value != "." for value in series.values()) for series in rows.values()):
+        raise ValueError("empty Treasury curve")
+    return rows
+
+
+def _bls_unemployment_rows(body, start, end):
+    payload = json.loads(body)
+    if payload["status"] != "REQUEST_SUCCEEDED" or payload["message"]:
+        raise ValueError("BLS reported an unsuccessful or incomplete request")
+    series, = payload["Results"]["series"]
+    if series["seriesID"] != BLS_UNRATE:
+        raise ValueError("unexpected BLS series")
+    rows = {}
+    for observation in series["data"]:
+        period = observation["period"]
+        if period == "M13":
+            continue
+        if not re.fullmatch(r"M(?:0[1-9]|1[0-2])", period):
+            raise ValueError("unexpected BLS period")
+        year = observation["year"]
+        if not re.fullmatch(r"\d{4}", year) or not start <= int(year) <= end:
+            raise ValueError("unexpected BLS year")
+        value = observation["value"]
+        _observation(f"{year}-{period[1:]}-01", "" if value == "-" else value, rows)
+    if not any(value != "." for value in rows.values()):
+        raise ValueError("empty BLS series")
+    return rows
+
+
 class Reader:
     """Coalesce concurrent alias requests and pace official source downloads."""
 
@@ -112,6 +164,57 @@ class Reader:
             self.last_request = time.monotonic()
         # FRED calls use one attempt here so retries also pass through pacing.
         return self.get(url, timeout=12, retries=1, **kwargs)
+
+    def _cached(self, request, load):
+        with self.lock:
+            result = self.requests.get(request)
+            leader = result is None
+            if leader:
+                result = self.requests[request] = Future()
+        if leader:
+            try:
+                result.set_result(load())
+            except Exception as exc:
+                result.set_exception(exc)
+        return result.result()
+
+    def _treasury_year(self, year):
+        params = {
+            "type": "daily_treasury_yield_curve", "field_tdr_date_value": str(year),
+            "page": "", "_format": "csv",
+        }
+        rows = _treasury_rows(self._download(TREASURY.format(year=year), params=params), year)
+        for tenor in rows.values():
+            if min(tenor) > f"{year}-01-10" or (
+                year < self.today.year and max(tenor) < f"{year}-12-21"
+            ):
+                raise ValueError("incomplete Treasury curve year")
+        return rows
+
+    def _treasury(self, series, lower):
+        rows = {}
+        for year in range(date.fromisoformat(lower).year, self.today.year + 1):
+            curve = self._cached(("treasury", year), lambda: self._treasury_year(year))
+            rows.update(curve[series])
+        return rows
+
+    def _bls(self, lower):
+        rows = {}
+        first = max(1948, date.fromisoformat(lower).year) if lower else 1948
+        for start in range(first, self.today.year + 1, 10):
+            end = min(start + 9, self.today.year)
+            body = json.dumps({
+                "seriesid": [BLS_UNRATE], "startyear": str(start), "endyear": str(end),
+            }).encode()
+            result = self._download(BLS, data=body, headers={"Content-Type": "application/json"})
+            chunk = _bls_unemployment_rows(result, start, end)
+            # In January the latest released observation can be from last year.
+            released_through = min(end, self.today.year - (self.today.month <= 2))
+            years = {int(day[:4]) for day in chunk}
+            if not set(range(start, released_through + 1)) <= years:
+                raise ValueError("incomplete BLS year range")
+            rows.update(chunk)
+        return rows
 
     def _official(self, series, lower, vintage):
         errors = []
@@ -166,6 +269,25 @@ class Reader:
                 return _table_rows(self._download(TABLE.format(series=series)), series)
             except Exception as exc:
                 errors.append(f"table {_describe_error(exc)}")
+            # H.15 nominal constant maturities come from Treasury's par curve.
+            # Its public archive starts in 1990, after either FRED series starts.
+            if series in TREASURY_COLUMNS and lower and lower >= "1990-01-01":
+                try:
+                    rows = self._treasury(series, lower)
+                except Exception as exc:
+                    errors.append(f"Treasury {_describe_error(exc)}")
+                else:
+                    LOG.warning("%s collected from U.S. Treasury daily par yield curve", series)
+                    return rows
+            # FRED identifies LNS14000000 as the seasonally adjusted UNRATE source.
+            if series == "UNRATE":
+                try:
+                    rows = self._bls(lower)
+                except Exception as exc:
+                    errors.append(f"BLS {_describe_error(exc)}")
+                else:
+                    LOG.warning("%s collected from Bureau of Labor Statistics %s", series, BLS_UNRATE)
+                    return rows
         raise FredError(f"{series} official FRED collection failed ({', '.join(errors)})")
 
     def csv(self, series, *, lower=None, vintage=None):
@@ -179,17 +301,7 @@ class Reader:
         # Each caller still receives only its own requested date range.
         shared_lower = min(lower, date(self.today.year - 5, 1, 1).isoformat()) if lower and not vintage else lower
         request = (series, shared_lower, vintage)
-        with self.lock:
-            result = self.requests.get(request)
-            leader = result is None
-            if leader:
-                result = self.requests[request] = Future()
-        if leader:
-            try:
-                result.set_result(self._official(*request))
-            except Exception as exc:
-                result.set_exception(exc)
-        rows = result.result()
+        rows = self._cached(request, lambda: self._official(*request))
         header = f"{series}_{vintage.replace('-', '')}" if vintage else series
         rows = [(d, v) for d, v in sorted(rows.items()) if lower is None or d >= lower]
         if not any(v != "." for _, v in rows):
