@@ -67,13 +67,12 @@ To verify production acquisition without launching or publishing Market Watch, r
 
 ## FRED and US regime recovery
 
-Set the optional repository Actions secret `FRED_API_KEY` to use the official
-FRED observations API for catalog and US regime series and individual ALFRED
-catalog vintages. The collector checks the request range and exact vintage,
-validates dates and values, and coalesces identical series requests within
-each collection stage. The public FRED graph CSV and official table data are
-also supported. Table fallback validates the series ID and complete date range.
-ALFRED vintages retain their historical dates when switching source.
+The Market Watch history job uses the public FRED graph CSV and official table
+data. Table fallback validates the series ID and complete date range. The
+collector checks observation dates and values and coalesces identical requests
+within each collection stage. For a standalone collection, set the optional
+`FRED_API_KEY` environment variable to prefer the official observations API.
+ALFRED catalog vintages retain their historical dates on either transport.
 
 An authorized same-day Market Watch rerun retries failed FRED daily and US
 regime entries, preserving last-good files when a source remains unavailable.

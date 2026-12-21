@@ -468,7 +468,6 @@ jobs:
         continue-on-error: true
         env:
           MARKET_WATCH_CME_FX_SETTLEMENTS: ${{ runner.temp }}/cme-fx/settlements.json
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           RETRY: ${{ steps.plan.outputs.daily_retry }}
         run: |
           set -euo pipefail
@@ -559,7 +558,6 @@ jobs:
         continue-on-error: true
         env:
           RETRY: ${{ steps.plan.outputs.weekly_retry }}
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           set -euo pipefail
           history="${RUNNER_TEMP}/undertow-history"
