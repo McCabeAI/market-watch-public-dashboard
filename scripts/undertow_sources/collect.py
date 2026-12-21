@@ -642,5 +642,12 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # Record the successful source for each series, without enabling HTTP
+    # library logs that could include credential-bearing query strings.
+    import logging
+
+    fred_source.LOG.addHandler(logging.StreamHandler())
+    fred_source.LOG.setLevel(logging.INFO)
+    fred_source.LOG.propagate = False
     raise SystemExit(main())
 
