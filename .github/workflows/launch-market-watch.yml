@@ -230,6 +230,10 @@ jobs:
     name: Orchestrate manual launch
     needs: guard
     if: needs.guard.outputs.proceed == 'true'
+    # A concurrent main update makes pull --rebase create a new commit.
+    env:
+      GIT_COMMITTER_NAME: "github-actions[bot]"
+      GIT_COMMITTER_EMAIL: "41898282+github-actions[bot]@users.noreply.github.com"
     runs-on: ubuntu-latest
     timeout-minutes: 120
     outputs:
@@ -617,6 +621,10 @@ jobs:
       needs.guard.outputs.provider == 'acp' &&
       needs.guard.outputs.mode == 'live' &&
       github.ref == 'refs/heads/main'
+    # A concurrent main update makes pull --rebase create a new commit.
+    env:
+      GIT_COMMITTER_NAME: "github-actions[bot]"
+      GIT_COMMITTER_EMAIL: "41898282+github-actions[bot]@users.noreply.github.com"
     runs-on: ubuntu-latest
     timeout-minutes: 40
     # Every production Pages writer runs guard -> deploy -> verify -> receipt
@@ -793,6 +801,10 @@ jobs:
       needs.orchestrate.outputs.launch_id != '' &&
       needs.guard.outputs.provider == 'acp' &&
       (needs.research.result == 'success' || (needs.research.result == 'skipped' && needs.guard.outputs.mode != 'live'))
+    # A concurrent main update makes pull --rebase create a new commit.
+    env:
+      GIT_COMMITTER_NAME: "github-actions[bot]"
+      GIT_COMMITTER_EMAIL: "41898282+github-actions[bot]@users.noreply.github.com"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
