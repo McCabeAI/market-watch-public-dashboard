@@ -21,6 +21,9 @@ API = "https://api.stlouisfed.org/fred/series/observations"
 GRAPH = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 TABLE = "https://fred.stlouisfed.org/data/{series}.txt"
 TREASURY = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all"
+TREASURY_ARCHIVE = "https://home.treasury.gov/system/files/276/yield-curve-rates-1990-2024.csv"
+TREASURY_ARCHIVE_START = 1990
+TREASURY_ARCHIVE_END = 2024
 TREASURY_COLUMNS = {"DGS2": "2 Yr", "DGS10": "10 Yr"}
 BLS = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 BLS_UNRATE = "LNS14000000"
@@ -97,7 +100,7 @@ def _describe_error(exc):
     return f"HTTP {match[1]}" if match else type(exc).__name__
 
 
-def _treasury_rows(body, year):
+def _treasury_rows(body, start, end):
     reader = csv.reader(io.StringIO(body.decode("utf-8-sig")), strict=True)
     header = next(reader)
     required = ("Date", *TREASURY_COLUMNS.values())
@@ -108,8 +111,10 @@ def _treasury_rows(body, year):
     for row in reader:
         if len(row) != len(header):
             raise ValueError("unexpected Treasury curve row")
-        day = datetime.strptime(row[date_column], "%m/%d/%Y").date()
-        if day.year != year:
+        raw_date = row[date_column].strip()
+        year_format = "%y" if len(raw_date.rsplit("/", 1)[-1]) == 2 else "%Y"
+        day = datetime.strptime(raw_date, "%m/%d/" + year_format).date()
+        if not start <= day.year <= end:
             raise ValueError("unexpected Treasury curve year")
         for series, column in zip(rows, columns):
             value = row[column].strip()
@@ -180,10 +185,10 @@ class Reader:
 
     def _treasury_year(self, year):
         params = {
-            "type": "daily_treasury_yield_curve", "field_tdr_date_value": str(year),
-            "page": "", "_format": "csv",
+            "_format": "csv", "field_tdr_date_value": str(year), "page": "",
+            "type": "daily_treasury_yield_curve",
         }
-        rows = _treasury_rows(self._download(TREASURY.format(year=year), params=params), year)
+        rows = _treasury_rows(self._download(TREASURY.format(year=year), params=params), year, year)
         for tenor in rows.values():
             if min(tenor) > f"{year}-01-10" or (
                 year < self.today.year and max(tenor) < f"{year}-12-21"
@@ -191,9 +196,22 @@ class Reader:
                 raise ValueError("incomplete Treasury curve year")
         return rows
 
+    def _treasury_archive(self):
+        start, end = TREASURY_ARCHIVE_START, TREASURY_ARCHIVE_END
+        rows = _treasury_rows(self._download(TREASURY_ARCHIVE), start, end)
+        for tenor in rows.values():
+            years = {int(day[:4]) for day, value in tenor.items() if value != "."}
+            if years != set(range(start, end + 1)) or min(tenor) > f"{start}-01-10" or max(tenor) < f"{end}-12-21":
+                raise ValueError("incomplete Treasury archive")
+        return rows
+
     def _treasury(self, series, lower):
         rows = {}
-        for year in range(date.fromisoformat(lower).year, self.today.year + 1):
+        start = date.fromisoformat(lower).year
+        if start <= TREASURY_ARCHIVE_END:
+            archive = self._cached(("treasury_archive",), self._treasury_archive)
+            rows.update({day: value for day, value in archive[series].items() if lower <= day <= self.today.isoformat()})
+        for year in range(max(start, TREASURY_ARCHIVE_END + 1), self.today.year + 1):
             curve = self._cached(("treasury", year), lambda: self._treasury_year(year))
             rows.update(curve[series])
         return rows
@@ -233,6 +251,7 @@ class Reader:
                 rows = _api_rows(self._download(API, params=params), lower, vintage)
                 if not any(v != "." for v in rows.values()):
                     raise ValueError("no observations")
+                LOG.info("%s collected from FRED API", series)
                 return rows
             except Exception as exc:
                 reason = _describe_error(exc)
@@ -247,7 +266,9 @@ class Reader:
             query = urlencode({"id": series, "vintage_date": vintage})
             endpoint = "https://alfred.stlouisfed.org/graph/alfredgraph.csv"
             try:
-                return _graph_rows(self._download(f"{endpoint}?{query}"), f"{series}_{vintage.replace('-', '')}")
+                rows = _graph_rows(self._download(f"{endpoint}?{query}"), f"{series}_{vintage.replace('-', '')}")
+                LOG.info("%s collected from ALFRED CSV", series)
+                return rows
             except Exception as exc:
                 errors.append(f"ALFRED CSV {_describe_error(exc)}")
         else:
@@ -258,7 +279,9 @@ class Reader:
                 errors.append("graph CSV skipped after HTTP 403 on three series")
             else:
                 try:
-                    return _graph_rows(self._download(f"{GRAPH}?{query}"), series)
+                    rows = _graph_rows(self._download(f"{GRAPH}?{query}"), series)
+                    LOG.info("%s collected from FRED graph CSV", series)
+                    return rows
                 except Exception as exc:
                     reason = _describe_error(exc)
                     errors.append(f"graph CSV {reason}")
@@ -266,7 +289,9 @@ class Reader:
                         with self.lock:
                             self.graph_denials.add(series)
             try:
-                return _table_rows(self._download(TABLE.format(series=series)), series)
+                rows = _table_rows(self._download(TABLE.format(series=series)), series)
+                LOG.info("%s collected from FRED table", series)
+                return rows
             except Exception as exc:
                 errors.append(f"table {_describe_error(exc)}")
             # H.15 nominal constant maturities come from Treasury's par curve.

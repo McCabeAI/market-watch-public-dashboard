@@ -101,8 +101,13 @@ class FredTests(unittest.TestCase):
             if not url.startswith("https://home.treasury.gov/"):
                 raise fetch.FetchError("HTTP Error 403")
             calls.append(url)
+            if url == fred.TREASURY_ARCHIVE:
+                return ("Date,2 Yr,10 Yr\n01/02/90,3.00,4.00\n" + "".join(
+                    f"12/28/{year % 100:02},3.25,4.25\n" for year in range(1990, 2025)
+                )).encode()
             year = kwargs["params"]["field_tdr_date_value"]
             self.assertIn(f"/{year}/all", url)
+            self.assertGreaterEqual(int(year), 2025)
             self.assertEqual(kwargs["retries"], 1)
             return (
                 f'Date,10 Yr,2 Yr\n01/03/{year},4.00,3.00\n'
@@ -115,10 +120,12 @@ class FredTests(unittest.TestCase):
                              b"observation_date,DGS2\r\n2026-12-28,3.50\r\n2026-12-29,.\r\n")
             self.assertIn(b"2026-12-29,4.51", reader.csv("DGS10", lower="2026-12-01"))
         self.assertIn("U.S. Treasury", log.output[0])
-        self.assertEqual(len(calls), 6)
+        self.assertEqual([url.rsplit("/", 2)[-2] for url in calls[1:]], ["2025", "2026"])
+        self.assertEqual(calls[0], fred.TREASURY_ARCHIVE)
+        self.assertIn(b"2024-12-28,4.25", reader.csv("DGS10", lower="2024-12-01"))
         with self.assertRaises(fred.FredError):
             reader.csv("DGS2", lower="1980-01-01")
-        self.assertEqual(len(calls), 6)
+        self.assertEqual(len(calls), 3)
 
     def test_bls_fallback_uses_monthly_seasonally_adjusted_series(self):
         calls = []
@@ -148,7 +155,7 @@ class FredTests(unittest.TestCase):
 
     def test_direct_parsers_reject_wrong_identity(self):
         with self.assertRaises(ValueError):
-            fred._treasury_rows(b"Date,2 Yr,10 Yr\n12/01/2025,3.00,4.00\n", 2026)
+            fred._treasury_rows(b"Date,2 Yr,10 Yr\n12/01/2025,3.00,4.00\n", 2026, 2026)
         wrong_bls_series = json.dumps({
             "status": "REQUEST_SUCCEEDED", "message": [],
             "Results": {"series": [{"seriesID": "LNU04000000", "data": []}]},
