@@ -480,15 +480,20 @@ def history_plan(history: Path, today: date) -> dict[str, bool]:
     weekly = manifest("weekly-manifest.json")
     fresh_weekly = _manifest_day(weekly) < today or bool(weekly.get("interrupted")) or "completed" not in weekly
     from scripts.undertow_sources.collect import ISSUES
+    from scripts.undertow_sources.fred import failed_series
 
+    fresh_daily = _manifest_day(daily) < today or bool(daily.get("interrupted"))
+    daily_retry = not fresh_daily and bool(failed_series(daily.get("results", {})))
     weekly_retry = not fresh_weekly and any(
         status.startswith(ISSUES) for path, status in weekly.get("results", {}).items()
         if path != "collector" and not path.startswith("regime/")
     )
+    weekly_retry = weekly_retry or (not fresh_weekly and bool(failed_series(weekly.get("results", {}))))
     monthly, retry_monthly = calendar_due("monthly", lambda d: (d.year, d.month))
     quarterly, retry_quarterly = calendar_due("quarterly", lambda d: (d.year, (d.month - 1) // 3))
     return {
-        "daily": _manifest_day(daily) < today or bool(daily.get("interrupted")),
+        "daily": fresh_daily or daily_retry,
+        "daily_retry": daily_retry,
         "weekly": fresh_weekly or weekly_retry,
         "weekly_retry": weekly_retry,
         "monthly": monthly,
@@ -511,6 +516,29 @@ def history_summary(history: Path) -> str:
             lines.append(f"- No completed {name} is available.")
     return "\n".join(lines)
 
+
+
+def verify_fred_history(history: Path) -> int:
+    """Report broad failures after artifacts are safely uploaded."""
+    from scripts.undertow_sources.fred import failed_series
+
+    unavailable = set()
+    stale = set()
+    regime_failed = False
+    for name in HISTORY_MANIFESTS[:2]:
+        path = history / name
+        if path.is_file():
+            results = read_json(path).get("results", {})
+            unavailable.update(failed_series(results))
+            stale.update(failed_series(results, history=history))
+            regime_failed |= str(results.get("regime/us", "")).startswith("failed")
+    detail = f"{len(unavailable)} failed FRED series, {len(stale)} relying on last-good files."
+    if len(stale) >= 10 or regime_failed:
+        print(f"::error::Undertow data coverage degraded. {detail}")
+        return 1
+    if unavailable:
+        print(f"::warning::Undertow source gaps. {detail}")
+    return 0
 
 def append_staged_fx(history: Path, staged: Path) -> None:
     """Add a later CME mark on a same-day rerun without refreshing other sources."""
@@ -551,6 +579,8 @@ def main(argv: list[str] | None = None) -> int:
     plan.add_argument("--history", type=Path, required=True)
     summary = commands.add_parser("history-summary")
     summary.add_argument("--history", type=Path, required=True)
+    health = commands.add_parser("verify-fred-history")
+    health.add_argument("--history", type=Path, required=True)
     read = commands.add_parser("materialize")
     read.add_argument("--repository", default=REPOSITORY)
     read.add_argument("--market-watch", type=Path, required=True)
@@ -566,6 +596,8 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "restore-history":
         artifact = restore_history(args.repository, args.out)
         print(json.dumps({"artifact_id": artifact["id"] if artifact else None}))
+    elif args.command == "verify-fred-history":
+        return verify_fred_history(args.history)
     elif args.command == "append-staged-fx":
         append_staged_fx(args.history, args.staged)
     elif args.command == "history-plan":

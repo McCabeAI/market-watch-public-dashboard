@@ -61,7 +61,7 @@ def month_ends(start, end):
         out.append(d.isoformat()); y, m = ny, nm
 
 
-def main(hist, only=None, *, refresh=None):
+def main(hist, only=None, *, refresh=None, fred_reader=None):
     dst = os.path.join(hist, 'regime', 'us'); fdir = os.path.join(dst, 'fred'); os.makedirs(fdir, exist_ok=True)
     man = {'pulled': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': {}, 'failed': {}, 'vintage_attempts': {}}
     scratch = tempfile.TemporaryDirectory(prefix='datamap_us')
@@ -126,7 +126,10 @@ def main(hist, only=None, *, refresh=None):
             if previous:
                 start = date.fromisoformat(max(previous)) - timedelta(days=5 * 366)
                 url = url.replace('1960-01-01', max(start.isoformat(), '1960-01-01'))
-            if not get(url, p): raise RuntimeError('download failed ' + sid)
+            if fred_reader is not None:
+                F.atomic_write(p, fred_reader.get_csv(url))
+            elif not get(url, p):
+                raise RuntimeError('download failed ' + sid)
             with open(p, encoding='utf-8-sig', newline='') as f:
                 reader = csv.reader(f, strict=True)
                 if next(reader, None) != ['observation_date', sid]:
