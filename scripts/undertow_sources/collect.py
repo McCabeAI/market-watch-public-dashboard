@@ -167,7 +167,7 @@ def _valet(entry, out, get):
     path = Path(out, entry["path"])
     series = entry["id"].split(",")
     body = get(entry["url"])
-    _, header, rows = catalog_collect.observations(body, "boc_valet", series)
+    prefix, header, rows = catalog_collect.observations(body, "boc_valet", series)
     if path.is_file():
         try:
             _, prior_header, prior = catalog_collect.observations(path.read_bytes(), "boc_valet", series)
@@ -176,7 +176,9 @@ def _valet(entry, out, get):
         else:
             if header[0].lower() != prior_header[0].lower() or prior.keys() - rows.keys():
                 return "refused: Valet snapshot would remove stored observation keys"
-    return F.write_if_good(path, body, min_bytes=20)
+    clean = io.StringIO()
+    csv.writer(clean, lineterminator="\n").writerows([*prefix, header, *rows.values()])
+    return F.write_if_good(path, clean.getvalue().encode(), min_bytes=20)
 
 
 def _cftc(entry, out, get):

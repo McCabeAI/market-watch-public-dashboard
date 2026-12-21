@@ -54,6 +54,39 @@ class RegimeRefreshTests(unittest.TestCase):
         self.assertEqual(series.read_text(), old)
         self.assertTrue(refresh.should_run('regime/us/fred_UNRATE'))
 
+    def test_boc_valet_updates_mixed_periods_without_mistaking_revision_flags_for_values(self):
+        urls = []
+
+        def fake_get(url, destination, tries):
+            urls.append(url)
+            sid = next(sid for sid in ("QUARTER", "MONTH", "DAILY", "MISSING") if f"/{sid}/" in url)
+            rows = {
+                "QUARTER": "2026Q3,2\n2026Q4,3\n",
+                "MONTH": "2026-11,1.5\n",
+                "DAILY": "2026-12-14,2.75\n2026-12-18,2.75\n\nREVISIONS\ndate,DAILY\n2026-12-14,R\n",
+                "MISSING": "2026-12-18,not-a-value\n",
+            }
+            Path(destination).write_text(f"OBSERVATIONS\ndate,{sid}\n{rows[sid]}")
+            return True
+
+        path = self.root / "regime/ca/valet.csv"
+        path.parent.mkdir(parents=True)
+        path.write_text("date,QUARTER,MONTH,DAILY,MISSING\n2018Q1,0.5,,,\n2026Q3,1,,,\n2026-10,,1,,\n"
+                        "2026-12-14,,,2.50,\n2026-12-15,,,,10\n")
+        with patch.object(regime_ca, "VALET_IDS", ["QUARTER", "MONTH", "DAILY", "MISSING"]), \
+             patch.object(regime_ca, "get", fake_get):
+            report = regime_ca.main(self.root, ["valet"], refresh=self.refresh(date(2026, 12, 21)))
+        self.assertEqual(report["errors"], {"valet_missing": ["MISSING"]})
+        self.assertEqual(report["files"]["valet"]["last"], "2026-12-18")
+        self.assertIn("2018Q1,,,,0.5", path.read_text())
+        self.assertIn("2026Q3,,,,2", path.read_text())
+        self.assertIn("2026Q4,,,,3", path.read_text())
+        self.assertIn("2026-10-01,,,1,", path.read_text())
+        self.assertIn("2026-11-01,,,1.5,", path.read_text())
+        self.assertIn("2026-12-14,2.75,,,", path.read_text())
+        self.assertIn("2026-12-15,,10,,", path.read_text())
+        self.assertTrue(all("start_date=1980-01-01" not in url for url in urls))
+
     def test_boc_uses_last_page_and_preserves_prior_decisions(self):
         urls = []
         day = date(2026, 12, 15)

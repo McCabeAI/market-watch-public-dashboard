@@ -3087,6 +3087,8 @@ def build_policy_meeting_prices(
                     if isinstance(row, dict) and row.get("implied_rate") is not None:
                         ca_au_rows.append(row)
             ca_au_obs_date, ca_au_gate_reason = _ca_au_observation_gate(ca_au_rows)
+            if code == "CA" and country_paths.get("contracts_freshness") in {"stale", "unverified"}:
+                ca_au_gate_reason = country_paths.get("error") or "MX CORRA settlements are stale or unverified"
             if not ca_au_gate_reason and ca_au_obs_date is not None:
                 futures_as_of = ca_au_obs_date.isoformat()
         cal_block = (calendar.get("banks") or {}).get(code) or {}

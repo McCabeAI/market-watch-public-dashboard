@@ -25,6 +25,8 @@ from scripts.policy_path_data import (
     parse_esignal_sofr_html,
     parse_esignal_sr3_html,
     parse_mx_expectations_html,
+    fetch_mx_corra_settlements,
+    parse_mx_settlement_csv,
     parse_nyfed_sofr_json,
     parse_rba_f1_csv,
     validate_tradable_rate_curves,
@@ -93,6 +95,76 @@ class PolicyPathParserTests(unittest.TestCase):
             str(ctx.exception),
             "MX expectations page did not expose CORRA futures rows",
         )
+
+    def test_mx_settlement_csv_uses_latest_trade_date(self):
+        text = (
+            '"Date","Symbol","Expiry Date","Volume","Settlement Price","Open Interest"\n'
+            '"2026-12-16","CRAU26","2026-12-16",10,97.565,1000\n'
+            '"2026-12-16","CRAZ26","2027-03-17",100,97.19,2000\n'
+            '"2026-12-17","CRAH27","2027-06-16",21169,97.085,309223\n'
+            '"2026-12-17","CRAZ26","2027-03-17",16054,97.2,354407\n'
+            '"2026-12-17","CRAM27","2027-09-15",0,0,0\n'
+        )
+        trade_date, rows = parse_mx_settlement_csv(text, root="CRA", benchmark=2.75)
+        self.assertEqual(trade_date, "2026-12-17")
+        self.assertEqual([row["code"] for row in rows], ["CRAZ26", "CRAH27"])
+        self.assertEqual(rows[0]["expiry"], "2026-12")
+        self.assertAlmostEqual(rows[0]["implied_rate"], 2.8)
+        self.assertEqual(rows[0]["open_interest"], 354407.0)
+        self.assertEqual(rows[0]["as_of"], "2026-12-17")
+        self.assertEqual(rows[0]["source"], "MX_CORRA_SETTLEMENT")
+
+    def test_mx_settlement_csv_without_rows_fails(self):
+        with self.assertRaises(ValueError):
+            parse_mx_settlement_csv('"Date","Symbol","Settlement Price"\n', root="CRA", benchmark=2.75)
+
+    def test_mx_selects_latest_shared_valid_session(self):
+        header = "Date,Symbol,Settlement Price,Volume,Open Interest\n"
+        files = {
+            "CRA": header + "2026-12-17,CRAZ26,97.1,3,5\n2026-12-18,CRAZ26,97.2,4,6\n"
+                            "2026-12-20,CRAZ26,97.3,4,6\n2026-12-40,CRAZ26,97.9,4,6\n"
+                            "2026-12-22,CRAZ26,97.8,4,6\n",
+            "COA": header + "2026-12-17,COAZ26,97.1,7,3\n2026-12-20,COAZ26,97.2,4,5\n"
+                            "2026-12-40,COAZ26,97.9,4,6\n2026-12-22,COAZ26,97.8,4,6\n",
+        }
+
+        def get(url):
+            family = "CRA" if "symbol=CRA" in url else "COA"
+            return files[family].encode()
+
+        monday = date(2026, 12, 21)
+        matched = fetch_mx_corra_settlements(get, today=monday, benchmark=2.75)
+        self.assertEqual(matched["trade_date"], "2026-12-17")
+        self.assertEqual(matched["freshness"], "stale")
+        self.assertEqual({row["as_of"] for row in matched["3m"] + matched["1m"]}, {"2026-12-17"})
+        files["COA"] += "2026-12-18,COAZ26,97.15,8,4\n"
+        matched = fetch_mx_corra_settlements(get, today=monday, benchmark=2.75)
+        self.assertEqual(matched["trade_date"], "2026-12-18")
+        self.assertEqual(matched["freshness"], "fresh")
+
+    def test_corra_curve_does_not_trade_on_undated_or_old_marks(self):
+        for freshness, status in (("unverified", "unavailable"), ("stale", "stale")):
+            payload = {"countries": {"CA": {
+                "status": "partial",
+                "contracts_freshness": freshness,
+                "error": "test settlement issue",
+                "contracts_3m": [{"expiry": "2027-03", "code": "CRAH27", "implied_rate": 2.85}],
+            }}}
+            corra = build_tradable_rate_curves(payload)["curves"]["CORRA"]
+            self.assertEqual(corra["status"], status)
+            self.assertFalse(corra["execution_eligible"])
+            self.assertEqual(bool(corra["contracts"]), freshness == "stale")
+
+    def test_corra_curve_carries_settlement_trade_date(self):
+        row = {"expiry": "2026-12", "code": "CRAZ26", "price": 97.2, "implied_rate": 2.8}
+        curves = build_tradable_rate_curves({
+            "countries": {"CA": {"status": "ok", "contracts_3m": [row], "contracts_as_of": "2026-12-17",
+                                 "contracts_source": "mx_settlement_file"}},
+            "sources": {},
+        })
+        corra = curves["curves"]["CORRA"]
+        self.assertEqual(corra["as_of"], "2026-12-17")
+        self.assertEqual(corra["provenance"], "mx_settlement_file")
 
     def test_nyfed_sofr(self):
         payload = '{"refRates":[{"type":"SOFR","effectiveDate":"2026-09-18","percentRate":3.75}]}'

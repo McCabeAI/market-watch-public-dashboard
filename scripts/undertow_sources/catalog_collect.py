@@ -19,7 +19,7 @@ def _query(url, **params):
     return urlunsplit(parts._replace(query=urlencode(query)))
 
 
-def _period(label, kind):
+def observation_period(label, kind):
     if kind == "boc_valet":
         quarter = re.fullmatch(r"(\d{4})Q([1-4])", label)
         if quarter:
@@ -31,6 +31,11 @@ def _period(label, kind):
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", label):
         raise ValueError(f"invalid observation date {label!r}")
     return date.fromisoformat(label)
+
+
+def _valet_section(row):
+    """The Valet metadata blocks that can follow observations."""
+    return len(row) == 1 and row[0].strip() in {"REVISIONS", "ERRORS"}
 
 
 def observations(body, kind, series):
@@ -45,8 +50,10 @@ def observations(body, kind, series):
     for row in records[start + 1:]:
         if not row:
             continue
+        if kind == "boc_valet" and _valet_section(row):
+            break  # Valet appends REVISIONS or ERRORS blocks after the observations.
         label = row[0].strip()
-        key = label if keyed else _period(label, kind)
+        key = label if keyed else observation_period(label, kind)
         if len(row) != len(head) or not key or key in rows:
             raise ValueError("malformed or duplicate observation row")
         if any(v not in ("", ".") and not isfinite(float(v)) for v in row[1:]):

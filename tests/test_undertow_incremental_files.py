@@ -42,6 +42,28 @@ class IncrementalCatalogTest(unittest.TestCase):
             self.assertTrue(refresh(entry, directory, lambda _: stale, cftc_where="").startswith("refused:"))
             self.assertEqual(path.read_text(), current)
 
+    def test_valet_ignores_trailing_revisions_section(self):
+        # Valet appends a REVISIONS block (and sometimes ERRORS) after the observations.
+        entry = {"kind": "boc_valet", "path": "boc.csv", "id": "A,B", "url": "https://example.org/"}
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / entry["path"]
+            path.write_text('OBSERVATIONS\n"date","A","B"\n"2026-12-11","2.75","2.75"\n"2026-12-14","2.75","2.50"\n')
+            body = (b'"OBSERVATIONS"\n"date","A","B"\n"2026-12-14","2.7500","2.75"\n"2026-12-17","2.7500","2.75"\n\n'
+                    b'"REVISIONS"\n"date","A","B"\n"2026-12-14","","R"\n\n"ERRORS"\n"none"\n')
+            self.assertEqual(refresh(entry, directory, lambda _: body, cftc_where=""), "written")
+            current = path.read_text()
+            self.assertIn("2026-12-14,2.7500,2.75", current)
+            self.assertIn("2026-12-17,2.7500,2.75", current)
+            self.assertNotIn("REVISIONS", current)
+
+    def test_valet_bootstrap_writes_only_normalized_observations(self):
+        entry = {"kind": "boc_valet", "path": "boc.csv", "id": "A", "url": "https://example.org/"}
+        body = b"OBSERVATIONS\ndate,A\n2026-12-14,2.75\n\nREVISIONS\ndate,A\n2026-12-14,R\n"
+        with TemporaryDirectory() as directory:
+            self.assertEqual(collect._valet(entry, directory, lambda _: body), "written")
+            self.assertEqual((Path(directory) / entry["path"]).read_bytes(),
+                             b"OBSERVATIONS\ndate,A\n2026-12-14,2.75\n")
+
     def test_valet_quarterly_update_preserves_source_labels(self):
         entry = {"kind": "boc_valet", "path": "boc.csv", "id": "A", "url": "https://example.org/"}
         with TemporaryDirectory() as directory:

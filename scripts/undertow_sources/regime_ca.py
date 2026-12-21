@@ -10,7 +10,11 @@ Uses a plain client UA (StatCan and the Bank both refuse some browser strings).
 """
 import csv, io, json, os, re, subprocess, sys, time, zipfile, tempfile
 
+from datetime import timedelta
+from pathlib import Path
+
 from scripts.undertow_sources import fetch as F
+from scripts.undertow_sources.catalog_collect import observation_period, observations
 
 UA = 'curl/8.5.0'
 SC = 'https://www150.statcan.gc.ca/n1/tbl/csv/%s-eng.zip'
@@ -175,39 +179,46 @@ def main(hist, only=None, *, refresh=None):
 
     def valet():
         path = os.path.join(dst, 'valet.csv')
+        def regime_label(label):
+            # The derived wide file uses ISO dates for daily and monthly data.
+            # Quarterly source labels stay distinct for the Undertow reader.
+            return label + '-01' if re.fullmatch(r'\d{4}-\d{2}', label) else label
+
         out = {}
         if os.path.isfile(path):
             with open(path, newline='', encoding='utf-8-sig') as f:
-                out = {r.pop('date'): r for r in csv.DictReader(f)}
+                for row in csv.DictReader(f):
+                    label = regime_label(row.pop('date'))
+                    out.setdefault(label, {}).update({sid: value for sid, value in row.items() if value})
         bad = []
         for sid in VALET_IDS:
             p = os.path.join(tmp, sid + '.csv')
             url = VALET % sid
-            stored = [ref for ref, series in out.items() if series.get(sid)]
+            stored = [observation_period(ref, "boc_valet") for ref, series in out.items() if series.get(sid)]
             if refresh is not None and stored:
-                from datetime import date, timedelta
-                start = date.fromisoformat(max(stored)) - timedelta(days=5 * 366)
+                start = max(stored) - timedelta(days=5 * 366)
                 url = url.replace('1980-01-01', max(start.isoformat(), '1980-01-01'))
             if not get(url, p, 2):
                 bad.append(sid)
                 continue
-            with open(p, encoding='utf-8-sig') as f:
-                txt = f.read()
-            i = txt.find('"date"')
-            values = {} if i < 0 else {
-                r['date']: r[sid] for r in csv.DictReader(io.StringIO(txt[i:])) if r.get(sid)
-            }
-            if not values:
+            try:
+                _, header, values = observations(Path(p).read_bytes(), "boc_valet", [sid])
+                if header[0].lower() != "date":
+                    raise ValueError("expected a dated Valet series")
+                valid = {period: row for period, row in values.items() if row[1] not in ("", ".")}
+                if not valid or (stored and max(valid) < max(stored)):
+                    raise ValueError("Valet response predates saved observations")
+            except (OSError, UnicodeError, ValueError, csv.Error):
                 bad.append(sid)
                 continue
-            for ref, value in values.items():
-                out.setdefault(ref, {})[sid] = value
+            for ref, value in valid.values():
+                out.setdefault(regime_label(ref), {})[sid] = value
         if bad:
             man['errors']['valet_missing'] = bad
         if len(bad) == len(VALET_IDS):
             raise RuntimeError('no Valet series returned')
         n, _ = wide(out, path)
-        return n, max(out)
+        return n, max(out, key=lambda label: (observation_period(label, 'boc_valet'), label))
 
     def decisions():
         path = os.path.join(dst, 'decisions_raw.csv')
