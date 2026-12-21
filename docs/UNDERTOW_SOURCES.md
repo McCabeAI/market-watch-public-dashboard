@@ -64,3 +64,19 @@ Official CME daily settlements for the quarterly (March, June, September, Decemb
 - **Coverage:** FX futures do not gate the snapshot. Source defects and missing contracts remain visible. History starts with deployment. The series cover the seven contracts listed above.
 
 To verify production acquisition without launching or publishing Market Watch, run `timeout 120s python -m scripts.rates.cme_fx --verify` with the market-state requirements installed.
+
+## FRED and US regime recovery
+
+Set the optional repository Actions secret `FRED_API_KEY` to use the official
+FRED observations API for catalog and US regime series and individual ALFRED
+catalog vintages. The collector checks the request range and exact vintage,
+validates dates and values, and coalesces identical series requests within
+each collection stage. The public FRED graph CSV and official table data are
+also supported. Table fallback validates the series ID and complete date range.
+ALFRED vintages retain their historical dates when switching source.
+
+An authorized same-day Market Watch rerun retries failed FRED daily and US
+regime entries, preserving last-good files when a source remains unavailable.
+The history job reports a failure if ten or more distinct FRED series fail.
+The job uploads its partial archive first so successful repairs and source
+status remain available. The separate dashboard publication can still finish.

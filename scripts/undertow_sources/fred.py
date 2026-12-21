@@ -1,0 +1,217 @@
+"""Official FRED transports for the Undertow catalog and US regime collector."""
+
+from concurrent.futures import Future
+from datetime import date
+import csv
+import io
+import json
+import math
+import os
+import re
+from threading import Lock
+import time
+from urllib.parse import parse_qs, urlencode, urlsplit
+
+from scripts.undertow_sources import fetch
+
+
+API = "https://api.stlouisfed.org/fred/series/observations"
+GRAPH = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+TABLE = "https://fred.stlouisfed.org/data/{series}.txt"
+HTTP_STATUS = re.compile(r"\bHTTP(?: Error)? (\d{3})\b")
+SERIES = re.compile(r"[A-Za-z0-9_]+")
+OBSERVATION = re.compile(r"\d{4}-\d{2}-\d{2}")
+API_LIMIT = 100_000
+
+
+class FredError(RuntimeError):
+    pass
+
+
+def _observation(day, value, rows):
+    if not isinstance(day, str) or not OBSERVATION.fullmatch(day) or date.fromisoformat(day).isoformat() != day:
+        raise ValueError("invalid observation date")
+    if day in rows:
+        raise ValueError("duplicate observation date")
+    if value not in ("", ".") and not math.isfinite(float(value)):
+        raise ValueError("invalid observation value")
+    rows[day] = "." if value == "" else value
+
+
+def _api_rows(body, lower, vintage):
+    data = json.loads(body)
+    observations = data["observations"]
+    if data["count"] != len(observations) or data["offset"] != 0:
+        raise ValueError("incomplete API response")
+    if vintage and (data["realtime_start"] != vintage or data["realtime_end"] != vintage):
+        raise ValueError("unexpected vintage")
+    rows = {}
+    for row in observations:
+        _observation(row["date"], row["value"], rows)
+    if lower and any(day < lower for day in rows):
+        raise ValueError("unexpected observation range")
+    return rows
+
+
+def _table_rows(body, series):
+    # FRED's table serves the first rows directly and the remainder in an
+    # embedded div. Reading only table cells truncates long histories.
+    page = body.decode("utf-8")
+    identity = re.search(r"<th\b[^>]*>\s*Series ID\s*</th>\s*<td\b[^>]*>\s*([A-Za-z0-9_]+)\s*</td>", page)
+    table = re.search(r'<table\b[^>]*\bid="data-table-observations"[^>]*>(.*?)</table>', page, re.S)
+    if not identity or identity[1] != series or not table:
+        raise ValueError("unexpected FRED table identity")
+    rows = {}
+    for day, value in re.findall(r"<th\b[^>]*>\s*(\d{4}-\d{2}-\d{2})\s*</th>\s*<td\b[^>]*>\s*([^<]*?)\s*</td>", table[1]):
+        _observation(day, value, rows)
+    extra = re.search(r'<div\b[^>]*\bid="extra-rows"[^>]*>(.*?)</div>', page, re.S)
+    if extra:
+        for line in extra[1].split("#"):
+            if line.strip():
+                day, value = line.strip().split("|")
+                _observation(day.strip(), value.strip(), rows)
+    span = re.search(r"<th\b[^>]*>\s*Date Range\s*</th>\s*<td\b[^>]*>\s*(\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})\s*</td>", page)
+    if not rows or not span or min(rows) != span[1] or max(rows) != span[2]:
+        raise ValueError("incomplete FRED table range")
+    return rows
+
+
+def _describe_error(exc):
+    # Never propagate URLs or response bodies from an authenticated request.
+    match = HTTP_STATUS.search(str(exc))
+    return f"HTTP {match[1]}" if match else type(exc).__name__
+
+
+class Reader:
+    """Coalesce concurrent alias requests and pace official source downloads."""
+
+    def __init__(self, get=fetch.get, *, key=None, interval=0.6, today=None):
+        self.get = get
+        self.key = os.getenv("FRED_API_KEY", "").strip() if key is None else key
+        self.interval = interval
+        self.today = today or date.today()
+        self.lock = Lock()
+        self.pacing = Lock()
+        self.last_request = 0.0
+        self.requests = {}
+        self.graph_denials = set()
+        self.api_retry_at = 0.0
+
+    def _download(self, url, **kwargs):
+        with self.pacing:
+            time.sleep(max(0.0, self.interval - (time.monotonic() - self.last_request)))
+            self.last_request = time.monotonic()
+        # FRED calls use one attempt here so retries also pass through pacing.
+        return self.get(url, timeout=12, retries=1, **kwargs)
+
+    def _official(self, series, lower, vintage):
+        errors = []
+        with self.lock:
+            api_ready = self.key and time.monotonic() >= self.api_retry_at
+        if api_ready:
+            params = {
+                "series_id": series, "api_key": self.key, "file_type": "json",
+                "limit": str(API_LIMIT),
+            }
+            if lower:
+                params["observation_start"] = lower
+            if vintage:
+                params.update(realtime_start=vintage, realtime_end=vintage)
+            try:
+                rows = _api_rows(self._download(API, params=params), lower, vintage)
+                if not any(v != "." for v in rows.values()):
+                    raise ValueError("no observations")
+                return rows
+            except Exception as exc:
+                reason = _describe_error(exc)
+                errors.append(f"API {reason}")
+                if reason == "HTTP 429":
+                    with self.lock:
+                        self.api_retry_at = time.monotonic() + 60.0
+        elif self.key:
+            errors.append("API cooling down after rate limit")
+        if vintage:
+            # Latest revised data cannot replace a dated ALFRED snapshot.
+            query = urlencode({"id": series, "vintage_date": vintage})
+            endpoint = "https://alfred.stlouisfed.org/graph/alfredgraph.csv"
+            try:
+                return _graph_rows(self._download(f"{endpoint}?{query}"), f"{series}_{vintage.replace('-', '')}")
+            except Exception as exc:
+                errors.append(f"ALFRED CSV {_describe_error(exc)}")
+        else:
+            query = urlencode({"id": series, **({"cosd": lower} if lower else {})})
+            with self.lock:
+                graph_blocked = len(self.graph_denials) >= 3
+            if graph_blocked:
+                errors.append("graph CSV skipped after HTTP 403 on three series")
+            else:
+                try:
+                    return _graph_rows(self._download(f"{GRAPH}?{query}"), series)
+                except Exception as exc:
+                    reason = _describe_error(exc)
+                    errors.append(f"graph CSV {reason}")
+                    if reason == "HTTP 403":
+                        with self.lock:
+                            self.graph_denials.add(series)
+            try:
+                return _table_rows(self._download(TABLE.format(series=series)), series)
+            except Exception as exc:
+                errors.append(f"table {_describe_error(exc)}")
+        raise FredError(f"{series} official FRED collection failed ({', '.join(errors)})")
+
+    def csv(self, series, *, lower=None, vintage=None):
+        if not SERIES.fullmatch(series):
+            raise ValueError("invalid series ID")
+        if lower:
+            lower = date.fromisoformat(lower).isoformat()
+        if vintage:
+            vintage = date.fromisoformat(vintage).isoformat()
+        # Use a common revision range for FRED aliases and the regime copy.
+        # Each caller still receives only its own requested date range.
+        shared_lower = min(lower, date(self.today.year - 5, 1, 1).isoformat()) if lower and not vintage else lower
+        request = (series, shared_lower, vintage)
+        with self.lock:
+            result = self.requests.get(request)
+            leader = result is None
+            if leader:
+                result = self.requests[request] = Future()
+        if leader:
+            try:
+                result.set_result(self._official(*request))
+            except Exception as exc:
+                result.set_exception(exc)
+        rows = result.result()
+        header = f"{series}_{vintage.replace('-', '')}" if vintage else series
+        rows = [(d, v) for d, v in sorted(rows.items()) if lower is None or d >= lower]
+        if not any(v != "." for _, v in rows):
+            raise FredError(f"{series} returned no usable observations in the requested range")
+        return fetch.csv_body(["observation_date", header], rows)
+
+    def get_csv(self, url):
+        parts = urlsplit(url)
+        query = parse_qs(parts.query)
+        return self.csv(query["id"][0], lower=query.get("cosd", [None])[0], vintage=query.get("vintage_date", [None])[0])
+
+
+def _graph_rows(body, header):
+    reader = csv.reader(io.StringIO(body.decode("utf-8-sig")), strict=True)
+    if next(reader, None) not in (["observation_date", header], ["DATE", header]):
+        raise ValueError("unexpected FRED CSV series")
+    rows = {}
+    for day, value in reader:
+        _observation(day, value, rows)
+    if not any(value != "." for value in rows.values()):
+        raise ValueError("empty FRED CSV")
+    return rows
+
+
+def failed_series(results):
+    """Count separate unavailable current-series IDs across cadence manifests."""
+    failed = set()
+    for path, status in results.items():
+        if not str(status).startswith(("failed", "refused")):
+            continue
+        match = re.fullmatch(r"(?:.*/)?fred_([A-Za-z0-9_]+)(?:\.csv)?", path)
+        if match:
+            failed.add(match[1])
+    return failed

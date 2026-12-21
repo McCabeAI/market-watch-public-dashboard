@@ -398,7 +398,7 @@ KINDS = {
 
 
 def collect_files(out, cadence="daily", only=None, dry_run=False, get=F.get, pause=0.3, *,
-                  after_cadence=None, skip_once=False, workers=4, retry_paths=None, refresh=None):
+                  after_cadence=None, skip_once=False, workers=4, retry_paths=None, refresh=None, fred=None):
     entries = []
     for entry in load_catalog():
         if entry["kind"] not in KINDS:
@@ -447,6 +447,8 @@ def collect_files(out, cadence="daily", only=None, dry_run=False, get=F.get, pau
         report = {}
         key = f"catalog/{path}"
         fetch = get_series if entry["kind"] in {"fred", "boc_valet", "alfred_vintage"} else get
+        if fred is not None and entry["kind"] in {"fred", "alfred_vintage"}:
+            fetch = fred.get_csv
 
         def fetch_entry():
             status = None
@@ -490,7 +492,7 @@ def collect_files(out, cadence="daily", only=None, dry_run=False, get=F.get, pau
     return report
 
 
-def collect_regime(out, countries=("ca", "us", "au"), *, retry_paths=None, refresh=None):
+def collect_regime(out, countries=("ca", "us", "au"), *, retry_paths=None, refresh=None, fred=None):
     from scripts.undertow_sources import regime_au, regime_ca, regime_us
 
     mods = {"ca": regime_ca, "us": regime_us, "au": regime_au}
@@ -499,6 +501,8 @@ def collect_regime(out, countries=("ca", "us", "au"), *, retry_paths=None, refre
         prefix = f"regime/{c}"
         try:
             args = {"refresh": refresh} if refresh is not None else {}
+            if c == "us" and fred is not None:
+                args["fred_reader"] = fred
             if retry_paths is None or prefix in retry_paths and not any(p.startswith(prefix + "/") for p in retry_paths):
                 manifest = mods[c].main(out, **args)
             else:
@@ -580,14 +584,18 @@ def main(argv=None):
         from scripts.undertow_sources.progress import Refresh
 
         refresh = Refresh(output, a.cadence, groups)
+    from scripts.undertow_sources.fred import Reader
+
+    fred = Reader()
+
     def regime():
-        return collect_regime(a.out, retry_paths=retry_paths, refresh=refresh)
+        return collect_regime(a.out, retry_paths=retry_paths, refresh=refresh, fred=fred)
 
     def files():
         if "files" not in groups:
             return {}
         return collect_files(a.out, a.cadence, a.only, a.dry_run, after_cadence=a.after_cadence,
-                             skip_once=a.skip_once, retry_paths=retry_paths, refresh=refresh,
+                             skip_once=a.skip_once, retry_paths=retry_paths, refresh=refresh, fred=fred,
                              workers=8 if refresh is not None and a.cadence == "weekly" else 4)
 
     if "regime" in groups and not a.dry_run and not a.retry_catalog_only:
@@ -611,7 +619,7 @@ def main(argv=None):
             refresh.report(updated)
     else:
         report.update(files())
-    if "central_banks" in groups and not a.dry_run and not a.retry_catalog_only:
+    if "central_banks" in groups and not a.dry_run and retry_paths is None:
         from scripts.undertow_sources import central_banks
 
         report.update(central_banks.collect(os.path.join(a.out, "cb", "raw"), download_audio=a.latest_boc_audio))

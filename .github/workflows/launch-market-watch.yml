@@ -468,15 +468,22 @@ jobs:
         continue-on-error: true
         env:
           MARKET_WATCH_CME_FX_SETTLEMENTS: ${{ runner.temp }}/cme-fx/settlements.json
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          RETRY: ${{ steps.plan.outputs.daily_retry }}
         run: |
           set -euo pipefail
+          history="${RUNNER_TEMP}/undertow-history"
+          args=()
+          if [ "$RETRY" = true ]; then args+=(--retry-from "$history/undertow_sources_manifest.json"); fi
           timeout --kill-after=15s 8m python -m scripts.undertow_sources.collect \
-            --out "${RUNNER_TEMP}/undertow-history" --cadence daily \
-            --groups files,central_banks --skip-once --latest-boc-audio --resume
+            --out "$history" --cadence daily \
+            --groups files,central_banks --skip-once --latest-boc-audio --resume "${args[@]}"
 
       - name: Append shared CME FX settlements on a same-day refresh
         id: same-day-fx
-        if: steps.plan.outputs.daily == 'false' && needs.guard.outputs.cme_fx_ready == 'true'
+        if: >-
+          (steps.plan.outputs.daily == 'false' || steps.plan.outputs.daily_retry == 'true') &&
+          needs.guard.outputs.cme_fx_ready == 'true'
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -552,11 +559,12 @@ jobs:
         continue-on-error: true
         env:
           RETRY: ${{ steps.plan.outputs.weekly_retry }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           set -euo pipefail
           history="${RUNNER_TEMP}/undertow-history"
           args=()
-          if [ "$RETRY" = true ]; then args+=(--retry-from "$history/weekly-manifest.json" --retry-catalog-only); fi
+          if [ "$RETRY" = true ]; then args+=(--retry-from "$history/weekly-manifest.json"); fi
           timeout --kill-after=15s 27m python -m scripts.undertow_sources.collect \
             --out "$history" --cadence weekly --after-cadence daily \
             --groups files,regime --manifest "$history/weekly-manifest.json" --resume "${args[@]}"
@@ -589,6 +597,8 @@ jobs:
               exit 1
             fi
           done
+          python -m scripts.undertow_sources.handoff verify-fred-history \
+            --history "${RUNNER_TEMP}/undertow-history"
 
   research:
     name: Publish research edition
@@ -833,12 +843,25 @@ jobs:
       - name: Install market-state dependencies
         run: python -m pip install --disable-pip-version-check -r requirements-market-state.txt -r requirements-undertow-sources.txt
 
+      - name: Verify public FRED table recovery
+        timeout-minutes: 2
+        run: |
+          PYTHONPATH=. python - <<'PY_VERIFY_FRED'
+          from scripts.undertow_sources import fetch, fred
+          for series in ("DGS10", "DGS2", "BAMLH0A0HYM2", "UNRATE", "INDPRO"):
+              rows = fred._table_rows(fetch.get(fred.TABLE.format(series=series), timeout=12), series)
+              latest = max(day for day, value in rows.items() if value != ".")
+              print(series, len(rows), latest)
+              assert latest >= "2026-12-17" if series in ("DGS10", "DGS2", "BAMLH0A0HYM2") else latest >= "2026-10-01"
+          PY_VERIFY_FRED
+
       - name: Run unit tests
         run: |
           set -euo pipefail
           PYTHONPATH=. python3 -m unittest \
             tests.test_undertow_handoff \
             tests.test_undertow_sources \
+            tests.test_undertow_fred \
             tests.test_undertow_incremental_files \
             tests.test_undertow_regime_refresh \
             tests.test_undertow_progress \

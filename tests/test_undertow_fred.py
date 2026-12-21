@@ -1,0 +1,127 @@
+from datetime import date
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from scripts.undertow_sources import catalog_collect, fetch, fred, regime_us
+
+
+def table(series):
+    return f"""<table>
+<tr><th>Series ID</th><td>{series}</td></tr>
+<tr><th>Date Range</th><td>2022-01-01 to 2026-12-18</td></tr></table>
+<table id="data-table-observations">
+<tr><th>2022-01-01</th><td>4.50</td></tr>
+<tr><th>2026-12-17</th><td>4.99</td></tr></table>
+<div id="extra-rows">#2026-12-18| 5.00</div>""".encode()
+
+
+def api(rows, vintage=None):
+    return json.dumps({
+        "count": len(rows),
+        "offset": 0,
+        "realtime_start": vintage,
+        "realtime_end": vintage,
+        "observations": [{"date": day, "value": value} for day, value in rows],
+    }).encode()
+
+
+class FredTests(unittest.TestCase):
+    def test_authenticated_client_reuses_api_revision_range_across_aliases(self):
+        requests = []
+
+        def get(url, *, params, **kwargs):
+            self.assertEqual(url, fred.API)
+            self.assertEqual(params["series_id"], "DGS10")
+            self.assertEqual(params["observation_start"], "2021-01-01")
+            requests.append(params)
+            return api([("2022-01-01", "4.50"), ("2026-12-18", "5.00")])
+
+        reader = fred.Reader(get, key="fixture-key", interval=0, today=date(2026, 12, 21))
+        self.assertIn(b"2022-01-01", reader.csv("DGS10", lower="2021-12-18"))
+        self.assertNotIn(b"2022-01-01", reader.csv("DGS10", lower="2024-12-18"))
+        self.assertEqual(len(requests), 1)
+
+    def test_vintage_api_date_is_exact(self):
+        def get(url, *, params, **kwargs):
+            self.assertEqual(params["realtime_start"], params["realtime_end"])
+            return api([("2009-10-01", "100")], vintage=params["realtime_start"])
+
+        reader = fred.Reader(get, key="fixture-key", interval=0)
+        self.assertIn(b"observation_date,GDPC1_20100115", reader.csv("GDPC1", vintage="2010-01-15"))
+        with self.assertRaises(ValueError):
+            fred._api_rows(api([("2009-10-01", "100")]), None, "2010-01-15")
+
+    def test_public_table_fallback_refuses_wrong_series_and_incomplete_page(self):
+        calls = []
+
+        def get(url, **kwargs):
+            calls.append(url)
+            if url.startswith(fred.GRAPH):
+                raise fetch.FetchError("HTTP Error 403: Forbidden")
+            return table("DGS10")
+
+        reader = fred.Reader(get, key="", interval=0)
+        self.assertIn(b"2026-12-18,5.00", reader.csv("DGS10"))
+        with self.assertRaises(fred.FredError):
+            reader.csv("DGS2")
+        with self.assertRaises(ValueError):
+            fred._table_rows(table("DGS10").split(b'<div id=')[0], "DGS10")
+        self.assertEqual(len(calls), 4)
+
+    def test_broad_graph_denials_stop_further_graph_requests(self):
+        calls = []
+
+        def get(url, **kwargs):
+            calls.append(url)
+            if url.startswith(fred.GRAPH):
+                raise fetch.FetchError("HTTP Error 403")
+            return table(url.rsplit("/", 1)[1].removesuffix(".txt"))
+
+        reader = fred.Reader(get, key="", interval=0)
+        for series in ("DGS2", "DGS5", "DGS10", "DGS30"):
+            reader.csv(series)
+        self.assertEqual(sum(url.startswith(fred.GRAPH) for url in calls), 3)
+
+    def test_key_is_absent_from_error_and_vintage_never_uses_current_data(self):
+        def get(url, **kwargs):
+            self.assertFalse(url.startswith(fred.TABLE))
+            raise fetch.FetchError(f"HTTP Error 403: {kwargs.get('params', {}).get('api_key')}")
+
+        reader = fred.Reader(get, key="fixture-test-secret", interval=0)
+        with self.assertRaisesRegex(fred.FredError, "API HTTP 403, ALFRED CSV HTTP 403") as context:
+            reader.csv("GDPC1", vintage="2010-01-15")
+        self.assertNotIn("fixture-test-secret", str(context.exception))
+
+    def test_incremental_public_fallback_repairs_catalog_and_regime(self):
+        def get(url, **kwargs):
+            if url.startswith(fred.GRAPH):
+                raise fetch.FetchError("HTTP Error 403")
+            return table("DGS2")
+
+        reader = fred.Reader(get, key="", interval=0, today=date(2026, 12, 21))
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "fred_DGS2.csv"
+            path.write_text("observation_date,DGS2\n2022-01-01,4.49\n2026-12-17,4.98\n")
+            entry = {"kind": "fred", "id": "DGS2", "path": path.name, "url": fred.GRAPH + "?id=DGS2"}
+            status = catalog_collect.refresh(entry, folder, reader.get_csv, cftc_where="")
+            self.assertEqual(status, "written")
+            self.assertIn("2022-01-01,4.49", path.read_text())
+            self.assertIn("2026-12-17,4.99", path.read_text())
+            self.assertIn("2026-12-18,5.00", path.read_text())
+            report = regime_us.main(folder, only={"fred_DGS2"}, fred_reader=reader)
+            self.assertEqual(report["files"]["fred_DGS2"]["last"], "2026-12-18")
+
+    def test_health_dedupes_aliases_and_counts_regime_failures(self):
+        self.assertEqual(fred.failed_series({
+            "fred_DGS10.csv": "failed: HTTP 403",
+            "regime/us/fred_DGS10": "failed: HTTP 403",
+            "credit/fred_BAA.csv": "refused: missing data",
+            "fred_DGS5.csv": "written",
+            "regime/us/vint_pcepilfe_dates": "failed: date missing",
+        }), {"DGS10", "BAA"})
+
+
+if __name__ == "__main__":
+    unittest.main()

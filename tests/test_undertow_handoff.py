@@ -198,21 +198,21 @@ class UndertowHandoffTests(unittest.TestCase):
         history = self.scratch / "history"
         self.assertEqual(
             handoff.history_plan(history, date(2026, 12, 15)),
-            {"daily": True, "weekly": True, "weekly_retry": False, "monthly": True, "monthly_retry": False,
+            {"daily": True, "daily_retry": False, "weekly": True, "weekly_retry": False, "monthly": True, "monthly_retry": False,
              "quarterly": True, "quarterly_retry": False},
         )
         for manifest in ("undertow_sources_manifest", "weekly-manifest", "monthly-manifest", "quarterly-manifest"):
             write_json(history / f"{manifest}.json", {"started": "2026-12-16T02:20:00Z", "completed": {}})
         self.assertEqual(
             handoff.history_plan(history, date(2026, 12, 15)),
-            dict.fromkeys(("daily", "weekly", "weekly_retry", "monthly", "monthly_retry", "quarterly", "quarterly_retry"), False),
+            dict.fromkeys(("daily", "daily_retry", "weekly", "weekly_retry", "monthly", "monthly_retry", "quarterly", "quarterly_retry"), False),
         )
         self.assertTrue(handoff.history_plan(history, date(2026, 12, 16))["weekly"])
         weekly = history / "weekly-manifest.json"
         write_json(weekly, {"started": "2026-12-16T02:20:00Z", "interrupted": True, "completed": {}})
         self.assertTrue(handoff.history_plan(history, date(2026, 12, 15))["weekly"])
         plan = handoff.history_plan(history, date(2026, 12, 22))
-        self.assertEqual(plan, {"daily": True, "weekly": True, "weekly_retry": False, "monthly": False, "monthly_retry": False,
+        self.assertEqual(plan, {"daily": True, "daily_retry": False, "weekly": True, "weekly_retry": False, "monthly": False, "monthly_retry": False,
                                 "quarterly": False, "quarterly_retry": False})
         plan = handoff.history_plan(history, date(2027, 1, 2))
         self.assertTrue(all(plan[key] for key in ("daily", "weekly", "monthly", "quarterly")))
@@ -230,6 +230,23 @@ class UndertowHandoffTests(unittest.TestCase):
         self.assertTrue(plan["weekly"])
         self.assertTrue(plan["weekly_retry"])
         self.assertFalse(handoff.history_plan(history, date(2026, 12, 16))["weekly_retry"])
+
+
+    def test_fred_same_day_retry_recovers_daily_and_regime_outputs(self):
+        history = self.scratch / "history"
+        for name, source in (
+            ("undertow_sources_manifest.json", "fred_DGS10.csv"),
+            ("weekly-manifest.json", "regime/us/fred_DGS2"),
+        ):
+            write_json(history / name, {
+                "started": "2026-12-16T02:20:00Z", "completed": {},
+                "results": {source: "failed: HTTP 403", "success.csv": "written"},
+            })
+        plan = handoff.history_plan(history, date(2026, 12, 15))
+        self.assertTrue(all(plan[key] for key in ("daily", "daily_retry", "weekly", "weekly_retry")))
+        next_day = handoff.history_plan(history, date(2026, 12, 16))
+        self.assertFalse(next_day["daily_retry"])
+        self.assertFalse(next_day["weekly_retry"])
 
     def test_retry_only_on_later_ny_date_and_within_calendar_budget(self):
         history = self.scratch / "history"
