@@ -455,10 +455,16 @@ jobs:
       - name: Restore previous history and determine due cadences
         id: plan
         env:
+          FRED_AUTH: ${{ secrets.FRED_API_KEY != '' }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           history="${RUNNER_TEMP}/undertow-history"
+          if [ "$FRED_AUTH" = true ]; then
+            echo "FRED: API credential present. Using authenticated observations first."
+          else
+            echo "::warning::FRED_API_KEY is not configured. Using validated public FRED sources."
+          fi
           python -m scripts.undertow_sources.handoff restore-history --repository "$GITHUB_REPOSITORY" --out "$history"
           python -m scripts.undertow_sources.handoff history-plan --history "$history" >> "$GITHUB_OUTPUT"
 
@@ -468,6 +474,7 @@ jobs:
         continue-on-error: true
         env:
           MARKET_WATCH_CME_FX_SETTLEMENTS: ${{ runner.temp }}/cme-fx/settlements.json
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           RETRY: ${{ steps.plan.outputs.daily_retry }}
         run: |
           set -euo pipefail
@@ -507,6 +514,7 @@ jobs:
         if: ${{ !cancelled() && steps.plan.outputs.monthly == 'true' }}
         continue-on-error: true
         env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           RETRY: ${{ steps.plan.outputs.monthly_retry }}
         run: |
           set -euo pipefail
@@ -532,6 +540,7 @@ jobs:
         if: ${{ !cancelled() && steps.plan.outputs.quarterly == 'true' }}
         continue-on-error: true
         env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           RETRY: ${{ steps.plan.outputs.quarterly_retry }}
         run: |
           set -euo pipefail
@@ -557,6 +566,7 @@ jobs:
         if: ${{ !cancelled() && steps.plan.outputs.weekly == 'true' }}
         continue-on-error: true
         env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           RETRY: ${{ steps.plan.outputs.weekly_retry }}
         run: |
           set -euo pipefail
