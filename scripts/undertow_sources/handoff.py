@@ -189,8 +189,11 @@ def _artifacts(repository: str, names: tuple[str, ...]) -> list[dict]:
 def _download(repository: str, artifact: dict):
     """An artifact is usable as soon as its upload completes, even if the workflow fails."""
     run = _gh_json(f"repos/{repository}/actions/runs/{artifact['workflow_run']['id']}")
-    if (run["path"].split("@")[0], run["event"]) not in HISTORY_PUBLISHERS:
-        raise ValueError("artifact was not uploaded by a Market Watch history workflow")
+    origin = (run["path"].split("@")[0], run["event"])
+    if origin not in HISTORY_PUBLISHERS or (
+        origin[0] == AFTERNOON_WORKFLOW and artifact.get("name") != DAILY_ARTIFACT
+    ):
+        raise ValueError("artifact was not uploaded by a Market Watch workflow authorized for its artifact name")
     with TemporaryDirectory(prefix="undertow-artifact-") as temp:
         archive = Path(temp) / "artifact.zip"
         with archive.open("wb") as out:

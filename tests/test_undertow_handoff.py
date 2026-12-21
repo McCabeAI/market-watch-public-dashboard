@@ -261,11 +261,11 @@ if __name__ == "__main__":
 
 
 class HistoryPublisherTests(unittest.TestCase):
-    def _open(self, path, event):
+    def _open(self, path, event, name=handoff.DAILY_ARTIFACT):
         run = {"path": f"{path}@refs/heads/main", "event": event}
         with patch.object(handoff, "_gh_json", return_value=run), patch.object(handoff.subprocess, "run") as fetch:
             fetch.side_effect = RuntimeError("download attempted")
-            with handoff._download("o/r", {"id": 1, "workflow_run": {"id": 2}}):
+            with handoff._download("o/r", {"id": 1, "name": name, "workflow_run": {"id": 2}}):
                 pass
 
     def test_afternoon_boc_refresh_may_publish_history(self):
@@ -278,5 +278,9 @@ class HistoryPublisherTests(unittest.TestCase):
         for path, event in ((".github/workflows/other.yml", "workflow_dispatch"),
                             (".github/workflows/launch-market-watch.yml", "workflow_dispatch"),
                             (handoff.AFTERNOON_WORKFLOW, "push")):
-            with self.assertRaisesRegex(ValueError, "Market Watch history workflow"):
+            with self.assertRaisesRegex(ValueError, "workflow authorized"):
                 self._open(path, event)
+
+    def test_afternoon_boc_refresh_cannot_supply_market_snapshot(self):
+        with self.assertRaisesRegex(ValueError, "workflow authorized"):
+            self._open(handoff.AFTERNOON_WORKFLOW, "workflow_dispatch", handoff.MARKET_ARTIFACT)

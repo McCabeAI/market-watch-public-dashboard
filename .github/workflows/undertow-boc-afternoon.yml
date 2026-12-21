@@ -1,9 +1,9 @@
 name: Undertow Bank of Canada afternoon refresh
 
 # The morning launch collects Undertow history at about 4 AM ET, before the Bank of Canada
-# posts the previous business day's yields, T-bills, CORRA and target rate (its daily
-# interest-rate window is 12:15 to 12:30 PM ET). This run re-pulls only those Valet files
-# after the window and re-publishes the daily history artifact, so Canadian rates read
+# posts the previous business day's yields, T-bills and target rate. Canadian daily rate
+# releases finish by about 12:30 PM ET. This run re-pulls the daily Valet files after
+# that window and re-publishes the daily history artifact, so Canadian rates read
 # through the previous session instead of two sessions back. On Fridays it also re-pulls
 # the Bank's zero-coupon curves, which the Bank posts on Thursdays about two weeks behind.
 # It never launches Market Watch and calls no model.
@@ -20,7 +20,8 @@ on:
         default: false
 
 concurrency:
-  group: undertow-boc-afternoon
+  # Both workflows read the latest rolling archive before publishing a replacement.
+  group: market-watch-manual-launch
   cancel-in-progress: false
 
 permissions:
@@ -60,16 +61,51 @@ jobs:
         run: |
           set -euo pipefail
           history="${RUNNER_TEMP}/undertow-history"
+          manifest="${RUNNER_TEMP}/boc-afternoon-manifest.json"
           timeout --kill-after=15s 5m python -m scripts.undertow_sources.collect \
-            --out "$history" --cadence daily --groups files --only boc_ \
-            --manifest "$history/boc-afternoon-manifest.json"
-          python - "$history/boc-afternoon-manifest.json" <<'PY'
-          import json, sys
-          results = json.load(open(sys.argv[1]))["results"]
-          for name in ("boc_yields.csv", "boc_tbills.csv", "boc_policy.csv"):
-              status = results.get(name, "missing")
-              if not status.startswith(("written", "unchanged")):
+            --out "$history" --cadence daily --groups files --only boc_ --skip-once \
+            --resume --manifest "$manifest"
+          python - "$history" "$manifest" <<'PY'
+          import json
+          import sys
+          from datetime import datetime, time
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          from scripts.canada_rates_calendar import is_canada_business_day, previous_canada_business_day
+          from scripts.undertow_sources.catalog_collect import observations
+          from scripts.undertow_sources.collect import load_catalog
+
+          history, manifest_path = map(Path, sys.argv[1:])
+          morning = json.loads((history / "undertow_sources_manifest.json").read_text())
+          if morning.get("cadence") != "daily" or not morning.get("results"):
+              sys.exit("A valid rolling history baseline is required")
+          manifest = json.loads(manifest_path.read_text())
+          now = datetime.now(ZoneInfo("America/New_York"))
+          publication_day = now.date()
+          if not is_canada_business_day(publication_day) or now.time() < time(12, 45):
+              publication_day = previous_canada_business_day(publication_day)
+          expected = previous_canada_business_day(publication_day)
+          required = {
+              "boc_yields.csv": "BD.CDN.10YR.DQ.YLD",
+              "boc_tbills.csv": "TB.CDN.90D.MID",
+              "boc_policy.csv": "V39079",
+          }
+          entries = {entry["path"]: entry for entry in load_catalog() if entry["path"] in required}
+          observed = {}
+          for name, series in required.items():
+              status = manifest["results"].get(name, "missing")
+              if status not in {"written", "unchanged"}:
                   sys.exit(f"{name}: {status}")
+              _, header, rows = observations((history / name).read_bytes(), "boc_valet", entries[name]["id"].split(","))
+              column = header.index(series)
+              day = max(day for day, row in rows.items() if row[column] not in ("", "."))
+              if not expected <= day <= now.date():
+                  sys.exit(f"{name}: {series} last observation {day} outside expected range {expected} to {now.date()}")
+              observed[name] = day.isoformat()
+          manifest.update(expected_observation_date=expected.isoformat(), observation_dates=observed)
+          (history / manifest_path.name).write_text(json.dumps(manifest, indent=2) + "\n")
+          print(f"Verified BoC observation dates: {observed}")
           PY
 
       - name: Re-pull Bank of Canada zero-coupon curves (Fridays or on request)

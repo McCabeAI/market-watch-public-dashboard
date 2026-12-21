@@ -26,6 +26,7 @@ from typing import Any, Callable
 
 from scripts.asx_eod import acquire_asx_cash_futures, bbsw_ois_basis_evidence, legacy_ib_rows
 from scripts.asx_futures_cache import default_cache_path
+from scripts.canada_rates_calendar import is_canada_business_day, previous_canada_business_day
 
 FetchBytes = Callable[..., bytes]
 
@@ -338,55 +339,75 @@ def mx_settlement_url(root: str, start: date, end: date) -> str:
     return f"{MX_HISTORICAL_URL}?symbol={root}&from={start.isoformat()}&to={end.isoformat()}&dnld=1"
 
 
-def parse_mx_settlement_csv(text: str, *, root: str, benchmark: float) -> tuple[str, list[dict[str, Any]]]:
-    """Latest trade date's settlements for one MX futures root (CRA or COA).
-
-    Returns (trade_date, rows). Each row is named for its contract month, the month the
-    contract's reference period starts (CRAZ26 -> 2026-12), as on the expectations page.
-    """
-    by_day: dict[str, list[dict[str, Any]]] = {}
+def _mx_settlements_by_date(
+    text: str, *, root: str, benchmark: float, source_url: str = MX_HISTORICAL_URL,
+) -> dict[date, list[dict[str, Any]]]:
+    """Group official MX futures settlement rows by validated trade date."""
+    by_day: dict[date, dict[str, dict[str, Any]]] = {}
     for record in csv.DictReader(io.StringIO(text.lstrip("\ufeff"))):
         symbol = str(record.get("Symbol") or "").strip().upper()
-        day = str(record.get("Date") or "").strip()
+        day_text = str(record.get("Date") or "").strip()
         match = re.fullmatch(re.escape(root) + r"([FGHJKMNQUVXZ])(\d{2})", symbol)
-        if not match or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+        if not match or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day_text):
+            continue
+        try:
+            day = date.fromisoformat(day_text)
+        except ValueError:
             continue
         settlement = _num(record.get("Settlement Price"))
         if settlement is None or not 90.0 < settlement < 100.5:
             continue
         expiry = f"20{match.group(2)}-{_FUTURES_MONTH_CODES[match.group(1)]:02d}"
-        by_day.setdefault(day, []).append(
-            _contract_row(
-                expiry=expiry,
-                code=symbol,
-                price=settlement,
-                benchmark=benchmark,
-                source="MX_CORRA_SETTLEMENT",
-                volume=_num(record.get("Volume")),
-                open_interest=_num(record.get("Open Interest")),
-                observation_date=day,
-                as_of=day,
-                source_url=MX_HISTORICAL_URL,
-            )
+        row = _contract_row(
+            expiry=expiry,
+            code=symbol,
+            price=settlement,
+            benchmark=benchmark,
+            source="MX_CORRA_SETTLEMENT",
+            volume=_num(record.get("Volume")),
+            open_interest=_num(record.get("Open Interest")),
+            observation_date=day_text,
+            as_of=day_text,
+            source_url=source_url,
         )
+        contracts = by_day.setdefault(day, {})
+        prior = contracts.get(symbol)
+        if prior is not None and prior != row:
+            raise ValueError(f"MX conflicting {symbol} settlement on {day}")
+        contracts[symbol] = row
     if not by_day:
         raise ValueError(f"MX settlement file has no {root} settlement rows")
-    trade_date = max(by_day)
-    rows = sorted(by_day[trade_date], key=lambda row: row["expiry"])
-    return trade_date, rows
+    return {day: sorted(rows.values(), key=lambda row: row["expiry"]) for day, rows in by_day.items()}
+
+
+def parse_mx_settlement_csv(text: str, *, root: str, benchmark: float) -> tuple[str, list[dict[str, Any]]]:
+    """Return the latest valid trade date and its settlements for one MX root."""
+    by_day = _mx_settlements_by_date(text, root=root, benchmark=benchmark)
+    day = max(by_day)
+    return day.isoformat(), by_day[day]
 
 
 def fetch_mx_corra_settlements(fetch_bytes: FetchBytes, *, today: date, benchmark: float) -> dict[str, Any]:
-    """CRA and COA settlements for the latest trade date both roots share."""
+    """Select the latest Canadian business date with both official CRA and COA marks."""
     start = today - timedelta(days=MX_SETTLEMENT_LOOKBACK_DAYS)
-    found = {}
+    dates_by_family = {}
     for family, root in (("3m", "CRA"), ("1m", "COA")):
-        text = fetch_bytes(mx_settlement_url(root, start, today)).decode("utf-8", errors="replace")
-        found[family] = parse_mx_settlement_csv(text, root=root, benchmark=benchmark)
-    days = {family: day for family, (day, _) in found.items()}
-    if days["3m"] != days["1m"]:
-        raise ValueError(f"MX CRA and COA settlements are on different trade dates: {days}")
-    return {"trade_date": days["3m"], "3m": found["3m"][1], "1m": found["1m"][1]}
+        url = mx_settlement_url(root, start, today)
+        text = fetch_bytes(url).decode("utf-8-sig")
+        dates_by_family[family] = _mx_settlements_by_date(text, root=root, benchmark=benchmark, source_url=url)
+    shared = dates_by_family["3m"].keys() & dates_by_family["1m"].keys()
+    valid_days = [day for day in shared if start <= day <= today and is_canada_business_day(day)]
+    if not valid_days:
+        raise ValueError("MX has no shared CRA and COA settlement date in the requested window")
+    day = max(valid_days)
+    expected = previous_canada_business_day(today)
+    return {
+        "trade_date": day.isoformat(),
+        "expected_trade_date": expected.isoformat(),
+        "freshness": "fresh" if day >= expected else "stale",
+        "3m": dates_by_family["3m"][day],
+        "1m": dates_by_family["1m"][day],
+    }
 
 
 def parse_nyfed_sofr_json(text: str) -> dict[str, Any]:
@@ -1574,27 +1595,35 @@ def collect_policy_paths(
         try:
             mx = fetch_mx_corra_settlements(fetch_bytes, today=today, benchmark=float(corra["rate"]))
             contracts_source, path_url, contracts_as_of = "mx_settlement_file", MX_HISTORICAL_URL, mx["trade_date"]
+            contracts_freshness = mx["freshness"]
+            method = "100 minus official MX CORRA futures settlement price"
+            if contracts_freshness == "stale":
+                settlement_error = f"MX settlement {contracts_as_of} predates expected session {mx['expected_trade_date']}"
         except Exception as exc:
             # The expectations page has prices but no trade date, volume or open interest.
             settlement_error = str(exc)[:300]
             mx_html = fetch_bytes(MX_EXPECTATIONS_URL).decode("utf-8", errors="replace")
             mx = parse_mx_expectations_html(mx_html, benchmark=float(corra["rate"]))
             contracts_source, path_url, contracts_as_of = "mx_expectations_page", MX_EXPECTATIONS_URL, None
+            contracts_freshness = "unverified"
+            method = "100 minus undated MX expectations-page reference price"
         preferred = mx["1m"] if mx["1m"] else mx["3m"]
         countries["CA"] = {
-            "status": "ok",
+            "status": "ok" if contracts_freshness == "fresh" else "partial",
             "benchmark": {"name": "CORRA", **corra},
             "contracts_1m": mx["1m"],
             "contracts_3m": mx["3m"],
             "contracts_as_of": contracts_as_of,
             "contracts_source": contracts_source,
+            "contracts_freshness": contracts_freshness,
             "terminal": _terminal_summary(preferred or mx["3m"]),
-            "method": "100 minus MX CORRA futures settlement price; research/reference path, not meeting probabilities",
+            "method": method + "; research/reference path, not meeting probabilities",
         }
         if settlement_error:
             countries["CA"]["contracts_settlement_error"] = settlement_error
+            countries["CA"]["error"] = settlement_error
         sources["CA_policy"] = {
-            "status": "ok",
+            "status": "ok" if contracts_freshness == "fresh" else "partial",
             "benchmark_url": BOC_CORRA_PAGE,
             "path_url": path_url,
         }
@@ -2018,6 +2047,17 @@ def build_tradable_rate_curves(policy_paths: dict[str, Any]) -> dict[str, Any]:
         if curve_id == "CORRA":
             curve_block["as_of"] = block.get("contracts_as_of")
             curve_block["provenance"] = block.get("contracts_source")
+            curve_block["freshness"] = block.get("contracts_freshness")
+            if block.get("contracts_freshness") == "unverified":
+                curve_block.update(
+                    status="unavailable", contracts=[], execution_eligible=False,
+                    error=block.get("error") or "MX expectations-page prices have no verified trade date",
+                )
+            elif block.get("contracts_freshness") == "stale":
+                curve_block.update(
+                    status="stale", execution_eligible=False,
+                    error=block.get("error") or "MX CORRA settlements are stale",
+                )
         if curve_id == "AONIA" and country == "AU":
             ib_status = block.get("contracts_1m_status")
             curve_block["as_of"] = block.get("contracts_1m_as_of")

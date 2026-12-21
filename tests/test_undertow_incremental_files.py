@@ -56,6 +56,14 @@ class IncrementalCatalogTest(unittest.TestCase):
             self.assertIn("2026-12-17,2.7500,2.75", current)
             self.assertNotIn("REVISIONS", current)
 
+    def test_valet_bootstrap_writes_only_normalized_observations(self):
+        entry = {"kind": "boc_valet", "path": "boc.csv", "id": "A", "url": "https://example.org/"}
+        body = b"OBSERVATIONS\ndate,A\n2026-12-14,2.75\n\nREVISIONS\ndate,A\n2026-12-14,R\n"
+        with TemporaryDirectory() as directory:
+            self.assertEqual(collect._valet(entry, directory, lambda _: body), "written")
+            self.assertEqual((Path(directory) / entry["path"]).read_bytes(),
+                             b"OBSERVATIONS\ndate,A\n2026-12-14,2.75\n")
+
     def test_valet_quarterly_update_preserves_source_labels(self):
         entry = {"kind": "boc_valet", "path": "boc.csv", "id": "A", "url": "https://example.org/"}
         with TemporaryDirectory() as directory:
