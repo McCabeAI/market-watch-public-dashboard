@@ -7,6 +7,7 @@ import io
 import json
 import math
 import os
+from pathlib import Path
 import re
 from threading import Lock
 import time
@@ -22,6 +23,14 @@ HTTP_STATUS = re.compile(r"\bHTTP(?: Error)? (\d{3})\b")
 SERIES = re.compile(r"[A-Za-z0-9_]+")
 OBSERVATION = re.compile(r"\d{4}-\d{2}-\d{2}")
 API_LIMIT = 100_000
+
+
+def is_official_graph(url):
+    parts = urlsplit(url)
+    return parts.scheme == "https" and (parts.netloc, parts.path) in {
+        ("fred.stlouisfed.org", "/graph/fredgraph.csv"),
+        ("alfred.stlouisfed.org", "/graph/alfredgraph.csv"),
+    }
 
 
 class FredError(RuntimeError):
@@ -205,13 +214,18 @@ def _graph_rows(body, header):
     return rows
 
 
-def failed_series(results):
-    """Count separate unavailable current-series IDs across cadence manifests."""
+def failed_series(results, *, history: Path | None = None):
+    """Return failed current-series IDs, optionally requiring a last-good file."""
     failed = set()
     for path, status in results.items():
         if not str(status).startswith(("failed", "refused")):
             continue
         match = re.fullmatch(r"(?:.*/)?fred_([A-Za-z0-9_]+)(?:\.csv)?", path)
-        if match:
-            failed.add(match[1])
+        if not match:
+            continue
+        if history is not None:
+            stored_path = f"regime/us/fred/{match[1]}.csv" if path.startswith("regime/us/") else path
+            if not (history / stored_path).is_file():
+                continue
+        failed.add(match[1])
     return failed

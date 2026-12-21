@@ -121,6 +121,13 @@ class FredTests(unittest.TestCase):
             "fred_DGS5.csv": "written",
             "regime/us/vint_pcepilfe_dates": "failed: date missing",
         }), {"DGS10", "BAA"})
+        with TemporaryDirectory() as directory:
+            history = Path(directory)
+            (history / "fred_DGS10.csv").touch()
+            self.assertEqual(fred.failed_series({
+                "fred_DGS10.csv": "failed: HTTP 403",
+                "fred_DGS2.csv": "failed: HTTP 404",
+            }, history=history), {"DGS10"})
 
 
 if __name__ == "__main__":

@@ -41,6 +41,7 @@ from typing import Any
 from pathlib import Path
 
 from scripts.undertow_sources import catalog_collect, fetch as F
+from scripts.undertow_sources import fred as fred_source
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CATALOG = os.path.join(HERE, "catalog.json")
@@ -447,7 +448,7 @@ def collect_files(out, cadence="daily", only=None, dry_run=False, get=F.get, pau
         report = {}
         key = f"catalog/{path}"
         fetch = get_series if entry["kind"] in {"fred", "boc_valet", "alfred_vintage"} else get
-        if fred is not None and entry["kind"] in {"fred", "alfred_vintage"}:
+        if fred is not None and entry["kind"] in {"fred", "alfred_vintage"} and fred_source.is_official_graph(entry["url"]):
             fetch = fred.get_csv
 
         def fetch_entry():
@@ -584,9 +585,7 @@ def main(argv=None):
         from scripts.undertow_sources.progress import Refresh
 
         refresh = Refresh(output, a.cadence, groups)
-    from scripts.undertow_sources.fred import Reader
-
-    fred = Reader()
+    fred = fred_source.Reader()
 
     def regime():
         return collect_regime(a.out, retry_paths=retry_paths, refresh=refresh, fred=fred)

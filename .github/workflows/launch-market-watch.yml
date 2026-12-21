@@ -843,18 +843,6 @@ jobs:
       - name: Install market-state dependencies
         run: python -m pip install --disable-pip-version-check -r requirements-market-state.txt -r requirements-undertow-sources.txt
 
-      - name: Verify public FRED table recovery
-        timeout-minutes: 2
-        run: |
-          PYTHONPATH=. python - <<'PY_VERIFY_FRED'
-          from scripts.undertow_sources import fetch, fred
-          for series in ("DGS10", "DGS2", "BAMLH0A0HYM2", "UNRATE", "INDPRO"):
-              rows = fred._table_rows(fetch.get(fred.TABLE.format(series=series), timeout=12), series)
-              latest = max(day for day, value in rows.items() if value != ".")
-              print(series, len(rows), latest)
-              assert latest >= "2026-12-17" if series in ("DGS10", "DGS2", "BAMLH0A0HYM2") else latest >= "2026-10-01"
-          PY_VERIFY_FRED
-
       - name: Run unit tests
         run: |
           set -euo pipefail

@@ -77,6 +77,8 @@ ALFRED vintages retain their historical dates when switching source.
 
 An authorized same-day Market Watch rerun retries failed FRED daily and US
 regime entries, preserving last-good files when a source remains unavailable.
-The history job reports a failure if ten or more distinct FRED series fail.
+The history job reports a failure if ten or more previously available FRED
+series fail or the entire US regime collection fails. Historical source gaps
+are still listed in the manifest.
 The job uploads its partial archive first so successful repairs and source
 status remain available. The separate dashboard publication can still finish.

@@ -511,16 +511,21 @@ def verify_fred_history(history: Path) -> int:
     from scripts.undertow_sources.fred import failed_series
 
     unavailable = set()
+    stale = set()
+    regime_failed = False
     for name in HISTORY_MANIFESTS[:2]:
         path = history / name
         if path.is_file():
-            unavailable.update(failed_series(read_json(path).get("results", {})))
-    if len(unavailable) >= 10:
-        print(f"::error::Undertow FRED refresh failed for {len(unavailable)} series. "
-              "Last-good files were retained where available.")
+            results = read_json(path).get("results", {})
+            unavailable.update(failed_series(results))
+            stale.update(failed_series(results, history=history))
+            regime_failed |= str(results.get("regime/us", "")).startswith("failed")
+    detail = f"{len(unavailable)} failed FRED series, {len(stale)} relying on last-good files."
+    if len(stale) >= 10 or regime_failed:
+        print(f"::error::Undertow data coverage degraded. {detail}")
         return 1
     if unavailable:
-        print(f"::warning::Undertow FRED refresh failed for {len(unavailable)} series.")
+        print(f"::warning::Undertow source gaps. {detail}")
     return 0
 
 def append_staged_fx(history: Path, staged: Path) -> None:
