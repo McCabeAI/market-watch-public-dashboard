@@ -260,7 +260,20 @@ class LaunchResearchWorkflowWiringTests(unittest.TestCase):
         self.assertIn("actions: read", history)
         self.assertIn("contents: read", history)
         self.assertNotIn("contents: write", history)
-        self.assertNotIn("secrets.", history.lower())
+        # Only live, trusted history collectors receive the FRED data key.
+        self.assertIn("github.ref == 'refs/heads/main'", history)
+        self.assertIn("needs.guard.outputs.proceed == 'true'", history)
+        self.assertIn("needs.guard.outputs.mode == 'live'", history)
+        self.assertIn("persist-credentials: false", history)
+        self.assertEqual(history.lower().count("secrets."), 5)
+        for step_id in ("daily", "weekly", "monthly", "quarterly"):
+            block = history.split("id: " + step_id + "\n", 1)[1].split("- name:", 1)[0]
+            self.assertIn("FRED_API_KEY: ${{ secrets.FRED_API_KEY }}", block)
+            self.assertIn("scripts.undertow_sources.collect", block)
+            self.assertIn("--cadence " + step_id, block)
+        plan = history.split("id: plan\n", 1)[1].split("- name:", 1)[0]
+        self.assertIn("FRED_AUTH: ${{ secrets.FRED_API_KEY != '' }}", plan)
+        self.assertNotIn("secrets[", lowered)
         self.assertEqual(LAUNCH_WF.count("actions: read"), 1)
         self.assertNotIn("schedule:", LAUNCH_WF)
         self.assertNotIn("sleep 15", LAUNCH_WF)
@@ -274,11 +287,11 @@ class LaunchResearchWorkflowWiringTests(unittest.TestCase):
             "secrets.github_token",
         ):
             self.assertNotIn(provider_secret, lowered)
-        # The only repository secret in this workflow is the BEA GDP data-source
-        # key, and only on the launch CLI step that runs ingestion.
-        allowed = "secrets.bea_api_key"
-        self.assertEqual(lowered.count("secrets."), 1)
-        self.assertEqual(lowered.count(allowed), 1)
+        # The launch step retains the sole BEA reference. All FRED references
+        # are pinned to the read-only history job above.
+        self.assertEqual(lowered.count("secrets."), 6)
+        self.assertEqual(lowered.count("secrets.bea_api_key"), 1)
+        self.assertEqual(lowered.count("secrets.fred_api_key"), 5)
         orchestrate = job_block(LAUNCH_WF, "orchestrate")
         launch_step = orchestrate.split("- name: Run launch CLI", 1)[1].split("- name:", 1)[0]
         self.assertIn("BEA_API_KEY: ${{ secrets.BEA_API_KEY }}", launch_step)
