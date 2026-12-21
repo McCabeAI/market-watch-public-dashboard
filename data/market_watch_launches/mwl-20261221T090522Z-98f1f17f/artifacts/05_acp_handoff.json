@@ -1,0 +1,77 @@
+{
+  "delegation_request": {
+    "base_packet_sha256": "64e805aaa007a6dfc8a93a2363fbce8c9ff51c574729a137a692353af79105a4",
+    "binding_relpath": "data/market_watch_launches/mwl-20261221T090522Z-98f1f17f/freeze_binding.json",
+    "budget": {
+      "composer_cap": 2,
+      "current_graph": {
+        "composer_calls": 2,
+        "grok_family_calls": 19,
+        "nodes": {
+          "automated_pms": 3,
+          "learning_examiner": 1,
+          "parent": 1,
+          "synthesis": 1,
+          "traders": 15
+        },
+        "total_calls": 21,
+        "version": 1
+      },
+      "frozen_command": ".cursor/commands/overnight-scheduled.md",
+      "grok_cap": 19,
+      "launch_command": ".cursor/commands/manual-market-watch-review.md",
+      "launcher_id": "manual-market-watch-launch-v1",
+      "legacy_schedule_id_inactive": "market-watch-weekday-0205",
+      "parent_model": "grok-4.7",
+      "total_model_cap": 21
+    },
+    "dispatch_when": "freeze-succeeded",
+    "freeze_commit_sha": null,
+    "launch_id": "mwl-20261221T090522Z-98f1f17f",
+    "origin": {
+      "actor": "kevinnmccabe-PC",
+      "actor_type": "User",
+      "issue_number": 432,
+      "issue_url": "https://github.com/McCabeAI/market-watch-public-dashboard/issues/432",
+      "repository_permission": "admin",
+      "source": "github_issue"
+    },
+    "overnight_run_id": "overnight-20261221",
+    "public_verification": {
+      "readable_without_secrets": true,
+      "ref": "main",
+      "repo": "McCabeAI/market-watch-public-dashboard"
+    },
+    "review_id": "review-001",
+    "score_state_sha256": "7fea3690a9c232e2d5d72382c105353888683a452e0d81548468e252b0b2f509",
+    "session_date": "2026-12-21",
+    "single_use": true,
+    "starting_pm_books_sha256": "520f89ac63b899e8e039574451ae946144ce7953fa8cf4cc8ce9137654d121e3",
+    "starting_trader_books_sha256": "df467cacc15db8e8dca421cf4c580df3ff436f50f0e3169f85c05de1759d23c9",
+    "target_repo": "McCabeAI/market-watch-public-dashboard",
+    "type": "MW_ACP_ONE_SHOT_DELEGATION_REQUEST",
+    "version": 1
+  },
+  "dispatch_implemented": false,
+  "grant_present": false,
+  "grant_verified": false,
+  "handoff_status": "request_ready",
+  "handoff_url": null,
+  "live_model_calls": 0,
+  "live_provider_dispatched": false,
+  "receipt_matches": false,
+  "receipt_present": false,
+  "remote_freeze_verified": true,
+  "research_publication": {
+    "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+    "public_state": "matched",
+    "receipt_path": "research_pages.json",
+    "receipt_sha256": "24f058220f97d15a40826bc787c98e867e705cc76308a3c7f58aeab53c29ce9e",
+    "recorded_at": "2026-12-21T09:30:57+00:00",
+    "release_sha256": "f19fc7ce49cd19eb484ec70b4f0728789abd8d85878851e008c9f2aaad797340",
+    "run_id": 50765872119,
+    "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/50765872119"
+  },
+  "stage": "05_acp_handoff",
+  "status": "blocked"
+}
