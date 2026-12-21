@@ -28,6 +28,32 @@ def api(rows, vintage=None):
 
 
 class FredTests(unittest.TestCase):
+    def test_single_b_rolling_window_preserves_history_and_rejects_truncation(self):
+        from scripts.undertow_sources.progress import Refresh
+
+        sid = "BAMLH0A2HYBEY"
+        with TemporaryDirectory() as folder:
+            dest = Path(folder) / "regime" / "us" / "fred" / (sid + ".csv")
+            dest.parent.mkdir(parents=True)
+            dest.write_text("date,value\n2023-12-18,7.69\n2025-02-03,7.12\n2026-12-16,9.07\n")
+
+            def update(body, today):
+                refresh = Refresh(Path(folder) / "progress.json", "weekly", ["regime"], today=today)
+                reader = fred.Reader(lambda url, **kw: body, key="", interval=0, today=today)
+                return regime_us.main(folder, only={"fred_" + sid}, refresh=refresh, fred_reader=reader)
+
+            body = (b"observation_date,BAMLH0A2HYBEY\n2023-12-22,7.48\n"
+                    b"2025-02-03,7.13\n2026-12-16,9.07\n2026-12-17,8.96\n2026-12-18,8.88\n")
+            result = update(body, date(2026, 12, 21))
+            self.assertEqual(result["failed"], {})
+            good = dest.read_bytes()
+            self.assertIn(b"2023-12-18,7.69", good)
+            self.assertIn(b"2025-02-03,7.13", good)
+            self.assertIn(b"2026-12-18,8.88", good)
+            result = update(body.replace(b"2025-02-03,7.13\n", b""), date(2026, 12, 22))
+            self.assertIn("truncated", result["failed"]["fred_" + sid])
+            self.assertEqual(dest.read_bytes(), good)
+
     def test_authenticated_client_reuses_api_revision_range_across_aliases(self):
         requests = []
 

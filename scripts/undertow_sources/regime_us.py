@@ -124,7 +124,11 @@ def main(hist, only=None, *, refresh=None, fred_reader=None):
                     previous = {r['date']: r['value'] for r in csv.DictReader(f)}
             url = FRED % sid
             if previous:
-                start = date.fromisoformat(max(previous)) - timedelta(days=5 * 366)
+                # FRED rolls the single-B yield off after three years. Request two
+                # years of overlap so the oldest saved dates can age out at the
+                # source without weakening the truncation checks below.
+                years = 2 if sid == 'BAMLH0A2HYBEY' else 5
+                start = date.fromisoformat(max(previous)) - timedelta(days=years * 366)
                 url = url.replace('1960-01-01', max(start.isoformat(), '1960-01-01'))
             if fred_reader is not None:
                 F.atomic_write(p, fred_reader.get_csv(url))
