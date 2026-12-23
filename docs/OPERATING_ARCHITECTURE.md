@@ -1,6 +1,6 @@
 # Market Watch — Operating Architecture and Data Pipeline
 
-Last updated: 2026-09-18
+Last updated: 2026-12-07 (publishing triggers and seat count; the rest of this runbook was last reviewed 2026-09-18)
 
 This is the canonical technical runbook for the public Market Watch dashboard and its Supabase pilot. It records how the current system is built, what each storage layer owns, the data-source classes in use, the ingestion and verification rules, deployment mechanics, validation gates, and known gaps.
 
@@ -17,7 +17,7 @@ The public dashboard is live on GitHub Pages. As of this document:
 - v10 adds August 2026 CPI context and the explicit unresolved CPI-to-Core-PCE bridge lineage warning to the US Inflation drawer.
 - the Sep 14 completeness transform in `scripts/apply_v11_refresh.py` rolls the central-bank research window, refreshes X status and catalysts, updates the US Core CPI quick/feed state, and moves realized CPI/PPI releases into release history.
 - `data/temperature_scores.json` (version 3) is the calibrated LEVEL + IMPULSE state. **50** is a structural/policy anchor per `docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md`; `scripts/apply_temperature_scores.py` writes LEVEL, impulse/direction, and V1 lineage into the built dashboard from that state on every build.
-- the light V0 refresh remains the news/score authoring path; the repository now also has a native overnight production pipeline (`docs/OVERNIGHT_PIPELINE_V1.md`) that snapshots those inputs, freezes a common evidence packet, runs a lightweight 14-seat paper-book review, and lets GitHub Actions publish Pages at 04:07 ET.
+- the light V0 refresh remains the news/score authoring path; the repository now also has a native overnight production pipeline (`docs/OVERNIGHT_PIPELINE_V1.md`) that snapshots those inputs, freezes a common evidence packet, runs the Trader Room paper-book review (15 seats since 2026-11-07; 14 before), and publishes Pages only through the manual launch flow described in section 3. There are no timed publication clocks.
 - the Supabase pilot is active in project `market-watch-dev`, private schema `market_watch`.
 - Supabase stores normalized operational feed state and provenance when persistence succeeds; it is not the canonical raw-evidence archive or canonical macro time-series warehouse.
 - X follow-list ingestion is prepared but waiting for Kevin's requested X data archive.
@@ -47,7 +47,7 @@ Permanent public URL:
 
 Current deploy path:
 
-1. GitHub Actions triggers on every push to `main` or manual workflow dispatch.
+1. `deploy-pages.yml` runs only on `workflow_dispatch` (production) and on `pull_request` (validation only; a PR run never publishes). It has no `push` or `schedule` trigger: a merge to `main` does not update the live site by itself. Automatic clocks were retired in PR #110 (2026-09-23).
 2. The workflow reconstructs the known-good v6 HTML from `payload_v6/part*.b64`.
 3. It verifies the v6 base by exact byte count, gzip integrity and SHA-256.
 4. It applies the v7 Last 24 Hours CSS/HTML patch from `patch_v7/`.
@@ -59,8 +59,11 @@ Current deploy path:
 10. It runs `scripts/market_state.py` to emit `_site/market-state.json` (no API keys; NZ may be `unavailable` when RBNZ is blocked).
 11. It applies the v12 **Market Data** opportunity monitor (ranked screens, curve diagnostics, cross-asset regressions, carry proxies and drilldowns; see `docs/MARKET_OPPORTUNITIES.md`) from `patch_v12/` via `scripts/apply_market_data_tab.py`, which serves `market-data.js` and loads the same-origin JSON packet in the browser.
 12. It applies the additive v13 **Trader Book** tab from `patch_v13/` via `scripts/apply_trader_book_tab.py`, validates the overnight publication gate, and emits `_site/trader-books.json` from the newest canonical `data/overnight/books/latest.json` when present (assembled morning research/publication metadata may overlay, but must not hide newer on-demand book state).
-13. Only after all deterministic content/count/anchor checks pass are `_site/index.html`, `market-state.json`, `market-data.js`, `trader-book.js`, `trader-books.json`, `trader-room.js`, `trader-room.json`, and `pm-books.json` uploaded as the GitHub Pages artifact. The Trader Room projection is the newest complete valid run under `trader-room/runs/`; Pages does not depend on a manually maintained `latest.json`. The Trader Book tab keeps the 14-seat competition and adds the separate four-PM layer (`docs/PM_LAYER_V1.md`).
-14. The deploy job publishes that artifact to GitHub Pages on ordinary `main` pushes, manual dispatch, the weekday 04:15 America/New_York schedule, and a `workflow_dispatch` from the overnight acceptance workflow after a confirmed accepted-output merge. A merge made with that workflow's GitHub Actions token does not itself enqueue the push trigger, so the explicit dispatch is what publishes newly accepted trader and PM books. Validation, review-identity, canonical-book, or apply failure does not dispatch Pages. The 04:07 overnight gate runs first and scheduled Pages publication requires the assembled morning dataset. GitHub Actions remains the only website publisher.
+13. Only after all deterministic content/count/anchor checks pass are `_site/index.html`, `market-state.json`, `market-data.js`, `trader-book.js`, `trader-books.json`, `trader-room.js`, `trader-room.json`, and `pm-books.json` uploaded as the GitHub Pages artifact. The Trader Room projection is the newest complete valid run under `trader-room/runs/`; Pages does not depend on a manually maintained `latest.json`. The Trader Book tab keeps the trader-seat competition (15 seats since 2026-11-07) and adds the separate four-PM layer (`docs/PM_LAYER_V1.md`).
+14. The live site is published in two phases of one manual launch (`publication_contract: two_trigger_v1`; see `docs/MANUAL_MARKET_WATCH_LAUNCH_V1.md`):
+    - **Research edition.** After the stage 04 freeze, `launch-market-watch.yml` deploys a research-phase Pages build (news, data, scores and frozen research) and records `research_pages.json` for the launch. This happens even while stage 05 is waiting for ACP.
+    - **Trader and PM update.** After ACP's one-shot run, the overnight-output PR is accepted, books are applied and the launch is finalized; then `deploy-pages.yml` is dispatched with that `launch_id`, `review_id` and `packet_sha256`. The build fails closed if they do not match the finalized launch. `reconcile-published-pages.yml` then records stage 08.
+    - A manual dispatch with an empty `launch_id` is a plain refresh of `main`. Validation, review-identity, canonical-book or apply failure does not dispatch Pages. GitHub Actions remains the only website publisher.
 15. The operational run must still verify the live deployed page; a green workflow alone is not completion.
 
 Current immutable base validation constants in `.github/workflows/deploy-pages.yml`:
@@ -380,7 +383,7 @@ Supabase:
 ## 17. Known gaps / next work
 
 - Source discovery and public read-model authoring are still the light V0 agent workflow rather than a deterministic normalized generator; recurring model execution is controlled by ACP.
-- Market Watch never stores `CURSOR_API_KEY` and never invokes Cursor directly. A failed/missing 02:05 scheduled output publishes stale books rather than blocking Pages.
+- Market Watch never stores `CURSOR_API_KEY` and never invokes Cursor directly. If a launch stops at stage 05 or acceptance fails, the research edition stays live and the trader/PM books shown are the last finalized ones.
 - Sep 14 exposed a connector-side Supabase write block during the catch-up refresh; the live dashboard is current, but the missing Sep 14 normalized operational rows/provenance must be replayed once writes are available.
 - X Following personalization is waiting for the X archive; public-web X scanning is therefore explicitly bounded rather than a complete Following feed.
 - The public dashboard does not yet consume a narrow read model from Supabase.
