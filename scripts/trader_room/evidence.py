@@ -193,31 +193,6 @@ def _is_central_bank(text: str) -> bool:
 def load_news_and_research(root: Path = ROOT) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     news: list[dict[str, Any]] = []
     cb: list[dict[str, Any]] = []
-    inbox = root / "ops" / "supabase" / "inbox" / "latest.json"
-    if inbox.is_file():
-        payload = json.loads(inbox.read_text(encoding="utf-8"))
-        for item in payload.get("items") or []:
-            record = {
-                "id": item.get("content_fingerprint") or item.get("headline"),
-                "headline": item.get("headline"),
-                "summary": item.get("summary"),
-                "published_at": item.get("published_at"),
-                "source_name": item.get("source_name"),
-                "url": item.get("canonical_url"),
-                "country_codes": item.get("country_codes") or [],
-                "primary_category": item.get("primary_category"),
-                "verification_status": item.get("verification_status"),
-                "institution": item.get("institution"),
-                "origin": "ops/supabase/inbox/latest.json",
-            }
-            blob = " ".join(
-                str(item.get(k) or "")
-                for k in ("headline", "institution", "primary_category", "source_name")
-            )
-            if _is_central_bank(blob):
-                cb.append(record)
-            else:
-                news.append(record)
     rollup = root / "patch_v9" / "news_rollup.html"
     if rollup.is_file():
         html = rollup.read_text(encoding="utf-8")

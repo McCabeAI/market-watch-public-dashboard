@@ -9,4 +9,4 @@ Git-auditable JSON is the unattended production store for overnight run ledgers 
 
 This is not a second canonical news/score warehouse. Dashboard news, scores, and Market Data remain on their existing paths.
 
-Supabase is **not** required to ship this pipeline. See `docs/OVERNIGHT_PIPELINE_V1.md` §13 for the migration boundary. Do not put secrets in this tree.
+No database is used. See `docs/OVERNIGHT_PIPELINE_V1.md` §13. Do not put secrets in this tree.

@@ -343,15 +343,8 @@ The parent must perform research first, freeze the final packet, launch the 14 d
 
 The schedule remains the existing Monday–Friday 02:05 America/New_York occurrence only; ad hoc runs, retries, follow-ups, model substitutions, or other material schedule changes still require fresh explicit authorization.
 
-## 13. Persistence and the Supabase boundary
+## 13. Persistence
 
-Shipped durable state is git JSON under `data/overnight/`. That is intentional. Market Watch does not require a new paid service or a Kevin-maintained store.
+Shipped durable state is git JSON under `data/overnight/`. That is intentional. Market Watch does not require a new paid service or a Kevin-maintained store, and no database is used.
 
-The existing Supabase path (`docs/SUPABASE_PERSISTENCE_V1.md`, `SUPABASE_DB_URL`, `scripts/persist_market_watch.py`) is a public-feed writer. It is not credentialed or scoped for unattended overnight books, and this pipeline does not block on it.
-
-Migration boundary, when a least-privilege overnight writer exists:
-
-1. Keep `data/overnight/` as the audit snapshot written by Actions.
-2. Mirror the same JSON objects into private `market_watch` tables.
-3. Do not make the public dashboard query Supabase directly.
-4. Do not store secrets, paid research, or raw evidence pointers in git or in the public `trader-books.json`.
+Do not store secrets, paid research, or raw evidence pointers in git or in the public `trader-books.json`.

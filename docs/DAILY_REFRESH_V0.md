@@ -176,7 +176,7 @@ A research paper, staff paper or speech is evidence about analysis / communicati
 
 X is supplemental and must obey the same Tier 1 / spillover admission gate as the news desk. Do not use X as a separate broad discovery feed.
 
-When the personalized X source universe is populated in Supabase, use accounts classified as Market Watch sources as a preferred discovery seed. Until then, use publicly discoverable official and high-quality media X posts only.
+Use publicly discoverable official and high-quality media X posts only.
 
 Evidence levels must remain distinct:
 
@@ -375,11 +375,11 @@ This intentionally favors a usable live index over freezing the score until ever
 
 The 1–100 score measures the current data temperature interface. `Cooling / Static / Warming` remains a separate directional judgment / state and must not be mechanically inferred from a one-day score move.
 
-## 8. Supabase use
+## 8. Persistence
 
-Use the existing `market-watch-dev` operational store for normalized feed items, provenance and ingest-run state when available.
+The refresh is saved as files in this repository. No database is used: the Supabase pilot was closed on 2026-12-23 (`docs/OPERATING_ARCHITECTURE.md` §10). Do not write to Supabase or report a run as partial because of it.
 
-Do not turn Supabase into a duplicate raw macro warehouse during V0. Raw evidence / numeric canonical history remains in the designated Drive / spreadsheet evidence layer. Supabase may store the compact current derived score state and its lineage only when the workflow actively uses it.
+Raw evidence and canonical numeric history remain in the designated Drive / spreadsheet evidence layer.
 
 ## 9. Publication
 

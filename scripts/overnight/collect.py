@@ -21,7 +21,6 @@ NEWS_FILES = (
     "patch_v7/last24_01.html",
     "patch_v7/last24_02.html",
     "patch_v9/news_rollup.html",
-    "ops/supabase/inbox/latest.json",
     "scripts/apply_daily_refresh.py",
     "scripts/sync_news_summary.py",
 )
@@ -32,7 +31,6 @@ MACRO_FILES = (
 RESEARCH_FILES = (
     "scripts/apply_v11_refresh.py",
     "scripts/apply_daily_refresh.py",
-    "ops/supabase/inbox/latest.json",
     "patch_v9/news_rollup.html",
 )
 

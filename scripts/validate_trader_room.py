@@ -223,14 +223,6 @@ def main() -> None:
     expected_tr = [roles["advocate"], roles["advocate_subagent"]]
     assert _hook_allowed_models("trader-room") == expected_tr
 
-    mcp_path = ROOT / ".cursor" / "mcp.json"
-    config = json.loads(mcp_path.read_text(encoding="utf-8"))
-    url = config["mcpServers"]["market-watch-supabase"]["url"]
-    assert "project_ref=hnpcevczrwwulaifmqbb" in url
-    assert "read_only=true" in url
-    assert "features=database,docs" in url
-    assert "service_role" not in mcp_path.read_text(encoding="utf-8").lower()
-
     print(
         f"Trader Room configuration validated: {len(ACTIVE_ADVOCATES)} {ADVOCATE_MODEL} advocates, deterministic conflict mapping and final handoff, "
         "composer-2.5-only internal subagents, mandatory Market Watch evidence, "
