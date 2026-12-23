@@ -1,8 +1,8 @@
 # Market Watch — Operating Architecture and Data Pipeline
 
-Last updated: 2026-09-18
+Last updated: 2026-12-23
 
-This is the canonical technical runbook for the public Market Watch dashboard and its Supabase pilot. It records how the current system is built, what each storage layer owns, the data-source classes in use, the ingestion and verification rules, deployment mechanics, validation gates, and known gaps.
+This is the canonical technical runbook for the public Market Watch dashboard. It records how the current system is built, what each storage layer owns, the data-source classes in use, the ingestion and verification rules, deployment mechanics, validation gates, and known gaps.
 
 Notion remains the canonical home for durable operating decisions and research state. This document owns technical implementation and rebuild instructions.
 
@@ -18,8 +18,7 @@ The public dashboard is live on GitHub Pages. As of this document:
 - the Sep 14 completeness transform in `scripts/apply_v11_refresh.py` rolls the central-bank research window, refreshes X status and catalysts, updates the US Core CPI quick/feed state, and moves realized CPI/PPI releases into release history.
 - `data/temperature_scores.json` (version 3) is the calibrated LEVEL + IMPULSE state. **50** is a structural/policy anchor per `docs/TEMPERATURE_LEVEL_CALIBRATION_V1.md`; `scripts/apply_temperature_scores.py` writes LEVEL, impulse/direction, and V1 lineage into the built dashboard from that state on every build.
 - the light V0 refresh remains the news/score authoring path; the repository now also has a native overnight production pipeline (`docs/OVERNIGHT_PIPELINE_V1.md`) that snapshots those inputs, freezes a common evidence packet, runs a lightweight 14-seat paper-book review, and lets GitHub Actions publish Pages at 04:07 ET.
-- the Supabase pilot is active in project `market-watch-dev`, private schema `market_watch`.
-- Supabase stores normalized operational feed state and provenance when persistence succeeds; it is not the canonical raw-evidence archive or canonical macro time-series warehouse.
+- operational state is stored as files in this repository. The Supabase pilot is closed (§10).
 - X follow-list ingestion is prepared but waiting for Kevin's requested X data archive.
 - public dashboard temperature labels remain prototype/derived V0 presentation and are not the governed Country Expert temperature model.
 
@@ -27,12 +26,11 @@ The public dashboard is live on GitHub Pages. As of this document:
 
 | State | Canonical owner | Notes |
 | --- | --- | --- |
-| Implementation, deployment workflow, schema migrations | GitHub | This repository is technical truth. |
+| Implementation, deployment workflow | GitHub | This repository is technical truth. |
 | Operational trade ledger, decision journal, identity learning memory | Git `data/trading/` | Trusted deterministic facts plus untrusted structured reflections. See `docs/TRADING_LEDGER_MEMORY_V1.md`. |
 | Operating rules, research memory, country conclusions, project state | Notion | Market Watch Operating Hub and linked operating pages. |
 | Raw files, source documents, transcripts, exports, X archive ZIP | Google Drive | Preserve source artifacts and vintages where revisions matter. |
-| Canonical normalized numeric history during pilot | Drive-hosted spreadsheets/workbooks | Do not silently create a competing numeric history in Supabase. |
-| Normalized news/research/X feed state, provenance edges, ingest-run state | Supabase `market-watch-dev` | Derived/operational pilot layer only. |
+| Canonical normalized numeric history | Drive-hosted spreadsheets/workbooks | Do not silently create a competing numeric history. |
 | Live external facts | Original authority | Central banks, statistical agencies, media, X, etc. remain authoritative for their own live content. |
 
 Do not create a second canonical copy of any state without an explicit decision.
@@ -146,7 +144,7 @@ Planned personalized source universe:
 - Kevin's account: `@McCabe_N`;
 - exact Following membership will come from the requested X data archive rather than public-web inference;
 - the raw X archive belongs in Drive;
-- a hashed/vintaged snapshot and resolved account universe belong in Supabase.
+- the home for the resolved account list is not decided.
 
 ### 5.4 Paid/private research
 
@@ -169,7 +167,7 @@ A publication outside the stated window must be excluded even if analytically us
 
 Every normalized news/research/X item should preserve enough structure to support filtering and auditability.
 
-Core fields in Supabase `market_watch.content_items` include:
+Core fields include:
 
 - `content_type`: `news`, `research`, or `x_post`
 - headline
@@ -232,63 +230,22 @@ Current ranking is analyst/agent judgment, not a deterministic model. The hierar
 
 Top Market Drivers should contain only the small set most likely to matter to price formation. The 7-day digest can be broader. The Last 24 Hours layer should synthesize what changed, not repeat the weekly chronology verbatim.
 
-## 10. Supabase pilot
+## 10. Supabase pilot (closed)
 
-Project: `market-watch-dev`
+Kevin closed the pilot on 2026-12-23. Its automatic writer never completed a run, the free-plan database `market-watch-dev` was paused for inactivity in September 2026, and every production workflow stores its state as files in this repository.
 
-Schema: `market_watch`
+- Do not write to Supabase or treat a missing write as a partial run.
+- The paused database has not been deleted. `supabase/migrations/` stays as the record of its design.
+- The removed writer, its instructions and the September feed file are in Git history.
 
-Migrations:
-
-- `supabase/migrations/20260908233336_create_market_watch_operational_store.sql`
-- `supabase/migrations/20260908233527_add_operational_store_fk_indexes.sql`
-
-Tables:
-
-- `ingest_runs` — durable status and audit trail for refresh/import jobs
-- `content_items` — normalized news/research/X items
-- `content_evidence` — source/provenance/corroboration edges
-- `x_follow_snapshots` — vintaged X Following archive imports
-- `x_accounts` — resolved/classified X accounts
-- `x_follow_memberships` — exact account membership for each snapshot
-
-Current seeded state at initial pilot creation:
-
-- one completed bootstrap ingest run;
-- six Last 24 Hours news items;
-- six evidence/provenance records;
-- no X follow snapshot yet.
-
-### Security
-
-The pilot is deliberately private:
-
-- schema is not public-facing;
-- RLS is enabled on all six tables;
-- `anon` and `authenticated` have no schema usage or table grants;
-- only privileged server-side/service-role access is currently granted;
-- the public dashboard does not query Supabase directly yet.
-
-Do not expose the operational tables to the browser. When the dashboard becomes data-driven, create the minimum narrow read surface required and apply an explicit authorization/public-data policy.
-
-## 11. X archive import runbook
+## 11. X archive import
 
 When Kevin uploads the X archive:
 
 1. Save the unchanged archive ZIP to the designated Market Watch raw-evidence location in Google Drive.
 2. Calculate and retain the archive SHA-256.
-3. Identify the archive's Following/follow-list file(s).
-4. Start an `x_archive_import` row in `market_watch.ingest_runs`.
-5. Parse the exact account membership without inferring missing follows from public search.
-6. Insert one `x_follow_snapshots` record with archive filename, SHA, as-of time and Drive pointer.
-7. Upsert resolved accounts into `x_accounts` using X user ID when available; preserve handles/display names when resolvable.
-8. Insert every exact membership into `x_follow_memberships`, preserving the raw archive entry in `raw_entry` for auditability.
-9. Classify accounts by macro relevance and institution type: central bank, government, journalist, economist, research, market, commodity, politics, other.
-10. Mark only suitable accounts as `is_market_watch_source = true`.
-11. Complete the ingest run with counts and any unresolved IDs.
-12. Validate snapshot account count against the parsed source file and report unresolved account resolution separately.
-
-Never replace the raw archive with the normalized database representation.
+3. Take exact follows from the archive's Following file. Do not infer missing follows from public search.
+4. Agree with Kevin where the resolved account list will live before building an import.
 
 ## 12. Current light-agent refresh runbook
 
@@ -304,17 +261,16 @@ The ACP-scheduled overnight research run and any explicitly authorized manual ca
 8. Preserve canonical URLs/provenance.
 9. Populate/update only the affected dashboard sections.
 10. For every qualifying hard-data release or material revision, update governed observations (and optional release notes) so `scripts/temperature_level.py` can refresh version 3 LEVEL/IMPULSE in `data/temperature_scores.json`. Missing inputs reduce coverage; do not renormalize or impute 50.
-11. Write normalized operational rows to Supabase for the adopted feed workflow. A required write failure makes the run partial and must be reported; it does not authorize silently skipping persistence.
-12. Run deterministic validation before deployment.
-13. Deploy through GitHub Actions only after all content/count/anchor gates pass.
-14. Verify the actual deployed artifact when practical, not only the workflow status.
-15. Update the Notion Project State capsule only if project state materially changed.
+11. Run deterministic validation before deployment.
+12. Deploy through GitHub Actions only after all content/count/anchor gates pass.
+13. Verify the actual deployed artifact when practical, not only the workflow status.
+14. Update the Notion Project State capsule only if project state materially changed.
 
 ## 13. Native overnight automation and long-run ingestion direction
 
 Market Watch owns deterministic collection, snapshots, book mechanics, validation, assembly, and publication. ACP owns the recurring provider/model clock. Scheduled model output arrives as a data-only PR and is accepted through a trusted event-driven gate. The intended long-run direction remains:
 
-source discovery -> fetch/normalize -> deduplicate -> classify -> corroborate/verify -> rank -> write Supabase operational state -> generate public read model -> build dashboard -> validate -> deploy
+source discovery -> fetch/normalize -> deduplicate -> classify -> corroborate/verify -> rank -> generate public read model -> build dashboard -> validate -> deploy
 
 The 00:07 job contains no model invocation. A manual launch uses one bounded parent on the active profile's `parent` model (`grok-4.7` after the coordinated ACP cutover). Repository hooks enforce the Grok/Composer allowlist, hard total/per-model child budgets, no grandchildren, and evidence-closed trader children. The provider writes research plus structured trader decisions only. Trusted Market Watch code validates the output and computes canonical books, P&L, and NAV.
 
@@ -324,7 +280,7 @@ Automation must preserve the same epistemic separation now enforced manually:
 - fact vs market interpretation;
 - publication time vs observation/ingestion time;
 - source provenance and reproducibility;
-- canonical raw evidence outside Supabase where required.
+- canonical raw evidence kept in Drive where required.
 
 Do not call the automated refresh complete until the full public artifact is validated end to end.
 
@@ -351,16 +307,6 @@ Current controls include:
 - GitHub Pages deploy only after the build job succeeds;
 - live-page verification after deployment when practical.
 
-Database validation performed at pilot creation included:
-
-- schema/table inspection;
-- test write/read/delete cycle;
-- verification of zero `anon`/`authenticated` schema usage and table grants;
-- Supabase security and performance advisor review;
-- indexes added for initially flagged foreign keys.
-
-Informational advisor warnings about RLS enabled with no policy are intentional under the current deny-by-default private-schema design.
-
 ## 16. Recovery and rollback
 
 Dashboard:
@@ -370,24 +316,15 @@ Dashboard:
 - v7/v8/v9/v10 and the v11 transform are deterministic layers over that base; reverting the relevant patch/build commits restores the previous known-good artifact.
 - never delete known-good payloads while a new content-generation path is still being proven.
 
-Supabase:
-
-- schema changes must be represented as migrations in GitHub;
-- use forward migrations for changes to an already-applied remote schema;
-- raw evidence is recoverable from Drive and should not depend on the database;
-- do not treat current Supabase data as the only copy of source evidence.
-
 ## 17. Known gaps / next work
 
 - Source discovery and public read-model authoring are still the light V0 agent workflow rather than a deterministic normalized generator; recurring model execution is controlled by ACP.
 - Market Watch never stores `CURSOR_API_KEY` and never invokes Cursor directly. A failed/missing 02:05 scheduled output publishes stale books rather than blocking Pages.
-- Sep 14 exposed a connector-side Supabase write block during the catch-up refresh; the live dashboard is current, but the missing Sep 14 normalized operational rows/provenance must be replayed once writes are available.
 - X Following personalization is waiting for the X archive; public-web X scanning is therefore explicitly bounded rather than a complete Following feed.
-- The public dashboard does not yet consume a narrow read model from Supabase.
 - The repo's compressed-payload/patch authoring path is reliable but awkward; a normal source/generator pipeline should replace it once automation is built and validated.
 - Current source discovery is not yet represented as a machine-maintained source registry in code. Do not create one until the refresh workflow is actively using it.
 - Market tape remains a public snapshot, not a licensed live feed.
-- A standalone no-secret rates/FX research snapshot now exists at `scripts/market_state.py` and is documented in `docs/MARKET_STATE_FEED_V1.md`. It is independent of Pages and Supabase and must not be treated as executable pricing. GitHub-hosted runners currently receive HTTP 403 from the official RBNZ B2 workbook; the generator fails closed rather than substituting a vendor feed.
+- A standalone no-secret rates/FX research snapshot now exists at `scripts/market_state.py` and is documented in `docs/MARKET_STATE_FEED_V1.md`. It is independent of Pages and must not be treated as executable pricing. GitHub-hosted runners currently receive HTTP 403 from the official RBNZ B2 workbook; the generator fails closed rather than substituting a vendor feed.
 
 ## 18. Repo map
 
@@ -410,7 +347,7 @@ Supabase:
 - `patch_v10/` — August CPI context / bridge-lineage patch for US Inflation
 - `patch_v12/` — Market Data tab (rates, RV spreads, G10 FX from `market-state.json`)
 - `scripts/apply_v11_refresh.py` — rolling research/X/catalyst/CPI/release completeness transform and assertions
-- `supabase/migrations/` — version-controlled database schema changes
+- `supabase/migrations/` — design record of the closed Supabase pilot (§10)
 - `docs/OPERATING_ARCHITECTURE.md` — this canonical technical runbook
 
 When implementation changes materially, update this document in the same commit or immediately adjacent commit. Do not rely on chat history as the technical record.

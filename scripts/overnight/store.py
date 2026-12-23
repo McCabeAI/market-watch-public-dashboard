@@ -1,8 +1,6 @@
 """Git-auditable JSON persistence for overnight state.
 
-Supabase is intentionally not required. The existing market-watch-dev writer
-is not credentialed for unattended production (`SUPABASE_DB_URL` may be
-absent). This filesystem/git path is the shipped durable store.
+The filesystem/git path is the durable store. No database is used.
 """
 
 from __future__ import annotations
