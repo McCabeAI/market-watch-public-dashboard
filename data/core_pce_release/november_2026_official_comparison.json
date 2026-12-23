@@ -1,0 +1,140 @@
+{
+  "schema": "core_pce_official_outcome_comparison_v1",
+  "release": "2026-11",
+  "official_source": {
+    "publisher": "U.S. Bureau of Economic Analysis",
+    "release": "Personal Income and Outlays, November 2026",
+    "release_date": "2026-12-23",
+    "url": "https://www.bea.gov/sites/default/files/2026-12/pi1126.pdf",
+    "stated_core_pce_percent": "0.2",
+    "stated_core_pce_yoy_percent": "3.4",
+    "table": "BEA Table 2.4.4U line 374",
+    "series_code": "DPCCRG",
+    "workbook_url": "https://apps.bea.gov/national/Release/XLS/Underlying/Section2All_xls.xlsx",
+    "workbook_sha256": "24a5f07eef4a96700a16cc9ae4de4b691bda3972221dfbb5824ae7eb19429682",
+    "workbook_published": "2026-12-23",
+    "cross_check_table": "BEA Table 2.8.4 line 25",
+    "survey_url": "https://apps.bea.gov/national/Release/XLS/Survey/Section2All_xls.xlsx",
+    "survey_sha256": "476bda2c461fef48643f218ffc83bb29a8f3f7eee2d1c44f9cf63fb9fd821690",
+    "index_2026-10": "131.387",
+    "index_2026-11": "131.710",
+    "index_mom_percent": "0.245838629392557863411144200",
+    "index_yoy_percent": "3.413079151715961464475554100",
+    "fred_series": "PCEPILFE"
+  },
+  "locked_forecast": {
+    "vintage_note": "November 25 BEA levels and December 15 CPI/PPI replay from PR 417. No post-release refit.",
+    "commit": "95cbe2f34735ae64b07c4e8c358c69ed4fd84198",
+    "pre_ppi_central_mom_percent": "0.1932692668185995399797795703",
+    "post_ppi_central_mom_percent": "0.2498707003111388597433144054"
+  },
+  "pre_ppi_minus_official_index_mom_percent": "-0.0525693625739583234313646297",
+  "post_ppi_minus_official_index_mom_percent": "0.0040320709185809963321702054",
+  "previous_vintage": {
+    "release_date": "2026-11-25",
+    "source": "https://fred.stlouisfed.org/data/PCEPILFE",
+    "bea_survey_sha256": "2c6816e9810aa272d81ded2291c9a0f17df23b3fd95b665fa9efb3b4067cc447"
+  },
+  "levels_2017_100_sa": {
+    "2026-11-25": {
+      "2025-10": "127.165",
+      "2025-11": "127.363",
+      "2025-12": "127.765",
+      "2026-01": "128.270",
+      "2026-02": "128.701",
+      "2026-03": "129.030",
+      "2026-04": "129.395",
+      "2026-05": "129.796",
+      "2026-06": "129.969",
+      "2026-07": "130.148",
+      "2026-08": "130.505",
+      "2026-09": "130.929",
+      "2026-10": "131.312"
+    },
+    "2026-12-23": {
+      "2025-10": "127.165",
+      "2025-11": "127.363",
+      "2025-12": "127.765",
+      "2026-01": "128.270",
+      "2026-02": "128.701",
+      "2026-03": "129.030",
+      "2026-04": "129.395",
+      "2026-05": "129.796",
+      "2026-06": "129.969",
+      "2026-07": "130.153",
+      "2026-08": "130.516",
+      "2026-09": "130.977",
+      "2026-10": "131.387",
+      "2026-11": "131.710"
+    }
+  },
+  "revisions": {
+    "2026-07": {
+      "before_mom_pct": "0.137725150",
+      "after_mom_pct": "0.141572221",
+      "delta_bp": "0.384707122"
+    },
+    "2026-08": {
+      "before_mom_pct": "0.274303101",
+      "after_mom_pct": "0.278902522",
+      "delta_bp": "0.459942133"
+    },
+    "2026-09": {
+      "before_mom_pct": "0.324891767",
+      "after_mom_pct": "0.353213399",
+      "delta_bp": "2.832163252"
+    },
+    "2026-10": {
+      "before_mom_pct": "0.292524956",
+      "after_mom_pct": "0.313032059",
+      "delta_bp": "2.050710279"
+    }
+  },
+  "annualization": "100 * ((end index / start index) ** (12 / months) - 1). The no-revision case applies the November BEA monthly rate to the prior October index. Revision effects hold November growth fixed.",
+  "trailing_rates": {
+    "3": {
+      "october_original": "3.625745930",
+      "october_revised": "3.846736677",
+      "november_forecast": "3.524786841",
+      "november_actual_without_revisions": "3.508132691",
+      "november_actual": "3.709843293",
+      "revision_effect_bp": "20.171060202",
+      "change_from_revised_october_bp": "-13.689338451",
+      "monthly_mean_without_revisions": "0.287751784",
+      "monthly_mean_revised": "0.304028029"
+    },
+    "6": {
+      "october_original": "2.984968931",
+      "october_revised": "3.102644063",
+      "november_forecast": "2.861737727",
+      "november_actual_without_revisions": "2.853463652",
+      "november_actual": "2.970988520",
+      "revision_effect_bp": "11.752486804",
+      "change_from_revised_october_bp": "-13.165554292",
+      "monthly_mean_without_revisions": "0.234761614",
+      "monthly_mean_revised": "0.244307485"
+    },
+    "9": {
+      "october_original": "3.174513199",
+      "october_revised": "3.253092715",
+      "november_forecast": "3.056428559",
+      "november_actual_without_revisions": "3.050901994",
+      "november_actual": "3.129387365",
+      "revision_effect_bp": "7.848537109",
+      "change_from_revised_october_bp": "-12.370534960",
+      "monthly_mean_without_revisions": "0.250776076",
+      "monthly_mean_revised": "0.257139990"
+    },
+    "12": {
+      "october_original": "3.261117446",
+      "october_revised": "3.320095938",
+      "november_forecast": "3.358204670",
+      "november_actual_without_revisions": "3.354047581",
+      "november_actual": "3.413079152",
+      "revision_effect_bp": "5.903157037",
+      "change_from_revised_october_bp": "9.298321337",
+      "monthly_mean_without_revisions": "0.275323738",
+      "monthly_mean_revised": "0.280096673"
+    }
+  }
+}
