@@ -1,129 +1,129 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-24",
   "banks": {
     "AU": {
       "anchor": 4.85,
       "basis_bp": 0.0,
       "calendar_retrieved_at": null,
       "fixing": 4.85,
-      "futures_as_of": "2026-12-21",
+      "futures_as_of": "2026-12-23",
       "meetings": [],
       "reason": null,
       "status": "ok"
     },
     "CA": {
       "anchor": 2.5,
-      "basis_bp": 25.0,
-      "calendar_retrieved_at": "2026-12-21T19:44:11Z",
-      "fixing": 2.75,
-      "futures_as_of": "2026-12-18",
+      "basis_bp": 27.0,
+      "calendar_retrieved_at": "2026-12-24T09:17:16Z",
+      "fixing": 2.77,
+      "futures_as_of": "2026-12-23",
       "meetings": [
         {
-          "chg_1d_bp": -46.56,
-          "chg_1w_bp": -44.81,
+          "chg_1d_bp": -5.47,
+          "chg_1w_bp": -50.28,
           "contracts": [
             {
-              "as_of": "2026-12-18",
+              "as_of": "2026-12-23",
               "code": "COAF27",
               "expiry": "2027-01",
-              "implied_rate": 2.775,
-              "observation_date": "2026-12-18",
-              "price": 97.225,
+              "implied_rate": 2.77,
+              "observation_date": "2026-12-23",
+              "price": 97.23,
               "product": "COA",
               "role": "meeting_month",
               "source": "MX_CORRA_SETTLEMENT",
-              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=COA&from=2026-12-11&to=2026-12-21&dnld=1",
+              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=COA&from=2026-12-14&to=2026-12-24&dnld=1",
               "weight": 1.0
             },
             {
-              "as_of": "2026-12-18",
+              "as_of": "2026-12-23",
               "code": "COAZ26",
               "expiry": "2026-12",
               "implied_rate": 2.6975,
-              "observation_date": "2026-12-18",
+              "observation_date": "2026-12-23",
               "price": 97.3025,
               "product": "COA",
               "role": "forward_baseline",
               "source": "MX_CORRA_SETTLEMENT",
-              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=COA&from=2026-12-11&to=2026-12-21&dnld=1",
+              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=COA&from=2026-12-14&to=2026-12-24&dnld=1",
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 7.96,
+          "cumulative_bp": 2.49,
           "decision_date": "2027-01-27",
           "effective_date": "2027-01-28",
-          "incremental_bp": 7.96,
+          "incremental_bp": 2.49,
           "instrument_id": "PM:CA:2027-01-27",
           "method": "identified",
-          "overnight_post": 2.8404,
-          "overnight_pre": 2.7608,
-          "post_rate": 2.5796,
+          "overnight_post": 2.7885,
+          "overnight_pre": 2.7636,
+          "post_rate": 2.5249,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing open_interest, volume"
         },
         {
-          "chg_1d_bp": -2.36,
-          "chg_1w_bp": -4.48,
+          "chg_1d_bp": -0.28,
+          "chg_1w_bp": 0.21,
           "contracts": [
             {
-              "as_of": "2026-12-18",
+              "as_of": "2026-12-23",
               "code": "COAH27",
               "expiry": "2027-03",
-              "implied_rate": 2.875,
-              "observation_date": "2026-12-18",
-              "price": 97.125,
+              "implied_rate": 2.87,
+              "observation_date": "2026-12-23",
+              "price": 97.13,
               "product": "COA",
               "role": "meeting_month",
               "source": "MX_CORRA_SETTLEMENT",
-              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=COA&from=2026-12-11&to=2026-12-21&dnld=1",
+              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=COA&from=2026-12-14&to=2026-12-24&dnld=1",
               "weight": 1.0
             },
             {
-              "as_of": "2026-12-18",
+              "as_of": "2026-12-23",
               "code": "COAG27",
               "expiry": "2027-02",
-              "implied_rate": 2.805,
-              "observation_date": "2026-12-18",
-              "price": 97.195,
+              "implied_rate": 2.8,
+              "observation_date": "2026-12-23",
+              "price": 97.2,
               "product": "COA",
               "role": "forward_baseline",
               "source": "MX_CORRA_SETTLEMENT",
-              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=COA&from=2026-12-11&to=2026-12-21&dnld=1",
+              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=COA&from=2026-12-14&to=2026-12-24&dnld=1",
               "weight": 0.0
             }
           ],
-          "cumulative_bp": 11.43,
+          "cumulative_bp": 11.15,
           "decision_date": "2027-03-03",
           "effective_date": "2027-03-04",
           "estimate_note": "Realized daily CORRA fixings were not stripped; this is not a fixing-adjusted step.",
-          "incremental_bp": 3.47,
+          "incremental_bp": 8.66,
           "instrument_id": "PM:CA:2027-03-03",
           "method": "estimated",
           "overnight_post": 2.8751,
-          "overnight_pre": 2.8404,
-          "post_rate": 2.6143,
+          "overnight_pre": 2.7885,
+          "post_rate": 2.6115,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing open_interest, volume"
         },
         {
-          "chg_1d_bp": -8.75,
-          "chg_1w_bp": -7.34,
+          "chg_1d_bp": -0.28,
+          "chg_1w_bp": -3.4,
           "contracts": [
             {
-              "as_of": "2026-12-18",
+              "as_of": "2026-12-23",
               "code": "CRAH27",
               "expiry": "2027-03",
               "implied_rate": 2.955,
-              "observation_date": "2026-12-18",
+              "observation_date": "2026-12-23",
               "price": 97.045,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_SETTLEMENT",
-              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=CRA&from=2026-12-11&to=2026-12-21&dnld=1",
+              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=CRA&from=2026-12-14&to=2026-12-24&dnld=1",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 21.75,
+          "cumulative_bp": 21.47,
           "decision_date": "2027-04-28",
           "effective_date": "2027-04-29",
           "incremental_bp": 10.32,
@@ -131,157 +131,157 @@
           "method": "equal_step",
           "overnight_post": 2.9783,
           "overnight_pre": 2.8751,
-          "post_rate": 2.7175,
+          "post_rate": 2.7147,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing open_interest, volume"
         },
         {
-          "chg_1d_bp": -15.13,
-          "chg_1w_bp": -10.18,
+          "chg_1d_bp": -0.29,
+          "chg_1w_bp": -7.0,
           "contracts": [
             {
-              "as_of": "2026-12-18",
+              "as_of": "2026-12-23",
               "code": "CRAH27",
               "expiry": "2027-03",
               "implied_rate": 2.955,
-              "observation_date": "2026-12-18",
+              "observation_date": "2026-12-23",
               "price": 97.045,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_SETTLEMENT",
-              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=CRA&from=2026-12-11&to=2026-12-21&dnld=1",
+              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=CRA&from=2026-12-14&to=2026-12-24&dnld=1",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 32.08,
+          "cumulative_bp": 31.79,
           "decision_date": "2027-06-02",
           "effective_date": "2027-06-03",
           "incremental_bp": 10.32,
           "instrument_id": "PM:CA:2027-06-02",
           "method": "equal_step",
-          "overnight_post": 3.0816,
+          "overnight_post": 3.0815,
           "overnight_pre": 2.9783,
-          "post_rate": 2.8208,
+          "post_rate": 2.8179,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing open_interest, volume"
         },
         {
-          "chg_1d_bp": -2.47,
-          "chg_1w_bp": 1.39,
+          "chg_1d_bp": 1.94,
+          "chg_1w_bp": 5.33,
           "contracts": [
             {
-              "as_of": "2026-12-18",
+              "as_of": "2026-12-23",
               "code": "CRAM27",
               "expiry": "2027-06",
-              "implied_rate": 3.09,
-              "observation_date": "2026-12-18",
-              "price": 96.91,
+              "implied_rate": 3.105,
+              "observation_date": "2026-12-23",
+              "price": 96.895,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_SETTLEMENT",
-              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=CRA&from=2026-12-11&to=2026-12-21&dnld=1",
+              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=CRA&from=2026-12-14&to=2026-12-24&dnld=1",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 31.59,
+          "cumulative_bp": 33.53,
           "decision_date": "2027-07-21",
           "effective_date": "2027-07-22",
-          "incremental_bp": -0.49,
+          "incremental_bp": 1.74,
           "instrument_id": "PM:CA:2027-07-21",
           "method": "equal_step",
-          "overnight_post": 3.0767,
-          "overnight_pre": 3.0816,
-          "post_rate": 2.8159,
+          "overnight_post": 3.0989,
+          "overnight_pre": 3.0815,
+          "post_rate": 2.8353,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing open_interest, volume"
         },
         {
-          "chg_1d_bp": 10.19,
-          "chg_1w_bp": 12.97,
+          "chg_1d_bp": 4.17,
+          "chg_1w_bp": 17.66,
           "contracts": [
             {
-              "as_of": "2026-12-18",
+              "as_of": "2026-12-23",
               "code": "CRAM27",
               "expiry": "2027-06",
-              "implied_rate": 3.09,
-              "observation_date": "2026-12-18",
-              "price": 96.91,
+              "implied_rate": 3.105,
+              "observation_date": "2026-12-23",
+              "price": 96.895,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_SETTLEMENT",
-              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=CRA&from=2026-12-11&to=2026-12-21&dnld=1",
+              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=CRA&from=2026-12-14&to=2026-12-24&dnld=1",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 31.1,
+          "cumulative_bp": 35.27,
           "decision_date": "2027-09-08",
           "effective_date": "2027-09-09",
-          "incremental_bp": -0.49,
+          "incremental_bp": 1.74,
           "instrument_id": "PM:CA:2027-09-08",
           "method": "equal_step",
-          "overnight_post": 3.0718,
-          "overnight_pre": 3.0767,
-          "post_rate": 2.811,
+          "overnight_post": 3.1163,
+          "overnight_pre": 3.0989,
+          "post_rate": 2.8527,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing open_interest, volume"
         },
         {
-          "chg_1d_bp": -19.01,
-          "chg_1w_bp": -5.44,
+          "chg_1d_bp": 0.84,
+          "chg_1w_bp": -4.13,
           "contracts": [
             {
-              "as_of": "2026-12-18",
+              "as_of": "2026-12-23",
               "code": "CRAU27",
               "expiry": "2027-09",
-              "implied_rate": 3.18,
-              "observation_date": "2026-12-18",
-              "price": 96.82,
+              "implied_rate": 3.205,
+              "observation_date": "2026-12-23",
+              "price": 96.795,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_SETTLEMENT",
-              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=CRA&from=2026-12-11&to=2026-12-21&dnld=1",
+              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=CRA&from=2026-12-14&to=2026-12-24&dnld=1",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 47.25,
+          "cumulative_bp": 48.09,
           "decision_date": "2027-10-27",
           "effective_date": "2027-10-28",
-          "incremental_bp": 16.15,
+          "incremental_bp": 12.82,
           "instrument_id": "PM:CA:2027-10-27",
           "method": "equal_step",
-          "overnight_post": 3.2333,
-          "overnight_pre": 3.0718,
-          "post_rate": 2.9725,
+          "overnight_post": 3.2445,
+          "overnight_pre": 3.1163,
+          "post_rate": 2.9809,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing open_interest, volume"
         },
         {
-          "chg_1d_bp": -48.21,
-          "chg_1w_bp": -23.86,
+          "chg_1d_bp": -2.49,
+          "chg_1w_bp": -25.91,
           "contracts": [
             {
-              "as_of": "2026-12-18",
+              "as_of": "2026-12-23",
               "code": "CRAU27",
               "expiry": "2027-09",
-              "implied_rate": 3.18,
-              "observation_date": "2026-12-18",
-              "price": 96.82,
+              "implied_rate": 3.205,
+              "observation_date": "2026-12-23",
+              "price": 96.795,
               "product": "CRA",
               "role": "meeting_month",
               "source": "MX_CORRA_SETTLEMENT",
-              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=CRA&from=2026-12-11&to=2026-12-21&dnld=1",
+              "source_url": "https://www.m-x.ca/en/trading/data/historical?symbol=CRA&from=2026-12-14&to=2026-12-24&dnld=1",
               "weight": 1.0
             }
           ],
-          "cumulative_bp": 63.4,
+          "cumulative_bp": 60.91,
           "decision_date": "2027-12-08",
           "effective_date": "2027-12-09",
-          "incremental_bp": 16.15,
+          "incremental_bp": 12.82,
           "instrument_id": "PM:CA:2027-12-08",
           "method": "equal_step",
-          "overnight_post": 3.3947,
-          "overnight_pre": 3.2333,
-          "post_rate": 3.134,
+          "overnight_post": 3.3727,
+          "overnight_pre": 3.2445,
+          "post_rate": 3.1091,
           "step_meaning": "COA/CRA step is the change in overnight CORRA from the compounded futures curve. It is not an arithmetic monthly average, the spot CORRA fixing, or the BoC target.",
           "vintage_note": "Contract row missing open_interest, volume"
         }
@@ -292,10 +292,10 @@
     },
     "EA": {
       "anchor": 2.5,
-      "basis_bp": -5.3,
-      "calendar_retrieved_at": "2026-12-21T19:44:11Z",
-      "fixing": 2.447,
-      "futures_as_of": "2026-12-18",
+      "basis_bp": 19.7,
+      "calendar_retrieved_at": "2026-12-24T09:17:16Z",
+      "fixing": 2.697,
+      "futures_as_of": "2026-12-22",
       "meetings": [
         {
           "chg_1d_bp": null,
@@ -308,7 +308,7 @@
           "instrument_id": "PM:EA:2027-02-04",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -321,7 +321,7 @@
           "instrument_id": "PM:EA:2027-03-18",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -334,7 +334,7 @@
           "instrument_id": "PM:EA:2027-04-29",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -347,7 +347,7 @@
           "instrument_id": "PM:EA:2027-06-10",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -360,7 +360,7 @@
           "instrument_id": "PM:EA:2027-07-22",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -373,7 +373,7 @@
           "instrument_id": "PM:EA:2027-09-09",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -386,7 +386,7 @@
           "instrument_id": "PM:EA:2027-10-28",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -399,7 +399,7 @@
           "instrument_id": "PM:EA:2027-12-16",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -412,7 +412,7 @@
           "instrument_id": "PM:EA:2028-02-03",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -425,7 +425,7 @@
           "instrument_id": "PM:EA:2028-03-23",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -438,7 +438,7 @@
           "instrument_id": "PM:EA:2028-05-04",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -451,7 +451,7 @@
           "instrument_id": "PM:EA:2028-06-08",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -464,7 +464,7 @@
           "instrument_id": "PM:EA:2028-07-20",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -477,7 +477,7 @@
           "instrument_id": "PM:EA:2028-09-07",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -490,7 +490,7 @@
           "instrument_id": "PM:EA:2028-10-12",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         },
         {
           "chg_1d_bp": null,
@@ -503,18 +503,18 @@
           "instrument_id": "PM:EA:2028-12-07",
           "method": "unavailable",
           "post_rate": null,
-          "reason": "ESR contract window does not uniquely identify meeting"
+          "reason": "ESR strip observation is not the latest publishable session (2026-12-24)"
         }
       ],
-      "reason": "ESR quarterly windows do not identify ECB meetings",
+      "reason": "ESR strip observation is not the latest publishable session (2026-12-24)",
       "status": "unavailable",
       "step_meaning": "CME ESR compound accrual (ACT/360, weekday business days; Friday's rate covers Saturday/Sunday via di); no TARGET holiday calendar on the accrual path"
     },
     "JP": {
       "anchor": null,
       "basis_bp": null,
-      "calendar_retrieved_at": "2026-12-21T19:44:11Z",
-      "fixing": 1.228,
+      "calendar_retrieved_at": "2026-12-24T09:17:16Z",
+      "fixing": 1.477,
       "futures_as_of": null,
       "meetings": [
         {
@@ -629,10 +629,10 @@
     },
     "US": {
       "anchor": 3.875,
-      "basis_bp": 30.5,
-      "calendar_retrieved_at": "2026-12-21T19:44:11Z",
-      "fixing": 4.18,
-      "futures_as_of": "2026-12-21",
+      "basis_bp": 29.5,
+      "calendar_retrieved_at": "2026-12-24T09:17:16Z",
+      "fixing": 4.17,
+      "futures_as_of": "2026-12-24",
       "meetings": [
         {
           "chg_1d_bp": null,
