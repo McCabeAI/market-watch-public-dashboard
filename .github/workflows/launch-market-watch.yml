@@ -1,4 +1,5 @@
 name: Launch Market Watch
+run-name: ${{ github.event.issue.title || github.event.pull_request.title || 'Launch Market Watch' }}
 
 on:
   workflow_dispatch:
@@ -43,7 +44,7 @@ permissions:
 concurrency:
   # Only real launch requests share the serialized group. Other issues and pull
   # requests get a unique group so they can never replace a pending launch.
-  group: ${{ (github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && startsWith(github.event.issue.title, '[launch-market-watch]'))) && 'market-watch-manual-launch' || format('market-watch-launch-other-{0}', github.run_id) }}
+  group: ${{ (github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && (startsWith(github.event.issue.title, '[launch-market-watch]') || (github.event.issue.user.id == 261998893 && startsWith(github.event.issue.title, '[mw-research] '))))) && 'market-watch-manual-launch' || format('market-watch-launch-other-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
@@ -52,6 +53,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'issues'
     runs-on: ubuntu-latest
     outputs:
+      boc: ${{ steps.decide.outputs.boc }}
       proceed: ${{ steps.decide.outputs.proceed }}
       session_date: ${{ steps.decide.outputs.session_date }}
       rerun: ${{ steps.decide.outputs.rerun }}
@@ -74,6 +76,8 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_USER_ID: ${{ github.event.issue.user.id }}
+          SENDER_ID: ${{ github.event.sender.id }}
           ISSUE_USER_TYPE: ${{ github.event.issue.user.type }}
           ISSUE_USER_LOGIN: ${{ github.event.issue.user.login }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
@@ -118,6 +122,28 @@ jobs:
               echo "live ACP launches require a human [launch-market-watch] issue so ACP can independently verify origin"
               proceed=false
             fi
+          elif [[ "$EVENT_NAME" == issues && "$ISSUE_TITLE" == "[mw-"* ]]; then
+            # Separate, fixed modes. Never interpret issue body options for the scheduler.
+            today=$(TZ=America/New_York date +%F)
+            if [[ "$GITHUB_REF" != refs/heads/main || "$ISSUE_USER_TYPE" != User ||
+                  "$SENDER_TYPE" != User || "$SENDER_LOGIN" != "$ISSUE_USER_LOGIN" ||
+                  "$ISSUE_USER_ID" != 261998893 || "$SENDER_ID" != 261998893 ]]; then
+              echo "proceed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if [[ "$ISSUE_TITLE" == "[mw-boc] $today" && $(TZ=America/New_York date +%u) -le 5 ]]; then
+              boc=true
+            elif [[ "$ISSUE_TITLE" != "[mw-research] $today" ]]; then
+              echo "proceed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            proceed=true
+            session_date="$today"
+            actor_type="$ISSUE_USER_TYPE"
+            actor="$ISSUE_USER_LOGIN"
+            issue_title="$ISSUE_TITLE"
+            issue_number="$ISSUE_NUMBER"
+            issue_url="$ISSUE_URL"
           elif [ "$EVENT_NAME" = "issues" ]; then
             if [ "${ISSUE_USER_TYPE}" != "User" ]; then
               echo "issue author is not a human User; skipping launch"
@@ -175,6 +201,19 @@ jobs:
             esac
           fi
 
+          if [[ "${boc:-false}" == true ]]; then
+            echo "boc=$proceed" >> "$GITHUB_OUTPUT"
+            proceed=false
+          elif [[ "$proceed" == true && "$provider" == acp && "$mode" == live && "$rerun" == false ]]; then
+            # This run may have waited behind another launch. Read main, not the event SHA.
+            existing=$(gh api -H 'Accept: application/vnd.github.raw+json' \
+              "repos/$GITHUB_REPOSITORY/contents/data/market_watch_launches/index.json?ref=main" |
+              python3 -c 'import json,sys; print(any(row["session_date"] == sys.argv[1] for row in json.load(sys.stdin)["launches"]))' "$session_date")
+            if [[ "$existing" == True ]]; then
+              echo "Already recorded a launch for $session_date. Skipping duplicate."
+              proceed=false
+            fi
+          fi
           echo "proceed=$proceed" >> "$GITHUB_OUTPUT"
           echo "session_date=$session_date" >> "$GITHUB_OUTPUT"
           echo "rerun=$rerun" >> "$GITHUB_OUTPUT"
@@ -225,6 +264,14 @@ jobs:
           overwrite: true
           retention-days: 1
           if-no-files-found: error
+
+  boc:
+    needs: guard
+    if: needs.guard.outputs.boc == 'true'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/undertow-boc-afternoon.yml
 
   orchestrate:
     name: Orchestrate manual launch
@@ -877,6 +924,7 @@ jobs:
             tests.test_asx_bond_futures \
             tests.test_mw_launch_persist_boundary \
             tests.test_mw_launch_pages_recovery \
+            tests.test_market_watch_scheduler \
             tests.test_mw_launch_graph \
             tests.test_mw_launch_quality \
             tests.test_mw_launch_lineage \

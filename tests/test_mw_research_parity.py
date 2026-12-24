@@ -274,7 +274,12 @@ class LaunchResearchWorkflowWiringTests(unittest.TestCase):
         plan = history.split("id: plan\n", 1)[1].split("- name:", 1)[0]
         self.assertIn("FRED_AUTH: ${{ secrets.FRED_API_KEY != '' }}", plan)
         self.assertNotIn("secrets[", lowered)
-        self.assertEqual(LAUNCH_WF.count("actions: read"), 1)
+        self.assertEqual(LAUNCH_WF.count("actions: read"), 2)
+        boc = job_block(LAUNCH_WF, "boc")
+        self.assertIn("actions: read", boc)
+        self.assertIn("contents: read", boc)
+        self.assertNotIn(": write", boc)
+        self.assertNotIn("secrets", boc)
         self.assertNotIn("schedule:", LAUNCH_WF)
         self.assertNotIn("sleep 15", LAUNCH_WF)
         self.assertNotIn("workflow_run:", LAUNCH_WF)

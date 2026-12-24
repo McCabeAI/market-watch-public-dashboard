@@ -220,6 +220,17 @@ def run(launch: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
                 },
             )
 
+    if str((launch.get("request") or {}).get("issue_title", "")).startswith("[mw-research] "):
+        return contract.stage_receipt(
+            STAGE, status="blocked", input_sha256=input_sha, reason="scheduled_research_only",
+            details={
+                "research_publication": research_pub,
+                "delegation_request_written": False,
+                "live_provider_dispatched": False,
+                "live_model_calls": 0,
+            },
+        )
+
     pin = _resolve_daily_pin(launch, ctx)
     request = build_delegation_request(launch, pin=pin)
     request_path = launch_dir / "acp_one_shot_delegation_request.json"

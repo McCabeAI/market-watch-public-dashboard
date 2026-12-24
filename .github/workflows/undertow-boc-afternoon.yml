@@ -20,6 +20,7 @@ on:
         description: "Also re-pull the Bank of Canada zero-coupon curves"
         type: boolean
         default: false
+  workflow_call:
 
 concurrency:
   # Both workflows read the latest rolling archive before publishing a replacement.
@@ -51,6 +52,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements-undertow-sources.txt
 
       - name: Restore the latest published history
+        id: restore
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -58,7 +60,24 @@ jobs:
           python -m scripts.undertow_sources.handoff restore-history \
             --repository "$GITHUB_REPOSITORY" --out "${RUNNER_TEMP}/undertow-history"
 
+          # Serialize with the morning launch. Skip late cron or duplicate deliveries
+          # only after a validated afternoon artifact has actually been restored.
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+            python - "${RUNNER_TEMP}/undertow-history/boc-afternoon-manifest.json" >> "$GITHUB_OUTPUT" <<'PYTHON'
+          import json, sys
+          from pathlib import Path
+          from datetime import datetime, time
+          from zoneinfo import ZoneInfo
+          now = datetime.now(ZoneInfo("America/New_York"))
+          path = Path(sys.argv[1])
+          prior = json.loads(path.read_text()) if path.exists() else {}
+          if now.time() < time(12, 45) or now.weekday() >= 5 or prior.get("verified_afternoon_date") == now.date().isoformat():
+              print("skip=true")
+          PYTHON
+          fi
+
       - name: Re-pull Bank of Canada daily files
+        if: steps.restore.outputs.skip != 'true'
         id: daily
         run: |
           set -euo pipefail
@@ -105,6 +124,8 @@ jobs:
               if not expected <= day <= now.date():
                   sys.exit(f"{name}: {series} last observation {day} outside expected range {expected} to {now.date()}")
               observed[name] = day.isoformat()
+          if now.time() >= time(12, 45):
+              manifest["verified_afternoon_date"] = now.date().isoformat()
           manifest.update(expected_observation_date=expected.isoformat(), observation_dates=observed)
           (history / manifest_path.name).write_text(json.dumps(manifest, indent=2) + "\n")
           print(f"Verified BoC observation dates: {observed}")
