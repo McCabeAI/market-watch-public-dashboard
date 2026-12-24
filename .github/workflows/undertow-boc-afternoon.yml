@@ -10,17 +10,19 @@ name: Undertow Bank of Canada afternoon refresh
 #
 # Approved weekday schedule for the Undertow history artifact. Manual dispatch remains available.
 
+run-name: ${{ github.actor_id == '41898282' && format('Market Watch BoC {0}', inputs.session_date) || 'Manual Bank of Canada refresh' }}
+
 on:
-  schedule:
-    - cron: '0 13 * * 1-5'
-      timezone: America/New_York
   workflow_dispatch:
     inputs:
+      session_date:
+        description: "Reserved for the GitHub clock. Leave empty for manual refresh."
+        type: string
+        required: false
       zero_curve:
         description: "Also re-pull the Bank of Canada zero-coupon curves"
         type: boolean
         default: false
-  workflow_call:
 
 concurrency:
   # Both workflows read the latest rolling archive before publishing a replacement.
@@ -38,6 +40,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Validate timer session
+        if: github.actor_id == '41898282'
+        env:
+          SESSION_DATE: ${{ inputs.session_date }}
+        run: |
+          set -euo pipefail
+          export TZ=America/New_York
+          [[ "$GITHUB_ACTOR" == 'github-actions[bot]' && "$GITHUB_RUN_ATTEMPT" == 1 ]]
+          [[ "$SESSION_DATE" == "$(date +%F)" && "$(date +%u)" -le 5 ]]
+          hour=$(date +%H)
+          (( 10#$hour >= 13 && 10#$hour < 21 ))
+
       - name: Checkout
         uses: actions/checkout@v6
         with:
@@ -60,9 +74,9 @@ jobs:
           python -m scripts.undertow_sources.handoff restore-history \
             --repository "$GITHUB_REPOSITORY" --out "${RUNNER_TEMP}/undertow-history"
 
-          # Serialize with the morning launch. Skip late cron or duplicate deliveries
+          # Serialize with the morning launch. Skip duplicate timer deliveries
           # only after a validated afternoon artifact has actually been restored.
-          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+          if [[ "$GITHUB_ACTOR_ID" == 41898282 ]]; then
             python - "${RUNNER_TEMP}/undertow-history/boc-afternoon-manifest.json" >> "$GITHUB_OUTPUT" <<'PYTHON'
           import json, sys
           from pathlib import Path

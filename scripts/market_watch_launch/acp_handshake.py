@@ -220,7 +220,7 @@ def run(launch: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
                 },
             )
 
-    if str((launch.get("request") or {}).get("issue_title", "")).startswith("[mw-research] "):
+    if (launch.get("request") or {}).get("source") == "github_timer":
         return contract.stage_receipt(
             STAGE, status="blocked", input_sha256=input_sha, reason="scheduled_research_only",
             details={

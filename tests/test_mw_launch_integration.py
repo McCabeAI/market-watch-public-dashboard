@@ -111,18 +111,24 @@ class ManualLaunchIntegrationTests(unittest.TestCase):
                 freeze["review_id"],
             )
 
-    def test_only_undertow_history_has_a_cron_and_pages_have_no_push_deploy(self) -> None:
+    def test_only_market_watch_clock_has_cron_and_pages_have_no_push_deploy(self) -> None:
         workflow_dir = ROOT / ".github" / "workflows"
         afternoon = workflow_dir / "undertow-boc-afternoon.yml"
-        schedule = "  schedule:\n    - cron: '0 13 * * 1-5'\n      timezone: America/New_York\n"
+        clock = workflow_dir / "market-watch-clock.yml"
+        schedule = ("  schedule:\n"
+                    "    - cron: '17 0,1,2,3,4 * * *'\n"
+                    "      timezone: America/New_York\n"
+                    "    - cron: '17 9,10,11,12,13 * * MON-FRI'\n"
+                    "      timezone: America/New_York\n")
+        self.assertIn("on:\n" + schedule, clock.read_text(encoding="utf-8"))
         afternoon_text = afternoon.read_text(encoding="utf-8")
-        self.assertIn("on:\n" + schedule + "  workflow_dispatch:", afternoon_text)
+        self.assertIn("on:\n  workflow_dispatch:", afternoon_text)
         self.assertIn("name: undertow-history-daily", afternoon_text)
         self.assertEqual(afternoon_text.count("uses: actions/upload-artifact@"), 1)
         self.assertNotIn("contents: write", afternoon_text)
         for path in workflow_dir.glob("*.yml"):
             text = path.read_text(encoding="utf-8")
-            if path == afternoon:
+            if path == clock:
                 text = text.replace(schedule, "", 1)
             self.assertIsNone(re.search(r"(?m)^\s*schedule\s*:", text), path.name)
             self.assertNotRegex(text, r"(?m)^\s*- cron:")

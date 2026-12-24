@@ -28,9 +28,10 @@ MONTHLY_ARTIFACT = "undertow-history-monthly"
 QUARTERLY_ARTIFACT = "undertow-history-quarterly"
 # Workflows (path, event) allowed to publish Undertow history: the live issue launch and the
 # afternoon Bank of Canada refresh, which re-publishes the daily history once the Bank posts.
+WORKFLOW = ".github/workflows/launch-market-watch.yml"
 AFTERNOON_WORKFLOW = ".github/workflows/undertow-boc-afternoon.yml"
 HISTORY_PUBLISHERS = frozenset({
-    (".github/workflows/launch-market-watch.yml", "issues"),
+    (WORKFLOW, "issues"),
     (AFTERNOON_WORKFLOW, "workflow_dispatch"),
     (AFTERNOON_WORKFLOW, "schedule"),
 })
@@ -191,7 +192,15 @@ def _download(repository: str, artifact: dict):
     """An artifact is usable as soon as its upload completes, even if the workflow fails."""
     run = _gh_json(f"repos/{repository}/actions/runs/{artifact['workflow_run']['id']}")
     origin = (run["path"].split("@")[0], run["event"])
-    if origin not in HISTORY_PUBLISHERS or (
+    # Timer dispatches are the only additional launch origin. Ordinary manual
+    # dispatches, fork runs and non-main branches stay outside the trust boundary.
+    timer = (
+        origin == (WORKFLOW, "workflow_dispatch")
+        and run.get("head_branch") == "main"
+        and (run.get("actor") or {}).get("id") == 41898282
+        and re.fullmatch(r"Market Watch research \d{4}-\d{2}-\d{2}", run.get("display_title") or "")
+    )
+    if (not timer and origin not in HISTORY_PUBLISHERS) or (
         origin[0] == AFTERNOON_WORKFLOW
         and (artifact.get("name") != DAILY_ARTIFACT or run.get("head_branch") != "main")
     ):
