@@ -1,5 +1,5 @@
 name: Launch Market Watch
-run-name: ${{ github.event.issue.title || github.event.pull_request.title || 'Launch Market Watch' }}
+run-name: ${{ (github.event_name == 'workflow_dispatch' && github.actor_id == '41898282' && format('Market Watch research {0}', inputs.session_date)) || github.event.issue.title || github.event.pull_request.title || 'Launch Market Watch' }}
 
 on:
   workflow_dispatch:
@@ -44,7 +44,7 @@ permissions:
 concurrency:
   # Only real launch requests share the serialized group. Other issues and pull
   # requests get a unique group so they can never replace a pending launch.
-  group: ${{ (github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && (startsWith(github.event.issue.title, '[launch-market-watch]') || (github.event.issue.user.id == 261998893 && startsWith(github.event.issue.title, '[mw-research] '))))) && 'market-watch-manual-launch' || format('market-watch-launch-other-{0}', github.run_id) }}
+  group: ${{ (github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && startsWith(github.event.issue.title, '[launch-market-watch]'))) && 'market-watch-manual-launch' || format('market-watch-launch-other-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
@@ -53,7 +53,6 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'issues'
     runs-on: ubuntu-latest
     outputs:
-      boc: ${{ steps.decide.outputs.boc }}
       proceed: ${{ steps.decide.outputs.proceed }}
       session_date: ${{ steps.decide.outputs.session_date }}
       rerun: ${{ steps.decide.outputs.rerun }}
@@ -76,8 +75,6 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_USER_ID: ${{ github.event.issue.user.id }}
-          SENDER_ID: ${{ github.event.sender.id }}
           ISSUE_USER_TYPE: ${{ github.event.issue.user.type }}
           ISSUE_USER_LOGIN: ${{ github.event.issue.user.login }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
@@ -105,7 +102,19 @@ jobs:
           issue_url=""
           repository_permission=""
 
-          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+          if [[ "$EVENT_NAME" == workflow_dispatch && "$GITHUB_ACTOR_ID" == 41898282 ]]; then
+            # Only GitHub Actions on main may use the time-limited research route.
+            [[ "$GITHUB_ACTOR" == 'github-actions[bot]' && "$GITHUB_REF" == refs/heads/main ]]
+            [[ "$GITHUB_REPOSITORY" == McCabeAI/market-watch-public-dashboard && "$GITHUB_RUN_ATTEMPT" == 1 ]]
+            [[ "$INPUT_SESSION_DATE" == "$(TZ=America/New_York date +%F)" ]]
+            [[ "$INPUT_MODE" == live && "$INPUT_PROVIDER" == acp && "$INPUT_RERUN" != true ]]
+            hour=$(TZ=America/New_York date +%H)
+            (( 10#$hour >= 4 && 10#$hour < 12 ))
+            proceed=true
+            session_date="$INPUT_SESSION_DATE"
+            actor_type=Bot
+            actor="$GITHUB_ACTOR"
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             if [ "${SENDER_TYPE}" != "User" ]; then
               echo "workflow_dispatch sender is not a human User; skipping launch"
               echo "proceed=false" >> "$GITHUB_OUTPUT"
@@ -122,28 +131,6 @@ jobs:
               echo "live ACP launches require a human [launch-market-watch] issue so ACP can independently verify origin"
               proceed=false
             fi
-          elif [[ "$EVENT_NAME" == issues && "$ISSUE_TITLE" == "[mw-"* ]]; then
-            # Separate, fixed modes. Never interpret issue body options for the scheduler.
-            today=$(TZ=America/New_York date +%F)
-            if [[ "$GITHUB_REF" != refs/heads/main || "$ISSUE_USER_TYPE" != User ||
-                  "$SENDER_TYPE" != User || "$SENDER_LOGIN" != "$ISSUE_USER_LOGIN" ||
-                  "$ISSUE_USER_ID" != 261998893 || "$SENDER_ID" != 261998893 ]]; then
-              echo "proceed=false" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            if [[ "$ISSUE_TITLE" == "[mw-boc] $today" && $(TZ=America/New_York date +%u) -le 5 ]]; then
-              boc=true
-            elif [[ "$ISSUE_TITLE" != "[mw-research] $today" ]]; then
-              echo "proceed=false" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            proceed=true
-            session_date="$today"
-            actor_type="$ISSUE_USER_TYPE"
-            actor="$ISSUE_USER_LOGIN"
-            issue_title="$ISSUE_TITLE"
-            issue_number="$ISSUE_NUMBER"
-            issue_url="$ISSUE_URL"
           elif [ "$EVENT_NAME" = "issues" ]; then
             if [ "${ISSUE_USER_TYPE}" != "User" ]; then
               echo "issue author is not a human User; skipping launch"
@@ -178,7 +165,7 @@ jobs:
             fi
           fi
 
-          if [ "$proceed" = "true" ]; then
+          if [[ "$proceed" == true && "$actor_type" != Bot ]]; then
             set +e
             repository_permission=$(gh api "repos/${GITHUB_REPOSITORY}/collaborators/${actor}/permission" --jq .permission 2>/dev/null)
             api_code=$?
@@ -201,10 +188,7 @@ jobs:
             esac
           fi
 
-          if [[ "${boc:-false}" == true ]]; then
-            echo "boc=$proceed" >> "$GITHUB_OUTPUT"
-            proceed=false
-          elif [[ "$proceed" == true && "$provider" == acp && "$mode" == live && "$rerun" == false ]]; then
+          if [[ "$proceed" == true && "$provider" == acp && "$mode" == live && "$rerun" == false ]]; then
             # This run may have waited behind another launch. Read main, not the event SHA.
             existing=$(gh api -H 'Accept: application/vnd.github.raw+json' \
               "repos/$GITHUB_REPOSITORY/contents/data/market_watch_launches/index.json?ref=main" |
@@ -265,16 +249,8 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
-  boc:
-    needs: guard
-    if: needs.guard.outputs.boc == 'true'
-    permissions:
-      actions: read
-      contents: read
-    uses: ./.github/workflows/undertow-boc-afternoon.yml
-
   orchestrate:
-    name: Orchestrate manual launch
+    name: Orchestrate Market Watch launch
     needs: guard
     if: needs.guard.outputs.proceed == 'true'
     # A concurrent main update makes pull --rebase create a new commit.
@@ -346,6 +322,8 @@ jobs:
           fi
           if [ "$EVENT_NAME" = "issues" ]; then
             ARGS+=(--source github_issue --issue-number "$ISSUE_NUMBER" --issue-title "$ISSUE_TITLE" --issue-url "$ISSUE_URL")
+          elif [[ "$ACTOR_TYPE" == Bot ]]; then
+            ARGS+=(--source github_timer)
           else
             ARGS+=(--source workflow_dispatch)
           fi
@@ -840,7 +818,7 @@ jobs:
           exit 1
 
   handoff:
-    name: Record Stage 05 delegation request (non-executing)
+    name: Record research completion or manual delegation
     needs: [guard, orchestrate, research]
     if: >-
       always() &&
@@ -886,7 +864,7 @@ jobs:
             exit 0
           fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "chore: market watch launch ${LAUNCH_ID} stage 05 delegation request"
+            commit -m "chore: market watch launch ${LAUNCH_ID} stage 05 receipt"
           git pull --rebase origin main
           git push origin HEAD:main
 

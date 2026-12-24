@@ -273,8 +273,8 @@ class UndertowHandoffTests(unittest.TestCase):
 
 
 class HistoryPublisherTests(unittest.TestCase):
-    def _open(self, path, event, name=handoff.DAILY_ARTIFACT, branch="main"):
-        run = {"path": f"{path}@refs/heads/{branch}", "event": event, "head_branch": branch}
+    def _open(self, path, event, name=handoff.DAILY_ARTIFACT, branch="main", **metadata):
+        run = {"path": f"{path}@refs/heads/{branch}", "event": event, "head_branch": branch, **metadata}
         with patch.object(handoff, "_gh_json", return_value=run), patch.object(handoff.subprocess, "run") as fetch:
             fetch.side_effect = RuntimeError("download attempted")
             with handoff._download("o/r", {"id": 1, "name": name, "workflow_run": {"id": 2}}):
@@ -286,6 +286,14 @@ class HistoryPublisherTests(unittest.TestCase):
                 self._open(handoff.AFTERNOON_WORKFLOW, event)
         with self.assertRaisesRegex(RuntimeError, "download attempted"):
             self._open(".github/workflows/launch-market-watch.yml", "issues")
+
+    def test_timer_requires_actions_bot_main_and_research_title(self):
+        meta = {"actor": {"id": 41898282}, "display_title": "Market Watch research 2026-12-24"}
+        with self.assertRaisesRegex(RuntimeError, "download attempted"):
+            self._open(handoff.WORKFLOW, "workflow_dispatch", **meta)
+        for bad in ({"branch": "draft"}, {"actor": {"id": 1}}, {"display_title": "test"}):
+            with self.assertRaisesRegex(ValueError, "workflow authorized"):
+                self._open(handoff.WORKFLOW, "workflow_dispatch", **{**meta, **bad})
 
     def test_other_workflows_may_not_publish_history(self):
         for path, event in ((".github/workflows/other.yml", "workflow_dispatch"),

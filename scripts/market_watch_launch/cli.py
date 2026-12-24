@@ -101,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
     launch_p.add_argument("--mode", choices=("fixture", "live"), default="live")
     launch_p.add_argument("--provider", choices=("stub", "acp"), default="acp")
     launch_p.add_argument("--as-of")
-    launch_p.add_argument("--source", choices=("workflow_dispatch", "github_issue"), default="workflow_dispatch")
+    launch_p.add_argument("--source", choices=("workflow_dispatch", "github_issue", "github_timer"), default="workflow_dispatch")
     launch_p.add_argument("--actor-type", dest="actor_type", default="User")
     launch_p.add_argument("--actor")
     launch_p.add_argument("--issue-number", dest="issue_number", type=int)

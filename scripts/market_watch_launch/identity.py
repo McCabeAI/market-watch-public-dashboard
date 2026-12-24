@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import uuid
 from datetime import datetime, timezone
@@ -97,6 +98,19 @@ def _normalize_permission(value: Any) -> str | None:
 
 def authenticate_origin(request: dict[str, Any]) -> tuple[bool, str | None]:
     source = request.get("source")
+    if source == "github_timer":
+        valid = (
+            os.environ.get("GITHUB_REPOSITORY") == "McCabeAI/market-watch-public-dashboard"
+            and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+            and os.environ.get("GITHUB_REF") == "refs/heads/main"
+            and os.environ.get("GITHUB_ACTOR_ID") == "41898282"
+            and request.get("actor") == "github-actions[bot]"
+            and request.get("actor_type") == "Bot"
+            and request.get("mode") == "live"
+            and request.get("provider") == "acp"
+            and not request.get("rerun")
+        )
+        return (True, None) if valid else (False, "initiating_event_forbidden")
     if source not in _ALLOWED_SOURCES:
         return False, "initiating_event_forbidden"
 
