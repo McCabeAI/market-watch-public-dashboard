@@ -11,7 +11,6 @@ name: Undertow Bank of Canada afternoon refresh
 # Approved weekday schedule for the Undertow history artifact. Manual dispatch remains available.
 
 on:
-  workflow_call:
   schedule:
     - cron: '0 13 * * 1-5'
       timezone: America/New_York
@@ -21,6 +20,7 @@ on:
         description: "Also re-pull the Bank of Canada zero-coupon curves"
         type: boolean
         default: false
+  workflow_call:
 
 concurrency:
   # Both workflows read the latest rolling archive before publishing a replacement.
