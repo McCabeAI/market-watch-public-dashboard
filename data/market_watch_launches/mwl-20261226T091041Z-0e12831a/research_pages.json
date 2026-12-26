@@ -1,0 +1,244 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-26T09:29:31+00:00",
+      "release_sha256": "63959af79ec216fb950da5e46f5ce9b410c0d9063547cee1101e701b88affd34",
+      "run_attempt": "1",
+      "run_id": "51926085782",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/51926085782",
+      "site_sha256": "00107c2408bd344807f8e19e8520eee9aa52e4bd3f05dc12fdd61d83ae2f2260"
+    }
+  ],
+  "launch_id": "mwl-20261226T091041Z-0e12831a",
+  "launch_terminal": false,
+  "packet_sha256": "d48102eeea2f92f76d85116fccbba7dedb918cad2c629a3145d0da4b1c283798",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-11T06:56:12.015590-05:00",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "books_run_id": "overnight-20261211",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "b142e4dbe4a2ec85a9658ee934c0dc7b06bf7bb84ed165328738fb92ce9f9550"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-26T04:10:41.132660-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 15,
+        "partial": true
+      },
+      "as_of": "2026-12-26T04:10:41.132660-05:00",
+      "counts": {
+        "considered": 17,
+        "eligible": 1,
+        "rejected": {
+          "unattributed": 16
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "USD"
+          ],
+          "channel": "geopolitics_haven",
+          "claim": "possible",
+          "currency": "current",
+          "discovery_source": "bloomberg_politics",
+          "headline": "Kyiv Missile Attack Injures 11 After Christmas Truce Ends",
+          "id": "news:564c6d032c665e1f",
+          "published_at": "2026-12-25T12:32:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-26/kyiv-comes-under-ballistic-missile-attack-after-christmas-truce",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-12-26T04:10:41.132660-05:00",
+      "news_family_digest": "a323d082f466482a1d72ebf253d39cea105a056da1a5719c68e31bdb9f8bd91a",
+      "packet_sha256": "d48102eeea2f92f76d85116fccbba7dedb918cad2c629a3145d0da4b1c283798",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-26T04:10:41.132660-05:00",
+        "start": "2026-12-25T04:10:41.132660-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/freeze_binding.json",
+        "sha256": "4b90e660467c43772e8ac89a726e8f99981ac21145d061288347424e71f41677"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/remote_freeze.json",
+        "sha256": "6e9d6a13867943f6eb811c345c94b5efe9ab3416a8b3beb76adcd6e6cde657a3"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/artifacts/00_authenticate.json",
+        "sha256": "e791683cf490b12f1327767a49aeb58d309e354808cf6b6aaefd9299ba5b3826"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/artifacts/01_ingest.json",
+        "sha256": "ef804f7899fb31e0d5581bacebd25814a4af32c7b3cf07630e85c40473ce6fa3"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/artifacts/02_acquire.json",
+        "sha256": "85536c23fa3390c456c39c8a4e558e5d68c196caa5715c0980a2ddd6ae9fd40f"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/artifacts/03_quality_gate.json",
+        "sha256": "f64212e409b828f1117c81f32e9aaeb877adad7583ff7868fd623b074f82e5fb"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/artifacts/04_freeze.json",
+        "sha256": "13cf1c5766e359b95c63ce88948f8f1fdafcfc0c9e502e8a2b71060c180c2de8"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/lineage/temperature_scores.json",
+        "sha256": "f32a5377dd23b128aee43017fb923c508c4dd90bc63b742e073acd53276798db"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/lineage/history/au.json",
+        "sha256": "f0ab68c43989e95651f33e7dca888496704d4bc51809a1f71d5ec6bb6ee356ce"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/lineage/history/ca.json",
+        "sha256": "61f89c6c74d4107926645f9b0b675a97db46a123d8387649a67dc304c99cc0b2"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/lineage/history/ea.json",
+        "sha256": "6b65246b4ddf11e6a4b3c560c07c0f59cd93a8718aa9b021e06045b5090d9039"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/lineage/history/jp.json",
+        "sha256": "bb1544ca08afd1e49a5fd9ea59245a6401a455cfd58dc7b29723357083cd1e5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261226T091041Z-0e12831a/lineage/history/us.json",
+        "sha256": "1eb9d49a0689a1d812b5ff2174a908b3dd0b602fee262a1d60b23c9479b28c67"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261226/reviews/review-001/evidence_snapshot.json",
+        "sha256": "c2b0f8ca3feee623217a1d749b3767cca2b4a52d918b5dcb40cce33760fdb162"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "c065d376d6110bce6ddc4d16dc5bf1e699a0ceb9b7e1a6d1781207cbb91088e9"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261211/assembled_dataset.json",
+        "sha256": "7e3bfb4352deceff6db8c997a6faf76d3e0ad1dfefebf180654d703a8ebc595f"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "423e38259fe03c1b137f474fa8458c53c3c15aceb9926330378bfea45830a1b3"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "df467cacc15db8e8dca421cf4c580df3ff436f50f0e3169f85c05de1759d23c9"
+      }
+    ],
+    "launch_id": "mwl-20261226T091041Z-0e12831a",
+    "market_state": {
+      "as_of": "2026-12-26T09:27:27Z",
+      "digest": "cb49c04bfe78fec64690ae15ecf8852942adf76a1229c831e0759d9db14cb4b7",
+      "generated_at": "2026-12-26T09:27:27Z"
+    },
+    "news": {
+      "age_label": "360 h before this freeze",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261211",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261226",
+    "packet_sha256": "d48102eeea2f92f76d85116fccbba7dedb918cad2c629a3145d0da4b1c283798",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:NZ",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Activity.business_surveys",
+        "CA.Consumer.retail",
+        "AU.Activity.business_surveys",
+        "EA.Consumer.income",
+        "EA.Consumer.retail",
+        "EA.Activity.business_surveys",
+        "EA.Labor.unemployment",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.retail",
+        "JP.Consumer.confidence",
+        "JP.Consumer.income",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "2e6e064d4bb3ba883a61a507425a9a30f3862f03",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 63,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-26T09:10:41Z",
+      "inputs_last_ingested_at": "2026-12-26T09:10:41Z",
+      "score_state_sha256": "f32a5377dd23b128aee43017fb923c508c4dd90bc63b742e073acd53276798db"
+    },
+    "session_date": "2026-12-26",
+    "site_sha256": "00107c2408bd344807f8e19e8520eee9aa52e4bd3f05dc12fdd61d83ae2f2260",
+    "source_commit": "1d508078cd6d32a52953ee4ae6dd4000c96e3e47",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261226",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "63959af79ec216fb950da5e46f5ce9b410c0d9063547cee1101e701b88affd34",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-26",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
