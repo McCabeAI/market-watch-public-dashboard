@@ -280,6 +280,25 @@ class HistoryPublisherTests(unittest.TestCase):
             with handoff._download("o/r", {"id": 1, "name": name, "workflow_run": {"id": 2}}):
                 pass
 
+    def test_recency_across_cadences_uses_creation_time(self):
+        names = ("undertow-history-daily", "undertow-history-weekly")
+        run = {"head_branch": "main", "repository_id": 42, "head_repository_id": 42}
+
+        def item(n, when, name=names[0]):
+            return dict(id=n, name=name, created_at=when, expired=False, workflow_run=run)
+
+        daily = item(18036157560, "2026-12-28T09:11:25Z")
+        weekly = item(18035744227, "2026-12-28T09:13:58Z", names[1])
+        bad = item(99999999999, "invalid")
+        absent = item(88888888888, None)
+        tied = item(5, "2026-12-28T04:13:58-05:00")
+        expired = dict(bad, expired=True, created_at="2026-12-29T12:00:00Z")
+        fork = dict(expired, expired=False, workflow_run=dict(run, head_repository_id=11))
+        listings = [{"artifacts": [daily, bad, absent, tied, expired, fork]}, {"artifacts": [weekly]}]
+        with patch.object(handoff, "_gh_json", side_effect=listings):
+            ordered = handoff._artifacts("owner/repo", names)
+        self.assertEqual(ordered, [weekly, tied, daily, bad, absent])
+
     def test_afternoon_boc_refresh_may_publish_history(self):
         for event in ("workflow_dispatch", "schedule"):
             with self.subTest(event=event), self.assertRaisesRegex(RuntimeError, "download attempted"):

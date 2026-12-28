@@ -108,7 +108,8 @@ REQUIRED_POLICY_COUNTRIES = ("US", "CA", "AU")
 REQUIRED_OFFICIAL_CURVE_COUNTRIES = ("US", "CA", "AU")
 UNAVAILABLE_OK_RATE_COUNTRIES = frozenset(RATE_COUNTRIES)
 
-# Daily sources may miss weekends/holidays. RBA F2 is weekly with a 2-business-day lag.
+# F2 normally publishes on Friday through Wednesday. The AU cap covers
+# that Wednesday through the following Thursday, even if a holiday delays F2.
 STALE_AFTER_DAYS = stale_after_days()
 FAIL_AFTER_DAYS = 21
 
@@ -1550,11 +1551,19 @@ def build_snapshot(
             _set_country_unavailable(country, f"{country} missing required tenors: {missing}")
             continue
         metrics = {tenor: rate_metrics(series) for tenor, series in tenors.items() if series}
+        if country == "AU":
+            # One updated tenor or an ASX futures estimate cannot refresh a cash curve.
+            common_f2 = set.intersection(*(set(tenors[t]) for t in RATE_TENORS))
+            if not common_f2:
+                _set_country_unavailable(country, "RBA F2 has no common 2Y, 5Y and 10Y date")
+                continue
+            latest_as_of = max(common_f2)
+        else:
+            latest_as_of = max(date.fromisoformat(metrics[t]["as_of"]) for t in RATE_TENORS)
         curves = {
             "2s10s": spread_metrics_bps(curve_spread(tenors["2Y"], tenors["10Y"])),
             "5s10s": spread_metrics_bps(curve_spread(tenors["5Y"], tenors["10Y"])),
         }
-        latest_as_of = max(date.fromisoformat(metrics[t]["as_of"]) for t in RATE_TENORS)
         age_days = max(0, (today - latest_as_of).days)
         freshness_fields: dict[str, object] = {}
         try:
@@ -1583,6 +1592,17 @@ def build_snapshot(
                 }
             else:
                 status = _freshness(age_days, country)
+                if country == "AU":
+                    freshness_fields = {
+                        "freshness_rule": "rba_f2_common_observation",
+                        "stale_after_days": STALE_AFTER_DAYS["AU"],
+                    }
+                    if status == "stale":
+                        freshness_fields["freshness_warning"] = (
+                            f"Last complete RBA F2 curve: {latest_as_of.isoformat()} "
+                            f"({age_days} days old, limit {STALE_AFTER_DAYS['AU']}). "
+                            "ASX estimates do not update official yields."
+                        )
         except MarketStateError as exc:
             _set_country_unavailable(country, str(exc))
             continue
@@ -1993,6 +2013,8 @@ def build_snapshot(
         }
         if note:
             out["note"] = note
+        if block.get("freshness_warning"):
+            out["note"] = f"{block['freshness_warning']} {note or ''}".strip()
         if block.get("status") == "unavailable":
             out["error"] = block.get("error")
             out["observation_date"] = None
