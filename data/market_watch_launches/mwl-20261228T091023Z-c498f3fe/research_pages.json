@@ -1,0 +1,340 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-28T09:31:04+00:00",
+      "release_sha256": "5770186bf982c069471e65a2e636861b36951351b3ea2aad0e5884175b74172f",
+      "run_attempt": "1",
+      "run_id": "52262904703",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/52262904703",
+      "site_sha256": "576775d6457719b7b170136e09a4d0ea04556cea0023898f9af7735e00bd5566"
+    }
+  ],
+  "launch_id": "mwl-20261228T091023Z-c498f3fe",
+  "launch_terminal": false,
+  "packet_sha256": "6087d3de3f4696827e9072c929cf44118d956f861566d98ad9070972265f54d8",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-11T06:56:12.015590-05:00",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "books_run_id": "overnight-20261211",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "b142e4dbe4a2ec85a9658ee934c0dc7b06bf7bb84ed165328738fb92ce9f9550"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-28T04:10:23.631325-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 15,
+        "partial": true
+      },
+      "as_of": "2026-12-28T04:10:23.631325-05:00",
+      "counts": {
+        "considered": 24,
+        "eligible": 8,
+        "rejected": {
+          "unattributed": 16
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "US Bond Market Focus Turns to Fed Minutes in Last Week of Year",
+          "id": "news:54b50703bcf4eac5",
+          "published_at": "2026-12-27T07:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-27/us-bond-market-focus-turns-to-fed-minutes-in-last-week-of-year",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD"
+          ],
+          "channel": "geopolitics_haven",
+          "claim": "evidenced",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Dollar Extends Gain as US Strike on Cuba Triggers Haven Demand",
+          "id": "news:f2651a193ef65b66",
+          "published_at": "2026-12-27T19:29:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-28/dollar-extends-gain-as-us-strike-on-cuba-triggers-haven-demand",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD"
+          ],
+          "channel": "geopolitics_haven",
+          "claim": "possible",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "US Launches \u2018Precision Strike\u2019 On Cuba in Dramatic Escalation",
+          "id": "news:f3bd4639c819affc",
+          "published_at": "2026-12-27T19:59:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-28/trump-says-us-launched-precision-strike-against-sites-in-cuba",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "reuters_credit",
+          "headline": "India RBI measures on debt to draw foreign money, lower borrowing costs for firms, analysts say",
+          "id": "news:398b536c85b91b81",
+          "published_at": "2026-12-27T19:05:00-05:00",
+          "source_name": "Reuters",
+          "url": "https://www.reuters.com/world/india/india-rbi-measures-debt-draw-foreign-money-lower-borrowing-costs-firms-analysts-2026-12-28/",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "boj_whatsnew",
+          "headline": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
+          "id": "news:a8f9cde5374da7dc",
+          "published_at": "2026-12-27T18:50:00-05:00",
+          "source_name": "Bank of Japan",
+          "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+          "verification_status": "official"
+        },
+        {
+          "affected_assets": [
+            "JPY"
+          ],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "BOJ Is Said to Urge Regional Banks to Ramp Up Cyber Responses",
+          "id": "news:c98d1cb105e8e403",
+          "published_at": "2026-12-27T11:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-28/bank-japan-kazuo-ueda-regional-banks-cybersecurity-data-ai",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg_equity",
+          "headline": "Policy Support, Easing Yields to Lift Japan Stocks Again in 2027",
+          "id": "news:278da3235c0536fa",
+          "published_at": "2026-12-27T10:44:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-27/policy-support-easing-yields-to-lift-japan-stocks-again-in-2027",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Asia Refiners in Talks to Bolster Oil-Supply Deals as 2027 Looms",
+          "id": "news:0b47d9d9169d1b29",
+          "published_at": "2026-12-27T16:36:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-28/asia-refiners-oil-supply-deals-2027-wti-brent-crude",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-12-28T04:10:23.631325-05:00",
+      "news_family_digest": "a65b033b9553ba8a4ea64cfc5914ffecea3c9a48117d70467725bdc55f728f98",
+      "packet_sha256": "6087d3de3f4696827e9072c929cf44118d956f861566d98ad9070972265f54d8",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-28T04:10:23.631325-05:00",
+        "start": "2026-12-27T04:10:23.631325-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/freeze_binding.json",
+        "sha256": "1722b0939254aa89f5f0ede964ad552d31163a3e8590b7840866e2d4f1b93a14"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/remote_freeze.json",
+        "sha256": "c458f20c8907ae345ea77ec50a60566a80880ad739b8237173965d9a07719b83"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/artifacts/00_authenticate.json",
+        "sha256": "95af93b0888d06e4ed75d50cfffad4cac3dbff83baa3e90dc9af71969ae44ff5"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/artifacts/01_ingest.json",
+        "sha256": "2db26d132c15a4d1666be6209c3c11e6271d041ff8f6bb305d47da2eb6f3fe87"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/artifacts/02_acquire.json",
+        "sha256": "eb5d39d7c893f01ed33bb05d89b29aee01d891f09e3c41923c6b026346817b51"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/artifacts/03_quality_gate.json",
+        "sha256": "0ac781491062936f9d81f76733ade725279f1454d20ae802f9ca0deebcec0345"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/artifacts/04_freeze.json",
+        "sha256": "df32478c90d4417ed620c17a578ff088002fa12bb46f01f1acac3f5b499e91f8"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/lineage/temperature_scores.json",
+        "sha256": "36ba286b2c36959d0f1e91b7922aeea3b71e8734fb97dbaa4c4c13785311dce0"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/lineage/history/au.json",
+        "sha256": "2ee3269bdbf0db40de1bee2b2374e7693e1a0ee696ba856609ec6bc74a889a9d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/lineage/history/ca.json",
+        "sha256": "81b8c320bd52b150afbd91aa8726c280c2bc1f060f8162b264d700193b57c93b"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/lineage/history/ea.json",
+        "sha256": "f53651a1b660e3c04d37fb4726967a6c2c2ef2e7d3183ede798690530ba7cb57"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/lineage/history/jp.json",
+        "sha256": "2011565bbd2eddbb5a3a844b2c20459503201b989301144ef7bffa6e8e6dfa9b"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261228T091023Z-c498f3fe/lineage/history/us.json",
+        "sha256": "1c7b3b32c03ccead7cf906a9665b5c4224e11ba88a8d116f8096fefc96027bfb"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261228/reviews/review-001/evidence_snapshot.json",
+        "sha256": "7a497b4428f2626940df718598e4807a2c807fcab05b83b0e5d1a78c2411bbcf"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "c065d376d6110bce6ddc4d16dc5bf1e699a0ceb9b7e1a6d1781207cbb91088e9"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261211/assembled_dataset.json",
+        "sha256": "7e3bfb4352deceff6db8c997a6faf76d3e0ad1dfefebf180654d703a8ebc595f"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "423e38259fe03c1b137f474fa8458c53c3c15aceb9926330378bfea45830a1b3"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "df467cacc15db8e8dca421cf4c580df3ff436f50f0e3169f85c05de1759d23c9"
+      }
+    ],
+    "launch_id": "mwl-20261228T091023Z-c498f3fe",
+    "market_state": {
+      "as_of": "2026-12-28T09:29:03Z",
+      "digest": "2e3b803d0ff406a0bf41af7354ba6e0346176a911acbf2f815867d63e8069aaf",
+      "generated_at": "2026-12-28T09:29:03Z"
+    },
+    "news": {
+      "age_label": "408 h before this freeze",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261211",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261228",
+    "packet_sha256": "6087d3de3f4696827e9072c929cf44118d956f861566d98ad9070972265f54d8",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": true,
+      "outcome": "PASS",
+      "partial_series": [
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:NZ",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Activity.business_surveys",
+        "CA.Consumer.retail",
+        "AU.Activity.business_surveys",
+        "EA.Consumer.income",
+        "EA.Consumer.retail",
+        "EA.Activity.business_surveys",
+        "EA.Labor.unemployment",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.income",
+        "JP.Consumer.confidence",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "JP"
+      ],
+      "trader_execution": "allowed"
+    },
+    "remote_freeze_commit": "b62393332abbdef4e3484469914d6827452ff1c2",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 66,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-28T09:10:23Z",
+      "inputs_last_ingested_at": "2026-12-28T09:10:23Z",
+      "score_state_sha256": "36ba286b2c36959d0f1e91b7922aeea3b71e8734fb97dbaa4c4c13785311dce0"
+    },
+    "session_date": "2026-12-28",
+    "site_sha256": "576775d6457719b7b170136e09a4d0ea04556cea0023898f9af7735e00bd5566",
+    "source_commit": "3df7cd89b58bb54c201c8ea412ab9ace74a9e5a0",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261228",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "5770186bf982c069471e65a2e636861b36951351b3ea2aad0e5884175b74172f",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-28",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
