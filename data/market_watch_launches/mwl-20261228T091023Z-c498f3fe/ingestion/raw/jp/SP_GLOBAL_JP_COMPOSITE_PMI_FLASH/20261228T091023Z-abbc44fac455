@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <style>
+        body {
+            font-family: "Arial";
+        }
+    </style>
+    <script type="text/javascript">
+    window.awsWafCookieDomainList = [];
+    window.gokuProps = {
+"key":"AQIDAHjcYu/GjX+QlghicBgQ/7bFaQZ+m5FKCMDnO+vTbNg96AFKxg+M2w5qZyXZp8UJt6d2AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMrXzuGg1Dy/cuOw1xAgEQgDvlNiIdBQuEEyBOEqdKmJpZudk67mhjfsryW6zHiwpNGfnWJxcGtRESo5iYzKJuJn5VkiHjorPpMs+Blg==",
+          "iv":"A6whRwGgegAACkXo",
+          "context":"oRsSnWgJ2s1TOqLwMuyJkz32mOcbw3F/4fS9njOZSOydQiaA3WHJ9ADQzlbW4opuycaq/meOMRcvsUWcdlJ71sC9UoecuufvdhjK8PM9UQwdoX2udh4YtSpd34pcXtqwOabxRFMDFfSjnNY4eNB1l0Js99O0bk0Uh2smBwaMo2H0m/R8nrvyYTb9ivdTQIAgdvJFdyKq5qO7k+Nm3X5FfgEDZXxsrIuZ2sYvQpU9NSgydpf6hbE75xIy3+qPVTAaw4YfzE0af3brXqyja/GgD52EUWCHieaJLbd01NGRh2Jy007hrt3Sw4ND+Boh96/M3aGKoeM5tIfJQG1qsijkgwgHKn+/LRFCDJDKc//j8XOwZNvrBn+UE+ZTaIcPFO7tWpYL089+/Vg2KdFd4zzLQFnhKD+UhIoumDhkfLNawhBHigP+UEYxAtd8A0P377Bu6JdgqJ/iP67KWaDxu+O7wezIqFoLQ5PIxrHG1yFwzouRFvkD0UAmA8OGCPT8ra9+dve5c3tCb1HKllW6ZT5fdRzP1Xmzo1K6bDxA9vO4aPFIA+TqkDybImoxGcMpor2K4fd1Ic1GVCoF3Sy7lbI4uy8qSKwBmMWJVes+5UDXOgRJkjv1dZ/5OJXha+CphMeI7+XAhWxvybjNdJZ3cGEcZZC/EBnKBGe4U+YhIBcMJAcoy2NWJEi5nybriDk/Kar4t4Y0JDdm32gfKgPqgXStluXxmUEhbZgJ2j1sUoRHW6tg0v4TAAhPf9Wceo1COS3WCERvGl8JIAX2d1EZlVa7LOrpZSXrZEAw3qUp3GCT8ZckVt6BCZI5rUpN/r95mMaAPCom+/UCvko="
+};
+    </script>
+    <script src="https://24b0d193aaf0.040427ba.us-west-1.token.awswaf.com/24b0d193aaf0/ea27d78a1a37/9d0a312fb18c/challenge.js"></script>
+</head>
+<body>
+    <div id="challenge-container"></div>
+    <script type="text/javascript">
+        AwsWafIntegration.saveReferrer();
+        AwsWafIntegration.checkForceRefresh().then((forceRefresh) => {
+            if (forceRefresh) {
+                AwsWafIntegration.forceRefreshToken().then(() => {
+                    window.location.reload(true);
+                });
+            } else {
+                AwsWafIntegration.getToken().then(() => {
+                    window.location.reload(true);
+                });
+            }
+        });
+    </script>
+    <noscript>
+        <h1>JavaScript is disabled</h1>
+        In order to continue, we need to verify that you're not a robot.
+        This requires JavaScript. Enable JavaScript and then reload the page.
+    </noscript>
+</body>
+</html>
