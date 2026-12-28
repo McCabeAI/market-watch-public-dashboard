@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -170,6 +170,19 @@ def _gh_json(endpoint: str) -> dict:
     return json.loads(subprocess.check_output(["gh", "api", endpoint], timeout=30))
 
 
+def _artifact_recency(item: dict) -> tuple[datetime, int]:
+    """Compare upload times across cadences. Artifact IDs are not chronological."""
+    try:
+        stamp = datetime.fromisoformat(item["created_at"].replace("Z", "+00:00"))
+        if stamp.tzinfo is None:
+            raise ValueError("missing time zone")
+        stamp = stamp.astimezone(timezone.utc)
+    except (KeyError, AttributeError, TypeError, ValueError, OverflowError):
+        # Only consider undated artifacts after all valid dated candidates.
+        stamp = datetime.min.replace(tzinfo=timezone.utc)
+    return stamp, int(item["id"])
+
+
 def _artifacts(repository: str, names: tuple[str, ...]) -> list[dict]:
     artifacts = []
     for name in names:
@@ -184,7 +197,7 @@ def _artifacts(repository: str, names: tuple[str, ...]) -> list[dict]:
                 and run.get("repository_id")
             ):
                 artifacts.append(artifact)
-    return sorted(artifacts, key=lambda item: item["id"], reverse=True)
+    return sorted(artifacts, key=_artifact_recency, reverse=True)
 
 
 @contextmanager

@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import unittest
+from contextlib import ExitStack
 from datetime import date, datetime, timedelta
 from unittest import mock
 
 from scripts.asx_bond_futures import bridge_au_rates, parse_bond_futures
 from scripts.asx_eod import ASX_EOD_TEMPLATE, SYDNEY
-from scripts.market_state import RBA_URL, fetch_au_rates, rate_metrics
+from scripts.market_state import G10, RBA_URL, build_snapshot, fetch_au_rates, rate_metrics, validate_snapshot
 
 
 def _page(
@@ -56,6 +57,41 @@ class AsxBondFuturesTests(unittest.TestCase):
             return by_url[url]
 
         return fetch
+
+    def test_f2_cash_freshness_is_independent_of_futures_and_other_markets(self):
+        today = date(2026, 12, 28)
+        days = [today - timedelta(days=i) for i in range(45)]
+        daily = {d: 4.0 for d in days}
+        fx = {a + b: dict(daily) for i, a in enumerate(G10) for b in G10[i + 1:]}
+        with ExitStack() as stack:
+            for name, extra in (("us", "30Y"), ("ca", "LONG"), ("nz", None), ("ea_bund", "30Y"),
+                                ("jp_jgb", "30Y")):
+                rates = {t: daily for t in ("2Y", "5Y", "10Y", extra) if t}
+                stack.enter_context(mock.patch("scripts.market_state.fetch_" + name + "_rates", return_value=rates))
+            stack.enter_context(mock.patch("scripts.market_state.fetch_fx", return_value=fx))
+            for age, status in ((8, "ok"), (9, "stale"), (12, "stale"), (22, "unavailable")):
+                def fetch(*args, bridge, **kwargs):
+                    bridge.update(evidence_class="proxy", trade_eligible=False, bridged_dates=[today.isoformat()])
+                    # A later isolated tenor must not hide a stale common curve.
+                    return {"2Y": daily, "5Y": {d: 4.1 for d in days[age:]}, "10Y": {d: 4.2 for d in days[age:]}}
+                with self.subTest(age=age), mock.patch("scripts.market_state.fetch_au_rates", side_effect=fetch):
+                    result = build_snapshot(today=today, include_cross_assets=False)
+                    validate_snapshot(result)
+                    block, source = result["rates"]["AU"], result["sources"]["AU_rates"]
+                    self.assertEqual(block["status"], status)
+                    self.assertEqual(source["status"], status)
+                    self.assertEqual(result["rates"]["US"]["status"], "ok")
+                    if status == "unavailable":
+                        self.assertIn("AU_rates", result["unavailable_sources"])
+                        continue
+                    self.assertEqual(block["age_days"], age)
+                    self.assertEqual(source["observation_date"], days[age].isoformat())
+                    self.assertEqual(block["tenors"]["10Y"]["value"], 4.2)
+                    self.assertEqual("AU_rates" in result["preflight_stale_sources"], status == "stale")
+                    self.assertEqual(result["preflight_status"], status)
+                    if status == "stale":
+                        self.assertIn(days[age].isoformat(), source["note"])
+                        self.assertIn("AU_rates", result["stale_sources"])
 
     def test_parse_picks_most_held_contract_and_signs_yield_change(self) -> None:
         page = _page(
