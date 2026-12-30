@@ -1,0 +1,272 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-30T09:28:20+00:00",
+      "release_sha256": "c9dda0a79836b4bc4eafd96901220afda4334ac59e2646f4f70719a8bc48ec45",
+      "run_attempt": "1",
+      "run_id": "52718015654",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/52718015654",
+      "site_sha256": "b6be956e4d034c88e53c1fb2e1ccab30192c9bca260908b42a774229ee8cc334"
+    }
+  ],
+  "launch_id": "mwl-20261230T091002Z-caa1aedb",
+  "launch_terminal": false,
+  "packet_sha256": "efb3b14f669b1aa3135fdde6450c3d2a502fb83f10b544c9b48b97c87999d9da",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-11T06:56:12.015590-05:00",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "books_run_id": "overnight-20261211",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "b142e4dbe4a2ec85a9658ee934c0dc7b06bf7bb84ed165328738fb92ce9f9550"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-30T04:10:02.171294-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "bloomberg_politics",
+          "cnbc_credit",
+          "reuters",
+          "reuters_credit"
+        ],
+        "mode": "live",
+        "ok_sources": 12,
+        "partial": true
+      },
+      "as_of": "2026-12-30T04:10:02.171294-05:00",
+      "counts": {
+        "considered": 19,
+        "eligible": 3,
+        "rejected": {
+          "unattributed": 16
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "War, Extreme Weather Put Crops on Track for Best Year Since 2021",
+          "id": "news:f37cc54f9bca3e15",
+          "published_at": "2026-12-29T17:00:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-30/war-extreme-weather-put-crops-on-track-for-best-year-since-2021",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Yen\u2019s Sudden Spike Puts Traders on Alert for Intervention",
+          "id": "news:998d7729c8c69357",
+          "published_at": "2026-12-29T16:37:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-30/yen-s-sudden-spike-puts-traders-on-alert-for-intervention",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Rupee Eyes Worst Run in 25 Years as Refiners Resume Dollar Buys",
+          "id": "news:c09dc9b5b975768f",
+          "published_at": "2026-12-29T19:20:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-30/rupee-eyes-worst-run-in-25-years-as-refiners-resume-dollar-buys",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-12-30T04:10:02.171294-05:00",
+      "news_family_digest": "fdd74c2ff05f4874098769509505299cbc1f43eb4e895f2a3f77566a7911176a",
+      "packet_sha256": "efb3b14f669b1aa3135fdde6450c3d2a502fb83f10b544c9b48b97c87999d9da",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-30T04:10:02.171294-05:00",
+        "start": "2026-12-29T04:10:02.171294-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/freeze_binding.json",
+        "sha256": "d14f04b90f6b791665296a45a3ccce261783f4b6d740c2ef3c02bdecf10c7400"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/remote_freeze.json",
+        "sha256": "91a40220a4dee65b749e8fb20131e53fe2f278334b28c883db9c5afbbd411413"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/artifacts/00_authenticate.json",
+        "sha256": "6f664f3ac446d9071aac7fb63e500046eceb53c790fb58f9325b7f70f9d69470"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/artifacts/01_ingest.json",
+        "sha256": "c9c2b3ac846121c59bc578e01d56e87992e031201ea94f45bbf00aad65ad3009"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/artifacts/02_acquire.json",
+        "sha256": "2220136752884b6da8a2e2af463301500449637ba4116fc67095045a9c558801"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/artifacts/03_quality_gate.json",
+        "sha256": "221875da629ab719ceb4b023d94f0d4252f456ce7fb202d238570efdd2f4c104"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/artifacts/04_freeze.json",
+        "sha256": "d1f9ad337e379210f18f19840a7696b85f55c24c27edaeea29a27d22a4c301d4"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/lineage/temperature_scores.json",
+        "sha256": "aed20bc6e29e738c8f2a0ff070b27827391f622c1402073d0c38818138850ff9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/lineage/history/au.json",
+        "sha256": "f7de61c97226d8a37ed65cb57f1e758aa3c3ceb6b2f9f9aec0158ea73fed8f58"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/lineage/history/ca.json",
+        "sha256": "b0118f5cec1fd07c7318dd4befa6f91154f7e709a7f4a707f2fd53e5cc511adf"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/lineage/history/ea.json",
+        "sha256": "72ab1df0717897e99714a218d941ae6bebfb24e24afa9eb7efd404988b26cde6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/lineage/history/jp.json",
+        "sha256": "9975b5bc1704840ff11fe436d96351715212cd951c5766f84f481fdd895d3b5d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261230T091002Z-caa1aedb/lineage/history/us.json",
+        "sha256": "cd7089d46908dba19bdf07fdb8d7626f62d398dbe4c114d91fc479a58d09d419"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261230/reviews/review-001/evidence_snapshot.json",
+        "sha256": "a25e4232e25997b7c5e6032dcd6871dafe9041c3f5d1cd585bdaa6fb2959da36"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "c065d376d6110bce6ddc4d16dc5bf1e699a0ceb9b7e1a6d1781207cbb91088e9"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261211/assembled_dataset.json",
+        "sha256": "7e3bfb4352deceff6db8c997a6faf76d3e0ad1dfefebf180654d703a8ebc595f"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "423e38259fe03c1b137f474fa8458c53c3c15aceb9926330378bfea45830a1b3"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "df467cacc15db8e8dca421cf4c580df3ff436f50f0e3169f85c05de1759d23c9"
+      }
+    ],
+    "launch_id": "mwl-20261230T091002Z-caa1aedb",
+    "market_state": {
+      "as_of": "2026-12-30T09:26:31Z",
+      "digest": "309e9c772d83f562cf9bb16b130523444e08730b8cf438d970442c0398bc1e51",
+      "generated_at": "2026-12-30T09:26:31Z"
+    },
+    "news": {
+      "age_label": "456 h before this freeze",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261211",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261230",
+    "packet_sha256": "efb3b14f669b1aa3135fdde6450c3d2a502fb83f10b544c9b48b97c87999d9da",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": false,
+      "outcome": "PASS",
+      "partial_series": [
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:NZ",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Activity.business_surveys",
+        "CA.Consumer.retail",
+        "AU.Activity.business_surveys",
+        "EA.Consumer.income",
+        "EA.Consumer.retail",
+        "EA.Activity.business_surveys",
+        "EA.Labor.unemployment",
+        "JP.Consumer.income",
+        "JP.Consumer.spending",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.confidence",
+        "JP.Inflation.headline",
+        "JP.Labor.wages",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Inflation.underlying"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA"
+      ],
+      "trader_execution": "blocked"
+    },
+    "remote_freeze_commit": "3fd848e5f69519bda6cbc48e26fcc69c9707a676",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 66,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-30T09:10:02Z",
+      "inputs_last_ingested_at": "2026-12-30T09:10:02Z",
+      "score_state_sha256": "aed20bc6e29e738c8f2a0ff070b27827391f622c1402073d0c38818138850ff9"
+    },
+    "session_date": "2026-12-30",
+    "site_sha256": "b6be956e4d034c88e53c1fb2e1ccab30192c9bca260908b42a774229ee8cc334",
+    "source_commit": "00783e6305c557951f89304d20b2a6242daa120f",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261230",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "c9dda0a79836b4bc4eafd96901220afda4334ac59e2646f4f70719a8bc48ec45",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-30",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
