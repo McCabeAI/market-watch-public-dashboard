@@ -28,6 +28,8 @@ class SchedulerTests(unittest.TestCase):
             ("research", "2026-03-08T05:17:00+00:00", 9780),
             ("research", "2026-11-01T04:17:00+00:00", 16980),
             ("boc", "2026-07-01T16:55:00+00:00", 300),
+            ("boc", "2026-12-24T13:17:00+00:00", 16980),
+            ("boc", "2026-12-24T21:17:00+00:00", 0),
             ("boc", "2026-12-24T18:00:00+00:00", 0),
         ]:
             self.assertEqual(clock.window(kind, datetime.fromisoformat(date)), (date[:10], delay))
@@ -57,7 +59,14 @@ class SchedulerTests(unittest.TestCase):
                 jobs = [{"name": "Guard launch origin", "status": "completed", "conclusion": "success"},
                         {"name": clock.SLOTS[kind][3], "status": status,
                          "conclusion": conclusion, "started_at": "now"}]
-                api.side_effect = [{"workflow_runs": runs}, {"jobs": jobs}]
+                responses = [{"workflow_runs": runs}, {"jobs": jobs}]
+                if kind == "boc" and conclusion == "success":
+                    jobs[-1]["steps"] = [{"name": name, "conclusion": "success"} for name in
+                                         ("Publish refreshed daily history", "Re-pull Bank of Canada daily files")]
+                    responses.append({"artifacts": [dict(name="undertow-history-daily", expired=False,
+                                                         size_in_bytes=10, id=123)]})
+                    expected = "delivered"
+                api.side_effect = responses
                 self.assertEqual(clock.state(kind, DAY), expected)
         runs[0]["status"] = "queued"
         api.side_effect = [{"workflow_runs": runs}, {"jobs": []}]
@@ -85,6 +94,50 @@ class SchedulerTests(unittest.TestCase):
         clock.run("research", datetime.fromisoformat("2026-12-24T08:59:00+00:00"))
         self.assertEqual(send.call_count, 2)
         self.assertEqual([c.args[0] for c in sleep.call_args_list], [60, 300, 90])
+
+    @patch.object(clock, "api")
+    def test_boc_upload_required(self, api):
+        job = {"steps": [{"name": name, "conclusion": "success"} for name in
+                         ("Publish refreshed daily history", "Re-pull Bank of Canada daily files",
+                          "Restore the latest published history")]}
+        for name, expired, size in [("other", False, 1), ("undertow-history-daily", True, 1),
+                                    ("undertow-history-daily", False, 0)]:
+            api.return_value = {"artifacts": [dict(name=name, expired=expired, size_in_bytes=size)]}
+            self.assertEqual(clock.boc_delivery(1, job), "failed")
+        api.return_value = {"artifacts": []}
+        self.assertEqual(clock.boc_delivery(1, job), "failed")
+        job["steps"][0]["conclusion"] = "skipped"
+        self.assertEqual(clock.boc_delivery(1, job), "failed")
+        job["steps"][1]["conclusion"] = "skipped"
+        self.assertEqual(clock.boc_delivery(1, job), "recorded")
+
+    @patch.object(clock.time, "sleep")
+    @patch.object(clock, "send")
+    @patch.object(clock, "state")
+    def test_boc_waits_for_delivery_without_redispatch(self, state, send, sleep):
+        late = datetime.fromisoformat("2026-12-24T21:17:00+00:00")
+        state.side_effect = ["missing", "queued", "started", "delivered"]
+        clock.run("boc", late)
+        send.assert_called_once_with("boc", DAY)
+        send.reset_mock()
+        state.side_effect = None
+        for status in ("queued", "started", "failed"):
+            state.return_value = status
+            with self.assertRaises(RuntimeError):
+                clock.run("boc", late)
+        send.assert_not_called()
+
+    def test_boc_both_benchmarks_must_match(self):
+        wf = (WORKFLOWS / "undertow-boc-afternoon.yml").read_text()
+        block = wf[wf.index('              if name == "boc_yields.csv":'):wf.index("              observed[name]")]
+        for day, short, valid in [(29, "3.27", True), (29, "", False), (29, ".", False), (24, "3.24", False)]:
+            args = dict(name="boc_yields.csv", header=["BD.CDN.2YR.DQ.YLD"], rows={day: [short]},
+                        day=day, expected=29, sys=__import__("sys"))
+            if valid:
+                exec(textwrap.dedent(block), args)
+            else:
+                with self.assertRaises(SystemExit):
+                    exec(textwrap.dedent(block), args)
 
     def test_guard(self):
         wf = (WORKFLOWS / "launch-market-watch.yml").read_text()

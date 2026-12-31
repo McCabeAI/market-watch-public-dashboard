@@ -30,9 +30,30 @@ def window(kind, now):
         return None
     target = local.replace(hour=hour, minute=0, second=0, microsecond=0, fold=0)
     # Reject spillovers from an earlier day. Subtract UTC instants across DST.
-    if not hour - 4 <= local.hour < hour + 8:
+    earliest = 8 if kind == "boc" else hour - 4
+    if not earliest <= local.hour < hour + 8:
         return None
     return target.date().isoformat(), max(0, target.timestamp() - now.timestamp())
+
+
+def boc_delivery(run_id, job):
+    """A completed run must have uploaded daily history or verified an earlier delivery."""
+    steps = {s["name"]: s["conclusion"] for s in job.get("steps", [])}
+    upload = steps.get("Publish refreshed daily history")
+    if upload == "skipped" and steps.get("Restore the latest published history") == "success" and (
+        steps.get("Re-pull Bank of Canada daily files") == "skipped"
+    ):
+        # The timer guard and restored same-day verified manifest suppress duplicates.
+        return "recorded"
+    if upload != "success" or steps.get("Re-pull Bank of Canada daily files") != "success":
+        return "failed"
+    listing = api(f"/actions/runs/{run_id}/artifacts?name=undertow-history-daily")
+    for artifact in listing["artifacts"]:
+        if (artifact["name"] == "undertow-history-daily" and not artifact["expired"]
+                and artifact["size_in_bytes"] > 0):
+            print(f"Verified Bank of Canada history artifact {artifact['id']}", flush=True)
+            return "delivered"
+    return "failed"
 
 
 def state(kind, day):
@@ -55,6 +76,8 @@ def state(kind, day):
             for job in jobs:
                 if job["name"] != job_name:
                     continue
+                if kind == "boc" and job["conclusion"] == "success":
+                    return boc_delivery(run["id"], job)
                 if job["status"] == "in_progress" or job["conclusion"] == "success":
                     return "started"
                 if job["conclusion"] not in (None, "skipped") and job.get("started_at"):
@@ -111,7 +134,16 @@ def run(kind, now):
                 send(kind, day)
                 time.sleep(90)
                 status = state(kind, day)
-    if status not in ("started", "recorded"):
+    if kind == "boc":
+        # Wait for the existing 15-minute refresh. Never retry an observed run.
+        for _ in range(16):
+            if status not in ("queued", "started"):
+                break
+            time.sleep(60)
+            status = state(kind, day)
+        if status not in ("delivered", "recorded"):
+            raise RuntimeError(f"BoC history delivery for {day} is {status}. Check Actions before any retry.")
+    elif status not in ("started", "recorded"):
         raise RuntimeError(f"{kind} {day} is {status}. Check Actions before any manual retry.")
     print(f"{kind} for {day}: {status}")
 

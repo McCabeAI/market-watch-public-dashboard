@@ -137,6 +137,11 @@ jobs:
               day = max(day for day, row in rows.items() if row[column] not in ("", "."))
               if not expected <= day <= now.date():
                   sys.exit(f"{name}: {series} last observation {day} outside expected range {expected} to {now.date()}")
+              if name == "boc_yields.csv":
+                  # A later print for just one tenor cannot qualify the curve.
+                  short = header.index("BD.CDN.2YR.DQ.YLD")
+                  if day != expected or rows[day][short] in ("", "."):
+                      sys.exit(f"{name}: missing matched 2Y and 10Y observations for {expected}")
               observed[name] = day.isoformat()
           if now.time() >= time(12, 45):
               manifest["verified_afternoon_date"] = now.date().isoformat()

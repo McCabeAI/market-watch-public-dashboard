@@ -118,7 +118,7 @@ class ManualLaunchIntegrationTests(unittest.TestCase):
         schedule = ("  schedule:\n"
                     "    - cron: '17 0,1,2,3,4 * * *'\n"
                     "      timezone: America/New_York\n"
-                    "    - cron: '17 9,10,11,12,13 * * MON-FRI'\n"
+                    "    - cron: '17 8,9,11,13,16 * * MON-FRI'\n"
                     "      timezone: America/New_York\n")
         self.assertIn("on:\n" + schedule, clock.read_text(encoding="utf-8"))
         afternoon_text = afternoon.read_text(encoding="utf-8")
