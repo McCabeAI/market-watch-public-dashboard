@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: '17 0,1,2,3,4 * * *'
       timezone: America/New_York
-    - cron: '17 9,10,11,12,13 * * MON-FRI'
+    - cron: '17 8,9,11,13,16 * * MON-FRI'
       timezone: America/New_York
 
 # Only one waiting runner per window. The production lock stays free for manual jobs.
@@ -27,7 +27,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: scripts/market_watch_scheduler
-      - name: Wait for New York target, dispatch and check start
+      - name: Wait for New York target, dispatch and verify the handoff
         env:
           GH_TOKEN: ${{ github.token }}
           SLOT: ${{ contains(github.event.schedule, 'MON-FRI') && 'boc' || 'research' }}
