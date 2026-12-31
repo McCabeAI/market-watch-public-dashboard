@@ -1,0 +1,259 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2026-12-31T09:28:22+00:00",
+      "release_sha256": "70c2338c5a14e3ead77cb398b09103aa5acf0471b27985b9838a260d1c7e8e36",
+      "run_attempt": "1",
+      "run_id": "52936836627",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/52936836627",
+      "site_sha256": "9dd52e51a1eb7c95176db0311f80fb9ac02c51dcc0bfdd23be5cc6ef58cf38d7"
+    }
+  ],
+  "launch_id": "mwl-20261231T091018Z-d83c7ee7",
+  "launch_terminal": false,
+  "packet_sha256": "f594fd2da74aa786bf9dedc67e8f5a21f2a774fbc24b2c70b0bfd4406564fe3a",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-11T06:56:12.015590-05:00",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "books_run_id": "overnight-20261211",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "b142e4dbe4a2ec85a9658ee934c0dc7b06bf7bb84ed165328738fb92ce9f9550"
+    },
+    "channel": "production",
+    "frozen_at": "2026-12-31T04:10:18.119972-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 15,
+        "partial": true
+      },
+      "as_of": "2026-12-31T04:10:18.119972-05:00",
+      "counts": {
+        "considered": 18,
+        "eligible": 2,
+        "rejected": {
+          "unattributed": 16
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "AUD",
+            "iron_ore"
+          ],
+          "channel": "china_spillover",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "China Factory Activity Ends 2026 in Contraction as AI Boom Cools",
+          "id": "news:b762d1111a9b9fd4",
+          "published_at": "2026-12-30T12:36:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-31/china-s-factory-activity-ends-2026-with-third-monthly-decline",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "UK Stocks Gain, French Shares Slide in Reduced European Trading",
+          "id": "news:21bbd0cffcfdec98",
+          "published_at": "2026-12-30T19:37:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-31/uk-stocks-gain-french-shares-slide-in-reduced-european-trading",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2026-12-31T04:10:18.119972-05:00",
+      "news_family_digest": "f4d197c7c5ecdd8beec7f2deeed982ddd34ceb1d93d557889cbd13d6503a6636",
+      "packet_sha256": "f594fd2da74aa786bf9dedc67e8f5a21f2a774fbc24b2c70b0bfd4406564fe3a",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2026-12-31T04:10:18.119972-05:00",
+        "start": "2026-12-30T04:10:18.119972-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/freeze_binding.json",
+        "sha256": "adaeda5b05c3fcdca13d4b3f50b50008eb56a9f04b4e91107491a9f3d5af2f6e"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/remote_freeze.json",
+        "sha256": "788ef25abd6bef499c10385f8dcf72d668ed355c4deafebbd3b9dbc4dea8c626"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/artifacts/00_authenticate.json",
+        "sha256": "945fa14d0cd1be16109e824eea51672b47bc8270a38a48849bddec12af3bdbc1"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/artifacts/01_ingest.json",
+        "sha256": "9f7e5023c13e4ebd9aca27f26c19631c2e45bbb0dfede00a0b719cd60cd788b4"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/artifacts/02_acquire.json",
+        "sha256": "b82e6c666f8dace514e6017e3b9524732c2e32f64dddb51d67c1e2b1b954e507"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/artifacts/03_quality_gate.json",
+        "sha256": "aac37bb35b7156f971c4bee3723b3fa422330e34dab5cbd0ad40051437888e9a"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/artifacts/04_freeze.json",
+        "sha256": "a80ab53d7707ec2e5298995ddd0e678c6028095f40cdae7557fd4eb53d758239"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/lineage/temperature_scores.json",
+        "sha256": "080153f697f91e904dbeb799575662c968915646144b991d01054d39d67fb249"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/lineage/history/au.json",
+        "sha256": "66d58346cbb83e1dbe7a9aef88b3b1e4f6056fe41da4da27a3b98188ac70c513"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/lineage/history/ca.json",
+        "sha256": "b79a432038bbd51b633267e41f8c790abfabc4592aaebbb1e7c969dc949e3e47"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/lineage/history/ea.json",
+        "sha256": "7a632ed66ed6b1b83594e49224dc0b5f16f20fc587f02bcaebc9fdd5fc741d8a"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/lineage/history/jp.json",
+        "sha256": "5fc32784000710cea16ffbfe3359613064972a4527afbf1615be54a8ebe7948d"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20261231T091018Z-d83c7ee7/lineage/history/us.json",
+        "sha256": "60e1ca202052fdae6b4e165c2fa29a791424c1b02a538c4c21cf39409a7976c0"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261231/reviews/review-001/evidence_snapshot.json",
+        "sha256": "cf4bd32b51fee4df7bd6982d2e903fbd8ef06166e77370f52afa19780a14d57d"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "c065d376d6110bce6ddc4d16dc5bf1e699a0ceb9b7e1a6d1781207cbb91088e9"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261211/assembled_dataset.json",
+        "sha256": "7e3bfb4352deceff6db8c997a6faf76d3e0ad1dfefebf180654d703a8ebc595f"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "423e38259fe03c1b137f474fa8458c53c3c15aceb9926330378bfea45830a1b3"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "df467cacc15db8e8dca421cf4c580df3ff436f50f0e3169f85c05de1759d23c9"
+      }
+    ],
+    "launch_id": "mwl-20261231T091018Z-d83c7ee7",
+    "market_state": {
+      "as_of": "2026-12-31T09:26:31Z",
+      "digest": "1df7079d62a4d1ee9e532ce7dc61cf9c6cc5bcef90a96f8fcb2cb188f1f7f70f",
+      "generated_at": "2026-12-31T09:26:31Z"
+    },
+    "news": {
+      "age_label": "480 h before this freeze",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261211",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20261231",
+    "packet_sha256": "f594fd2da74aa786bf9dedc67e8f5a21f2a774fbc24b2c70b0bfd4406564fe3a",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": false,
+      "outcome": "PASS",
+      "partial_series": [
+        "US.Activity.manufacturing_surveys",
+        "US.Activity.services_surveys",
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:CA",
+        "macro:AU",
+        "macro:NZ",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "CA.Activity.business_surveys",
+        "CA.Consumer.retail",
+        "AU.Activity.business_surveys",
+        "EA.Consumer.income",
+        "EA.Activity.business_surveys",
+        "EA.Consumer.retail",
+        "EA.Labor.unemployment",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.income",
+        "JP.Consumer.confidence",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Labor.wages",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Inflation.underlying"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "EA"
+      ],
+      "trader_execution": "blocked"
+    },
+    "remote_freeze_commit": "4a2e48fb5eb86ead7df887c0716f3762ba4c3803",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 66,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2026-12-31T09:10:18Z",
+      "inputs_last_ingested_at": "2026-12-31T09:10:18Z",
+      "score_state_sha256": "080153f697f91e904dbeb799575662c968915646144b991d01054d39d67fb249"
+    },
+    "session_date": "2026-12-31",
+    "site_sha256": "9dd52e51a1eb7c95176db0311f80fb9ac02c51dcc0bfdd23be5cc6ef58cf38d7",
+    "source_commit": "93311c1466060404f03318f634b38fa3f394ebac",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20261231",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "70c2338c5a14e3ead77cb398b09103aa5acf0471b27985b9838a260d1c7e8e36",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2026-12-31",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
