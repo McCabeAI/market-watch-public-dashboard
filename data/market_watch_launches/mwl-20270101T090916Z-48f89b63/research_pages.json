@@ -1,0 +1,282 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2027-01-01T09:28:37+00:00",
+      "release_sha256": "7f08096fc6ceea695be2fd98b058ee5952ea087b3b9e3d645706af3912d66f0a",
+      "run_attempt": "1",
+      "run_id": "53117160317",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/53117160317",
+      "site_sha256": "c18d1da1807f2bcac0bb49e596a0d6331c254638c17c02835a18f4fcbb7ffbf7"
+    }
+  ],
+  "launch_id": "mwl-20270101T090916Z-48f89b63",
+  "launch_terminal": false,
+  "packet_sha256": "a8b7e6e5deba3b26a3052a4f143411288dd876cd2c0a5f7b03288b7448d1acae",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-11T06:56:12.015590-05:00",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "books_run_id": "overnight-20261211",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "b142e4dbe4a2ec85a9658ee934c0dc7b06bf7bb84ed165328738fb92ce9f9550"
+    },
+    "channel": "production",
+    "frozen_at": "2027-01-01T04:09:16.565030-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 15,
+        "partial": true
+      },
+      "as_of": "2027-01-01T04:09:16.565030-05:00",
+      "counts": {
+        "considered": 20,
+        "eligible": 4,
+        "rejected": {
+          "unattributed": 16
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "credit_spreads"
+          ],
+          "channel": "credit_funding",
+          "currency": "current",
+          "discovery_source": "reuters_credit",
+          "headline": "Serena Granger",
+          "id": "news:017f383810163601",
+          "published_at": "2026-12-31T16:27:00-05:00",
+          "source_name": "Reuters",
+          "url": "https://www.reuters.com/practical-law-the-journal/authors/serena-granger/",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [],
+          "channel": "g10_policy",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "RBI Chief Sees Limited Hit to India\u2019s Growth From Rate Hike",
+          "id": "news:9ea4dd1edb88afc5",
+          "published_at": "2026-12-31T14:11:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2027-01-01/rbi-chief-sees-limited-hit-to-india-s-growth-from-rate-hike",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "USD",
+            "UST"
+          ],
+          "channel": "usd_rates",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Stocks close out year with worst final trading day since 2015",
+          "id": "news:9a28c38df45ffcd1",
+          "published_at": "2026-12-31T08:31:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-31/us-futures-slump-as-surging-copper-oil-reignite-inflation-fears",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Emerging Stocks Clutch Fourth Year of Gains as Oil Heralds Risk",
+          "id": "news:612fd2aeef3227a8",
+          "published_at": "2026-12-31T08:43:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-31/emerging-stocks-set-for-fourth-year-of-gains-as-oil-heralds-risk",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2027-01-01T04:09:16.565030-05:00",
+      "news_family_digest": "276c92497777fe69632d2b5f4d3e3f1b4e0ccbdedaae1d6c475d5327dfe25bd7",
+      "packet_sha256": "a8b7e6e5deba3b26a3052a4f143411288dd876cd2c0a5f7b03288b7448d1acae",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2027-01-01T04:09:16.565030-05:00",
+        "start": "2026-12-31T04:09:16.565030-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/freeze_binding.json",
+        "sha256": "117725078a6ce70baadc7a3bf502881593ccd4572d74ee9d55108d53dfbe1be6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/remote_freeze.json",
+        "sha256": "5822b64cbcdd109a7d489ebd45b180ab4e39940458563d14bb940ff8b446e7d3"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/artifacts/00_authenticate.json",
+        "sha256": "f1683da668dc97bd945ada07eed0f0776ef688d22ad42a8076d1571f6325670f"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/artifacts/01_ingest.json",
+        "sha256": "bf5867f5ffc26c862a7636f83a9022368555e25844ea01f0d1d81d2d5254f6fe"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/artifacts/02_acquire.json",
+        "sha256": "82377c9ed62054addbba255b6e02c803ba41e3ae552e8b5146e1bb6d7852a0ec"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/artifacts/03_quality_gate.json",
+        "sha256": "303442f99c60dee7cbc9e4dcd6e30b74e7875fb98882178c13d9eb6160d78f70"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/artifacts/04_freeze.json",
+        "sha256": "98211b68ab9d3108b9d698367612ac9afd0f07d7b47fbfe387bf549843815af6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/lineage/temperature_scores.json",
+        "sha256": "7b41b4a19ef62008787e1b4141ec9c7e61bb1655871e36268664d2e283875995"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/lineage/history/au.json",
+        "sha256": "a5c6c40568fcc19fde682ac6db8d9f2f11ddb651ef9ae9b3aec1211aad9f0f10"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/lineage/history/ca.json",
+        "sha256": "424470ca0fd615f1a6791a4268755e6a9cdfaaab8e5732e8144bd5a3b5a83633"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/lineage/history/ea.json",
+        "sha256": "0a3ecd175c1165f90e0e1bc8b7b8431dabb316b27cec7543ae9aa2c67f36f6d6"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/lineage/history/jp.json",
+        "sha256": "c61e8996ec2d43c2c2e3dae69d248a6398db090fbaa15b2883fbe3f909940d14"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270101T090916Z-48f89b63/lineage/history/us.json",
+        "sha256": "fe42b05847ad9489ceaf671e224150887318a7c0a3eb92f50aac29ac6efa0aee"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20270101/reviews/review-001/evidence_snapshot.json",
+        "sha256": "dd8b23e2396eba6b1e9ace020a71f3150f477c85f5487a6ed4c676cc02f55527"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "c065d376d6110bce6ddc4d16dc5bf1e699a0ceb9b7e1a6d1781207cbb91088e9"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261211/assembled_dataset.json",
+        "sha256": "7e3bfb4352deceff6db8c997a6faf76d3e0ad1dfefebf180654d703a8ebc595f"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "423e38259fe03c1b137f474fa8458c53c3c15aceb9926330378bfea45830a1b3"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "df467cacc15db8e8dca421cf4c580df3ff436f50f0e3169f85c05de1759d23c9"
+      }
+    ],
+    "launch_id": "mwl-20270101T090916Z-48f89b63",
+    "market_state": {
+      "as_of": "2027-01-01T09:26:36Z",
+      "digest": "3a1924ba523ddff7210c896c9d4b799c481d05e3db59b25b98ee78f66ea4f22b",
+      "generated_at": "2027-01-01T09:26:36Z"
+    },
+    "news": {
+      "age_label": "504 h before this freeze",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261211",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20270101",
+    "packet_sha256": "a8b7e6e5deba3b26a3052a4f143411288dd876cd2c0a5f7b03288b7448d1acae",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": false,
+      "outcome": "PASS",
+      "partial_series": [
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:US",
+        "macro:CA",
+        "macro:AU",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "US.Labor.wages",
+        "CA.Activity.business_surveys",
+        "CA.Consumer.retail",
+        "AU.Activity.business_surveys",
+        "EA.Consumer.income",
+        "EA.Consumer.retail",
+        "EA.Activity.business_surveys",
+        "EA.Labor.unemployment",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.income",
+        "JP.Consumer.confidence",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "CA",
+        "NZ",
+        "EA"
+      ],
+      "trader_execution": "blocked"
+    },
+    "remote_freeze_commit": "171f0371bf3fa3b3775867436bd7719fb78d1ab2",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 66,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2027-01-01T09:09:16Z",
+      "inputs_last_ingested_at": "2027-01-01T09:09:16Z",
+      "score_state_sha256": "7b41b4a19ef62008787e1b4141ec9c7e61bb1655871e36268664d2e283875995"
+    },
+    "session_date": "2027-01-01",
+    "site_sha256": "c18d1da1807f2bcac0bb49e596a0d6331c254638c17c02835a18f4fcbb7ffbf7",
+    "source_commit": "99d17b11a67b5605903f097780cf3cbd8a360cc8",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20270101",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "7f08096fc6ceea695be2fd98b058ee5952ea087b3b9e3d645706af3912d66f0a",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2027-01-01",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
