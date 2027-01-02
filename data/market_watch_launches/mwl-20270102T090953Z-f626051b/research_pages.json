@@ -1,0 +1,262 @@
+{
+  "deploys": [
+    {
+      "page_url": "https://mccabeai.github.io/market-watch-public-dashboard/",
+      "public_state": "matched",
+      "recorded_at": "2027-01-02T09:32:13+00:00",
+      "release_sha256": "e3da7aec8117f2e4c3ec84a5c11f5815bf346476b1bb2ad44fa2fded4df8d374",
+      "run_attempt": "1",
+      "run_id": "53276296456",
+      "run_url": "https://github.com/McCabeAI/market-watch-public-dashboard/actions/runs/53276296456",
+      "site_sha256": "cf9d996016a72e2115e9efd797e9d2fb9193d72e3ffa931f20b422656093ed54"
+    }
+  ],
+  "launch_id": "mwl-20270102T090953Z-f626051b",
+  "launch_terminal": false,
+  "packet_sha256": "0297ad83d707ae5918dc9ff5253a8ec5a169acca5984aee77fcbce4263ebebb0",
+  "phase": "research",
+  "release": {
+    "books": {
+      "accepted_at": "2026-12-11T06:56:12.015590-05:00",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "books_run_id": "overnight-20261211",
+      "overnight_run_id": "overnight-20261211",
+      "packet_sha256": "b142e4dbe4a2ec85a9658ee934c0dc7b06bf7bb84ed165328738fb92ce9f9550"
+    },
+    "channel": "production",
+    "frozen_at": "2027-01-02T04:09:53.529572-05:00",
+    "headlines": {
+      "acquisition": {
+        "failed_sources": [
+          "reuters"
+        ],
+        "mode": "live",
+        "ok_sources": 15,
+        "partial": true
+      },
+      "as_of": "2027-01-02T04:09:53.529572-05:00",
+      "counts": {
+        "considered": 18,
+        "eligible": 2,
+        "rejected": {
+          "unattributed": 16
+        }
+      },
+      "items": [
+        {
+          "affected_assets": [
+            "Brent",
+            "USD",
+            "WTI",
+            "CAD",
+            "UST"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "US Suspends Hormuz Transit Support as Iran Strikes Resume",
+          "id": "news:7d21000683e3a368",
+          "published_at": "2027-01-01T19:42:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2027-01-02/us-suspends-hormuz-transit-support-as-iran-conflict-reignites",
+          "verification_status": "single_source"
+        },
+        {
+          "affected_assets": [
+            "Brent",
+            "WTI"
+          ],
+          "channel": "oil_energy_tot",
+          "currency": "current",
+          "discovery_source": "bloomberg",
+          "headline": "Iran Threatens Gulf Oil Ports After Renewed US-Israel Attack",
+          "id": "news:c5d3c5c473bb8d14",
+          "published_at": "2027-01-01T16:25:00-05:00",
+          "source_name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2027-01-02/iran-says-will-target-gulf-oil-terminals-if-ship-dock-after-5pm",
+          "verification_status": "single_source"
+        }
+      ],
+      "news_family_as_of": "2027-01-02T04:09:53.529572-05:00",
+      "news_family_digest": "53ab0b1a8e85c10dc57d1c042410c18041b776eda90ff2c2ffecf5133a5f4116",
+      "packet_sha256": "0297ad83d707ae5918dc9ff5253a8ec5a169acca5984aee77fcbce4263ebebb0",
+      "policy": "frozen-stage04-headlines-v1",
+      "reason": null,
+      "schema_version": 1,
+      "status": "available",
+      "type": "MARKET_WATCH_CURRENT_HEADLINES",
+      "window": {
+        "basis": "previous_acceptance",
+        "end": "2027-01-02T04:09:53.529572-05:00",
+        "start": "2027-01-01T04:09:53.529572-05:00"
+      }
+    },
+    "inputs": [
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/freeze_binding.json",
+        "sha256": "062f8e833155c08fb6605481d1472f92949c3444259417399ba73c07dc900641"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/remote_freeze.json",
+        "sha256": "9e9dcea31acaaf143ba6148cb2179830bff95f0933b6bebb2c5d2c16640d5e88"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/artifacts/00_authenticate.json",
+        "sha256": "8cd17a6f129e1894c0c88cf36c72dce3aaf4fa3d533fff5fc2e9369587a11171"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/artifacts/01_ingest.json",
+        "sha256": "4583d80e5e2024dbd62244332e06eae1dd37cbeba971f9a08c2454519473b70a"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/artifacts/02_acquire.json",
+        "sha256": "5ae2c46865fa06c7761be219ccf2365336dddc0be5fc856a7d316f5a5a55d71b"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/artifacts/03_quality_gate.json",
+        "sha256": "5624f50dbaaf31a83a0452ef60ecc93238fc7ac16454867c96de936bad4ef016"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/artifacts/04_freeze.json",
+        "sha256": "5d1652cc4631c7ebc23708632e920fdf14845aa1f61cd4505b1efdb223b33a06"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/lineage/temperature_scores.json",
+        "sha256": "4c343077ac506d2c04cc1796e38a92de2eea20ece8cbbba106a4897c59383df0"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/lineage/history/au.json",
+        "sha256": "acff5be7c7f4414d0839c06597f289d1a7c9a2ff3d1b03a7feea280812f20853"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/lineage/history/ca.json",
+        "sha256": "56c3fede89c0d140a3f493c37b453571f0a231fa1a291edf429575af0ae14583"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/lineage/history/ea.json",
+        "sha256": "c61f2847c7021e2454779bbe9da1533ba12b6854fa0e5c74e682919df0c79edf"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/lineage/history/jp.json",
+        "sha256": "6410e1f03d7d08f2bc4ade9b3e9f9659eb5a0191d86a6423fe761ddc325fda9a"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/lineage/history/nz.json",
+        "sha256": "ab76c176b30928ed6d75df0fd03ae1fe5c28296001e8957674652429fe6589b9"
+      },
+      {
+        "path": "data/market_watch_launches/mwl-20270102T090953Z-f626051b/lineage/history/us.json",
+        "sha256": "5e2b95b3189898d9e2be5f46b7c1b9257dce00669578da2a260f1e9d3e959009"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20270102/reviews/review-001/evidence_snapshot.json",
+        "sha256": "c22de0f40c44651b4b8d4ac5978155c28063076489b8ad445e1b2449501ac0f2"
+      },
+      {
+        "path": "data/overnight/latest.json",
+        "sha256": "c065d376d6110bce6ddc4d16dc5bf1e699a0ceb9b7e1a6d1781207cbb91088e9"
+      },
+      {
+        "path": "data/overnight/runs/overnight-20261211/assembled_dataset.json",
+        "sha256": "7e3bfb4352deceff6db8c997a6faf76d3e0ad1dfefebf180654d703a8ebc595f"
+      },
+      {
+        "path": "data/overnight/accepted_public_news.json",
+        "sha256": "423e38259fe03c1b137f474fa8458c53c3c15aceb9926330378bfea45830a1b3"
+      },
+      {
+        "path": "data/overnight/books/latest.json",
+        "sha256": "df467cacc15db8e8dca421cf4c580df3ff436f50f0e3169f85c05de1759d23c9"
+      }
+    ],
+    "launch_id": "mwl-20270102T090953Z-f626051b",
+    "market_state": {
+      "as_of": "2027-01-02T09:30:06Z",
+      "digest": "c337b7ff835088297d4d27ae555ef9390a2b7f2a44ca58b0e43fa814e8c9e7bc",
+      "generated_at": "2027-01-02T09:30:06Z"
+    },
+    "news": {
+      "age_label": "528 h before this freeze",
+      "as_of": "2026-12-11T04:00:45.181682-05:00",
+      "current_session": false,
+      "overnight_run_id": "overnight-20261211",
+      "source": "assembled-dataset"
+    },
+    "overnight_run_id": "overnight-20270102",
+    "packet_sha256": "0297ad83d707ae5918dc9ff5253a8ec5a169acca5984aee77fcbce4263ebebb0",
+    "phase": "research",
+    "quality": {
+      "blocked_expressions": [],
+      "blocked_sources": [],
+      "coverage": "PARTIAL",
+      "eligible": false,
+      "outcome": "PASS",
+      "partial_series": [
+        "US.Activity.manufacturing_surveys",
+        "US.Activity.services_surveys",
+        "AU.Consumer.confidence",
+        "NZ.Consumer.confidence",
+        "NZ.Consumer.income"
+      ],
+      "research_coverage_gaps": [
+        "macro:US",
+        "macro:CA",
+        "macro:AU",
+        "macro:NZ",
+        "macro:EA",
+        "macro:JP"
+      ],
+      "research_coverage_series": [
+        "US.Labor.wages",
+        "CA.Activity.business_surveys",
+        "CA.Consumer.retail",
+        "AU.Activity.business_surveys",
+        "EA.Consumer.income",
+        "EA.Activity.business_surveys",
+        "EA.Consumer.retail",
+        "EA.Labor.unemployment",
+        "JP.Consumer.income",
+        "JP.Activity.gdp_domestic_demand",
+        "JP.Consumer.confidence",
+        "JP.Consumer.spending",
+        "JP.Inflation.headline",
+        "JP.Inflation.underlying",
+        "JP.Labor.employment",
+        "JP.Labor.unemployment",
+        "JP.Labor.wages"
+      ],
+      "research_eligible": true,
+      "trade_eligible_countries": [
+        "CA",
+        "NZ",
+        "EA"
+      ],
+      "trader_execution": "blocked"
+    },
+    "remote_freeze_commit": "7973882341bbfeb973b93d9f1614b523b39570f7",
+    "review_id": "review-001",
+    "schema_version": 1,
+    "scores": {
+      "appended_count": 66,
+      "calibration_anchor_date": "2026-09-21",
+      "checked_at": "2027-01-02T09:09:53Z",
+      "inputs_last_ingested_at": "2027-01-02T09:09:53Z",
+      "score_state_sha256": "4c343077ac506d2c04cc1796e38a92de2eea20ece8cbbba106a4897c59383df0"
+    },
+    "session_date": "2027-01-02",
+    "site_sha256": "cf9d996016a72e2115e9efd797e9d2fb9193d72e3ffa931f20b422656093ed54",
+    "source_commit": "bf843694fe3c827221cd384d42acf500432666b5",
+    "trader_cycle": {
+      "overnight_run_id": "overnight-20270102",
+      "status": "pending"
+    },
+    "trigger": "stage04_verified",
+    "type": "MARKET_WATCH_PUBLICATION_RELEASE"
+  },
+  "release_sha256": "e3da7aec8117f2e4c3ec84a5c11f5815bf346476b1bb2ad44fa2fded4df8d374",
+  "review_id": "review-001",
+  "schema_version": 1,
+  "session_date": "2027-01-02",
+  "stage_08_untouched": true,
+  "type": "MARKET_WATCH_RESEARCH_PUBLICATION"
+}
